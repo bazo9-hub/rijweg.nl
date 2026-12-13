@@ -665,8 +665,6 @@ function mkQ(nl, q, o, a, e) {
   return { nl, q, o, a, e };
 }
 
-/* 16 امتحاناً موضوعياً — يمكنك إضافة أي عدد من الأسئلة داخل مصفوفة questions لكل موضوع،
-   ويقوم النظام تلقائياً بتوسيع كل امتحان إلى 50 سؤالاً بترتيب مختلف وخلط كامل للخيارات */
 const RAW_TOPIC_EXAMS = [
   {
     title: { ar: "1. إشارات المرور والخطوط", nl: "1. Verkeersborden & Markering", en: "1. Traffic Signs & Markings", ku: "1. Nîşanên Trafîkê", tr: "1. Trafik Levhaları & Çizgiler" },
@@ -809,31 +807,28 @@ const RAW_TOPIC_EXAMS = [
   }
 ];
 
-/* تعبئة الامتحان 16 بمزيج من جميع المواضيع الـ 15 */
 RAW_TOPIC_EXAMS[15].questions = RAW_TOPIC_EXAMS.slice(0, 15).flatMap(ex => ex.questions);
 
-/* مولّد حتمي لخلط الأسئلة والخيارات */
-function seededRand(seed) {
-  let x = seed % 2147483647;
-  if (x <= 0) x += 2147483646;
-  return () => {
-    x = (x * 16807) % 2147483647;
-    return (x - 1) / 2147483646;
-  };
-}
+/* خلط عشوائي حقيقي للخيارات مع منع تكرار الإجابة الصحيحة في نفس الموضع */
+function shuffleQuestionOptions(baseQ, forbiddenIndex = -1) {
+  let indices = [0, 1, 2, 3];
+  let newCorrect = -1;
 
-function shuffleQuestionOptions(examIndex, qIndex, baseQ) {
-  const rng = seededRand((examIndex + 1) * 1301 + (qIndex + 1) * 173);
-  const indices = [0, 1, 2, 3];
-  for (let i = indices.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [indices[i], indices[j]] = [indices[j], indices[i]];
+  for (let attempt = 0; attempt < 12; attempt++) {
+    indices = [0, 1, 2, 3];
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    newCorrect = indices.indexOf(baseQ.a);
+    if (newCorrect !== forbiddenIndex) break;
   }
-  const newCorrect = indices.indexOf(baseQ.a);
+
   const shuffledOpts = {};
   ["ar", "nl", "en", "ku", "tr"].forEach(l => {
     shuffledOpts[l] = indices.map(oldIdx => baseQ.o[l][oldIdx]);
   });
+
   return {
     nl: baseQ.nl,
     q: baseQ.q,
@@ -843,44 +838,66 @@ function shuffleQuestionOptions(examIndex, qIndex, baseQ) {
   };
 }
 
-/* توسيع كل امتحان إلى 50 سؤالاً بترتيب متنوع وخلط مختلف للخيارات */
-function buildFiftyQuestions(examIndex, pool) {
-  const rng = seededRand((examIndex + 7) * 9973);
+function buildFiftyQuestions(pool) {
   const out = [];
+  let lastCorrectPos = -1;
   while (out.length < QUESTIONS_PER_EXAM) {
     const round = pool.slice();
     for (let i = round.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
+      const j = Math.floor(Math.random() * (i + 1));
       [round[i], round[j]] = [round[j], round[i]];
     }
     for (const item of round) {
       if (out.length >= QUESTIONS_PER_EXAM) break;
-      out.push(shuffleQuestionOptions(examIndex, out.length, item));
+      const shuffled = shuffleQuestionOptions(item, lastCorrectPos);
+      lastCorrectPos = shuffled.a;
+      out.push(shuffled);
     }
   }
   return out;
 }
 
-const EXAMS = RAW_TOPIC_EXAMS.map((ex, eIdx) => ({
+const EXAMS = RAW_TOPIC_EXAMS.map(ex => ({
   name: ex.title,
-  questions: buildFiftyQuestions(eIdx, ex.questions)
+  rawPool: ex.questions,
+  questions: buildFiftyQuestions(ex.questions)
 }));
 
 /* 3 امتحانات في قسم الأسئلة المهمة؛ يفتح كل منها بعد إعلان 30 ثانية */
-const IMP_EXAMS = [
+const RAW_IMP_EXAMS = [
   {
     title: { ar: "مهم 1: الأولوية والإشارات", nl: "Belangrijk 1: Voorrang & Borden", en: "Important 1: Priority & Signs", ku: "Girîng 1: Pêşînî & Nîşan", tr: "Önemli 1: Öncelik & Levhalar" },
-    questions: [...RAW_TOPIC_EXAMS[0].questions, ...RAW_TOPIC_EXAMS[1].questions].map((q, i) => shuffleQuestionOptions(21, i, q))
+    rawPool: [...RAW_TOPIC_EXAMS[0].questions, ...RAW_TOPIC_EXAMS[1].questions]
   },
   {
     title: { ar: "مهم 2: السرعات والطرق السريعة", nl: "Belangrijk 2: Snelheid & Snelweg", en: "Important 2: Speed & Motorway", ku: "Girîng 2: Lez & Otoban", tr: "Önemli 2: Hız & Otoyol" },
-    questions: [...RAW_TOPIC_EXAMS[2].questions, ...RAW_TOPIC_EXAMS[14].questions].map((q, i) => shuffleQuestionOptions(22, i, q))
+    rawPool: [...RAW_TOPIC_EXAMS[2].questions, ...RAW_TOPIC_EXAMS[14].questions]
   },
   {
     title: { ar: "مهم 3: ADAS، الخطر، والسلامة", nl: "Belangrijk 3: ADAS, Gevaar & Veiligheid", en: "Important 3: ADAS, Hazard & Safety", ku: "Girîng 3: ADAS, Xetere & Ewlehî", tr: "Önemli 3: ADAS, Tehlike & Güvenlik" },
-    questions: [...RAW_TOPIC_EXAMS[8].questions, ...RAW_TOPIC_EXAMS[12].questions, ...RAW_TOPIC_EXAMS[13].questions].map((q, i) => shuffleQuestionOptions(23, i, q))
+    rawPool: [...RAW_TOPIC_EXAMS[8].questions, ...RAW_TOPIC_EXAMS[12].questions, ...RAW_TOPIC_EXAMS[13].questions]
   }
 ];
+
+function buildShuffledPool(pool) {
+  let lastPos = -1;
+  const copy = pool.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.map(item => {
+    const s = shuffleQuestionOptions(item, lastPos);
+    lastPos = s.a;
+    return s;
+  });
+}
+
+const IMP_EXAMS = RAW_IMP_EXAMS.map(ex => ({
+  title: ex.title,
+  rawPool: ex.rawPool,
+  questions: buildShuffledPool(ex.rawPool)
+}));
 
 /* 100 كلمة ومصطلح هولندي أساسي لامتحان CBR */
 const BASE_WORDS = [
@@ -1073,6 +1090,7 @@ function renderExamPicker() {
 
 function selectExam(idx) {
   examIdx = idx; qIdx = 0; score = 0; flagged = {}; userAnswers = {}; paused = false;
+  EXAMS[idx].questions = buildFiftyQuestions(EXAMS[idx].rawPool);
   timerSec = 1800; // 30 دقيقة لـ 50 سؤالاً
   renderExamPicker(); updateTimerText(); startTimer(); renderQuiz();
 }
@@ -1200,6 +1218,7 @@ function renderImpCards() {
 function trigger30sAd(idx) {
   clearInterval(adTimerId);
   impActiveIdx = idx;
+  IMP_EXAMS[idx].questions = buildShuffledPool(IMP_EXAMS[idx].rawPool);
   adSecLeft = 30;
   $("#impQuizBox").innerHTML = "";
   const gate = $("#impAdGate");
