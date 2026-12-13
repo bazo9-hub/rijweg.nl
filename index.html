@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RijWeg NL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --fg: #14213a;
+      --muted: #5b6782;
+      --line: #dbe1ec;
+      --sign: #0b4ea2;
+      --sign-fg: #ffffff;
+      --accent: #f07c00;
+      --accent-fg: #1a1000;
+      --good: #1f8a4c;
+      --good-bg: #e5f5ec;
+      --bad: #c3362b;
+      --bad-bg: #fbe9e7;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    html[dir="ltr"] body {
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    h1, h2, h3 {
+      font-family: "Readex Pro", "Inter", system-ui, sans-serif;
+      margin: 0;
+      line-height: 1.3;
+    }
+    button, select, input, textarea { font: inherit; }
+    button, select { cursor: pointer; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    /* Navigation */
+    nav { background: var(--sign); color: var(--sign-fg); position: sticky; top: 0; z-index: 20; }
+    nav .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-block: 12px; flex-wrap: wrap;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; direction: ltr; }
+    .plate {
+      background: #fff; color: #0b4ea2; border-radius: 6px;
+      padding: 2px 8px; font-family: "IBM Plex Mono", monospace;
+      font-size: 13px; border-inline-start: 6px solid var(--accent);
+    }
+    .nav-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tabs button {
+      background: transparent; border: 0; color: var(--sign-fg);
+      opacity: .84; padding: 6px 11px; border-radius: 999px; font-size: 14px;
+    }
+    .tabs button[aria-current="true"] { background: rgba(255,255,255,.22); opacity: 1; font-weight: 600; }
+
+    .lang-select {
+      background: rgba(255,255,255,.16); color: #fff;
+      border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+      padding: 5px 12px; font-size: 14px; font-weight: 500;
+    }
+    .lang-select option { color: #14213a; background: #fff; }
+
+    /* Hero & Cards */
+    .hero { background: var(--sign); color: var(--sign-fg); padding-block: 34px 52px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
+    .hero h1 { font-size: clamp(26px, 4.5vw, 40px); }
+    .hero p { opacity: .92; margin: 14px 0 22px; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 10px; padding: 10px 18px; font-weight: 600; transition: opacity .2s; }
+    .btn:hover:not(:disabled) { opacity: .92; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-accent { background: var(--accent); color: var(--accent-fg); }
+    .btn-ghost { background: transparent; color: inherit; border: 1.5px solid currentColor; }
+    .btn-sign { background: var(--sign); color: var(--sign-fg); }
+    .btn-warn { background: #fff3e0; color: #9a4a00; border: 1px solid #f07c00; }
+
+    .examcard {
+      background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.25);
+      border-radius: 14px; padding: 18px;
+    }
+    .examcard h3 { font-size: 15px; opacity: .92; margin-bottom: 12px; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+    .facts b { display: block; font-family: "IBM Plex Mono", monospace; font-size: 26px; }
+    .facts span { font-size: 12px; opacity: .85; }
+    .examcard small { display: block; margin-top: 12px; font-size: 12px; opacity: .85; }
+
+    section.block { padding-block: 34px; }
+    .sub { color: var(--muted); margin: 6px 0 20px; }
+
+    .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    .info-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px;
+    }
+    .info-card h3 { font-size: 17px; margin-bottom: 8px; }
+    .info-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+
+    /* Topics */
+    .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .topic {
+      background: var(--surface); border: 1.5px solid var(--line);
+      border-radius: 12px; padding: 14px 16px; text-align: start;
+      transition: border-color .2s, transform .15s;
+    }
+    .topic:hover { border-color: var(--sign); transform: translateY(-2px); }
+    .topic.active { border-color: var(--accent); background: #fffaf4; }
+    .nl-badge {
+      font-family: "IBM Plex Mono", monospace; font-size: 12px;
+      color: var(--sign); direction: ltr; display: inline-block;
+      background: rgba(11, 78, 162, .08); padding: 2px 8px;
+      border-radius: 999px; margin-top: 6px;
+    }
+    .lesson-box {
+      margin-top: 20px; background: var(--surface); border: 1px solid var(--line);
+      border-inline-start: 5px solid var(--accent); border-radius: 14px; padding: 20px;
+    }
+
+    /* Quiz & Important Exams */
+    .quiz { max-width: 820px; margin: 0 auto; padding-block: 28px; }
+    .exam-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .exam-pill {
+      background: var(--surface); border: 1.5px solid var(--line); color: var(--fg);
+      padding: 9px 12px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      text-align: start; line-height: 1.35;
+    }
+    .exam-pill small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .exam-pill.active { background: var(--sign); color: var(--sign-fg); border-color: var(--sign); }
+    .exam-pill.active small { color: rgba(255,255,255,.85); }
+
+    .qhead {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .qhead-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .counter-box, .timer {
+      font-family: "IBM Plex Mono", monospace; font-size: 14px;
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 4px 12px; border-radius: 999px; direction: ltr;
+    }
+    .timer.paused {
+      background: #fff3e0; border-color: var(--accent); color: #9a4a00; font-weight: 700;
+    }
+    .pause-banner {
+      background: #fff8eb; border: 1.5px solid var(--accent); color: #7c3b00;
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .progress { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+    .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+    .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .qcard h3 { font-size: 20px; margin: 10px 0 16px; }
+    .opts { display: grid; gap: 10px; }
+    .opt {
+      text-align: start; background: var(--bg); border: 1.5px solid var(--line);
+      color: var(--fg); border-radius: 12px; padding: 12px 16px;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--sign); }
+    .opt.right { background: var(--good-bg); border-color: var(--good); font-weight: 600; }
+    .opt.wrong { background: var(--bad-bg); border-color: var(--bad); }
+    .explain {
+      margin-top: 16px; border-inline-start: 4px solid var(--sign);
+      padding: 10px 14px; background: var(--bg); border-radius: 8px;
+    }
+    .qfoot { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .flag-btn {
+      background: transparent; border: 1px solid var(--line); border-radius: 999px;
+      padding: 4px 12px; font-size: 13px; color: var(--muted);
+    }
+    .flag-btn.flagged { border-color: var(--accent); background: rgba(240,124,0,.12); color: var(--fg); font-weight: 600; }
+
+    .mistake-item {
+      text-align: start; background: var(--bg); border: 1px solid var(--line);
+      border-inline-start: 4px solid var(--bad); border-radius: 10px;
+      padding: 12px 14px; margin-top: 10px; font-size: 14px;
+    }
+
+    /* 30-Second Ad Gate for Important Questions */
+    .imp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    .imp-card {
+      background: var(--surface); border: 1.5px solid var(--line);
+      border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .ad-gate {
+      background: var(--surface); border: 2px dashed var(--accent);
+      border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 18px;
+    }
+    .ad-countdown {
+      font-family: "IBM Plex Mono", monospace; font-size: 38px;
+      font-weight: 700; color: var(--accent); margin: 10px 0; direction: ltr;
+    }
+
+    /* Words List */
+    .words-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .search-input {
+      width: 100%; max-width: 420px; padding: 10px 14px;
+      border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface);
+      color: var(--fg);
+    }
+    .words-count { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--muted); }
+    .words-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+    .word-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px;
+    }
+    .word-idx { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); float: left; }
+    .word-nl {
+      font-family: "IBM Plex Mono", monospace; font-weight: 700;
+      color: var(--sign); font-size: 15px; direction: ltr; display: block;
+    }
+
+    /* Contact & Clean Ad Slot */
+    .contact-card {
+      max-width: 620px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--line); background: var(--bg); color: var(--fg);
+    }
+    .clean-ad {
+      margin-top: 22px; background: #eef1f6; border: 1px dashed #9aa6bf;
+      border-radius: 12px; padding: 14px; text-align: center; color: var(--muted); font-size: 13px;
+    }
+
+    footer {
+      padding-block: 24px; color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--line); margin-top: 32px;
+    }
+    [hidden] { display: none !important; }
+    @media (max-width: 780px) {
+      .hero .wrap, .home-grid, .imp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">
+      <span class="plate">NL · B</span>
+      <span data-i18n="brand">RijWeg NL</span>
+    </div>
+    <div class="nav-controls">
+      <div class="tabs">
+        <button data-view="home" aria-current="true" data-i18n="navHome">الرئيسية</button>
+        <button data-view="lessons" data-i18n="navLessons">الدروس</button>
+        <button data-view="exams" data-i18n="navExams">الامتحانات</button>
+        <button data-view="important" data-i18n="navImportant">الأسئلة المهمة</button>
+        <button data-view="words" data-i18n="navWords">الكلمات المهمة</button>
+        <button data-view="contact" data-i18n="navContact">تواصل معنا</button>
+      </div>
+      <select id="langPicker" class="lang-select" aria-label="Language">
+        <option value="ar">العربية (AR)</option>
+        <option value="nl">Nederlands (NL)</option>
+        <option value="en">English (EN)</option>
+        <option value="ku">Kurdî (KU)</option>
+        <option value="tr">Türkçe (TR)</option>
+      </select>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. HOME -->
+  <div id="v-home">
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1 data-i18n="heroTitle">ادرس نظري السواقة الهولندي مجاناً وبلغتك مع RijWeg NL</h1>
+          <p data-i18n="heroSub">16 امتحاناً موضوعياً، كل امتحان يضم 50 سؤالاً (إشارات المرور، الأولوية، السرعات، الدوارات، ADAS، والمزيد) مع خلط عشوائي للخيارات و100 كلمة هولندية.</p>
+          <div class="cta">
+            <button class="btn btn-accent" data-go="exams" data-i18n="ctaExams">ابدأ الـ 16 امتحاناً (50 سؤالاً)</button>
+            <button class="btn btn-ghost" data-go="words" data-i18n="ctaWords">100 كلمة مهمة</button>
+          </div>
+        </div>
+        <div class="examcard">
+          <h3 data-i18n="cardTitle">المنهج المقسّم بالأرقام</h3>
+          <div class="facts">
+            <div><b>16</b><span data-i18n="factE">امتحان موضوعي</span></div>
+            <div><b>50</b><span data-i18n="factQ">سؤال / امتحان</span></div>
+            <div><b>100</b><span data-i18n="factW">كلمة هولندية</span></div>
+          </div>
+          <small data-i18n="cardNote">كل امتحان يضم 50 سؤالاً في موضوع محدد بدون صور تحرق الإجابة، مع خلط تلقائي للخيارات.</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="block">
+      <div class="wrap">
+        <h2 data-i18n="homeSectionsTitle">أقسام المنصة</h2>
+        <div class="home-grid">
+          <div class="info-card">
+            <h3 data-i18n="navExams">الامتحانات</h3>
+            <p data-i18n="homeExamsDesc">16 امتحاناً مجانياً × 50 سؤالاً مقسّمة حسب الموضوع: الإشارات، الأولوية، السرعات، التجاوز، الكحول، الطقس، وADAS.</p>
+            <button class="btn btn-sign" data-go="exams" data-i18n="openBtn">افتح القسم</button>
+          </div>
+          <div class="info-card">
+            <h3 data-i18n="navImportant">الأسئلة المهمة</h3>
+            <p data-i18n="homeImpDesc">3 امتحانات مركّزة على أهم الأسئلة؛ يفتح كل امتحان بعد مشاهدة إعلان لمدة 30 ثانية.</p>
+            <button class="btn btn-sign" data-go="important" data-i18n="openBtn">افتح القسم</button>
+          </div>
+          <div class="info-card">
+            <h3 data-i18n="navWords">الكلمات المهمة</h3>
+            <p data-i18n="homeWordsDesc">100 كلمة ومصطلح هولندي أساسي للامتحان مع بحث سريع وترجمة بخمس لغات.</p>
+            <button class="btn btn-sign" data-go="words" data-i18n="openBtn">افتح القسم</button>
+          </div>
+        </div>
+        <div class="clean-ad" data-i18n="adPlaceholder">مساحة إعلانية نظيفة (Google AdSense) — لا تعيق الأزرار أو الأسئلة.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. LESSONS -->
+  <div id="v-lessons" hidden>
+    <section class="block">
+      <div class="wrap">
+        <h2 data-i18n="lessonsTitle">الدروس التفاعلية</h2>
+        <p class="sub" data-i18n="lessonsSub">اختر درساً لقراءة القاعدة الأساسية والمصطلح الهولندي المرتبط بها:</p>
+        <div class="topics" id="topicsGrid"></div>
+        <div id="lessonDetail" class="lesson-box" hidden></div>
+        <div class="clean-ad" data-i18n="adPlaceholder">مساحة إعلانية نظيفة (Google AdSense) — لا تعيق الأزرار أو الأسئلة.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. EXAMS (16 TOPIC EXAMS × 50 QUESTIONS) -->
+  <div id="v-exams" hidden>
+    <div class="wrap">
+      <div class="quiz">
+        <h2 style="margin-bottom:6px" data-i18n="navExams">الامتحانات</h2>
+        <p class="sub" data-i18n="examsTopicSub">اختر موضوع الامتحان من بين 16 امتحاناً متخصصاً (50 سؤالاً لكل امتحان):</p>
+        <div class="exam-picker" id="examPicker"></div>
+
+        <div class="qhead">
+          <div class="qhead-left">
+            <span class="counter-box" id="counter">1 / 50</span>
+            <span class="timer" id="timer">⏱ 30:00</span>
+          </div>
+          <button class="btn btn-warn" id="pauseBtn" style="padding:6px 14px;font-size:13px">⏸ إيقاف الامتحان</button>
+        </div>
+
+        <div id="pauseBanner" class="pause-banner" hidden>
+          <span id="pauseMsg">الامتحان متوقف مؤقتاً</span>
+          <button class="btn btn-accent" id="resumeBtn" style="padding:7px 15px;font-size:13px">▶ استئناف الامتحان</button>
+        </div>
+
+        <div class="progress"><i id="bar" style="width:0%"></i></div>
+        <div id="qbox"></div>
+        <div class="clean-ad" data-i18n="adPlaceholder">مساحة إعلانية نظيفة (Google AdSense) — لا تعيق الأزرار أو الأسئلة.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. IMPORTANT QUESTIONS (3 EXAMS, EACH UNLOCKS AFTER 30s AD) -->
+  <div id="v-important" hidden>
+    <div class="wrap">
+      <div class="quiz">
+        <h2 data-i18n="navImportant">الأسئلة المهمة</h2>
+        <p class="sub" data-i18n="impSub">3 امتحانات مهمة؛ يفتح كل امتحان بعد إعلان مدته 30 ثانية.</p>
+
+        <div class="imp-grid" id="impCards"></div>
+        <div id="impAdGate" class="ad-gate" hidden></div>
+        <div id="impQuizBox"></div>
+        <div class="clean-ad" data-i18n="adPlaceholder">مساحة إعلانية نظيفة (Google AdSense) — لا تعيق الأزرار أو الأسئلة.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. IMPORTANT WORDS (100 DUTCH WORDS) -->
+  <div id="v-words" hidden>
+    <section class="block">
+      <div class="wrap">
+        <h2 data-i18n="navWords">الكلمات المهمة</h2>
+        <p class="sub" data-i18n="wordsSub">100 كلمة ومصطلح هولندي أساسي لامتحان CBR مع بحث فوري.</p>
+        <div class="words-toolbar">
+          <input id="wordSearch" class="search-input" type="search" placeholder="ابحث عن كلمة هولندية أو معناها..." />
+          <span class="words-count" id="wordsCount">100 / 100</span>
+        </div>
+        <div class="words-grid" id="wordsGrid"></div>
+        <div class="clean-ad" data-i18n="adPlaceholder">مساحة إعلانية نظيفة (Google AdSense) — لا تعيق الأزرار أو الأسئلة.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. CONTACT -->
+  <div id="v-contact" hidden>
+    <section class="block">
+      <div class="wrap">
+        <h2 data-i18n="navContact">تواصل معنا</h2>
+        <p class="sub" data-i18n="contactSub">راسلنا لأي ملاحظة، تصحيح ترجمة، اقتراح، أو دعم للموقع.</p>
+        <div class="contact-card">
+          <form id="contactForm">
+            <div class="field">
+              <label data-i18n="contactName">الاسم</label>
+              <input type="text" required />
+            </div>
+            <div class="field">
+              <label data-i18n="contactEmail">البريد الإلكتروني</label>
+              <input type="email" required />
+            </div>
+            <div class="field">
+              <label data-i18n="contactMsg">الرسالة</label>
+              <textarea rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-sign" data-i18n="contactSend">إرسال الرسالة</button>
+            <p id="contactStatus" style="margin:10px 0 0;color:var(--good);font-weight:600"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" data-i18n="footerNote">منصة تعليمية مجانية مبنية على قواعد المرور الهولندية — غير تابعة رسمياً لـ CBR.</div>
+</footer>
+
+<script>
+const QUESTIONS_PER_EXAM = 50;
+
+const I18N = {
+  ar: {
+    dir: "rtl", brand: "RijWeg NL",
+    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات",
+    navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا",
+    heroTitle: "ادرس نظري السواقة الهولندي مجاناً وبلغتك مع RijWeg NL",
+    heroSub: "16 امتحاناً موضوعياً، كل امتحان يضم 50 سؤالاً (إشارات المرور، الأولوية، السرعات، الدوارات، ADAS، والمزيد) مع خلط عشوائي للخيارات و100 كلمة هولندية.",
+    ctaExams: "ابدأ الـ 16 امتحاناً (50 سؤالاً)", ctaWords: "100 كلمة مهمة",
+    cardTitle: "المنهج المقسّم بالأرقام", factE: "امتحان موضوعي", factQ: "سؤال / امتحان", factW: "كلمة هولندية",
+    cardNote: "كل امتحان يضم 50 سؤالاً في موضوع محدد بدون صور تحرق الإجابة، مع خلط تلقائي للخيارات.",
+    homeSectionsTitle: "أقسام المنصة",
+    homeExamsDesc: "16 امتحاناً مجانياً × 50 سؤالاً مقسّمة حسب الموضوع: الإشارات، الأولوية، السرعات، التجاوز، الكحول، الطقس، وADAS.",
+    homeImpDesc: "3 امتحانات مركّزة على أهم الأسئلة؛ يفتح كل امتحان بعد مشاهدة إعلان لمدة 30 ثانية.",
+    homeWordsDesc: "100 كلمة ومصطلح هولندي أساسي للامتحان مع بحث سريع وترجمة بخمس لغات.",
+    openBtn: "افتح القسم",
+    lessonsTitle: "الدروس التفاعلية", lessonsSub: "اختر درساً لقراءة القاعدة الأساسية والمصطلح الهولندي المرتبط بها:",
+    examsTopicSub: "اختر موضوع الامتحان من بين 16 امتحاناً متخصصاً (50 سؤالاً لكل امتحان):",
+    impSub: "3 امتحانات مهمة؛ يفتح كل امتحان بعد إعلان مدته 30 ثانية.",
+    unlockBtn: "مشاهدة إعلان (30 ثانية) وفتح الامتحان",
+    adTitle: "إعلان رعاية مجانية الموقع — يرجى الانتظار",
+    adDoneBtn: "ابدأ الامتحان الآن",
+    wordsSub: "100 كلمة ومصطلح هولندي أساسي لامتحان CBR مع بحث فوري.",
+    wordSearchPh: "ابحث عن كلمة هولندية أو معناها...",
+    contactSub: "راسلنا لأي ملاحظة، تصحيح ترجمة، اقتراح، أو دعم للموقع.",
+    contactName: "الاسم", contactEmail: "البريد الإلكتروني", contactMsg: "الرسالة",
+    contactSend: "إرسال الرسالة", contactSent: "تم استلام رسالتك بنجاح (نموذج واجهة).",
+    adPlaceholder: "مساحة إعلانية نظيفة (Google AdSense) — لا تعيق الأزرار أو الأسئلة.",
+    footerNote: "منصة تعليمية مجانية مبنية على قواعد المرور الهولندية — غير تابعة رسمياً لـ CBR.",
+    next: "السؤال التالي", prev: "السؤال السابق", finish: "عرض النتيجة", restart: "إعادة الامتحان",
+    flag: "علّم للمراجعة", flagged: "معلّم للمراجعة",
+    right: "إجابة صحيحة ✓", wrong: "إجابة غير صحيحة ✗", scoreLabel: "نتيجتك النهائية",
+    mistakesTitle: "ملخص الأخطاء للمراجعة:", noMistakes: "ممتاز! لم ترتكب أي خطأ في هذا الامتحان.",
+    yourAns: "إجابتك:", rightAns: "الإجابة الصحيحة:",
+    pauseBtn: "⏸ إيقاف الامتحان", resumeBtn: "▶ استئناف الامتحان", pausedStatus: "متوقف مؤقتاً",
+    pauseBannerText: "الامتحان متوقف مؤقتاً — العدّاد متوقف ولا يمكن اختيار إجابة حتى تستأنف.",
+    qWord: "سؤال"
+  },
+  nl: {
+    dir: "ltr", brand: "RijWeg NL",
+    navHome: "Home", navLessons: "Lessen", navExams: "Examens",
+    navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact",
+    heroTitle: "Leer gratis de Nederlandse auto-theorie in jouw taal met RijWeg NL",
+    heroSub: "16 thema-examens van elk 50 vragen (verkeersborden, voorrang, snelheid, rotondes, ADAS en meer) met geschudde antwoorden en 100 examenwoorden.",
+    ctaExams: "Start 16 examens (50 vragen)", ctaWords: "100 belangrijke woorden",
+    cardTitle: "Overzicht per onderwerp", factE: "Thema-examens", factQ: "Vragen / examen", factW: "Woorden",
+    cardNote: "Elk examen bevat 50 vragen over één onderwerp zonder plaatjes die het antwoord verklappen.",
+    homeSectionsTitle: "Onderdelen van het platform",
+    homeExamsDesc: "16 gratis thema-examens × 50 vragen: borden, voorrang, snelheid, inhalen, alcohol, weer en ADAS.",
+    homeImpDesc: "3 gerichte examens met belangrijke vragen; elk examen opent na een advertentie van 30 seconden.",
+    homeWordsDesc: "100 belangrijke Nederlandse examenwoorden met zoekfunctie in 5 talen.",
+    openBtn: "Openen",
+    lessonsTitle: "Interactieve lessen", lessonsSub: "Klik op een onderwerp voor de belangrijkste regel:",
+    examsTopicSub: "Kies een onderwerp uit 16 gerichte thema-examens (50 vragen per examen):",
+    impSub: "3 belangrijke examens; elk examen opent na een advertentie van 30 seconden.",
+    unlockBtn: "Advertentie bekijken (30s) & openen",
+    adTitle: "Advertentie voor gratis toegang — even geduld",
+    adDoneBtn: "Start examen nu",
+    wordsSub: "100 belangrijke Nederlandse examenwoorden voor het CBR met directe zoekfunctie.",
+    wordSearchPh: "Zoek op Nederlands woord of betekenis...",
+    contactSub: "Neem contact op voor feedback, vertaalverbeteringen, suggesties of steun.",
+    contactName: "Naam", contactEmail: "E-mailadres", contactMsg: "Bericht",
+    contactSend: "Verstuur bericht", contactSent: "Je bericht is ontvangen (demo).",
+    adPlaceholder: "Nette advertentieruimte (Google AdSense) — blokkeert geen knoppen of vragen.",
+    footerNote: "Gratis oefenplatform op basis van Nederlandse verkeersregels — niet gelieerd aan het CBR.",
+    next: "Volgende vraag", prev: "Vorige vraag", finish: "Bekijk resultaat", restart: "Opnieuw starten",
+    flag: "Markeren", flagged: "Gemarkeerd",
+    right: "Goed antwoord ✓", wrong: "Fout antwoord ✗", scoreLabel: "Jouw eindscore",
+    mistakesTitle: "Overzicht van fouten om te herhalen:", noMistakes: "Geweldig! Geen foute antwoorden.",
+    yourAns: "Jouw antwoord:", rightAns: "Juiste antwoord:",
+    pauseBtn: "⏸ Examen pauzeren", resumeBtn: "▶ Examen hervatten", pausedStatus: "Gepauzeerd",
+    pauseBannerText: "Het examen is gepauzeerd — de timer staat stil totdat je hervat.",
+    qWord: "vragen"
+  },
+  en: {
+    dir: "ltr", brand: "RijWeg NL",
+    navHome: "Home", navLessons: "Lessons", navExams: "Exams",
+    navImportant: "Important Questions", navWords: "Key Words", navContact: "Contact",
+    heroTitle: "Study Dutch Driving Theory for free in your language with RijWeg NL",
+    heroSub: "16 topic-focused exams with 50 questions each (traffic signs, priority, speed limits, roundabouts, ADAS & more) plus 100 Dutch exam words.",
+    ctaExams: "Start 16 Exams (50 Qs each)", ctaWords: "100 Key Words",
+    cardTitle: "Topic-Based Curriculum", factE: "Topic Exams", factQ: "Qs / Exam", factW: "Dutch Words",
+    cardNote: "Each exam covers 50 questions on one topic with zero answer-spoiling images and shuffled choices.",
+    homeSectionsTitle: "Platform Sections",
+    homeExamsDesc: "16 free exams × 50 questions by topic: signs, priority, speeds, overtaking, alcohol, weather, and ADAS.",
+    homeImpDesc: "3 focused exams with important questions; each exam opens after a 30-second ad.",
+    homeWordsDesc: "100 essential Dutch exam words with instant search across 5 languages.",
+    openBtn: "Open Section",
+    lessonsTitle: "Interactive Lessons", lessonsSub: "Select a topic to read the core rule summary:",
+    examsTopicSub: "Choose a topic from 16 dedicated exams (50 questions per exam):",
+    impSub: "3 important exams; each exam opens after a 30-second ad.",
+    unlockBtn: "Watch Ad (30s) & Unlock Exam",
+    adTitle: "Ad supporting free access — please wait",
+    adDoneBtn: "Start Exam Now",
+    wordsSub: "100 essential Dutch CBR exam words with instant search.",
+    wordSearchPh: "Search Dutch word or meaning...",
+    contactSub: "Reach out for notes, translation corrections, suggestions, or support.",
+    contactName: "Name", contactEmail: "Email", contactMsg: "Message",
+    contactSend: "Send Message", contactSent: "Message received (demo form).",
+    adPlaceholder: "Clean ad slot (Google AdSense) — never blocks buttons or questions.",
+    footerNote: "Free educational practice site based on Dutch traffic rules — not affiliated with CBR.",
+    next: "Next question", prev: "Previous question", finish: "Show results", restart: "Restart exam",
+    flag: "Flag question", flagged: "Flagged",
+    right: "Correct ✓", wrong: "Incorrect ✗", scoreLabel: "Your Final Score",
+    mistakesTitle: "Mistakes summary for review:", noMistakes: "Great job! Zero mistakes in this exam.",
+    yourAns: "Your answer:", rightAns: "Correct answer:",
+    pauseBtn: "⏸ Pause exam", resumeBtn: "▶ Resume exam", pausedStatus: "Paused",
+    pauseBannerText: "Exam is paused — timer is stopped and answers are locked until you resume.",
+    qWord: "Qs"
+  },
+  ku: {
+    dir: "ltr", brand: "RijWeg NL",
+    navHome: "Sereke", navLessons: "Ders", navExams: "Ezmûn",
+    navImportant: "Pirsên Girîng", navWords: "Peyvên Girîng", navContact: "Têkilî",
+    heroTitle: "Teoriya ajotinê ya Holendî bi awayekî belaş û bi zimanê xwe li RijWeg NL bixwîne",
+    heroSub: "16 ezmûnên taybet bi 50 pirsan ji bo her yekê (nîşan, pêşînî, lez, çerxerê, ADAS û hwd.) bi vebijarkên tevlihev û 100 peyvên Holendî.",
+    ctaExams: "Dest bi 16 Ezmûnan bike (50 pirs)", ctaWords: "100 Peyvên Girîng",
+    cardTitle: "Bernameya li gorî Mijaran", factE: "Ezmûnên Mijarî", factQ: "Pirs / Ezmûn", factW: "Peyv",
+    cardNote: "Her ezmûnek 50 pirsên li ser mijarekê dihewîne bêyî wêneyên ku bersivê eşkere dikin.",
+    homeSectionsTitle: "Beşên Platformê",
+    homeExamsDesc: "16 ezmûnên belaş × 50 pirs li gorî mijaran: nîşan, pêşînî, lez, derbasbûn, alkol, hewa û ADAS.",
+    homeImpDesc: "3 ezmûnên girîng; her ezmûnek piştî reklamê ya 30 saniyeyan vedibe.",
+    homeWordsDesc: "100 peyvên girîng ên Holendî ji bo ezmûnê bi lêgerîna bilez.",
+    openBtn: "Beşê veke",
+    lessonsTitle: "Dersên Têkilîdar", lessonsSub: "Ji bo xwendina kurteya qaîdeyê dersekê hilbijêre:",
+    examsTopicSub: "Ji nav 16 ezmûnên mijarî yekê hilbijêre (50 pirs di her ezmûnê de):",
+    impSub: "3 ezmûnên girîng; her ezmûnek piştî reklamê ya 30 saniyeyan vedibe.",
+    unlockBtn: "Reklamê temaşe bike (30s) û veke",
+    adTitle: "Reklama piştgiriya malperê — ji kerema xwe bisekine",
+    adDoneBtn: "Niha dest bi ezmûnê bike",
+    wordsSub: "100 peyvên girîng ên Holendî ji bo ezmûna CBR bi lêgerînê.",
+    wordSearchPh: "Li peyva Holendî an wateya wê bigere...",
+    contactSub: "Ji bo pêşniyar, sererastkirina wergerê, piştgirî an têkiliyê binivîse.",
+    contactName: "Nav", contactEmail: "E-name", contactMsg: "Peyam",
+    contactSend: "Peyamê bişîne", contactSent: "Peyama te gihîşt (mînak).",
+    adPlaceholder: "Cihê reklamê yê paqij — bişkok û pirsan asteng nake.",
+    footerNote: "Malpera perwerdehiyê ya belaş li ser bingeha qaîdeyên trafîkê yên Holendî — ne girêdayî CBR ye.",
+    next: "Pirsa din", prev: "Pirsa berê", finish: "Encamê bibîne", restart: "Ji nû ve dest pê bike",
+    flag: "Nîşan bike", flagged: "Nîşankirî",
+    right: "Rast e ✓", wrong: "Şaş e ✗", scoreLabel: "Encama te ya dawî",
+    mistakesTitle: "Kurteya şaşiyan ji bo dubarekirinê:", noMistakes: "Pir baş e! Tu şaşî tuneye.",
+    yourAns: "Bersiva te:", rightAns: "Bersiva rast:",
+    pauseBtn: "⏸ Ezmûnê rawestîne", resumeBtn: "▶ Berdewam bike", pausedStatus: "Rawestandî",
+    pauseBannerText: "Ezmûn rawestandî ye — dem rawestiyaye heta ku tu dîsa dest pê bikî.",
+    qWord: "pirs"
+  },
+  tr: {
+    dir: "ltr", brand: "RijWeg NL",
+    navHome: "Ana Sayfa", navLessons: "Dersler", navExams: "Sınavlar",
+    navImportant: "Önemli Sorular", navWords: "Önemli Kelimeler", navContact: "İletişim",
+    heroTitle: "Hollanda ehliyet teorisini kendi dilinde ücretsiz çalış — RijWeg NL",
+    heroSub: "Her biri 50 sorudan oluşan 16 özel konu sınavı (levhalar, geçiş önceliği, hız sınırları, döner kavşaklar, ADAS ve fazlası) ve 100 önemli kelime.",
+    ctaExams: "16 Sınava Başla (50'şer Soru)", ctaWords: "100 Önemli Kelime",
+    cardTitle: "Konu Bazlı Program", factE: "Konu Sınavı", factQ: "Soru / Sınav", factW: "Kelime",
+    cardNote: "Her sınav tek bir konuda 50 soru içerir; cevabı ele veren görseller yoktur ve şıklar karıştırılır.",
+    homeSectionsTitle: "Platform Bölümleri",
+    homeExamsDesc: "Konulara göre 16 ücretsiz sınav × 50 soru: levhalar, öncelik, hızlar, sollama, alkol, hava ve ADAS.",
+    homeImpDesc: "Önemli sorulara odaklı 3 sınav; her sınav 30 saniyelik reklamdan sonra açılır.",
+    homeWordsDesc: "5 dilde anında aramalı 100 temel Hollandaca sınav kelimesi.",
+    openBtn: "Bölümü Aç",
+    lessonsTitle: "Etkileşimli Dersler", lessonsSub: "Kural özetini okumak için bir konu seçin:",
+    examsTopicSub: "16 uzmanlaşmış konu sınavından birini seçin (her sınav 50 soru):",
+    impSub: "3 önemli sınav; her sınav 30 saniyelik reklamdan sonra açılır.",
+    unlockBtn: "Reklamı İzle (30sn) ve Aç",
+    adTitle: "Ücretsiz erişim reklamı — lütfen bekleyin",
+    adDoneBtn: "Sınavı Şimdi Başlat",
+    wordsSub: "CBR sınavı için anında aramalı 100 temel Hollandaca kelime.",
+    wordSearchPh: "Hollandaca kelime veya anlam ara...",
+    contactSub: "Geri bildirim, çeviri düzeltmesi, öneri veya destek için yazın.",
+    contactName: "Ad Soyad", contactEmail: "E-posta", contactMsg: "Mesaj",
+    contactSend: "Mesajı Gönder", contactSent: "Mesajınız alındı (demo).",
+    adPlaceholder: "Temiz reklam alanı (Google AdSense) — butonları veya soruları engellemez.",
+    footerNote: "Hollanda trafik kurallarına dayalı ücretsiz eğitim platformu — CBR ile resmi bağı yoktur.",
+    next: "Sonraki soru", prev: "Önceki soru", finish: "Sonucu göster", restart: "Sınavı tekrarla",
+    flag: "İşaretle", flagged: "İşaretlendi",
+    right: "Doğru ✓", wrong: "Yanlış ✗", scoreLabel: "Final Puanın",
+    mistakesTitle: "Tekrar için hatalar özeti:", noMistakes: "Harika! Hiç yanlış yapmadınız.",
+    yourAns: "Cevabınız:", rightAns: "Doğru cevap:",
+    pauseBtn: "⏸ Sınavı duraklat", resumeBtn: "▶ Devam et", pausedStatus: "Duraklatıldı",
+    pauseBannerText: "Sınav duraklatıldı — devam edene kadar süre ve cevaplama kilitlidir.",
+    qWord: "soru"
+  }
+};
+
+const TOPICS = [
+  {
+    nl: "voorrang",
+    title: { ar: "الأفضلية", nl: "Voorrang", en: "Right of Way", ku: "Pêşînî", tr: "Geçiş Önceliği" },
+    summary: {
+      ar: "في التقاطعات المتساوية بدون إشارات، القادم من اليمين له الأفضلية (rechts gaat voor)، والترام له الأفضلية دائماً في التقاطعات المتساوية.",
+      nl: "Op gelijkwaardige kruispunten gaat verkeer van rechts voor; een tram heeft op gelijkwaardige kruispunten voorrang.",
+      en: "At equal intersections traffic from the right has priority; trams have priority at equal intersections.",
+      ku: "Li xaçerêyên wekhev yê ji rastê pêşînî digire; tramvay pêşînî digire.",
+      tr: "Eşdeğer kavşaklarda sağdan gelen önceliklidir; tramvay önceliklidir."
+    }
+  },
+  {
+    nl: "maximumsnelheid",
+    title: { ar: "السرعات القصوى", nl: "Maximumsnelheid", en: "Speed Limits", ku: "Leza Herî Zêde", tr: "Hız Sınırları" },
+    summary: {
+      ar: "داخل المدينة 50 كم/س، خارج المدينة 80 كم/س، طريق السيارات 100 كم/س، والطريق السريع 100 كم/س نهاراً (6:00 - 19:00).",
+      nl: "Binnen bebouwde kom 50 km/u, buiten bebouwde kom 80 km/u, autoweg 100 km/u, autosnelweg overdag (06:00 - 19:00) 100 km/u.",
+      en: "Inside built-up areas 50 km/h, outside 80 km/h, autoweg 100 km/h, motorway daytime (06:00 - 19:00) 100 km/h.",
+      ku: "Di nav bajêr de 50 km/saet, li derveyî bajêr 80 km/saet, li ser otobanê bi roj 100 km/saet e.",
+      tr: "Yerleşim içi 50 km/s, dışı 80 km/s, otoyol gündüz (06:00 - 19:00) 100 km/s."
+    }
+  },
+  {
+    nl: "rotonde & stop",
+    title: { ar: "الدوارات والتوقف", nl: "Rotondes & Stop", en: "Roundabouts & Stop", ku: "Çerxerê & Rawestan", tr: "Döner Kavşak & Dur" },
+    summary: {
+      ar: "في الدوار تكون الأفضلية غالباً لمن هم داخل الدوار، وعند إشارة STOP يجب التوقف التام دائماً حتى لو بدا الطريق خالياً.",
+      nl: "Op een rotonde heeft verkeer op de rotonde meestal voorrang; bij een STOP-bord moet je altijd volledig stoppen.",
+      en: "On most roundabouts traffic on the circle has priority; at a STOP sign you must always come to a full stop.",
+      ku: "Li çerxerêyê yên hundir pêşînî digirin; li ber STOP divê bi tevahî rawestî.",
+      tr: "Kavşaktakiler genelde önceliklidir; STOP levhasında her zaman tam durmalısınız."
+    }
+  },
+  {
+    nl: "rijhulpsystemen (ADAS)",
+    title: { ar: "أنظمة مساعدة السائق", nl: "Rijhulpsystemen (ADAS)", en: "Driver Assistance (ADAS)", ku: "Pergalên Alîkariyê (ADAS)", tr: "Sürüş Destek Sistemleri" },
+    summary: {
+      ar: "أنظمة مثل مثبت السرعة التكيّفي (ACC) ومساعد المسار تساعد السائق فقط، وتبقى المسؤولية القانونية الكاملة على السائق.",
+      nl: "Systemen zoals ACC ondersteunen alleen; de bestuurder blijft altijd verantwoordelijk.",
+      en: "Systems like ACC only assist; the driver always remains responsible.",
+      ku: "Pergalên wekî ACC tenê alîkariyê dikin; ajokar her dem berpirsiyar dimîne.",
+      tr: "ACC gibi sistemler yalnızca destek sağlar; sorumluluk sürücüdedir."
+    }
+  }
+];
+
+function mkQ(nl, q, o, a, e) {
+  return { nl, q, o, a, e };
+}
+
+/* 16 امتحاناً موضوعياً — يمكنك إضافة أي عدد من الأسئلة داخل مصفوفة questions لكل موضوع،
+   ويقوم النظام تلقائياً بتوسيع كل امتحان إلى 50 سؤالاً بترتيب مختلف وخلط كامل للخيارات */
+const RAW_TOPIC_EXAMS = [
+  {
+    title: { ar: "1. إشارات المرور والخطوط", nl: "1. Verkeersborden & Markering", en: "1. Traffic Signs & Markings", ku: "1. Nîşanên Trafîkê", tr: "1. Trafik Levhaları & Çizgiler" },
+    questions: [
+      mkQ("haaientanden", { ar: "ماذا تعني المثلثات البيضاء المرسومة على سطح الطريق (haaientanden)؟", nl: "Wat betekenen haaientanden op het wegdek?", en: "What do shark's teeth markings (haaientanden) mean?", ku: "Haaientanden li ser rê çi wateyê didin?", tr: "Yoldaki köpekbalığı dişleri (haaientanden) ne demektir?" }, { ar: ["إعطاء الأفضلية للمركبات على الطريق المتقاطع", "ممر عبور للمشاة", "ممنوع الوقوف نهائياً", "بداية مسار للحافلات"], nl: ["Voorrang verlenen aan kruisend verkeer", "Voetgangersoversteekplaats", "Verboden stil te staan", "Begin busstrook"], en: ["Give way to intersecting traffic", "Pedestrian crossing", "No stopping", "Bus lane starts"], ku: ["Pêşînî dayîn ji bo rêya din", "Derbasgeha peyayan", "Rawestan qedexe", "Şerîta otobusê"], tr: ["Kesişen trafiğe yol ver", "Yaya geçidi", "Durmak yasak", "Otobüs şeridi başlangıcı"] }, 0, { ar: "haaientanden تلزمك بإعطاء الأفضلية.", nl: "Haaientanden betekent voorrang verlenen.", en: "Haaientanden requires giving way.", ku: "Haaientanden dayîna pêşîniyê ye.", tr: "Haaientanden yol verme zorunluluğudur." }),
+      mkQ("bord B6", { ar: "ما معنى إشارة المثلث الأحمر المقلوب (B6)؟", nl: "Wat betekent verkeersbord B6 (omgekeerde driehoek)?", en: "What does sign B6 (upside-down red triangle) mean?", ku: "Nîşana B6 çi wateyê dide?", tr: "B6 levhası (ters kırmızı üçgen) ne anlama gelir?" }, { ar: ["أعطِ الأفضلية للمركبات على الطريق المتقاطع", "أنت على طريق ذي أفضلية", "طريق مغلق في الاتجاهين", "ممنوع التجاوز"], nl: ["Verleen voorrang aan kruisende weg", "Voorrangsweg", "Gesloten in beide richtingen", "Inhaalverbod"], en: ["Give way to intersecting road", "Priority road", "Closed in both directions", "No overtaking"], ku: ["Pêşîniyê bide rêya din", "Rêya pêşîniyê", "Rê girtî ye", "Qedexeya derbasbûnê"], tr: ["Kesişen yola yol ver", "Öncelikli yol", "Her iki yöne kapalı", "Sollama yasak"] }, 0, { ar: "B6 تعني إعطاء الأفضلية دون اشتراط التوقف الكامل إن كان الطريق خالياً.", nl: "Bord B6 verplicht tot voorrang verlenen.", en: "Sign B6 requires giving way.", ku: "B6 dayîna pêşîniyê dixwaze.", tr: "B6 yol vermeyi gerektirir." }),
+      mkQ("bord B7 STOP", { ar: "كيف تتصرف عند إشارة STOP (B7) حتى لو كان الطريق خالياً تماماً؟", nl: "Hoe handel je bij een STOP-bord (B7) als de weg helemaal leeg is?", en: "How do you act at a STOP sign (B7) when the road is empty?", ku: "Li ber STOP (B7) heke rê vala be jî tu çi dikî?", tr: "Yol tamamen boşken STOP (B7) levhasında nasıl davranırsınız?" }, { ar: ["تتوقف توقفاً كاملاً عند خط التوقف ثم تتابع بحذر", "تخفف السرعة فقط دون توقف", "تتوقف فقط ليلاً", "تطلق المنبه وتمر"], nl: ["Volledig stoppen bij de stopstreep", "Alleen vaart minderen", "Alleen 's nachts stoppen", "Claxonneren en doorrijden"], en: ["Come to a complete stop at the stop line", "Only slow down", "Stop only at night", "Honk and proceed"], ku: ["Li xêza rawestanê bi tevahî rawestî", "Tenê hêdî bibe", "Tenê bi şev rawestî", "Korna lêxe û derbas bibe"], tr: ["Dur çizgisinde tam duruş yaparsınız", "Sadece yavaşlarsınız", "Sadece gece durursunuz", "Korna çalıp geçersiniz"] }, 0, { ar: "التوقف التام إلزامي دائماً عند إشارة STOP.", nl: "Volledig stoppen is altijd verplicht bij STOP.", en: "A full stop is always mandatory at STOP.", ku: "Rawestana tevahî her dem pêwîst e.", tr: "STOP levhasında tam duruş her zaman zorunludur." }),
+      mkQ("onderbord", { ar: "ما وظيفة اللوحة الإضافية البيضاء (onderbord) أسفل إشارة المرور؟", nl: "Waarvoor dient een wit onderbord onder een verkeersbord?", en: "What is the purpose of a white supplementary plate (onderbord)?", ku: "Karê tabloya spî ya binî (onderbord) çi ye?", tr: "Trafik levhasının altındaki beyaz ek levhanın (onderbord) amacı nedir?" }, { ar: ["توضيح أو تقييد نطاق الإشارة (مثل الأوقات أو فئة المركبات)", "إلغاء الإشارة التي فوقها", "تحديد السرعة الدنيا دائماً", "الإشارة إلى محطة وقود"], nl: ["Nadere uitleg of beperking van het hoofdbord", "Het hoofdbord ongeldig maken", "Altijd minimumsnelheid", "Tankstation aangeven"], en: ["Clarify or limit the main sign (times/vehicles)", "Cancel the main sign", "Always minimum speed", "Indicate fuel station"], ku: ["Zelalkirin an sînorkirina nîşana sereke", "Betalkirina nîşanê", "Her dem leza herî kêm", "Stasyona sotemeniyê"], tr: ["Ana levhayı açıklamak veya sınırlandırmak", "Ana levhayı geçersiz kılmak", "Her zaman asgari hız", "Akaryakıt istasyonu"] }, 0, { ar: "اللوحة الإضافية تحدد متى أو لمن تسري الإشارة الرئيسية.", nl: "Een onderbord geeft een nadere aanduiding.", en: "A supplementary plate specifies conditions.", ku: "Şertên nîşanê diyar dike.", tr: "Ek levha geçerlilik koşullarını belirtir." })
+    ]
+  },
+  {
+    title: { ar: "2. قواعد الأولوية", nl: "2. Voorrangsregels", en: "2. Priority Rules", ku: "2. Qaîdeyên Pêşîniyê", tr: "2. Geçiş Önceliği Kuralları" },
+    questions: [
+      mkQ("rechts gaat voor", { ar: "في تقاطع متساوٍ بدون إشارات أو علامات، لمن الأفضلية؟", nl: "Wie heeft voorrang op een gelijkwaardig kruispunt?", en: "Who has priority at an equal intersection?", ku: "Li xaçerêyek wekhev kî pêşînî digire?", tr: "Eşdeğer kavşakta kimin önceliği var?" }, { ar: ["للسائقين القادمين من اليمين", "للسائقين القادمين من اليسار", "للأسرع وصولاً للتقاطع", "للمركبات الأكبر حجماً"], nl: ["Bestuurders van rechts", "Bestuurders van links", "Wie het snelst rijdt", "Grootste voertuigen"], en: ["Drivers coming from the right", "Drivers from the left", "Fastest vehicle", "Largest vehicles"], ku: ["Ajokarên ji rastê", "Ajokarên ji çepê", "Yê bileztir", "Wesayîtên mezin"], tr: ["Sağdan gelen sürücüler", "Soldan gelen sürücüler", "En hızlı araç", "En büyük araçlar"] }, 0, { ar: "القاعدة الأساسية في هولندا: القادم من اليمين له الأفضلية.", nl: "Op gelijkwaardige kruispunten gaan bestuurders van rechts voor.", en: "Drivers from the right go first at equal intersections.", ku: "Yên ji rastê pêşînî digirin.", tr: "Eşdeğer kavşaklarda sağdan gelen önceliklidir." }),
+      mkQ("tram voorrang", { ar: "ترام قادم من اليسار في تقاطع متساوٍ، من يمر أولاً؟", nl: "Een tram komt van links op een gelijkwaardig kruispunt: wie gaat voor?", en: "A tram comes from the left at an equal intersection: who goes first?", ku: "Tramvay ji çepê li xaçerêya wekhev tê: kî pêşî?", tr: "Eşdeğer kavşakta soldan gelen tramvay: önce kim geçer?" }, { ar: ["الترام", "السيارة القادمة من اليمين", "الأقرب لمنتصف التقاطع", "السيارة الأصغر"], nl: ["De tram", "Auto van rechts", "Wie dichterbij is", "Kleinste auto"], en: ["The tram", "Car from right", "Closest vehicle", "Smallest car"], ku: ["Tramvay", "Otomobîla ji rastê", "Yê nêzîktir", "Otomobîla biçûk"], tr: ["Tramvay", "Sağdan gelen araç", "Daha yakın olan", "En küçük araç"] }, 0, { ar: "الترام له الأفضلية في التقاطعات المتساوية حتى لو أتى من اليسار.", nl: "Een tram heeft voorrang op gelijkwaardige kruispunten.", en: "Trams have priority at equal intersections.", ku: "Tramvay pêşînî digire.", tr: "Tramvay eşdeğer kavşaklarda önceliklidir." }),
+      mkQ("uitrit", { ar: "تخرج بسيارتك من مخرج خاص (uitrit) إلى الشارع، لمن تعطي الأفضلية؟", nl: "Je rijdt een uitrit uit: wie moet je voor laten gaan?", en: "You exit a driveway (uitrit): whom must you give way to?", ku: "Tu ji derketinekê (uitrit) derdikevî: pêşîniyê didî kê?", tr: "Özel çıkıştan (uitrit) yola çıkıyorsunuz: kime yol vermelisiniz?" }, { ar: ["لجميع مستخدمي الطريق بما فيهم المشاة والدراجات", "للسيارات فقط", "للقادمين من اليمين فقط", "لا أحد إذا كنت بطيئاً"], nl: ["Alle weggebruikers inclusief voetgangers", "Alleen auto's", "Alleen van rechts", "Niemand"], en: ["All road users including pedestrians", "Cars only", "Right only", "Nobody"], ku: ["Hemû bikarhênerên rê tevî peyayan", "Tenê otomobîl", "Tenê ji rastê", "Kes"], tr: ["Yayalar dahil tüm yol kullanıcılarına", "Sadece otomobillere", "Sadece sağdan gelenlere", "Kimseye"] }, 0, { ar: "الخارج من uitrit يعطي الأفضلية للجميع.", nl: "Uit een uitrit verleen je voorrang aan al het verkeer.", en: "Exiting an uitrit requires yielding to everyone.", ku: "Ji uitritê pêşînî dide her kesî.", tr: "Çıkıştan çıkan tüm trafiğe yol verir." }),
+      mkQ("afbuigend verkeer", { ar: "تريد الانعطاف يساراً، وهناك سيارة قادمة مقابلك وتتابع السير مستقيماً، لمن الأفضلية؟", nl: "Jij slaat linksaf en een tegenligger gaat rechtdoor: wie gaat voor?", en: "You turn left and oncoming traffic goes straight: who goes first?", ku: "Tu ber bi çepê dizivirî û yê dijber rast diçe: kî pêşî?", tr: "Sola dönüyorsunuz ve karşıdan gelen düz gidiyor: önce kim geçer?" }, { ar: ["للسيارة المقابلة التي تسير مستقيماً", "لي لأنني بدأت الإشارة أولاً", "للسيارة الأسرع", "نتقاسم الطريق معاً"], nl: ["De tegenligger die rechtdoor gaat", "Ik omdat ik knipper", "De snelste", "Samen tegelijk"], en: ["Oncoming traffic going straight", "Me because I signaled", "Faster vehicle", "Both together"], ku: ["Wesayîta dijber a ku rast diçe", "Ez ji ber sînyalê", "Yê bileztir", "Bi hev re"], tr: ["Düz giden karşıdan gelen araç", "Sinyal verdiğim için ben", "Daha hızlı olan", "İkisi aynı anda"] }, 0, { ar: "قاعدة: السير المستقيم على نفس الطريق يتقدم على المنعطف.", nl: "Rechtdoorgaand verkeer op dezelfde weg gaat voor.", en: "Straight-ahead traffic on the same road has priority.", ku: "Yê rast diçe pêşînî digire.", tr: "Aynı yolda düz giden trafik önceliklidir." })
+    ]
+  },
+  {
+    title: { ar: "3. السرعات القصوى", nl: "3. Maximumsnelheid", en: "3. Speed Limits", ku: "3. Leza Herî Zêde", tr: "3. Azami Hız Sınırları" },
+    questions: [
+      mkQ("bebouwde kom", { ar: "ما السرعة القصوى الافتراضية داخل المنطقة المبنية (bebouwde kom)؟", nl: "Wat is de standaard maximumsnelheid binnen de bebouwde kom?", en: "What is the default speed limit inside built-up areas?", ku: "Leza herî zêde di nav bajêr de çend e?", tr: "Yerleşim yeri içi standart hız sınırı nedir?" }, { ar: ["50 كم/س", "30 كم/س", "70 كم/س", "80 كم/س"], nl: ["50 km/u", "30 km/u", "70 km/u", "80 km/u"], en: ["50 km/h", "30 km/h", "70 km/h", "80 km/h"], ku: ["50 km/saet", "30 km/saet", "70 km/saet", "80 km/saet"], tr: ["50 km/s", "30 km/s", "70 km/s", "80 km/s"] }, 0, { ar: "الحد العام داخل المدينة 50 كم/س ما لم يرد خلاف ذلك.", nl: "Standaard geldt 50 km/u binnen de bebouwde kom.", en: "Default urban limit is 50 km/h.", ku: "Di nav bajêr de 50 km/saet e.", tr: "Yerleşim içi standart 50 km/s'dir." }),
+      mkQ("buiten bebouwde kom", { ar: "ما السرعة القصوى خارج المدينة على طريق عادي بدون لافتات أخرى؟", nl: "Wat is de maximumsnelheid buiten de bebouwde kom op een gewone weg?", en: "What is the speed limit outside built-up areas on a regular road?", ku: "Leza li derveyî bajêr li ser rêya asayî çend e?", tr: "Yerleşim dışı normal yolda hız sınırı nedir?" }, { ar: ["80 كم/س", "60 كم/س", "100 كم/س", "90 كم/س"], nl: ["80 km/u", "60 km/u", "100 km/u", "90 km/u"], en: ["80 km/h", "60 km/h", "100 km/h", "90 km/h"], ku: ["80 km/saet", "60 km/saet", "100 km/saet", "90 km/saet"], tr: ["80 km/s", "60 km/s", "100 km/s", "90 km/s"] }, 0, { ar: "خارج المدينة الحد الافتراضي 80 كم/س.", nl: "Buiten de bebouwde kom geldt standaard 80 km/u.", en: "Outside built-up areas the default limit is 80 km/h.", ku: "Li derveyî bajêr 80 km/saet e.", tr: "Yerleşim dışı standart 80 km/s'dir." }),
+      mkQ("autoweg", { ar: "ما السرعة القصوى على طريق السيارات (autoweg)؟", nl: "Wat is de maximumsnelheid op een autoweg?", en: "What is the speed limit on an autoweg?", ku: "Leza herî zêde li ser autowegê çend e?", tr: "Autoweg (hızlı yol) hız sınırı nedir?" }, { ar: ["100 كم/س", "80 كم/س", "120 كم/س", "130 كم/س"], nl: ["100 km/u", "80 km/u", "120 km/u", "130 km/u"], en: ["100 km/h", "80 km/h", "120 km/h", "130 km/h"], ku: ["100 km/saet", "80 km/saet", "120 km/saet", "130 km/saet"], tr: ["100 km/s", "80 km/s", "120 km/s", "130 km/s"] }, 0, { ar: "الحد الأقصى على طريق السيارات هو 100 كم/س.", nl: "Op een autoweg is de limiet 100 km/u.", en: "Limit on an autoweg is 100 km/h.", ku: "Li ser autowegê 100 km/saet e.", tr: "Autoweg sınırı 100 km/s'dir." }),
+      mkQ("autosnelweg overdag", { ar: "ما السرعة القصوى على الطريق السريع نهاراً (06:00 - 19:00)؟", nl: "Wat is de maximumsnelheid op een autosnelweg overdag (06:00 - 19:00)?", en: "What is the motorway speed limit during daytime (06:00 - 19:00)?", ku: "Leza otobanê bi roj (06:00 - 19:00) çend e?", tr: "Otoyolda gündüz (06:00 - 19:00) hız sınırı nedir?" }, { ar: ["100 كم/س", "120 كم/س", "130 كم/س", "110 كم/س"], nl: ["100 km/u", "120 km/u", "130 km/u", "110 km/u"], en: ["100 km/h", "120 km/h", "130 km/h", "110 km/h"], ku: ["100 km/saet", "120 km/saet", "130 km/saet", "110 km/saet"], tr: ["100 km/s", "120 km/s", "130 km/s", "110 km/s"] }, 0, { ar: "نهاراً بين 6 صباحاً و7 مساءً الحد الأقصى 100 كم/س.", nl: "Overdag geldt 100 km/u op de autosnelweg.", en: "Daytime motorway limit is 100 km/h.", ku: "Bi roj 100 km/saet e.", tr: "Gündüz otoyol sınırı 100 km/s'dir." })
+    ]
+  },
+  {
+    title: { ar: "4. الدوارات والتقاطعات", nl: "4. Rotondes & Kruispunten", en: "4. Roundabouts & Intersections", ku: "4. Çerxerê & Xaçerê", tr: "4. Döner Kavşaklar & Kavşaklar" },
+    questions: [
+      mkQ("rotonde voorrang", { ar: "في أغلب الدوارات في هولندا المزودة بإشارات أفضلية، لمن الأفضلية؟", nl: "Wie heeft op de meeste rotondes met voorrangsborden voorrang?", en: "Who has priority on most roundabouts with priority signs?", ku: "Li piraniya çerxerêyan kî pêşînî digire?", tr: "Öncelik levhalı döner kavşaklarda kim önceliklidir?" }, { ar: ["للمركبات الموجودة داخل الدوار", "للمركبات الداخلة إلى الدوار", "للشاحنات فقط", "للمركبات القادمة من اليسار"], nl: ["Verkeer op de rotonde", "Verkeer dat de rotonde oprijdt", "Alleen vrachtwagens", "Verkeer van links"], en: ["Traffic already on the roundabout", "Entering traffic", "Trucks only", "Traffic from left"], ku: ["Trafîka li ser çerxerêyê", "Yên dikevin hundir", "Tenê kamyon", "Ji çepê"], tr: ["Kavşak içindeki trafik", "Kavşağa giren trafik", "Sadece kamyonlar", "Soldan gelenler"] }, 0, { ar: "عند وجود مثلثات أو B6 عند مدخل الدوار، الأولوية لمن داخل الدوار.", nl: "Verkeer op de rotonde heeft voorrang.", en: "Traffic on the circle has priority.", ku: "Yên li ser çerxerêyê pêşînî digirin.", tr: "Kavşak içindekiler önceliklidir." }),
+      mkQ("rotonde verlaten", { ar: "متى تعطي إشارة الانعطاف يميناً في الدوار؟", nl: "Wanneer geef je richting aan naar rechts op een rotonde?", en: "When do you signal right on a roundabout?", ku: "Kengî li çerxerêyê sînyala rastê didî?", tr: "Döner kavşakta ne zaman sağ sinyal verirsiniz?" }, { ar: ["عند الخروج من الدوار مباشرة", "قبل دخول الدوار دائماً", "في منتصف الدوار فقط", "لا حاجة للإشارة في الدوار"], nl: ["Bij het verlaten van de rotonde", "Altijd vóór het oprijden", "Alleen halverwege", "Nooit nodig"], en: ["When exiting the roundabout", "Always before entering", "Only halfway", "Never needed"], ku: ["Dema ji çerxerêyê derdikevî", "Berî ketinê", "Tenê di nîvî de", "Ne hewce ye"], tr: ["Kavşaktan çıkarken", "Girmeden önce", "Sadece ortada", "Gerekmez"] }, 0, { ar: "أعطِ إشارة يمين عند مغادرة الدوار لتنبيه السائقين الآخرين.", nl: "Geef richting aan naar rechts zodra je de rotonde verlaat.", en: "Signal right as you exit the roundabout.", ku: "Dema derketinê sînyala rastê bide.", tr: "Kavşaktan çıkarken sağ sinyal verin." }),
+      mkQ("kruispunt blokkeren", { ar: "التقاطع أمامك مزدحم ولا يمكنك عبوره بالكامل، ماذا تفعل رغم أن الإشارة خضراء؟", nl: "Het kruispunt staat vol en je kunt niet doorrijden, maar het licht is groen: wat doe je?", en: "The intersection ahead is blocked though your light is green: what do you do?", ku: "Xaçerêya pêş te tijî ye lê ronahî kesk e: tu çi dikî?", tr: "Kavşak tıkalı ve geçemiyorsunuz ama ışık yeşil: ne yaparsınız?" }, { ar: ["تنتظر قبل التقاطع حتى يصبح العبور ممكناً دون إغلاقه", "تدخل التقاطع وتقف في منتصفه", "تطلق المنبه لفتح الطريق", "تنعطف يميناً فجأة"], nl: ["Wachten vóór het kruispunt om blokkeren te voorkomen", "Midden op het kruispunt gaan staan", "Claxonneren", "Plots rechtsaf slaan"], en: ["Wait before the intersection to avoid blocking it", "Stop in the middle", "Honk repeatedly", "Turn right abruptly"], ku: ["Berî xaçerêyê li bendê bimîne", "Di nîvê xaçerêyê de rawestî", "Korna lêxî", "Ji nişka ve bizivirî"], tr: ["Kavşağı tıkamamak için öncesinde beklersiniz", "Kavşak ortasında durursunuz", "Korna çalarsınız", "Aniden sağa dönersiniz"] }, 0, { ar: "يُمنع دخول تقاطع إذا كنت ستتوقف بداخله وتغلقه.", nl: "Rijd een kruispunt niet op als je het blokkeert.", en: "Do not enter an intersection if you will block it.", ku: "Xaçerêyê negire.", tr: "Kavşağı tıkayacaksanız içine girmeyin." }),
+      mkQ("voorsorteren", { ar: "ما الهدف من الاصطفاف المسبق في المسار الصحيح (voorsorteren) قبل التقاطع؟", nl: "Waarvoor dient voorsorteren vóór een kruispunt?", en: "What is the purpose of lane positioning (voorsorteren) before a junction?", ku: "Armanca rêzkirina pêşwext (voorsorteren) berî xaçerêyê çi ye?", tr: "Kavşak öncesi şerit seçiminin (voorsorteren) amacı nedir?" }, { ar: ["توضيح وجهتك وتسهيل انسيابية المرور وأمانه", "زيادة السرعة قبل الانعطاف", "تجاوز السيارات الواقفة", "الوقوف للانتظار"], nl: ["Duidelijkheid geven en vlotte doorstroming bevorderen", "Sneller rijden", "File inhalen", "Parkeren"], en: ["Show intention and improve traffic flow and safety", "Speed up", "Overtake stopped cars", "Park"], ku: ["Diyarkirina rêya xwe û hêsankirina trafîkê", "Zêdekirina lezê", "Derbasbûna qerebalixiyê", "Parkkirin"], tr: ["Yönünüzü belli etmek ve trafik akışını kolaylaştırmak", "Hızlanmak", "Duran araçları geçmek", "Park etmek"] }, 0, { ar: "الاصطفاف المسبق يوضح نيتك ويقلل الحوادث.", nl: "Voorsorteren maakt je richting duidelijk.", en: "Lane positioning clarifies your direction.", ku: "Niyeta te zelal dike.", tr: "Doğru şeride geçmek yönünüzü netleştirir." })
+    ]
+  },
+  {
+    title: { ar: "5. المشاة والدراجات", nl: "5. Voetgangers & Fietsers", en: "5. Pedestrians & Cyclists", ku: "5. Peya & Bisiklêt", tr: "5. Yayalar & Bisikletliler" },
+    questions: [
+      mkQ("zebrapad", { ar: "مشاة على وشك العبور عند ممر مشاة غير مزود بإشارة ضوئية، ماذا تفعل؟", nl: "Voetgangers willen oversteken bij een zebrapad zonder verkeerslicht: wat doe je?", en: "Pedestrians intend to cross at an unsignalized zebra crossing: what do you do?", ku: "Peya dixwazin li derbasgehê derbas bibin: tu çi dikî?", tr: "Işıksız yaya geçidinde geçmek isteyen yayalar var: ne yaparsınız?" }, { ar: ["تتوقف وتعطيهم الأفضلية للعبور", "تزيد السرعة لتعبر قبلهم", "تومض بالأنوار العالية", "تتجاوز سيارة متوقفة أمام الممر"], nl: ["Stoppen en voorrang verlenen", "Gas geven om voorlangs te gaan", "Seinen met grootlicht", "Stilstaande auto inhalen"], en: ["Stop and give way to them", "Accelerate ahead", "Flash high beams", "Overtake stopped car"], ku: ["Rawestî û pêşînî bidî wan", "Gazê bidî", "Ronahiyê lêxî", "Otomobîla rawestiyayî derbas bikî"], tr: ["Durup onlara yol verirsiniz", "Önlerinden geçmek için hızlanırsınız", "Uzun far yakarsınız", "Duran aracı sollarsınız"] }, 0, { ar: "يجب إعطاء الأفضلية للمشاة على ممر المشاة دائماً.", nl: "Voetgangers op een zebrapad hebben voorrang.", en: "Pedestrians at zebra crossings have priority.", ku: "Li derbasgehê pêşîniya peyayan heye.", tr: "Yaya geçidindeki yayalar önceliklidir." }),
+      mkQ("inhalen bij zebrapad", { ar: "هل يجوز تجاوز مركبة متوقفة أو تبطئ مباشرة قبل ممر المشاة؟", nl: "Mag je een voertuig vlak vóór een zebrapad inhalen?", en: "May you overtake a vehicle right before a zebra crossing?", ku: "Ma dikarî wesayîtekê rast berî derbasgeha peyayan derbas bikî?", tr: "Yaya geçidinin hemen önünde bir aracı sollayabilir misiniz?" }, { ar: ["لا، ممنوع منعاً باتاً لخطورته على المشاة", "نعم إذا كانت الرؤية جيدة", "نعم للدراجات النارية فقط", "نعم بسرعة أقل من 30 كم/س"], nl: ["Nee, dat is verboden vanwege gevaar voor voetgangers", "Ja bij goed zicht", "Alleen motorfietsen", "Ja onder 30 km/u"], en: ["No, strictly prohibited due to pedestrian danger", "Yes if visibility is good", "Motorcycles only", "Yes under 30 km/h"], ku: ["Na, bi tundî qedexe ye", "Erê heke dîtin baş be", "Tenê motosîklêt", "Erê di bin 30 km/saet de"], tr: ["Hayır, yaya güvenliği nedeniyle kesinlikle yasaktır", "Görüş iyiyse evet", "Sadece motosikletler", "30 km/s altında evet"] }, 0, { ar: "يمنع التجاوز مباشرة قبل ممر المشاة.", nl: "Inhalen vlak voor een zebrapad is verboden.", en: "Overtaking right before a zebra crossing is forbidden.", ku: "Derbasbûn berî derbasgehê qedexe ye.", tr: "Yaya geçidinden hemen önce sollama yasaktır." }),
+      mkQ("dode hoek", { ar: "عند الانعطاف يميناً في مدينة، ما الخطر الأبرز المرتبط بالنقطة العمياء؟", nl: "Wat is het grootste gevaar van de dode hoek bij rechtsaf slaan?", en: "What is the main blind spot danger when turning right?", ku: "Xetereya herî mezin a xala kor dema zivirîna rastê çi ye?", tr: "Sağa dönüşte kör noktanın en büyük tehlikesi nedir?" }, { ar: ["وجود راكبي دراجات أو مشاة بمحاذاة جانبك الأيمن", "السيارات القادمة من الخلف بمسافة بعيدة", "إشارات المرور على اليسار", "ارتفاع الرصيف"], nl: ["Fietsers of voetgangers naast je rechts", "Auto's ver achter je", "Borden links", "Hoge stoeprand"], en: ["Cyclists or pedestrians beside your right side", "Cars far behind", "Signs on left", "High curb"], ku: ["Bisiklêtvan an peya li tenişta te ya rastê", "Otomobîlên dûr", "Nîşanên çepê", "Bilindahiya peyarê"], tr: ["Sağ yanınızdaki bisikletliler veya yayalar", "Çok arkadaki araçlar", "Soldaki levhalar", "Kaldırım yüksekliği"] }, 0, { ar: "انظر دائماً فوق كتفك الأيمن قبل الانعطاف يميناً.", nl: "Kijk altijd goed over je rechterschouder voor fietsers.", en: "Always check over your right shoulder for cyclists.", ku: "Her dem li milê xwe yê rastê binêre.", tr: "Sağa dönmeden önce sağ omzunuzun üzerinden bakın." }),
+      mkQ("fietspad", { ar: "هل يجوز ركن السيارة على مسار الدراجات (fietspad)؟", nl: "Mag je een auto parkeren op een fietspad?", en: "May you park a car on a cycle path (fietspad)?", ku: "Ma dikarî otomobîlê li ser rêya bisiklêtan park bikî?", tr: "Bisiklet yoluna (fietspad) otomobil park edilebilir mi?" }, { ar: ["لا، ممنوع دائماً", "نعم لمدة 5 دقائق فقط", "نعم في الليل", "نعم إذا لم يكن هناك دراجات"], nl: ["Nee, dat is altijd verboden", "Ja, maximaal 5 minuten", "Ja, 's nachts", "Ja als er geen fietsers zijn"], en: ["No, always prohibited", "Yes, up to 5 minutes", "Yes, at night", "Yes if no cyclists"], ku: ["Na, her dem qedexe ye", "Erê, 5 deqîqeyan", "Erê, bi şev", "Erê heke bisiklêt tune bin"], tr: ["Hayır, her zaman yasaktır", "Evet, en fazla 5 dakika", "Evet, gece", "Evet, bisikletli yoksa"] }, 0, { ar: "يمنع الوقوف والركن على مسارات الدراجات.", nl: "Stilstaan en parkeren op een fietspad is verboden.", en: "Stopping and parking on cycle paths is forbidden.", ku: "Parkkirin li ser rêya bisiklêtan qedexe ye.", tr: "Bisiklet yolunda durmak ve park etmek yasaktır." })
+    ]
+  },
+  {
+    title: { ar: "6. التجاوز والاندماج", nl: "6. Inhalen & Invoegen", en: "6. Overtaking & Merging", ku: "6. Derbasbûn & Tevlîbûn", tr: "6. Sollama & Katılım" },
+    questions: [
+      mkQ("rechts inhalen", { ar: "في أي حالة يُسمح بالتجاوز من اليمين؟", nl: "In welke situatie mag je rechts inhalen?", en: "In which situation may you overtake on the right?", ku: "Di kîjan rewşê de derbasbûna ji rastê destûr heye?", tr: "Hangi durumda sağdan sollama yapılabilir?" }, { ar: ["عند وجود ازدحام مروري بطوابير (file) أو عند الاصطفاف في حارات مخصصة", "في أي وقت على الطريق السريع", "عندما تكون السيارة التي أمامك بطيئة قليلاً", "عند المنعطفات"], nl: ["Bij fileverkeer of bij voorsorteren", "Altijd op de autosnelweg", "Bij langzaam verkeer", "In bochten"], en: ["In traffic queues (file) or lane-sorting", "Anytime on motorway", "Behind slightly slow car", "On bends"], ku: ["Di qerebalixiya trafîkê (file) de", "Her dem li otobanê", "Li pey wesayîta hêdî", "Di zivirînan de"], tr: ["Trafik sıkışıklığında (file) veya şerit ayrımında", "Otoyolda her zaman", "Yavaş aracın arkasında", "Virajlarda"] }, 0, { ar: "القاعدة العامة التجاوز من اليسار، ويُستثنى الازدحام والاصطفاف المسبق.", nl: "Rechts inhalen mag onder meer bij file en voorsorteren.", en: "Right overtaking is allowed in queues and lane sorting.", ku: "Tenê di qerebalixî û rêzkirinê de destûr heye.", tr: "Trafik sıkışıklığı ve şerit ayrımında serbesttir." }),
+      mkQ("invoegen", { ar: "عند الاندماج في طريق سريع عبر حارة التسارع، ما التصرف الصحيح؟", nl: "Wat is het juiste gedrag op de invoegstrook van de autosnelweg?", en: "What is the right action on a motorway acceleration lane?", ku: "Li ser şerîta tevlîbûna otobanê tevgera rast çi ye?", tr: "Otoyol katılım şeridinde doğru davranış nedir?" }, { ar: ["مواءمة سرعتك مع سرعة الطريق السريع والاندماج بسلاسة", "التوقف في نهاية الحارة وانتظار خلو الطريق بالكامل", "الدخول فوراً بسرعة 50 كم/س", "إجبار السيارات الأخرى على الفرملة"], nl: ["Snelheid aanpassen aan het verkeer en vlot invoegen", "Stoppen aan het einde", "Met 50 km/u invoegen", "Anderen laten remmen"], en: ["Match motorway speed and merge smoothly", "Stop at the end", "Merge at 50 km/h", "Force others to brake"], ku: ["Lezê li gorî otobanê eyar bike û bi aramî bikeve", "Li dawiyê rawestî", "Bi 50 km/saet bikevî", "Yên din neçar bikî frenê"], tr: ["Otoyol hızına uyup akıcı şekilde katılmak", "Şerit sonunda durmak", "50 km/s ile girmek", "Diğerlerini frene zorlamak"] }, 0, { ar: "استخدم طول حارة الاندماج للوصول لسرعة مناسبة والاندماج دون إعاقة.", nl: "Pas je snelheid aan en voeg veilig in.", en: "Match traffic speed and merge safely.", ku: "Lezê eyar bike û bi ewlehî tevlî bibe.", tr: "Hızınızı ayarlayın ve güvenli katılın." }),
+      mkQ("ritsen", { ar: "ماذا تعني قاعدة (ritsen) عند ضيق الطريق واندماج مسارين في مسار واحد؟", nl: "Wat betekent ritsen bij een versmalling van twee naar één rijstrook?", en: "What does zip merging (ritsen) mean where two lanes narrow into one?", ku: "Ritsen dema du şerît dibin yek çi wateyê dide?", tr: "İki şeridin teke düştüğü yerde fermuar sistemi (ritsen) ne demektir?" }, { ar: ["الاندماج بالتبادل سيارة تلو سيارة عند نقطة الضيق", "إغلاق المسار مبكراً بمسافة كيلومترين", "التسابق للدخول أولاً", "الوقوف التام في المسار المنتهي"], nl: ["Om en om invoegen vlak voor de versmalling", "2 km eerder blokkeren", "Racen om eerst te zijn", "Stilstaan"], en: ["Merge alternately one by one right before the narrowing", "Block 2 km early", "Race ahead", "Stop completely"], ku: ["Yek bi yek bi dorê têketin li ber tengbûnê", "2 km berê girtin", "Pêşbazî", "Rawestana tevahî"], tr: ["Daralma noktasında sırayla birer birer katılmak", "2 km önceden kapatmak", "Öne geçmek için yarışmak", "Tam durmak"] }, 0, { ar: "التبادل المنتظم يحافظ على انسيابية الطريق ويمنع طوابير طويلة.", nl: "Ritsen betekent om en om invoegen bij de versmalling.", en: "Zip merging means alternating entry at the merge point.", ku: "Yek bi yek bi dorê têketin e.", tr: "Daralma noktasında sırayla geçiş demektir." }),
+      mkQ("doorgetrokken streep", { ar: "هل يجوز عبور خط أبيض متصل يفصل بين مسارين في نفس الاتجاه أو اتجاهين؟", nl: "Mag je een doorgetrokken witte streep overschrijden om in te halen?", en: "May you cross a solid white line to overtake?", ku: "Ma dikarî ji bo derbasbûnê xêza spî ya yekpare derbas bikî?", tr: "Sollama için düz beyaz çizgiyi geçebilir misiniz?" }, { ar: ["لا، ممنوع عبور الخط المتصل", "نعم إذا كانت السيارة بطيئة", "نعم في الطرق خارج المدينة", "نعم ليلاً فقط"], nl: ["Nee, overschrijden is verboden", "Ja bij langzaam verkeer", "Ja buiten de stad", "Ja 's nachts"], en: ["No, crossing a solid line is prohibited", "Yes behind slow traffic", "Yes outside city", "Yes at night"], ku: ["Na, derbasbûna xêza yekpare qedexe ye", "Erê li pey wesayîta hêdî", "Erê li derveyî bajêr", "Erê bi şev"], tr: ["Hayır, düz çizgiyi geçmek yasaktır", "Yavaş araç varsa evet", "Şehir dışında evet", "Gece evet"] }, 0, { ar: "الخط المتصل يمنع التجاوز أو عبوره.", nl: "Een doorgetrokken streep mag je niet overschrijden.", en: "You may not cross a continuous white line.", ku: "Xêza yekpare nayê derbaskirin.", tr: "Sürekli çizgi geçilemez." })
+    ]
+  },
+  {
+    title: { ar: "7. الوقوف والتوقف", nl: "7. Parkeren & Stilstaan", en: "7. Parking & Stopping", ku: "7. Parkkirin & Rawestan", tr: "7. Park Etme & Duraklama" },
+    questions: [
+      mkQ("gele doorgetrokken streep", { ar: "ما معنى وجود خط أصفر متصل على حافة الرصيف؟", nl: "Wat betekent een doorgetrokken gele streep langs de stoeprand?", en: "What does a continuous yellow line along the curb mean?", ku: "Xêza zer a yekpare li qeraxê peyarê çi ye?", tr: "Kaldırım kenarındaki sürekli sarı çizgi ne demektir?" }, { ar: ["ممنوع الوقوف والتوقف المؤقت (لا ركن ولا إنزال ركاب)", "ممنوع الركن فقط ويسمح بإنزال الركاب", "موقف مجاني لساعة واحدة", "مخصص لسيارات الأجرة فقط"], nl: ["Verboden stil te staan (ook niet laden/lossen)", "Alleen parkeerverbod", "1 uur gratis parkeren", "Alleen taxi's"], en: ["No stopping at all (not even drop-off)", "No parking only", "1 hour free parking", "Taxis only"], ku: ["Rawestan bi tevahî qedexe ye", "Tenê parkkirin qedexe ye", "1 saet belaş", "Tenê taksî"], tr: ["Duraklama ve park etmek tamamen yasaktır", "Sadece park yasaktır", "1 saat ücretsiz park", "Sadece taksiler"] }, 0, { ar: "الخط الأصفر المتواصل يعني ممنوع التوقف نهائياً.", nl: "Doorgetrokken geel = verboden stil te staan.", en: "Continuous yellow means no stopping.", ku: "Xêza zer a yekpare = rawestan qedexe.", tr: "Sürekli sarı çizgi duraklama yasağıdır." }),
+      mkQ("gele onderbroken streep", { ar: "ما معنى وجود خط أصفر متقطع على حافة الرصيف؟", nl: "Wat betekent een onderbroken gele streep langs de stoeprand?", en: "What does a dashed yellow line along the curb mean?", ku: "Xêza zer a qutkirî li qeraxê peyarê çi ye?", tr: "Kaldırım kenarındaki kesikli sarı çizgi ne demektir?" }, { ar: ["ممنوع الركن، لكن يُسمح بالتوقف الفوري لإنزال راكب أو تحميل/تفريغ", "ممنوع التوقف نهائياً", "موقف مخصص للدراجات", "مسموح الركن طوال اليوم"], nl: ["Verboden te parkeren, direct in-/uitstappen of laden/lossen mag", "Verboden stil te staan", "Fietsparkeerplaats", "Altijd parkeren toegestaan"], en: ["No parking, but immediate drop-off/loading is allowed", "No stopping at all", "Bicycle parking", "Parking allowed anytime"], ku: ["Parkkirin qedexe ye, lê daketina rêwiyan destûr heye", "Rawestan qedexe ye", "Parka bisiklêtan", "Her dem parkkirin destûr heye"], tr: ["Park yasak, ancak yolcu indirme/yükleme serbest", "Duraklama tamamen yasak", "Bisiklet park yeri", "Her zaman park serbest"] }, 0, { ar: "الخط الأصفر المتقطع يمنع الركن فقط.", nl: "Onderbroken geel = parkeerverbod.", en: "Dashed yellow means no parking.", ku: "Xêza zer a qutkirî = parkkirin qedexe.", tr: "Kesikli sarı çizgi park yasağıdır." }),
+      mkQ("vluchtstrook", { ar: "متى يُسمح بالوقوف على حارة الطوارئ (vluchtstrook)؟", nl: "Wanneer mag je gebruikmaken van de vluchtstrook?", en: "When may you stop on the hard shoulder (vluchtstrook)?", ku: "Kengî dikarî li ser şerîta awarte rawestî?", tr: "Emniyet şeridinde (vluchtstrook) ne zaman durulabilir?" }, { ar: ["فقط في حالات الطوارئ أو تعطل المركبة", "لإجراء مكالمة هاتفية", "لإراحة السائق 10 دقائق", "لتجاوز الازدحام المروري"], nl: ["Alleen bij pech of een noodgeval", "Om te bellen", "Voor 10 minuten pauze", "Om file te passeren"], en: ["Only in breakdowns or emergencies", "To make a phone call", "For a 10-minute rest", "To bypass traffic jam"], ku: ["Tenê di rewşa awarte an xirabûnê de", "Ji bo telefonkirinê", "Ji bo 10 deqîqe bêhnvedanê", "Ji bo derbasbûna qerebalixiyê"], tr: ["Sadece arıza veya acil durumlarda", "Telefon görüşmesi için", "10 dakika mola için", "Trafiği aşmak için"] }, 0, { ar: "استخدام حارة الطوارئ لغير الطوارئ مخالفة خطيرة.", nl: "De vluchtstrook is uitsluitend voor noodgevallen en pech.", en: "Hard shoulder is strictly for emergencies.", ku: "Tenê ji bo rewşa awarte ye.", tr: "Sadece acil durum ve arıza içindir." }),
+      mkQ("kruispunt parkeren", { ar: "كم متراً يجب أن تبتعد عند ركن السيارة عن التقاطع؟", nl: "Op welke minimale afstand van een kruispunt mag je parkeren?", en: "At what minimum distance from an intersection may you park?", ku: "Herî kêm çend metre dûrî xaçerêyê dikarî park bikî?", tr: "Kavşağa en az kaç metre mesafede park edebilirsiniz?" }, { ar: ["5 أمتار على الأقل", "متر واحد يكفي", "15 متراً دائماً", "لا توجد مسافة محددة"], nl: ["Minimaal 5 meter", "1 meter is genoeg", "Altijd 15 meter", "Geen afstand"], en: ["At least 5 meters", "1 meter is enough", "Always 15 meters", "No limit"], ku: ["Herî kêm 5 metre", "1 metre bes e", "Her dem 15 metre", "Sînor tune"], tr: ["En az 5 metre", "1 metre yeterlidir", "Her zaman 15 metre", "Mesafe sınırı yok"] }, 0, { ar: "يُمنع الركن ضمن مسافة 5 أمتار من التقاطع لضمان وضوح الرؤية.", nl: "Parkeren binnen 5 meter van een kruispunt is verboden.", en: "Parking within 5 meters of a junction is prohibited.", ku: "Parkkirin di nav 5 metreyan de qedexe ye.", tr: "Kavşağa 5 metre mesafe içinde park yasaktır." })
+    ]
+  },
+  {
+    title: { ar: "8. الإشارات الضوئية والقطارات", nl: "8. Verkeerslichten & Spoorwegen", en: "8. Traffic Lights & Railways", ku: "8. Ronahiyên Trafîkê & Trên", tr: "8. Trafik Işıkları & Demiryolları" },
+    questions: [
+      mkQ("geel verkeerslicht", { ar: "تحولت الإشارة الضوئية إلى الأصفر وأنت على مسافة آمنة قبل خط التوقف، ماذا تفعل؟", nl: "Het verkeerslicht wordt geel en je kunt nog veilig stoppen: wat doe je?", en: "The light turns amber and you can still stop safely: what do you do?", ku: "Ronahî bû zer û tu dikarî bi ewlehî rawestî: tu çi dikî?", tr: "Işık sarıya döndü ve güvenle durabiliyorsunuz: ne yaparsınız?" }, { ar: ["تتوقف قبل خط التوقف", "تزيد السرعة لتلحق بالعبور", "تتوقف بعد خط التوقف وسط التقاطع", "تطفئ الأنوار"], nl: ["Stoppen voor de stopstreep", "Gas bijgeven", "Midden op het kruispunt stoppen", "Lichten uitdoen"], en: ["Stop before the stop line", "Speed up to beat it", "Stop inside intersection", "Turn off lights"], ku: ["Berî xêza rawestanê rawestî", "Gazê bidî", "Di nîvê xaçerêyê de rawestî", "Ronahiyan bigirî"], tr: ["Dur çizgisinden önce durursunuz", "Yetişmek için hızlanırsınız", "Kavşak ortasında durursunuz", "Farları kapatırsınız"] }, 0, { ar: "الأصفر يعني التوقف إذا كان التوقف آمناً.", nl: "Geel betekent stoppen als dat veilig kan.", en: "Amber means stop when safe.", ku: "Zer tê wateya rawestana ewle.", tr: "Sarı ışık güvenli durabiliyorsanız durmak demektir." }),
+      mkQ("rood knipperlicht spoorweg", { ar: "بدأت الأضواء الحمراء عند معبر السكة الحديدية بالوميض، ماذا تفعل؟", nl: "Rode knipperlichten bij een spoorwegovergang gaan aan: wat doe je?", en: "Red flashing lights at a railway crossing turn on: what do you do?", ku: "Ronahiyên sor ên trênê pêketin: tu çi dikî?", tr: "Hemzemin geçitte kırmızı ışıklar yanıp sönmeye başladı: ne yaparsınız?" }, { ar: ["تتوقف فوراً وتنتظر حتى تتوقف الأضواء تماماً وتفتح الحواجز", "تعبر بسرعة قبل نزول الحاجز", "تعبر إذا لم تسمع صوت القطار", "تتجاوز السيارة المتوقفة"], nl: ["Direct stoppen en wachten tot de lichten doven", "Snel oversteken", "Oversteken als je geen trein hoort", "Inhalen"], en: ["Stop immediately and wait until lights stop flashing", "Cross quickly before barrier", "Cross if no train heard", "Overtake stopped car"], ku: ["Yekser rawestî heta ku ronahî vemirin", "Zû derbas bibî", "Heke dengê trênê neyê derbas bibî", "Derbas bibî"], tr: ["Hemen durup ışıklar sönene kadar beklersiniz", "Bariyer inmeden hızla geçersiniz", "Tren sesi yoksa geçersiniz", "Duran aracı sollarsınız"] }, 0, { ar: "يمنع عبور السكة الحديدية بمجرد بدء الوميض الأحمر.", nl: "Stop direct bij rode knipperlichten.", en: "Stop immediately when red lights flash.", ku: "Yekser rawestî.", tr: "Kırmızı ışıklar yanıp sönünce hemen durun." }),
+      mkQ("verkeersregelaar", { ar: "شرطي مرور يوجه السير بإشارة مخالفة للإشارة الضوئية الخضراء، ماذا تتبع؟", nl: "Een verkeersregelaar geeft een stopteken terwijl het licht op groen staat: wat volg je?", en: "A traffic officer signals stop while the light is green: which do you obey?", ku: "Polîs nîşana rawestanê dide lê ronahî kesk e: tu li gorî kê tevdigerî?", tr: "Trafik görevlisi dur işareti veriyor ama ışık yeşil: hangisine uyarsınız?" }, { ar: ["تعليمات شرطي المرور", "الإشارة الضوئية الخضراء", "إشارات الأرض فقط", "أسرع سيارة أمامك"], nl: ["De aanwijzingen van de verkeersregelaar", "Het groene verkeerslicht", "Alleen wegmarkering", "De auto voor je"], en: ["The traffic officer's instructions", "The green traffic light", "Road markings only", "Car ahead"], ku: ["Fermanên polîsê trafîkê", "Ronahiya kesk", "Tenê xêzên rê", "Wesayîta pêş"], tr: ["Trafik görevlisinin işaretlerine", "Yeşil trafik ışığına", "Sadece yol çizgilerine", "Öndeki araca"] }, 0, { ar: "تعليمات رجال المرور تعلو على الإشارات الضوئية واللافتات.", nl: "Aanwijzingen van bevoegde personen gaan boven verkeerslichten.", en: "Traffic officer instructions override traffic lights.", ku: "Fermanên polîsan li ser ronahiyan in.", tr: "Görevli işaretleri trafik ışıklarından üstündür." }),
+      mkQ("file op spoorweg", { ar: "هناك ازدحام بعد السكة الحديدية وقد تتوقف فوق القضبان، ماذا تفعل؟", nl: "Er staat file vlak na de spoorwegovergang: wat doe je?", en: "There is a queue just past the railway crossing: what do you do?", ku: "Piştî rêya trênê qerebalixî heye: tu çi dikî?", tr: "Hemzemin geçidin hemen sonrasında trafik sıkışık: ne yaparsınız?" }, { ar: ["تنتظر قبل السكة حتى تتوفر مساحة كافية لعبورها بالكامل", "تتقدم وتقف فوق السكة", "تتبع السيارة التي أمامك مباشرة", "تقف على مسار الدراجات"], nl: ["Wachten vóór de overweg tot je helemaal kunt oversteken", "Op het spoor gaan staan", "Direct aansluiten", "Op het fietspad gaan staan"], en: ["Wait before the crossing until you can clear it completely", "Stop on the tracks", "Follow closely", "Stop on cycle path"], ku: ["Berî rêya trênê li bendê bimîne", "Li ser hesinê trênê rawestî", "Li pey wesayîtê biçî", "Li ser rêya bisiklêtan rawestî"], tr: ["Tamamen geçebilecek yer açılana kadar geçit öncesinde beklersiniz", "Rayların üzerinde durursunuz", "Öndekini yakından takip edersiniz", "Bisiklet yolunda durursunuz"] }, 0, { ar: "لا تدخل معبر القطار إلا إذا كنت متأكداً من إمكانية عبوره بالكامل.", nl: "Rijd de overweg pas op als er aan de overzijde ruimte is.", en: "Only enter the crossing when space is clear on the far side.", ku: "Tenê dema aliyê din vala be derbas bibe.", tr: "Karşı tarafta yer açılmadan geçide girmeyin." })
+    ]
+  },
+  {
+    title: { ar: "9. الكحول والمواد المؤثرة", nl: "9. Alcohol & Middelen", en: "9. Alcohol & Substances", ku: "9. Alkol & Madeyên Bandorker", tr: "9. Alkol & Maddeler" },
+    questions: [
+      mkQ("beginnend bestuurder", { ar: "ما الحد الأقصى لنسبة الكحول في الدم للسائق المبتدئ (أول 5 سنوات)؟", nl: "Wat is de alcohollimiet voor een beginnend bestuurder?", en: "What is the blood alcohol limit for a novice driver?", ku: "Sînorê alkolê ji bo ajokarê nû çend e?", tr: "Acemi sürücü için kandaki alkol sınırı nedir?" }, { ar: ["0.2 بالألف", "0.5 بالألف", "0.8 بالألف", "1.0 بالألف"], nl: ["0,2 promille", "0,5 promille", "0,8 promille", "1,0 promille"], en: ["0.2 per mille", "0.5 per mille", "0.8 per mille", "1.0 per mille"], ku: ["0,2 promîl", "0,5 promîl", "0,8 promîl", "1,0 promîl"], tr: ["0,2 promil", "0,5 promil", "0,8 promil", "1,0 promil"] }, 0, { ar: "للسائق المبتدئ الحد هو 0.2 بالألف (يعني عملياً صفر كحول).", nl: "Voor beginnende bestuurders geldt 0,2 promille.", en: "Novice limit is 0.2 per mille.", ku: "Ji bo ajokarên nû 0,2 promîl e.", tr: "Acemi sürücülerde sınır 0,2 promildir." }),
+      mkQ("ervaren bestuurder", { ar: "ما الحد القانوني للكحول للسائق المتمرس؟", nl: "Wat is de alcohollimiet voor een ervaren bestuurder?", en: "What is the alcohol limit for an experienced driver?", ku: "Sînorê alkolê ji bo ajokarê kevn çend e?", tr: "Deneyimli sürücü için alkol sınırı nedir?" }, { ar: ["0.5 بالألف", "0.2 بالألف", "1.0 بالألف", "1.5 بالألف"], nl: ["0,5 promille", "0,2 promille", "1,0 promille", "1,5 promille"], en: ["0.5 per mille", "0.2 per mille", "1.0 per mille", "1.5 per mille"], ku: ["0,5 promîl", "0,2 promîl", "1,0 promîl", "1,5 promîl"], tr: ["0,5 promil", "0,2 promil", "1,0 promil", "1,5 promil"] }, 0, { ar: "الحد القانوني للسائق غير المبتدئ هو 0.5 بالألف.", nl: "Voor ervaren bestuurders is 0,5 promille de limiet.", en: "Experienced driver limit is 0.5 per mille.", ku: "Sînor 0,5 promîl e.", tr: "Sınır 0,5 promildir." }),
+      mkQ("medicijnen gele sticker", { ar: "تتناول دواءً يحمل ملصق تحذير أصفر (يؤثر على التركيز)، هل يجوز القيادة؟", nl: "Je gebruikt medicijnen met een gele waarschuwingssticker: mag je rijden?", en: "You take medication with a yellow warning sticker: may you drive?", ku: "Tu dermanekî bi etîketa zer dixwî: ma dikarî bajoyî?", tr: "Sarı uyarı etiketli ilaç kullanıyorsunuz: araç kullanabilir misiniz?" }, { ar: ["لا، إذا كان الدواء يضعف قدرتك على القيادة الآمنة", "نعم دائماً في النهار", "نعم لمسافات قصيرة فقط", "نعم إذا شربت قهوة"], nl: ["Nee, als het je rijvaardigheid beïnvloedt", "Ja, overdag altijd", "Ja, voor korte ritjes", "Ja met koffie"], en: ["No, if it impairs your ability to drive safely", "Yes, anytime in daytime", "Yes, short trips only", "Yes with coffee"], ku: ["Na, heke bandorê li ajotinê bike", "Erê, bi roj", "Erê, ji bo rêyên kurt", "Erê bi qehweyê"], tr: ["Hayır, güvenli sürüş yeteneğinizi etkiliyorsa yasaktır", "Gündüz her zaman evet", "Kısa mesafede evet", "Kahve içince evet"] }, 0, { ar: "القيادة تحت تأثير أدوية تضعف الانتباه ممنوعة قانوناً.", nl: "Rijden onder invloed van rijgevaarlijke medicijnen is verboden.", en: "Driving while impaired by medication is illegal.", ku: "Ajotina di bin bandora dermanên xeternak de qedexe ye.", tr: "Sürüşü etkileyen ilaçlarla araç kullanmak yasaktır." }),
+      mkQ("vermoeidheid", { ar: "شعرت بالنعاس والتعب الشديد أثناء القيادة على الطريق السريع، ما الحل الآمن؟", nl: "Je wordt erg slaperig op de autosnelweg: wat is de veiligste keuze?", en: "You feel very sleepy on the motorway: what is the safest choice?", ku: "Li ser otobanê xewa te pir tê: çareseriya herî ewle çi ye?", tr: "Otoyolda çok uykunuz geldi: en güvenli seçenek nedir?" }, { ar: ["الخروج إلى أقرب استراحة والنوم أو أخذ قسط كافٍ من الراحة", "فتح النافذة وزيادة السرعة للوصول أسرع", "الوقوف على حارة الطوارئ للنوم", "إغلاق عين واحدة بالتناوب"], nl: ["Naar een parkeerplaats/verzorgingsplaats rijden en rusten", "Raam open en sneller rijden", "Op de vluchtstrook slapen", "Om en om een oog sluiten"], en: ["Exit to a rest area and sleep/rest properly", "Open window and speed up", "Sleep on hard shoulder", "Close one eye at a time"], ku: ["Biçe cihê bêhnvedanê û razê", "Pencereyê veke û lezê zêde bike", "Li ser şerîta awarte razê", "Çavekî bigire"], tr: ["En yakın dinlenme tesisine çıkıp uyuyup dinlenmek", "Camı açıp hızlanmak", "Emniyet şeridinde uyumak", "Tek gözü kapatmak"] }, 0, { ar: "التعب يوازي خطورة الكحول؛ توقف في استراحة آمنة.", nl: "Vermoeidheid is levensgevaarlijk; neem rust op een veilige plek.", en: "Fatigue is extremely dangerous; rest at a safe service area.", ku: "Westandin pir xeternak e; li cihê ewle bêhna xwe vede.", tr: "Yorgunluk çok tehlikelidir; güvenli bir yerde dinlenin." })
+    ]
+  },
+  {
+    title: { ar: "10. الأنوار والطقس السيئ", nl: "10. Verlichting & Slecht Weer", en: "10. Lights & Bad Weather", ku: "10. Ronahî & Hewaya Xirab", tr: "10. Aydınlatma & Kötü Hava" },
+    questions: [
+      mkQ("mistachterlicht", { ar: "متى يُسمح بتشغيل مصباح الضباب الخلفي (mistachterlicht)؟", nl: "Wanneer mag je het mistachterlicht aanzetten?", en: "When are you allowed to turn on the rear fog light?", ku: "Kengî destûr heye çiraya mijê ya paşîn vêxî?", tr: "Arka sis lambası ne zaman yakılabilir?" }, { ar: ["عندما تقل الرؤية بسبب الضباب أو الثلج عن 50 متراً", "عند هطول أي مطر خفيف", "عندما تقل الرؤية عن 200 متر", "في جميع الطرق ليلاً"], nl: ["Bij mist of sneeuw met zicht minder dan 50 meter", "Bij lichte regen", "Bij zicht onder 200 meter", "Elke nacht"], en: ["In fog or snow with visibility under 50 meters", "In light rain", "Visibility under 200m", "Every night"], ku: ["Di mij an berfê de dema dîtin ji 50 metreyan kêmtir be", "Di barana sivik de", "Dîtin di bin 200m de", "Her şev"], tr: ["Sis veya karda görüş 50 metrenin altına düştüğünde", "Hafif yağmurda", "Görüş 200m altındayken", "Her gece"] }, 0, { ar: "مصباح الضباب الخلفي قوي جداً ويُستخدم فقط عند رؤية أقل من 50 متراً.", nl: "Mistachterlicht alleen bij zicht < 50 meter.", en: "Rear fog light only when visibility < 50m.", ku: "Tenê dema dîtin < 50m be.", tr: "Sadece görüş 50m altındayken kullanılır." }),
+      mkQ("dimlicht overdag", { ar: "يمطر بغزارة نهاراً والرؤية ضعيفة، أي أنوار يجب تشغيلها؟", nl: "Het regent hard overdag en het zicht is slecht: welke verlichting voer je?", en: "Heavy rain during daytime reduces visibility: which lights must you use?", ku: "Bi roj baraneke giran dibare û dîtin kêm e: kîjan ronahiyê vêdixî?", tr: "Gündüz şiddetli yağmur var ve görüş kötü: hangi farları açmalısınız?" }, { ar: ["الأنوار المنخفضة (dimlicht)", "أنوار النهار الأمامية فقط (dagrijverlichting)", "النور العالي (grootlicht)", "أضواء التحذير الرباعية"], nl: ["Dimlicht", "Alleen dagrijverlichting", "Grootlicht", "Alarmlichten"], en: ["Dipped headlights (dimlicht)", "Daytime running lights only", "High beam", "Hazard lights"], ku: ["Ronahiya nizm (dimlicht)", "Tenê ronahiya rojê", "Ronahiya bilind", "Ronahiyên hişyariyê"], tr: ["Kısa farlar (dimlicht)", "Sadece gündüz farları", "Uzun farlar", "Dörtlü flaşörler"] }, 0, { ar: "أنوار النهار وحدها لا تضيء المصابيح الخلفية؛ شغّل dimlicht.", nl: "Voer dimlicht bij slecht zicht overdag.", en: "Use dipped headlights in poor daytime visibility.", ku: "Di dîtina kêm de dimlicht bikar bîne.", tr: "Kötü görüşte kısa farları açın." }),
+      mkQ("aquaplaning", { ar: "حدث انزلاق مائي (aquaplaning) وفقدت الإطارات تماسكها على الماء، ماذا تفعل؟", nl: "Je krijgt last van aquaplaning: wat moet je doen?", en: "You experience aquaplaning on wet asphalt: what should you do?", ku: "Aquaplaning çêbû: divê tu çi bikî?", tr: "Suda kızaklama (aquaplaning) yaşıyorsunuz: ne yapmalısınız?" }, { ar: ["رفع القدم عن الوقود وإمساك المقود بثبات دون فرملة قوية", "الضغط على الفرامل بكل قوة", "إدارة المقود يميناً ويساراً بسرعة", "زيادة السرعة للخروج من الماء"], nl: ["Gas loslaten, stuur recht houden en niet hard remmen", "Vol op de rem trappen", "Snel heen en weer sturen", "Gas bijgeven"], en: ["Release accelerator, hold steering steady, avoid hard braking", "Brake as hard as possible", "Steer rapidly left and right", "Accelerate"], ku: ["Gazê berde, dîreksiyonê rast bigire û frena hişk neke", "Bi hemû hêzê fren bike", "Dîreksiyonê zû bizivirîne", "Gazê zêde bike"], tr: ["Gazı bırakıp direksiyonu düz tutmak, ani fren yapmamak", "Tüm güçle frene basmak", "Direksiyonu hızla sağa sola kırmak", "Gaza basmak"] }, 0, { ar: "الفرملة القوية أو التوجيه المفاجئ يفقدك السيطرة أثناء الانزلاق المائي.", nl: "Laat gas los en houd het stuur stil.", en: "Ease off gas and keep steering straight.", ku: "Gazê berde û dîreksiyonê rast bigire.", tr: "Gazı bırakın ve direksiyonu sabit tutun." }),
+      mkQ("verblindend tegenligger", { ar: "أبهرتك أنوار سيارة قادمة في الاتجاه المعاكس ليلاً، أين تنظر؟", nl: "Een tegenligger verblindt je 's nachts: waar kijk je naartoe?", en: "Oncoming headlights dazzle you at night: where do you look?", ku: "Bi şev ronahiya wesayîta dijber çavên te kor kir: li ku dinêrî?", tr: "Gece karşıdan gelen farlar gözünüzü aldı: nereye bakarsınız?" }, { ar: ["نحو الحافة اليمنى للطريق", "مباشرة إلى مصابيح السيارة المقابلة", "إلى السقف داخل السيارة", "تغلق عينيك لثوانٍ"], nl: ["Naar de rechterkant van de weg", "Recht in de koplampen", "Naar het dak", "Ogen sluiten"], en: ["Toward the right edge of the road", "Directly into oncoming lights", "At the roof", "Close your eyes"], ku: ["Li aliyê rastê yê rê", "Rasterast li ronahiyan", "Li banê otomobîlê", "Çavên xwe bigire"], tr: ["Yolun sağ kenarına", "Doğrudan karşı farlara", "Tavanda bir noktaya", "Gözlerinizi kapatırsınız"] }, 0, { ar: "النظر لحافة الطريق اليمنى يحافظ على مسارك دون فقدان الرؤية.", nl: "Kijk naar de rechterberm om koers te houden.", en: "Look toward the right road edge to stay on course.", ku: "Li qeraxê rastê binêre.", tr: "Yolun sağ kenarına bakarak şeridinizi koruyun." })
+    ]
+  },
+  {
+    title: { ar: "11. مسافة الأمان والفرملة", nl: "11. Volgafstand & Remweg", en: "11. Following Distance & Braking", ku: "11. Mesafeya Ewlehiyê & Fren", tr: "11. Takip Mesafesi & Fren" },
+    questions: [
+      mkQ("twee seconden regel", { ar: "ما الحد الأدنى الموصى به لمسافة الأمان خلف السيارة التي أمامك في الظروف الجافة؟", nl: "Wat is de minimale richtlijn voor volgafstand bij droog weer?", en: "What is the minimum recommended following distance in dry weather?", ku: "Mesafeya herî kêm a şopandinê di hewaya hişk de çi ye?", tr: "Kuru havada önerilen asgari takip mesafesi kuralı nedir?" }, { ar: ["ثانيتان على الأقل", "نصف ثانية", "متران فقط", "ثانية واحدة"], nl: ["Minimaal 2 seconden", "0,5 seconde", "2 meter", "1 seconde"], en: ["At least 2 seconds", "0.5 seconds", "2 meters", "1 second"], ku: ["Herî kêm 2 saniye", "0,5 saniye", "2 metre", "1 saniye"], tr: ["En az 2 saniye", "0,5 saniye", "2 metre", "1 saniye"] }, 0, { ar: "قاعدة الثانيتين تمنحك وقتاً كافياً لرد الفعل والفرملة.", nl: "Houd minimaal 2 seconden afstand.", en: "Keep at least 2 seconds distance.", ku: "Herî kêm 2 saniye mesafe bihêle.", tr: "En az 2 saniye mesafe bırakın." }),
+      mkQ("remweg bij verdubbeling", { ar: "إذا زادت سرعتك للضعف، ماذا يحدث لمسافة الفرملة (remweg)؟", nl: "Wat gebeurt er met de remweg als je snelheid verdubbelt?", en: "What happens to braking distance if your speed doubles?", ku: "Heke leza te du qat bibe, mesafeya frenê çawa dibe?", tr: "Hızınız iki katına çıkarsa fren mesafesi nasıl değişir?" }, { ar: ["تتضاعف أربع مرات تقريباً", "تتضاعف مرتين فقط", "تبقى ثابتة", "تزيد بنسبة 10%"], nl: ["Wordt ongeveer 4 keer zo lang", "Wordt 2 keer zo lang", "Blijft gelijk", "Neemt 10% toe"], en: ["Becomes roughly 4 times longer", "Doubles only", "Stays the same", "Increases 10%"], ku: ["Nêzîkî 4 qat dirêj dibe", "Tenê 2 qat", "Wek xwe dimîne", "10% zêde dibe"], tr: ["Yaklaşık 4 katına çıkar", "Sadece 2 katına çıkar", "Aynı kalır", "%10 artar"] }, 0, { ar: "مسافة الفرملة تتناسب طردياً مع مربع السرعة.", nl: "De remweg neemt kwadratisch toe.", en: "Braking distance increases quadratically.", ku: "Mesafeya frenê 4 qat zêde dibe.", tr: "Fren mesafesi hızın karesiyle artar." }),
+      mkQ("stopafstand formule", { ar: "مم تتكون مسافة التوقف الكاملة (stopafstand)؟", nl: "Waaruit bestaat de totale stopafstand?", en: "What does total stopping distance consist of?", ku: "Mesafeya rawestanê ya tevahî ji çi pêk tê?", tr: "Toplam durma mesafesi nelerden oluşur?" }, { ar: ["مسافة رد الفعل + مسافة الفرملة", "مسافة الفرملة فقط", "طول السيارة + عرض الطريق", "زمن الإشارة الضوئية"], nl: ["Reactieafstand + remweg", "Alleen remweg", "Lengte van de auto", "Wachttijd"], en: ["Reaction distance + braking distance", "Braking distance only", "Car length", "Waiting time"], ku: ["Mesafeya bertekê + mesafeya frenê", "Tenê mesafeya frenê", "Dirêjahiya otomobîlê", "Dema bendewariyê"], tr: ["Tepki mesafesi + fren mesafesi", "Sadece fren mesafesi", "Araç uzunluğu", "Bekleme süresi"] }, 0, { ar: "مسافة التوقف = المسافة المقطوعة خلال رد الفعل + مسافة الفرملة.", nl: "Stopafstand = reactieafstand + remweg.", en: "Stopping distance = reaction + braking distance.", ku: "Mesafeya bertekê + mesafeya frenê ye.", tr: "Tepki mesafesi + fren mesafesidir." }),
+      mkQ("glad wegdek afstand", { ar: "كيف تعدّل مسافة الأمان على طريق مبلل أو زلق؟", nl: "Hoe pas je je volgafstand aan op een nat of glad wegdek?", en: "How do you adjust following distance on a wet or slippery road?", ku: "Li ser rêya şil an şemitok mesafeya şopandinê çawa diguherînî?", tr: "Islak veya kaygan yolda takip mesafesini nasıl ayarlarsınız?" }, { ar: ["تزيد المسافة إلى 3 أو 4 ثوانٍ أو أكثر", "تقترب أكثر لترى أضواء السيارة الأمامية", "تحافظ على نفس المسافة", "تعتمد على ABS فقط"], nl: ["Vergroten naar 3 à 4 seconden of meer", "Dichterbij rijden", "Dezelfde afstand houden", "Alleen op ABS vertrouwen"], en: ["Increase to 3–4 seconds or more", "Drive closer", "Keep same distance", "Rely only on ABS"], ku: ["Zêde bike bo 3-4 saniye an zêdetir", "Nêzîktir bajo", "Heman mesafeyê biparêze", "Tenê xwe bispêre ABS"], tr: ["3-4 saniye veya daha fazlasına çıkarırsınız", "Daha yakın sürersiniz", "Aynı mesafeyi korursunuz", "Sadece ABS'ye güvenirsiniz"] }, 0, { ar: "الطريق المبلل يطيل مسافة الفرملة بشكل كبير.", nl: "Bij gladheid heb je een veel langere remweg.", en: "Wet surfaces greatly extend braking distance.", ku: "Rêya şil mesafeya frenê dirêj dike.", tr: "Islak zemin fren mesafesini uzatır." })
+    ]
+  },
+  {
+    title: { ar: "12. المركبة والحمولة", nl: "12. Voertuig & Lading", en: "12. Vehicle & Load", ku: "12. Wesayît & Bar", tr: "12. Araç & Yük" },
+    questions: [
+      mkQ("bandenprofiel", { ar: "ما الحد الأدنى القانوني لعمق نقشة الإطارات (profiel) لسيارة ركاب؟", nl: "Wat is de wettelijke minimale profieldiepte van autobanden?", en: "What is the legal minimum tire tread depth for passenger cars?", ku: "Kûrahiya herî kêm a yasayî ya lastîkên otomobîlê çend e?", tr: "Binek otomobil lastiklerinde yasal asgari diş derinliği nedir?" }, { ar: ["1.6 ملم", "0.5 ملم", "3.0 ملم", "5.0 ملم"], nl: ["1,6 mm", "0,5 mm", "3,0 mm", "5,0 mm"], en: ["1.6 mm", "0.5 mm", "3.0 mm", "5.0 mm"], ku: ["1,6 mm", "0,5 mm", "3,0 mm", "5,0 mm"], tr: ["1,6 mm", "0,5 mm", "3,0 mm", "5,0 mm"] }, 0, { ar: "الحد الأدنى القانوني هو 1.6 ملم (ويُنصح بتغييرها عند 2 ملم).", nl: "Wettelijk minimum is 1,6 millimeter.", en: "Legal minimum is 1.6 millimeters.", ku: "Sînorê yasayî 1,6 mm ye.", tr: "Yasal alt sınır 1,6 mm'dir." }),
+      mkQ("gordel kinderen", { ar: "من المسؤول عن ربط حزام الأمان أو استخدام مقعد الأطفال للركاب دون 12 عاماً؟", nl: "Wie is verantwoordelijk voor de gordel van kinderen onder de 12 jaar?", en: "Who is responsible for seatbelts/child seats of passengers under 12?", ku: "Kî ji kembera zarokên bin 12 salî berpirsiyar e?", tr: "12 yaş altı çocukların kemer/koltuk kullanımından kim sorumludur?" }, { ar: ["السائق", "الطفل نفسه", "شركة التأمين", "لا أحد في المقاعد الخلفية"], nl: ["De bestuurder", "Het kind zelf", "De verzekering", "Niemand achterin"], en: ["The driver", "The child", "The insurer", "Nobody in back"], ku: ["Ajokar", "Zarok bixwe", "Sîgorta", "Kes li paş"], tr: ["Sürücü", "Çocuğun kendisi", "Sigorta", "Arka koltukta kimse"] }, 0, { ar: "السائق مسؤول قانونياً عن تأمين الأطفال دون 12 سنة.", nl: "De bestuurder is verantwoordelijk voor kinderen tot 12 jaar.", en: "The driver is legally responsible for under-12s.", ku: "Ajokar berpirsiyar e.", tr: "Sürücü yasal olarak sorumludur." }),
+      mkQ("losse lading", { ar: "وضعت أغراضاً ثقيلة على المقعد الخلفي دون تثبيت، ما الخطر عند الفرملة القوية؟", nl: "Je legt zware spullen los op de achterbank: wat is het gevaar bij noodstop?", en: "Heavy items lie loose on the back seat: what is the danger in hard braking?", ku: "Tiştên giran bê girêdan li kursiya paş in: xetere çi ye?", tr: "Arka koltukta sabitlenmemiş ağır eşyalar var: ani frende tehlike nedir?" }, { ar: ["تندفع بقوة كبيرة للأمام وقد تصيب الركاب بإصابات خطيرة", "تبقى مكانها بسبب الجاذبية", "تساعد على توازن السيارة", "لا تأثير لها داخل السيارة"], nl: ["Ze vliegen met grote kracht naar voren", "Ze blijven liggen", "Betere balans", "Geen gevaar"], en: ["They fly forward with huge force and injure occupants", "They stay put", "Better balance", "No risk"], ku: ["Bi hêzeke mezin ber bi pêş ve difirin", "Li cihê xwe dimînin", "Hevsengiya çêtir", "Tu xetere tune"], tr: ["Büyük bir kuvvetle öne fırlayıp yolcuları yaralayabilirler", "Yerinde kalırlar", "Dengeyi artırır", "Tehlike yoktur"] }, 0, { ar: "ثبّت الأمتعة في الصندوق الخلفي ولا تترك أجساماً ثقيلة حرة.", nl: "Zet zware bagage altijd goed vast.", en: "Always secure heavy luggage properly.", ku: "Barê giran her dem baş girêde.", tr: "Ağır bagajları her zaman sabitleyin." }),
+      mkQ("verlichting defect", { ar: "أحد مصابيح القيادة الأمامية (dimlicht) تعطل ليلاً، ماذا يجب أن تفعل؟", nl: "Een van je dimlichten gaat 's nachts kapot: wat moet je doen?", en: "One of your dipped headlights fails at night: what must you do?", ku: "Bi şev yek ji ronahiyên nizm xirabû: divê tu çi bikî?", tr: "Gece kısa farlarınızdan biri bozuldu: ne yapmalısınız?" }, { ar: ["استبدال المصباح في أقرب وقت ممكن وعدم القيادة برؤية ناقصة دون إصلاح", "تشغيل النور العالي طوال الوقت", "إطفاء المصباح الثاني للتوازن", "الاستمرار أسابيع دون إصلاح"], nl: ["Zo snel mogelijk vervangen en niet met gebrekkig licht blijven rijden", "Altijd grootlicht voeren", "Tweede lamp ook uitzetten", "Weken doorrijden"], en: ["Replace bulb as soon as possible and avoid driving impaired", "Use high beam constantly", "Turn off other light", "Drive for weeks"], ku: ["Bi lez lambeyê biguherîne", "Her dem ronahiya bilind vêxîne", "Lambeya din jî bigire", "Bi hefteyan bajo"], tr: ["En kısa sürede ampulü değiştirmek", "Sürekli uzun far yakmak", "Diğer farı da kapatmak", "Haftalarca böyle sürmek"] }, 0, { ar: "سلامة الأنوار ضرورية لرؤيتك ورؤية الآخرين لك ليلاً.", nl: "Goede verlichting is verplicht en essentieel voor veiligheid.", en: "Working lights are mandatory for visibility and safety.", ku: "Ronahiya baş ji bo ewlehiyê pêwîst e.", tr: "Sağlam aydınlatma güvenlik için zorunludur." })
+    ]
+  },
+  {
+    title: { ar: "13. أنظمة مساعدة السائق (ADAS)", nl: "13. Rijhulpsystemen (ADAS)", en: "13. Driver Assistance (ADAS)", ku: "13. Pergalên Alîkariyê (ADAS)", tr: "13. Sürüş Destek Sistemleri (ADAS)" },
+    questions: [
+      mkQ("adaptieve cruisecontrol", { ar: "تستخدم مثبت السرعة التكيّفي (ACC)، من يتحمل المسؤولية القانونية عن مسافة الأمان؟", nl: "Je rijdt met ACC: wie blijft juridisch verantwoordelijk voor de afstand?", en: "You drive with ACC: who remains legally responsible for safe distance?", ku: "Tu bi ACC dajoyî: kî ji mesafeyê berpirsiyar e?", tr: "ACC ile sürüyorsunuz: güvenli mesafeden yasal olarak kim sorumludur?" }, { ar: ["أنت كسائق", "شركة تصنيع السيارة", "نظام الرادار في السيارة", "لا أحد عند تفعيل النظام"], nl: ["Jij als bestuurder", "De autofabrikant", "Het radarsysteem", "Niemand"], en: ["You as the driver", "The car manufacturer", "The radar system", "Nobody"], ku: ["Tu wekî ajokar", "Şîrketa otomobîlê", "Pergala radarê", "Kes"], tr: ["Sürücü olarak siz", "Otomobil üreticisi", "Radar sistemi", "Kimse"] }, 0, { ar: "أنظمة ADAS مساعدة فقط؛ السائق مسؤول دائماً.", nl: "Jij blijft altijd verantwoordelijk als bestuurder.", en: "The driver is always responsible.", ku: "Ajokar her dem berpirsiyar e.", tr: "Sürücü her zaman sorumludur." }),
+      mkQ("lane assist", { ar: "ما وظيفة نظام مساعد الحفاظ على المسار (Lane Assist)؟", nl: "Wat is de functie van rijstrookassistentie (Lane Assist)?", en: "What is the function of Lane Assist?", ku: "Karê Lane Assist çi ye?", tr: "Şerit takip asistanının (Lane Assist) işlevi nedir?" }, { ar: ["تنبيهك أو تصحيح التوجيه برفق عند الانحراف غير المقصود عن المسار", "القيادة الذاتية الكاملة دون لمس المقود", "تغيير المسار تلقائياً في الزحام", "تحديد السرعة القصوى للمدينة"], nl: ["Waarschuwen of licht bijsturen bij onbedoeld verlaten van de rijstrook", "Volledig zelf rijden", "Zelf rijstrook wisselen", "Snelheid begrenzen"], en: ["Warn or gently steer back if drifting unintentionally", "Full self-driving", "Change lanes automatically", "Limit city speed"], ku: ["Hişyarkirin an sererastkirin dema ji şerîtê derkevî", "Ajotina xweser a tevahî", "Guherîna şerîtê", "Sînorkirina lezê"], tr: ["İstemsiz şerit dışına çıkmada uyarmak veya hafifçe düzeltmek", "Tam otonom sürüş", "Otomatik şerit değiştirmek", "Şehir hızını sınırlamak"] }, 0, { ar: "يساعد في منع الانحراف عن المسار لكنه لا يغني عن انتباه السائق.", nl: "Lane Assist ondersteunt maar vervangt de bestuurder niet.", en: "Lane Assist assists but never replaces driver attention.", ku: "Alîkariyê dike lê şûna ajokar nagire.", tr: "Destek sağlar ama sürücünün yerini almaz." }),
+      mkQ("dodehoekdetectie", { ar: "أضاء مؤشر النقطة العمياء في المرآة الجانبية، ماذا يعني ذلك؟", nl: "Het lampje van dodehoekdetectie in je buitenspiegel brandt: wat betekent dit?", en: "The blind spot indicator in your side mirror lights up: what does it mean?", ku: "Çiraya xala kor di neynika kêlekê de pêket: çi wateyê dide?", tr: "Yan aynadaki kör nokta uyarı ışığı yandı: ne anlama gelir?" }, { ar: ["يوجد مركبة أو راكب في النقطة العمياء بجانبك", "المرآة غير مضبوطة", "الوقود منخفض", "يُسمح لك بتغيير المسار فوراً"], nl: ["Er rijdt een voertuig in je dode hoek", "Spiegel staat scheef", "Brandstof bijna op", "Je mag direct wisselen"], en: ["A vehicle is in your blind spot", "Mirror misaligned", "Low fuel", "Safe to merge immediately"], ku: ["Wesayîtek di xala kor de heye", "Neynik xwar e", "Sotemenî kêm e", "Dikari yekser derbas bibî"], tr: ["Kör noktanızda bir araç var", "Ayna ayarsız", "Yakıt az", "Hemen şerit değiştirebilirsiniz"] }, 0, { ar: "لا تعتمد على المستشعر وحده؛ انظر بنفسك دائماً قبل تغيير المسار.", nl: "Controleer altijd zelf je dode hoek.", en: "Always check your blind spot yourself.", ku: "Her dem bi xwe xala kor kontrol bike.", tr: "Kör noktanızı her zaman kendiniz kontrol edin." }),
+      mkQ("noodremassistent", { ar: "متى يتدخل نظام الفرملة الطارئة التلقائي (AEB)؟", nl: "Wanneer grijpt een noodremassistent (AEB) in?", en: "When does Autonomous Emergency Braking (AEB) intervene?", ku: "Kengî pergala frena awarte (AEB) dikeve dewrê?", tr: "Otonom acil fren sistemi (AEB) ne zaman devreye girer?" }, { ar: ["عند رصد خطر تصادم وشيك وعدم استجابة السائق بالسرعة الكافية", "عند كل إشارة ضوئية خضراء", "لركن السيارة تلقائياً", "عند تشغيل المسّاحات"], nl: ["Bij dreigende botsing als de bestuurder te laat reageert", "Bij groen licht", "Bij automatisch parkeren", "Bij ruitenwissers"], en: ["When an imminent collision is detected and driver reacts late", "At green lights", "During auto parking", "When wipers turn on"], ku: ["Dema xetereya lihevketinê hebe û ajokar dereng bimîne", "Li ronahiya kesk", "Di parkkirinê de", "Dema paqijkerên camê dixebitin"], tr: ["Yaklaşan çarpışma algılandığında ve sürücü geç tepki verdiğinde", "Yeşil ışıkta", "Otomatik parkta", "Silecekler çalışırken"] }, 0, { ar: "نظام AEB يقلل شدة التصادم أو يمنعه عند التأخر.", nl: "AEB helpt botsingen voorkomen of verzachten.", en: "AEB helps prevent or mitigate collisions.", ku: "Alîkarî dike ku lihevketin çênebe.", tr: "Çarpışmaları önlemeye veya hafifletmeye yardımcı olur." })
+    ]
+  },
+  {
+    title: { ar: "14. التعرف على الخطر", nl: "14. Gevaarherkenning", en: "14. Hazard Perception", ku: "14. Naskirina Xetereyê", tr: "14. Tehlike Algısı" },
+    questions: [
+      mkQ("bal op de weg", { ar: "تقود في شارع سكني وتدحرجت كرة أمامك فجأة بين السيارات المتوقفة، ما التصرف الصحيح؟", nl: "Je rijdt in een woonstraat en er rolt plots een bal de weg op: wat doe je?", en: "In a residential street a ball suddenly rolls onto the road: what do you do?", ku: "Di kolanekê de gogek ji nişka ve hat ser rê: tu çi dikî?", tr: "Yerleşim sokağında yola aniden bir top yuvarlandı: ne yaparsınız?" }, { ar: ["الفرملة فوراً والاستعداد لتوقف تام لأن طفلاً قد يركض خلف الكرة", "تجاوز الكرة بسرعة", "الاستمرار بنفس السرعة 50 كم/س", "إطلاق المنبه دون تخفيف السرعة"], nl: ["Direct remmen en klaarstaan om te stoppen (kind kan volgen)", "Snel langs de bal rijden", "50 km/u blijven rijden", "Alleen claxonneren"], en: ["Brake immediately and prepare to stop (a child may follow)", "Swerve past ball", "Maintain 50 km/h", "Only honk"], ku: ["Yekser fren bike û amade be ji bo rawestanê (dibe zarok li pey were)", "Zû derbas bibe", "Bi 50 km/saet berdewam bike", "Tenê korna lêxe"], tr: ["Hemen fren yapıp durmaya hazırlanmak (arkasından çocuk çıkabilir)", "Topun yanından hızla geçmek", "50 km/s hızla devam etmek", "Sadece korna çalmak"] }, 0, { ar: "خلف كل كرة غالباً طفل يركض دون انتباه.", nl: "Achter een bal komt vaak een kind aanrennen.", en: "A child often runs after a ball.", ku: "Li pey gogê pir caran zarok tê.", tr: "Topun arkasından sıklıkla çocuk koşar." }),
+      mkQ("autodeur opent", { ar: "تمر بمحاذاة صف سيارات متوقفة ورأيت شخصاً داخل إحداها يفتح الباب، ماذا تفعل؟", nl: "Je rijdt langs geparkeerde auto's en ziet iemand een portier openen: wat doe je?", en: "Passing parked cars you see someone opening a door: what do you do?", ku: "Tu li tenişta otomobîlên parkkirî derbas dibî û kesek derî vedike: tu çi dikî?", tr: "Park halindeki araçların yanından geçerken birinin kapıyı açtığını gördünüz: ne yaparsınız?" }, { ar: ["تخفف السرعة وتترك مسافة جانبية آمنة إذا سمح الطريق", "تزيد السرعة لتمر قبل فتح الباب", "تقترب أكثر من السيارات المتوقفة", "تطفئ الأنوار"], nl: ["Snelheid minderen en zijdelingse ruimte houden", "Gas bijgeven", "Dichter langs rijden", "Lichten doven"], en: ["Slow down and leave safe lateral space if clear", "Speed up to pass first", "Drive closer", "Turn off lights"], ku: ["Lezê kêm bike û mesafeyeke ewle bihêle", "Gazê bide", "Nêzîktir bajo", "Ronahiyan bigire"], tr: ["Yavaşlayıp yol uygunsa güvenli yan mesafe bırakmak", "Önce geçmek için hızlanmak", "Daha yakından geçmek", "Farları kapatmak"] }, 0, { ar: "اترك مسافة كافية لتجنب الاصطدام بالأبواب المفتوحة فجأة.", nl: "Houd voldoende zijdelingse afstand bij geparkeerde auto's.", en: "Keep sufficient side clearance from parked cars.", ku: "Mesafeyeke ewle li kêlekê bihêle.", tr: "Park halindeki araçlara yeterli yan mesafe bırakın." }),
+      mkQ("remlichten voorligger", { ar: "أضاءت مصابيح الفرامل للسيارات البعيدة أمامك على الطريق السريع، ماذا تفعل؟", nl: "Ver voor je op de snelweg gaan remlichten branden: wat doe je?", en: "Far ahead on the motorway brake lights come on: what do you do?", ku: "Li dûr li ser otobanê çirayên frenê pêketin: tu çi dikî?", tr: "Otoyolda ilerideki araçların fren lambaları yandı: ne yaparsınız?" }, { ar: ["ترفع قدمك عن الوقود مبكراً وتستعد للفرملة وتراقب المرآة الخلفية", "تنتظر حتى تقترب جداً ثم تفرمل بقوة", "تنتقل فوراً إلى حارة الطوارئ", "تزيد السرعة لتغيير المسار"], nl: ["Vroeg gas loslaten, klaarstaan om te remmen en spiegelen", "Wachten tot het laatste moment", "Op de vluchtstrook rijden", "Versnellen"], en: ["Ease off gas early, prepare to brake, check rear mirror", "Wait until last second", "Move onto hard shoulder", "Accelerate"], ku: ["Zû gazê berde, amade be ji bo frenê û li neynika paş binêre", "Heta kêliya dawî li bendê bimîne", "Bikeve şerîta awarte", "Lezê zêde bike"], tr: ["Erken gazı bırakıp frene hazırlanmak ve dikiz aynasını kontrol etmek", "Son ana kadar beklemek", "Emniyet şeridine girmek", "Hızlanmak"] }, 0, { ar: "التوقع المبكر يمنع التصادمات المتسلسلة في نهاية الازدحام.", nl: "Anticipeer tijdig op een naderende file.", en: "Anticipate approaching queues early.", ku: "Zû amade be ji bo qerebalixiyê.", tr: "Yaklaşan trafiği erken öngörün." }),
+      mkQ("natte bladeren", { ar: "في الخريف تغطي أوراق الشجر المبللة الأسفلت في منعطف، ما الخطر؟", nl: "In de herfst liggen natte bladeren in een bocht: wat is het risico?", en: "In autumn wet leaves cover asphalt on a bend: what is the risk?", ku: "Di payîzê de pelên şil li ser rê hene: xetere çi ye?", tr: "Sonbaharda virajda ıslak yapraklar var: risk nedir?" }, { ar: ["انزلاق الإطارات وفقدان التماسك كما في الجليد", "تحسن تماسك الإطارات", "لا يوجد أي فرق عن الطريق الجاف", "زيادة سرعة السيارة تلقائياً"], nl: ["Slipgevaar door verminderde grip", "Betere grip", "Geen verschil", "Hogere snelheid"], en: ["Skidding due to reduced tire grip", "Better grip", "No difference", "Higher speed"], ku: ["Xetereya şemitînê ji ber kêmbûna girtina lastîkan", "Girtina çêtir", "Tu ferq tune", "Leza zêdetir"], tr: ["Lastik tutuşunun azalması nedeniyle kayma tehlikesi", "Daha iyi tutuş", "Fark yoktur", "Hız artışı"] }, 0, { ar: "الأوراق المبللة زلقة جداً؛ خفّف السرعة قبل المنعطف.", nl: "Natte bladeren maken het wegdek erg glad.", en: "Wet leaves make the road very slippery.", ku: "Pelên şil rê pir şemitok dikin.", tr: "Islak yapraklar yolu çok kayganlaştırır." })
+    ]
+  },
+  {
+    title: { ar: "15. الطرق السريعة والأنفاق", nl: "15. Autosnelwegen & Tunnels", en: "15. Motorways & Tunnels", ku: "15. Otoban & Tunel", tr: "15. Otoyollar & Tüneller" },
+    questions: [
+      mkQ("rood kruis matrixbord", { ar: "ظهر صليب أحمر (rood kruis) على اللوحة الإلكترونية فوق مسارك، ماذا تفعل؟", nl: "Er staat een rood kruis op het matrixbord boven jouw rijstrook: wat doe je?", en: "A red cross appears on the overhead sign above your lane: what do you do?", ku: "Li ser tabloya elektronîk xaçeke sor (rood kruis) derket: tu çi dikî?", tr: "Şeridinizin üstündeki elektronik levhada kırmızı çarpı (rood kruis) çıktı: ne yaparsınız?" }, { ar: ["تغادر هذا المسار فوراً وبأمان لأنه مغلق تماماً", "تستمر فيه بحذر حتى ترى الحادث", "تستخدمه للتجاوز السريع فقط", "تتوقف تحته مباشرة"], nl: ["Deze rijstrook direct en veilig verlaten", "Voorzichtig doorrijden", "Alleen om in te halen", "Direct eronder stoppen"], en: ["Leave this lane immediately and safely as it is closed", "Continue carefully", "Use only to overtake", "Stop directly underneath"], ku: ["Yekser û bi ewlehî ji vê şerîtê derkeve", "Bi baldarî berdewam bike", "Tenê ji bo derbasbûnê", "Rast li bin wê rawestî"], tr: ["Kapalı olduğu için bu şeridi hemen ve güvenli şekilde terk edersiniz", "Dikkatle devam edersiniz", "Sadece sollama için kullanırsınız", "Tam altında durursunuz"] }, 0, { ar: "الصليب الأحمر يعني أن المسار مغلق بالكامل (غالباً لوجود حادث أو مركبة متعطلة).", nl: "Een rood kruis betekent dat de rijstrook afgesloten is.", en: "A red cross means the lane is closed.", ku: "Xaça sor tê wateya ku şerît girtî ye.", tr: "Kırmızı çarpı şeridin kapalı olduğu anlamına gelir." }),
+      mkQ("spitsstrook", { ar: "متى يُسمح بالقيادة على حارة الذروة (spitsstrook)؟", nl: "Wanneer mag je rijden op een spitsstrook?", en: "When may you drive on a rush-hour lane (spitsstrook)?", ku: "Kengî dikarî li ser şerîta qerebalixiyê bajoyî?", tr: "Yoğun saat şeridinde (spitsstrook) ne zaman sürülür?" }, { ar: ["عندما تكون مفتوحة ومضاءة بسهم أخضر فوقها", "في أي وقت في الصباح", "عندما تريد التجاوز من اليمين", "فقط للشاحنات"], nl: ["Alleen wanneer deze is opengesteld met een groene pijl", "Altijd 's ochtends", "Om rechts in te halen", "Alleen vrachtwagens"], en: ["Only when opened with a green arrow above", "Anytime in morning", "To overtake on right", "Trucks only"], ku: ["Tenê dema bi tîra kesk vekirî be", "Her sibeh", "Ji bo derbasbûna rastê", "Tenê kamyon"], tr: ["Sadece üstünde yeşil ok yanarak açıldığında", "Sabahları her zaman", "Sağdan sollamak için", "Sadece kamyonlar"] }, 0, { ar: "تُستخدم حارة الذروة فقط عند فتحها رسمياً بالإشارات العلوية.", nl: "Gebruik een spitsstrook alleen als deze open is.", en: "Use a rush-hour lane only when officially open.", ku: "Tenê dema vekirî be bikar bîne.", tr: "Sadece açık olduğunda kullanın." }),
+      mkQ("pech in tunnel", { ar: "تعطلت سيارتك داخل نفق ولا تستطيع الخروج منه، ما أول إجراء أمان؟", nl: "Je krijgt pech in een tunnel en kunt niet verder rijden: wat doe je eerst?", en: "Your car breaks down inside a tunnel and cannot move: what is your first safety step?", ku: "Otomobîla te di tunelê de xirabû: gava yekem a ewlehiyê çi ye?", tr: "Tünel içinde aracınız arızalandı ve hareket edemiyor: ilk güvenlik adımı nedir?" }, { ar: ["توقف في أقرب مكان جانبي وشغّل أضواء التحذير الرباعية واتجه لمخرج الطوارئ", "تبقى جالساً داخل السيارة دون أضواء", "تحاول الرجوع للخلف عكس السير", "تفتح غطاء المحرك وتقف وسط المسار"], nl: ["Zet auto zo ver mogelijk opzij, alarmlichten aan en ga naar nooduitgang", "In de auto blijven zitten", "Achteruitrijden", "Midden op rijstrook staan"], en: ["Pull aside as far as possible, turn on hazard lights, head to emergency exit", "Stay seated inside car", "Reverse against traffic", "Stand in middle of lane"], ku: ["Bi qasî ku pêkan be bide aliyekî, ronahiyên hişyariyê vêxîne û biçe derketina awarte", "Di otomobîlê de rûnê", "Paşve bajo", "Di nîvê şerîtê de bisekine"], tr: ["Aracı mümkün olduğunca kenara çekip dörtlüleri yakmak ve acil çıkışa gitmek", "Araç içinde oturmak", "Ters yönde geri gitmek", "Şerit ortasında durmak"] }, 0, { ar: "في الأنفاق الأولوية لسلامة الأشخاص والوصول لمخرج الطوارئ.", nl: "Zet alarmlichten aan en verlaat de tunnel via de nooduitgang.", en: "Turn on hazards and exit via the emergency exit.", ku: "Ronahiyên hişyariyê vêxîne û derkeve.", tr: "Dörtlüleri yakıp acil çıkışa yönelin." }),
+      mkQ("onnodig links rijden", { ar: "الطريق السريع خالٍ في الحارة اليمنى، هل يجوز الاستمرار في القيادة في الحارة اليسرى؟", nl: "De rechterrijstrook op de snelweg is vrij: mag je onnodig links blijven rijden?", en: "The right motorway lane is clear: may you keep driving in the left lane unnecessarily?", ku: "Şerîta rastê ya otobanê vala ye: ma dikarî bê sedem li çepê bimînî?", tr: "Otoyolda sağ şerit boş: gereksiz yere sol şeritte sürmeye devam edebilir misiniz?" }, { ar: ["لا، يجب الالتزام بأقصى اليمين الممكن", "نعم إذا كنت تقود بسرعة 100 كم/س", "نعم لتجنب تغيير المسار", "نعم في الليل فقط"], nl: ["Nee, je moet zoveel mogelijk rechts houden", "Ja bij 100 km/u", "Ja om niet te wisselen", "Ja 's nachts"], en: ["No, you must keep right as much as possible", "Yes at 100 km/h", "Yes to avoid changing", "Yes at night"], ku: ["Na, divê bi qasî ku pêkan be li rastê bajoyî", "Erê bi 100 km/saet", "Erê ji bo neguherînê", "Erê bi şev"], tr: ["Hayır, mümkün olduğunca sağ şeritte gitmelisiniz", "100 km/s ile evet", "Şerit değiştirmemek için evet", "Gece evet"] }, 0, { ar: "القاعدة الأساسية في هولندا: التزم اليمين قدر الإمكان (rechts houden).", nl: "Houd op de autosnelweg zoveel mogelijk rechts.", en: "Keep right whenever possible on motorways.", ku: "Li ser otobanê li rastê bimîne.", tr: "Otoyolda mümkün olduğunca sağda kalın." })
+    ]
+  },
+  {
+    title: { ar: "16. مراجعة شاملة", nl: "16. Totaaltest (Mix)", en: "16. Full Mixed Review", ku: "16. Nirxandina Giştî", tr: "16. Genel Karışık Tekrar" },
+    questions: []
+  }
+];
+
+/* تعبئة الامتحان 16 بمزيج من جميع المواضيع الـ 15 */
+RAW_TOPIC_EXAMS[15].questions = RAW_TOPIC_EXAMS.slice(0, 15).flatMap(ex => ex.questions);
+
+/* مولّد حتمي لخلط الأسئلة والخيارات */
+function seededRand(seed) {
+  let x = seed % 2147483647;
+  if (x <= 0) x += 2147483646;
+  return () => {
+    x = (x * 16807) % 2147483647;
+    return (x - 1) / 2147483646;
+  };
+}
+
+function shuffleQuestionOptions(examIndex, qIndex, baseQ) {
+  const rng = seededRand((examIndex + 1) * 1301 + (qIndex + 1) * 173);
+  const indices = [0, 1, 2, 3];
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  const newCorrect = indices.indexOf(baseQ.a);
+  const shuffledOpts = {};
+  ["ar", "nl", "en", "ku", "tr"].forEach(l => {
+    shuffledOpts[l] = indices.map(oldIdx => baseQ.o[l][oldIdx]);
+  });
+  return {
+    nl: baseQ.nl,
+    q: baseQ.q,
+    o: shuffledOpts,
+    a: newCorrect,
+    e: baseQ.e
+  };
+}
+
+/* توسيع كل امتحان إلى 50 سؤالاً بترتيب متنوع وخلط مختلف للخيارات */
+function buildFiftyQuestions(examIndex, pool) {
+  const rng = seededRand((examIndex + 7) * 9973);
+  const out = [];
+  while (out.length < QUESTIONS_PER_EXAM) {
+    const round = pool.slice();
+    for (let i = round.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [round[i], round[j]] = [round[j], round[i]];
+    }
+    for (const item of round) {
+      if (out.length >= QUESTIONS_PER_EXAM) break;
+      out.push(shuffleQuestionOptions(examIndex, out.length, item));
+    }
+  }
+  return out;
+}
+
+const EXAMS = RAW_TOPIC_EXAMS.map((ex, eIdx) => ({
+  name: ex.title,
+  questions: buildFiftyQuestions(eIdx, ex.questions)
+}));
+
+/* 3 امتحانات في قسم الأسئلة المهمة؛ يفتح كل منها بعد إعلان 30 ثانية */
+const IMP_EXAMS = [
+  {
+    title: { ar: "مهم 1: الأولوية والإشارات", nl: "Belangrijk 1: Voorrang & Borden", en: "Important 1: Priority & Signs", ku: "Girîng 1: Pêşînî & Nîşan", tr: "Önemli 1: Öncelik & Levhalar" },
+    questions: [...RAW_TOPIC_EXAMS[0].questions, ...RAW_TOPIC_EXAMS[1].questions].map((q, i) => shuffleQuestionOptions(21, i, q))
+  },
+  {
+    title: { ar: "مهم 2: السرعات والطرق السريعة", nl: "Belangrijk 2: Snelheid & Snelweg", en: "Important 2: Speed & Motorway", ku: "Girîng 2: Lez & Otoban", tr: "Önemli 2: Hız & Otoyol" },
+    questions: [...RAW_TOPIC_EXAMS[2].questions, ...RAW_TOPIC_EXAMS[14].questions].map((q, i) => shuffleQuestionOptions(22, i, q))
+  },
+  {
+    title: { ar: "مهم 3: ADAS، الخطر، والسلامة", nl: "Belangrijk 3: ADAS, Gevaar & Veiligheid", en: "Important 3: ADAS, Hazard & Safety", ku: "Girîng 3: ADAS, Xetere & Ewlehî", tr: "Önemli 3: ADAS, Tehlike & Güvenlik" },
+    questions: [...RAW_TOPIC_EXAMS[8].questions, ...RAW_TOPIC_EXAMS[12].questions, ...RAW_TOPIC_EXAMS[13].questions].map((q, i) => shuffleQuestionOptions(23, i, q))
+  }
+];
+
+/* 100 كلمة ومصطلح هولندي أساسي لامتحان CBR */
+const BASE_WORDS = [
+  ["voorrang", "الأفضلية", "Right of way", "Pêşînî", "Geçiş önceliği"],
+  ["haaientanden", "أسنان القرش (مثلثات الأفضلية)", "Shark's teeth (give way)", "Diranên masîgir", "Köpekbalığı dişleri"],
+  ["autosnelweg", "طريق سريع", "Motorway", "Otoban", "Otoyol"],
+  ["autoweg", "طريق سيارات سريع", "Expressway / Autoweg", "Rêya bilez", "Hızlı yol"],
+  ["bebouwde kom", "داخل المنطقة المبنية", "Built-up area", "Nav bajêr", "Yerleşim yeri içi"],
+  ["maximumsnelheid", "السرعة القصوى", "Maximum speed", "Leza herî zêde", "Azami hız"],
+  ["dode hoek", "النقطة العمياء", "Blind spot", "Xala kor", "Kör nokta"],
+  ["rotonde", "دوار مروري", "Roundabout", "Çerxerê", "Döner kavşak"],
+  ["beginnend bestuurder", "سائق مبتدئ", "Novice driver", "Ajokarê nû", "Acemi sürücü"],
+  ["ervaren bestuurder", "سائق متمرس", "Experienced driver", "Ajokarê kevn", "Deneyimli sürücü"],
+  ["rijbewijs", "رخصة قيادة", "Driving licence", "Ehliyet", "Ehliyet"],
+  ["verkeersbord", "إشارة مرورية", "Traffic sign", "Nîşana trafîkê", "Trafik levhası"],
+  ["verkeerslicht", "إشارة ضوئية", "Traffic light", "Ronahiya trafîkê", "Trafik ışığı"],
+  ["zebrapad", "ممر مشاة", "Zebra / pedestrian crossing", "Derbasgeha peyayan", "Yaya geçidi"],
+  ["fietspad", "مسار دراجات", "Cycle path", "Rêya bisiklêtan", "Bisiklet yolu"],
+  ["voetpad", "رصيف مشاة", "Footpath / pavement", "Rêya peyayan", "Kaldırım"],
+  ["rijstrook", "مسار / حارة سير", "Lane", "Şerît", "Şerit"],
+  ["invoegstrook", "حارة الاندماج", "Acceleration / slip lane", "Şerîta tevlîbûnê", "Katılım şeridi"],
+  ["uitvoegstrook", "حارة الخروج", "Exit / deceleration lane", "Şerîta derketinê", "Çıkış şeridi"],
+  ["vluchtstrook", "حارة الطوارئ", "Hard shoulder", "Şerîta awarte", "Emniyet şeridi"],
+  ["spitsstrook", "حارة أوقات الذروة", "Rush-hour lane", "Şerîta qerebalixiyê", "Yoğun saat şeridi"],
+  ["inhalen", "التجاوز", "Overtaking", "Derbasbûn", "Sollama"],
+  ["volgafstand", "مسافة الأمان / التتبع", "Following distance", "Mesafeya şopandinê", "Takip mesafesi"],
+  ["remweg", "مسافة الفرملة", "Braking distance", "Mesafeya frenê", "Fren mesafesi"],
+  ["reactietijd", "زمن رد الفعل", "Reaction time", "Dema bertekê", "Tepki süresi"],
+  ["stopafstand", "مسافة التوقف الكاملة", "Stopping distance", "Mesafeya rawestanê", "Durma mesafesi"],
+  ["uitrit", "مخرج خاص / عقار", "Driveway / exit", "Derketin", "Çıkış"],
+  ["kruispunt", "تقاطع طرق", "Intersection", "Xaçerê", "Kavşak"],
+  ["gelijkwaardig kruispunt", "تقاطع متساوٍ", "Equal intersection", "Xaçerêya wekhev", "Eşdeğer kavşak"],
+  ["spoorwegovergang", "معبر سكة حديد", "Level crossing", "Derbasgeha trênê", "Hemzemin geçit"],
+  ["verkeersdrempel", "مطب تهدئة السرعة", "Speed bump", "Kêmkera lezê", "Kasis"],
+  ["parkeren", "الوقوف / الركن", "Parking", "Parkkirin", "Park etme"],
+  ["stilstaan", "التوقف المؤقت", "Stopping / standing still", "Rawestan", "Duraklama"],
+  ["parkeerverbod", "ممنوع الركن", "No parking", "Qedexeya parkkirinê", "Park yasağı"],
+  ["stopverbod", "ممنوع التوقف والركن", "No stopping/parking", "Qedexeya rawestanê", "Durma ve park yasağı"],
+  ["inhaalverbod", "ممنوع التجاوز", "No overtaking", "Qedexeya derbasbûnê", "Sollama yasağı"],
+  ["richtingaanwijzer", "إشارة الانعطاف / الغماز", "Turn indicator", "Sînyal", "Sinyal lambası"],
+  ["dimlicht", "الأنوار المنخفضة", "Dipped headlights", "Ronahiya nizm", "Kısa farlar"],
+  ["grootlicht", "النور العالي", "High beam", "Ronahiya bilind", "Uzun farlar"],
+  ["mistachterlicht", "مصباح الضباب الخلفي", "Rear fog light", "Çiraya mijê ya paşîn", "Arka sis lambası"],
+  ["alarmlichten", "أضواء التحذير الرباعية", "Hazard lights", "Ronahiyên hişyariyê", "Dörtlü flaşör"],
+  ["achteruitrijlicht", "نور الرجوع للخلف", "Reversing light", "Ronahiya paşveçûnê", "Geri vites lambası"],
+  ["kenteken", "لوحة تسجيل المركبة", "Licence plate", "Plaqeya wesayîtê", "Plaka"],
+  ["apk", "الفحص الدوري للمركبة", "Periodic vehicle inspection", "Kontrola periyodîk", "Periyodik muayene"],
+  ["verzekering", "التأمين", "Insurance", "Sîgorta", "Sigorta"],
+  ["gordel", "حزام الأمان", "Seatbelt", "Kembera ewlehî", "Emniyet kemeri"],
+  ["kinderzitje", "مقعد أمان الأطفال", "Child seat", "Kursiyê zarokan", "Çocuk koltuğu"],
+  ["airbag", "وسادة هوائية", "Airbag", "Balîfê hewayê", "Hava yastığı"],
+  ["abs", "نظام مانع انغلاق المكابح", "Anti-lock braking system", "Pergala ABS", "ABS fren sistemi"],
+  ["esp", "نظام الثبات الإلكتروني", "Electronic stability control", "Pergala ESP", "ESP denge sistemi"],
+  ["cruisecontrol", "مثبت السرعة", "Cruise control", "Sabîtkera lezê", "Hız sabitleyici"],
+  ["adaptieve cruisecontrol", "مثبت السرعة التكيّفي", "Adaptive cruise control", "ACC", "Adaptif hız sabitleyici"],
+  ["rijstrookassistentie", "مساعد البقاء في المسار", "Lane assist", "Alîkariya şerîtê", "Şerit takip asistanı"],
+  ["dodehoekdetectie", "كاشف النقطة العمياء", "Blind spot detection", "Naskirina xala kor", "Kör nokta uyarısı"],
+  ["noodremassistent", "مساعد الفرملة الطارئة", "Emergency brake assist", "Frena awarte", "Acil fren desteği"],
+  ["gevaarherkenning", "التعرف على الخطر", "Hazard perception", "Naskirina xetereyê", "Tehlike algısı"],
+  ["promille", "نسبة الكحول بالألف", "Per mille (BAC)", "Promîl", "Promil"],
+  ["rijverbod", "منع القيادة", "Driving ban", "Qedexeya ajotinê", "Sürüş yasağı"],
+  ["boete", "غرامة مالية", "Fine", "Ceza", "Ceza"],
+  ["verkeersongeluk", "حادث مروري", "Traffic accident", "Qezaya trafîkê", "Trafik kazası"],
+  ["pech", "عطل ميكانيكي", "Breakdown", "Xirabûn", "Arıza"],
+  ["slepen", "قطر / سحب مركبة", "Towing", "Kişandin", "Çekme"],
+  ["fiets", "دراجة هوائية", "Bicycle", "Bisiklêt", "Bisiklet"],
+  ["snorfiets", "دراجة خفيفة بطيئة", "Light moped (25 km/h)", "Mopêda sivik", "Hafif moped"],
+  ["bromfiets", "دراجة نارية خفيفة", "Moped (45 km/h)", "Mopêd", "Moped"],
+  ["motorfiets", "دراجة نارية", "Motorcycle", "Motosîklêt", "Motosiklet"],
+  ["vrachtauto", "شاحنة", "Truck / lorry", "Kamyon", "Kamyon"],
+  ["bus", "حافلة", "Bus", "Otobus", "Otobüs"],
+  ["tram", "ترام", "Tram", "Tramvay", "Tramvay"],
+  ["voetganger", "مشاة", "Pedestrian", "Peya", "Yaya"],
+  ["zijspiegel", "مرآة جانبية", "Side mirror", "Neynika kêlekê", "Yan ayna"],
+  ["binnenspiegel", "مرآة داخلية", "Rearview mirror", "Neynika hundir", "İç ayna"],
+  ["voorruit", "الزجاج الأمامي", "Windshield", "Camê pêşîn", "Ön cam"],
+  ["ruitenwisser", "مسّاحة الزجاج", "Windshield wiper", "Paqijkera camê", "Silecek"],
+  ["bandenspanning", "ضغط هواء الإطار", "Tire pressure", "Hewaya lastîkê", "Lastik basıncı"],
+  ["profiel", "نقشة / عمق مداس الإطار", "Tire tread depth", "Kûrahiya lastîkê", "Lastik dişi"],
+  ["aquaplaning", "الانزلاق المائي", "Aquaplaning", "Aquaplaning", "Suda kızaklama"],
+  ["gladheid", "انزلاق / جليد", "Slippery road / ice", "Şemitokî / qeş", "Kaygan zemin / buz"],
+  ["mist", "ضباب", "Fog", "Mij", "Sis"],
+  ["zicht", "مدى الرؤية", "Visibility", "Dîtin", "Görüş mesafesi"],
+  ["wegdek", "سطح الطريق", "Road surface", "Rûyê rê", "Yol yüzeyi"],
+  ["berm", "حافة الطريق / كتف ترابي", "Verge / shoulder", "Qeraxê rê", "Banket"],
+  ["verkeersplein", "ساحة مرور / تقاطع دائري", "Traffic square", "Meydana trafîkê", "Trafik meydanı"],
+  ["erf", "منطقة سكنية هادئة (حد 15 كم/س)", "Residential living street (erf)", "Taxê taybet (erf)", "Sakin yerleşim alanı"],
+  ["zone", "منطقة سارية على عدة شوارع", "Zone", "Herêm", "Bölge"],
+  ["onderbord", "لوحة إضافية أسفل الإشارة", "Supplementary sign", "Nîşana binî", "Ek levha"],
+  ["doorgetrokken streep", "خط متصل ممنوع تجاوزه", "Solid line", "Xêza yekpare", "Sürekli çizgi"],
+  ["onderbroken streep", "خط متقطع", "Dashed line", "Xêza qutkirî", "Kesikli çizgi"],
+  ["busstrook", "مسار مخصص للحافلات", "Bus lane", "Şerîta otobusê", "Otobüs şeridi"],
+  ["file", "ازدحام مروري / طابور", "Traffic jam / queue", "Qerebalixiya trafîkê", "Trafik sıkışıklığı"],
+  ["ritsen", "الاندماج بالتبادل عند الازدحام", "Zip merging", "Têketina bi rêz", "Fermuar sistemi"],
+  ["voorrang verlenen", "إعطاء الأفضلية", "Giving way", "Dayîna pêşîniyê", "Yol verme"],
+  ["voorrang hebben", "امتلاك الأفضلية", "Having priority", "Xwedî pêşînî", "Önceliğe sahip olma"],
+  ["afslaan", "الانعطاف", "Turning", "Zivirîn", "Dönüş"],
+  ["linksaf", "يساراً", "Left turn", "Çep", "Sola dönüş"],
+  ["rechtsaf", "يميناً", "Right turn", "Rast", "Sağa dönüş"],
+  ["keren", "الاستدارة للخلف (U-turn)", "U-turn", "Zivirîna paş", "U dönüşü"],
+  ["achteruitrijden", "الرجوع للخلف", "Reversing", "Paşveçûn", "Geri gitme"],
+  ["aansprakelijkheid", "المسؤولية القانونية", "Liability", "Berpirsiyariya yasayî", "Yasal sorumluluk"],
+  ["verkeersveiligheid", "السلامة المرورية", "Traffic safety", "Ewlehiya trafîkê", "Trafik güvenliği"]
+];
+
+const WORDS = BASE_WORDS.map(([nl, ar, en, ku, tr]) => ({ nl, ar, en, ku, tr }));
+
+let lang = "ar", activeTopic = 0, examIdx = 0, qIdx = 0, score = 0, answered = false, flagged = {}, paused = false, timerSec = 1800, timerId = null;
+let userAnswers = {};
+let impActiveIdx = null, adTimerId = null, adSecLeft = 30, impQIdx = 0, impScore = 0, impAnswered = false;
+const $ = s => document.querySelector(s);
+
+function formatClock(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateTimerText() {
+  const dict = I18N[lang];
+  const el = $("#timer");
+  if (!el) return;
+  el.textContent = paused ? `⏸ ${formatClock(timerSec)} (${dict.pausedStatus})` : `⏱ ${formatClock(timerSec)}`;
+  el.classList.toggle("paused", paused);
+  $("#pauseBtn").textContent = paused ? dict.resumeBtn : dict.pauseBtn;
+  $("#pauseMsg").textContent = dict.pauseBannerText;
+  $("#pauseBanner").hidden = !paused;
+}
+
+function startTimer() {
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    if (paused) return;
+    if (timerSec <= 0) { clearInterval(timerId); showResult(); return; }
+    timerSec--;
+    updateTimerText();
+  }, 1000);
+}
+
+function togglePause() {
+  paused = !paused;
+  updateTimerText();
+  if (!$("#v-exams").hidden) renderQuiz();
+}
+
+function applyLang(newLang) {
+  lang = newLang;
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = dict.dir;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+  $("#wordSearch").placeholder = dict.wordSearchPh;
+  updateTimerText();
+  renderTopics();
+  renderWords();
+  if (!$("#v-exams").hidden) { renderExamPicker(); renderQuiz(); }
+  if (!$("#v-important").hidden) { renderImpCards(); if (impActiveIdx !== null && $("#impAdGate").hidden) renderImpQuiz(); }
+}
+
+function renderTopics() {
+  $("#topicsGrid").innerHTML = TOPICS.map((t, idx) => `
+    <button class="topic ${activeTopic === idx ? "active" : ""}" data-topic="${idx}">
+      <b>${t.title[lang]}</b><br>
+      <span class="nl-badge">${t.nl}</span>
+    </button>
+  `).join("");
+  const cur = TOPICS[activeTopic];
+  $("#lessonDetail").hidden = false;
+  $("#lessonDetail").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <h3>${cur.title[lang]}</h3>
+      <span class="nl-badge">${cur.nl}</span>
+    </div>
+    <p style="margin:0">${cur.summary[lang]}</p>
+  `;
+}
+
+function renderExamPicker() {
+  const dict = I18N[lang];
+  $("#examPicker").innerHTML = EXAMS.map((ex, idx) => `
+    <button class="exam-pill ${examIdx === idx ? "active" : ""}" data-exam="${idx}">
+      ${ex.name[lang]}
+      <small>${ex.questions.length} ${dict.qWord}</small>
+    </button>
+  `).join("");
+}
+
+function selectExam(idx) {
+  examIdx = idx; qIdx = 0; score = 0; flagged = {}; userAnswers = {}; paused = false;
+  timerSec = 1800; // 30 دقيقة لـ 50 سؤالاً
+  renderExamPicker(); updateTimerText(); startTimer(); renderQuiz();
+}
+
+function renderQuiz() {
+  const dict = I18N[lang];
+  const qs = EXAMS[examIdx].questions;
+  if (qIdx >= qs.length) return showResult();
+  const q = qs[qIdx];
+  const prevChoice = userAnswers[qIdx];
+  answered = prevChoice !== undefined;
+
+  $("#counter").textContent = `${qIdx + 1} / ${qs.length}`;
+  $("#bar").style.width = `${(qIdx / qs.length) * 100}%`;
+
+  const optsHtml = q.o[lang].map((opt, idx) => {
+    let cls = "opt";
+    if (answered) {
+      if (idx === q.a) cls += " right";
+      else if (idx === prevChoice) cls += " wrong";
+    }
+    return `<button class="${cls}" data-opt="${idx}" ${paused || answered ? "disabled" : ""}>${opt}</button>`;
+  }).join("");
+
+  const fbHtml = answered ? `
+    <div class="explain">
+      <strong style="color:${prevChoice === q.a ? "var(--good)" : "var(--bad)"}">${prevChoice === q.a ? dict.right : dict.wrong}</strong>
+      <p style="margin:6px 0 0">${q.e[lang]}</p>
+    </div>
+  ` : "";
+
+  $("#qbox").innerHTML = `
+    <div class="qcard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="nl-badge">${q.nl}</span>
+        <button class="flag-btn ${flagged[qIdx] ? "flagged" : ""}" id="flagBtn" ${paused ? "disabled" : ""}>
+          ${flagged[qIdx] ? "🚩 " + dict.flagged : "🏳️ " + dict.flag}
+        </button>
+      </div>
+      <h3>${q.q[lang]}</h3>
+      <div class="opts">${optsHtml}</div>
+      <div id="fb">${fbHtml}</div>
+      <div class="qfoot">
+        <button class="btn btn-ghost" style="color:var(--fg);border-color:var(--line)" id="prevBtn" ${qIdx === 0 || paused ? "disabled" : ""}>${dict.prev}</button>
+        <button class="btn btn-sign" id="nextBtn" ${paused ? "disabled" : ""}>${qIdx + 1 < qs.length ? dict.next : dict.finish}</button>
+      </div>
+    </div>
+  `;
+
+  $("#flagBtn").onclick = () => { flagged[qIdx] = !flagged[qIdx]; renderQuiz(); };
+  $("#prevBtn").onclick = () => { if (qIdx > 0) { qIdx--; renderQuiz(); } };
+  $("#nextBtn").onclick = () => { qIdx++; renderQuiz(); };
+  document.querySelectorAll(".opt").forEach(btn => {
+    btn.onclick = () => handleAnswer(Number(btn.dataset.opt));
+  });
+}
+
+function handleAnswer(choice) {
+  if (answered || paused) return;
+  answered = true;
+  userAnswers[qIdx] = choice;
+  const dict = I18N[lang];
+  const q = EXAMS[examIdx].questions[qIdx];
+  const ok = choice === q.a;
+  if (ok) score++;
+
+  document.querySelectorAll(".opt").forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.a) btn.classList.add("right");
+    else if (idx === choice) btn.classList.add("wrong");
+  });
+
+  $("#fb").innerHTML = `
+    <div class="explain">
+      <strong style="color:${ok ? "var(--good)" : "var(--bad)"}">${ok ? dict.right : dict.wrong}</strong>
+      <p style="margin:6px 0 0">${q.e[lang]}</p>
+    </div>
+  `;
+}
+
+function showResult() {
+  clearInterval(timerId); paused = false; updateTimerText();
+  const dict = I18N[lang];
+  const qs = EXAMS[examIdx].questions;
+  $("#bar").style.width = "100%";
+
+  const mistakes = qs.map((q, i) => ({ q, i, chosen: userAnswers[i] }))
+    .filter(item => item.chosen !== undefined && item.chosen !== item.q.a);
+
+  const mistakesHtml = mistakes.length
+    ? `<h3 style="margin-top:20px;text-align:start">${dict.mistakesTitle}</h3>` + mistakes.map(m => `
+      <div class="mistake-item">
+        <div><strong>${m.i + 1}. ${m.q.q[lang]}</strong> <span class="nl-badge">${m.q.nl}</span></div>
+        <div style="margin-top:4px">${dict.yourAns} ${m.q.o[lang][m.chosen]}</div>
+        <div style="color:var(--good);font-weight:600">${dict.rightAns} ${m.q.o[lang][m.q.a]}</div>
+      </div>
+    `).join("")
+    : `<p style="color:var(--good);font-weight:600;margin-top:16px">${dict.noMistakes}</p>`;
+
+  $("#qbox").innerHTML = `
+    <div class="qcard" style="text-align:center">
+      <p style="color:var(--muted);margin:0">${dict.scoreLabel}</p>
+      <div style="font-family:monospace;font-size:48px;font-weight:700;color:var(--sign);margin:10px 0">${score} / ${qs.length}</div>
+      <button class="btn btn-accent" id="restartBtn">${dict.restart}</button>
+      ${mistakesHtml}
+    </div>
+  `;
+  $("#restartBtn").onclick = () => selectExam(examIdx);
+}
+
+/* Important Questions with 30s Ad Gate */
+function renderImpCards() {
+  const dict = I18N[lang];
+  $("#impCards").innerHTML = IMP_EXAMS.map((ex, idx) => `
+    <div class="imp-card">
+      <div>
+        <h3>${ex.title[lang]}</h3>
+        <span class="nl-badge">${ex.questions.length} ${dict.qWord}</span>
+      </div>
+      <button class="btn btn-accent" data-imp="${idx}">${dict.unlockBtn}</button>
+    </div>
+  `).join("");
+}
+
+function trigger30sAd(idx) {
+  clearInterval(adTimerId);
+  impActiveIdx = idx;
+  adSecLeft = 30;
+  $("#impQuizBox").innerHTML = "";
+  const gate = $("#impAdGate");
+  gate.hidden = false;
+
+  const drawAd = () => {
+    const dict = I18N[lang];
+    gate.innerHTML = `
+      <div>${dict.adTitle}</div>
+      <div class="ad-countdown">${adSecLeft}s</div>
+      <button class="btn btn-sign" id="startImpBtn" ${adSecLeft > 0 ? "disabled" : ""}>${dict.adDoneBtn}</button>
+    `;
+    const btn = $("#startImpBtn");
+    if (btn) btn.onclick = () => {
+      gate.hidden = true;
+      impQIdx = 0; impScore = 0; impAnswered = false;
+      renderImpQuiz();
+    };
+  };
+
+  drawAd();
+  adTimerId = setInterval(() => {
+    adSecLeft--;
+    drawAd();
+    if (adSecLeft <= 0) clearInterval(adTimerId);
+  }, 1000);
+}
+
+function renderImpQuiz() {
+  const dict = I18N[lang];
+  const qs = IMP_EXAMS[impActiveIdx].questions;
+  if (impQIdx >= qs.length) {
+    $("#impQuizBox").innerHTML = `
+      <div class="qcard" style="text-align:center">
+        <p style="color:var(--muted);margin:0">${dict.scoreLabel}</p>
+        <div style="font-family:monospace;font-size:46px;font-weight:700;color:var(--sign);margin:10px 0">${impScore} / ${qs.length}</div>
+        <button class="btn btn-accent" onclick="trigger30sAd(${impActiveIdx})">${dict.restart}</button>
+      </div>
+    `;
+    return;
+  }
+  const q = qs[impQIdx];
+  impAnswered = false;
+  $("#impQuizBox").innerHTML = `
+    <div class="qcard">
+      <span class="nl-badge">${q.nl}</span>
+      <h3>${q.q[lang]}</h3>
+      <div class="opts">
+        ${q.o[lang].map((opt, idx) => `<button class="opt" data-impopt="${idx}">${opt}</button>`).join("")}
+      </div>
+      <div id="impFb"></div>
+      <div class="qfoot">
+        <span>${impQIdx + 1} / ${qs.length}</span>
+        <button class="btn btn-sign" id="impNext">${impQIdx + 1 < qs.length ? dict.next : dict.finish}</button>
+      </div>
+    </div>
+  `;
+  document.querySelectorAll("[data-impopt]").forEach(btn => {
+    btn.onclick = () => {
+      if (impAnswered) return;
+      impAnswered = true;
+      const choice = Number(btn.dataset.impopt);
+      const ok = choice === q.a;
+      if (ok) impScore++;
+      document.querySelectorAll("[data-impopt]").forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.a) b.classList.add("right");
+        else if (i === choice) b.classList.add("wrong");
+      });
+      $("#impFb").innerHTML = `<div class="explain"><strong style="color:${ok ? "var(--good)" : "var(--bad)"}">${ok ? dict.right : dict.wrong}</strong><p style="margin:6px 0 0">${q.e[lang]}</p></div>`;
+    };
+  });
+  $("#impNext").onclick = () => { impQIdx++; renderImpQuiz(); };
+}
+
+function renderWords() {
+  const term = ($("#wordSearch").value || "").trim().toLowerCase();
+  const filtered = WORDS.filter(w =>
+    w.nl.toLowerCase().includes(term) || (w[lang] || "").toLowerCase().includes(term) || w.en.toLowerCase().includes(term)
+  );
+  $("#wordsCount").textContent = `${filtered.length} / ${WORDS.length}`;
+  $("#wordsGrid").innerHTML = filtered.map((w, idx) => `
+    <div class="word-card">
+      <span class="word-idx">#${idx + 1}</span>
+      <span class="word-nl">${w.nl}</span>
+      <div style="margin-top:6px;font-weight:600">${w[lang] || w.en}</div>
+    </div>
+  `).join("");
+}
+
+function switchView(view) {
+  ["home", "lessons", "exams", "important", "words", "contact"].forEach(v => {
+    $("#v-" + v).hidden = v !== view;
+  });
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.view === view));
+  if (view === "exams") { renderExamPicker(); selectExam(examIdx); }
+  else { clearInterval(timerId); }
+  if (view === "important") renderImpCards();
+  if (view === "words") renderWords();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("click", e => {
+  const navBtn = e.target.closest("[data-view],[data-go]");
+  if (navBtn) switchView(navBtn.dataset.view || navBtn.dataset.go);
+  const topicBtn = e.target.closest("[data-topic]");
+  if (topicBtn) { activeTopic = Number(topicBtn.dataset.topic); renderTopics(); }
+  const examBtn = e.target.closest("[data-exam]");
+  if (examBtn) selectExam(Number(examBtn.dataset.exam));
+  const impBtn = e.target.closest("[data-imp]");
+  if (impBtn) trigger30sAd(Number(impBtn.dataset.imp));
+});
+
+$("#pauseBtn").onclick = togglePause;
+$("#resumeBtn").onclick = togglePause;
+$("#langPicker").onchange = e => applyLang(e.target.value);
+$("#wordSearch").oninput = renderWords;
+$("#contactForm").onsubmit = e => {
+  e.preventDefault();
+  $("#contactStatus").textContent = I18N[lang].contactSent;
+  e.target.reset();
+};
+
+applyLang("ar");
+</script>
+</body>
+</html>
