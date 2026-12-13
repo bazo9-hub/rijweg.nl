@@ -1,1 +1,54 @@
 
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --fg: #14213a;
+  --muted: #5b6782;
+  --line: #dbe1ec;
+  --sign: #0b4ea2;
+  --accent: #f07c00;
+  --good: #1f8a4c;
+  --bad: #c3362b;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: 16px; }
+
+nav { background: var(--sign); color: #fff; position: sticky; top: 0; z-index: 10; }
+.nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.logo { font-weight: 700; font-size: 18px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button {
+  background: transparent; color: #fff; border: 0;
+  padding: 6px 12px; border-radius: 999px; cursor: pointer; opacity: 0.85;
+}
+.tabs button[aria-current="true"] { background: rgba(255,255,255,0.22); opacity: 1; font-weight: 700; }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; padding: 20px; margin-top: 16px;
+}
+.btn { border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+.btn.primary { background: var(--sign); color: #fff; }
+.btn.accent { background: var(--accent); color: #1a1000; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1.5px solid var(--line); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--bg); }
+.opts { display: grid; gap: 8px; margin: 12px 0; }
+.opt {
+  text-align: start; padding: 11px 14px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: var(--bg); cursor: pointer;
+}
+.opt.right { border-color: var(--good); background: #e5f5ec; font-weight: 700; }
+.opt.wrong { border-color: var(--bad); background: #fbe9e7; }
+.explain { margin-top: 10px; padding: 10px 12px; border-inline-start: 4px solid var(--sign); background: var(--bg); border-radius: 8px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
