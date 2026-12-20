@@ -1,3 +1,4 @@
+<!-- index.html -->
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -10,32 +11,29 @@
   <nav>
     <div class="wrap nav-bar">
       <div class="logo">NL · B — RijWeg NL</div>
-      <div class="tabs">
-        <button data-view="home" aria-current="true" data-i18n="navHome">الرئيسية</button>
-        <button data-view="lessons" data-i18n="navLessons">الدروس</button>
-        <button data-view="exams" data-i18n="navExams">الامتحانات</button>
-        <button data-view="important" data-i18n="navImportant">الأسئلة المهمة</button>
-        <button data-view="words" data-i18n="navWords">الكلمات المهمة</button>
-        <button data-view="contact" data-i18n="navContact">تواصل معنا</button>
+      <button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <div class="tabs" id="tabs">
+        <button data-view="home" aria-current="true" data-i18n="navHome"></button>
+        <button data-view="lessons" data-i18n="navLessons"></button>
+        <button data-view="exams" data-i18n="navExams"></button>
+        <button data-view="important" data-i18n="navImportant"></button>
+        <button data-view="words" data-i18n="navWords"></button>
+        <button data-view="contact" data-i18n="navContact"></button>
       </div>
       <select id="langPicker">
         <option value="ar">العربية</option>
         <option value="nl">Nederlands</option>
-        <option value="en">English</option>
-        <option value="ku">Kurdî</option>
-        <option value="tr">Türkçe</option>
       </select>
     </div>
   </nav>
 
   <main class="wrap">
     <section id="v-home" class="panel">
-      <h1 data-i18n="heroTitle">ادرس نظري السواقة الهولندي مع RijWeg NL</h1>
-      <p data-i18n="heroSub">كل قسم مفصول في كود مستقل لسهولة التطوير ومنع توقف باقي الصفحات.</p>
-      <button class="btn accent" data-go="exams" data-i18n="navExams">الامتحانات</button>
-      <button class="btn ghost" data-go="words" data-i18n="navWords">الكلمات المهمة</button>
+      <h1 data-i18n="heroTitle"></h1>
+      <p data-i18n="heroSub"></p>
+      <button class="btn accent" data-go="exams" data-i18n="navExams"></button>
+      <button class="btn ghost" data-go="words" data-i18n="navWords"></button>
     </section>
-
     <section id="v-lessons" class="panel" hidden></section>
     <section id="v-exams" class="panel" hidden></section>
     <section id="v-important" class="panel" hidden></section>
@@ -50,28 +48,30 @@
   <script src="words.js"></script>
   <script src="contact.js"></script>
   <script>
+    const tabs = document.getElementById("tabs");
+    const menuBtn = document.getElementById("menuBtn");
+
     function showView(name) {
-      document.querySelectorAll("main > section").forEach(sec => {
-        sec.hidden = sec.id !== "v-" + name;
-      });
-      document.querySelectorAll("nav .tabs button").forEach(btn => {
-        btn.setAttribute("aria-current", String(btn.dataset.view === name));
-      });
+      document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "v-" + name);
+      document.querySelectorAll("#tabs button").forEach(b =>
+        b.setAttribute("aria-current", String(b.dataset.view === name)));
+      tabs.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      location.hash = name;
     }
 
-    document.querySelectorAll("nav .tabs button").forEach(btn => {
-      btn.addEventListener("click", () => showView(btn.dataset.view));
+    document.querySelectorAll("#tabs button").forEach(b =>
+      b.addEventListener("click", () => showView(b.dataset.view)));
+    document.querySelectorAll("[data-go]").forEach(b =>
+      b.addEventListener("click", () => showView(b.dataset.go)));
+    menuBtn.addEventListener("click", () => {
+      const open = tabs.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
     });
-
-    document.querySelectorAll("[data-go]").forEach(btn => {
-      btn.addEventListener("click", () => showView(btn.dataset.go));
-    });
-
-    document.getElementById("langPicker").addEventListener("change", e => {
-      setLanguage(e.target.value);
-    });
+    document.getElementById("langPicker").addEventListener("change", e => setLanguage(e.target.value));
 
     setLanguage("ar");
+    showView(location.hash.slice(1) || "home");
   </script>
 </body>
 </html>
