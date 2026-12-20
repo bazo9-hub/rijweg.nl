@@ -1,107 +1,117 @@
+// important.js
+const IMPORTANT = [
+  { q: { ar: "هل كل من يأتي من اليمين له أولوية دائماً؟", nl: "Heeft verkeer van rechts altijd voorrang?" },
+    a: { ar: "لا. العلامات والطرق ذات الأولوية تغيّر القاعدة.", nl: "Nee. Borden en voorrangswegen veranderen de regel." } },
+  { q: { ar: "ماذا تفعل عند علامة قف؟", nl: "Wat doe je bij een stopbord?" },
+    a: { ar: "تتوقف تماماً حتى لو الطريق فاضي، ثم تعطي الأولوية.", nl: "Je stopt volledig, ook als er niemand komt, en verleent voorrang." } },
+  { q: { ar: "ما السرعة القصوى داخل المنطقة السكنية؟", nl: "Wat is de maximumsnelheid binnen de bebouwde kom?" },
+    a: { ar: "خمسون كم بالساعة، إلا إذا العلامة تقول غير ذلك.", nl: "50 km/u, tenzij een bord anders aangeeft." } },
+  { q: { ar: "ما السرعة القصوى خارج المنطقة السكنية؟", nl: "Wat is de maximumsnelheid buiten de bebouwde kom?" },
+    a: { ar: "ثمانون كم بالساعة، وعلى الأوتوفيغ مئة.", nl: "80 km/u, en op een autoweg 100 km/u." } },
+  { q: { ar: "ما السرعة في منطقة الثلاثين وفي الحي السكني؟", nl: "Hoe hard mag je in een 30-zone en op een erf?" },
+    a: { ar: "ثلاثون في منطقة الثلاثين، وخمسة عشر في الحي السكني.", nl: "30 km/u in een 30-zone en 15 km/u op een erf." } },
+  { q: { ar: "ماذا تفعل لما تسمع صفارة إسعاف أو إطفاء؟", nl: "Wat doe je als je een ambulance of brandweer hoort?" },
+    a: { ar: "تعطي الطريق فوراً وتفسح لها المجال.", nl: "Je maakt direct ruim baan." } },
+  { q: { ar: "من يلزمه حزام الأمان؟", nl: "Wie moet de gordel dragen?" },
+    a: { ar: "كل الركاب، بالأمام وبالخلف.", nl: "Alle inzittenden, voorin en achterin." } },
+  { q: { ar: "ماذا تفعل قبل تغيير المسار؟", nl: "Wat doe je voordat je van rijstrook wisselt?" },
+    a: { ar: "تنظر بالمرايا وتلتفت للنقطة العمياء، ثم تشغّل الإشارة.", nl: "Je kijkt in de spiegels, controleert de dode hoek en geeft richting aan." } },
+  { q: { ar: "ماذا تفعل عند ممر المشاة؟", nl: "Wat doe je bij een zebrapad?" },
+    a: { ar: "تعطي الأولوية للمشاة الذين يعبرون أو يريدون العبور.", nl: "Je verleent voorrang aan voetgangers die oversteken of willen oversteken." } },
+  { q: { ar: "عند الانعطاف، من له الأولوية؟", nl: "Wie heeft voorrang als je afslaat?" },
+    a: { ar: "المشاة وسائقو الدراجات الذين يكملون مباشرة بالطريق الذي تدخله.", nl: "Voetgangers en fietsers die rechtdoor gaan op de weg die je inslaat." } },
+  { q: { ar: "من له الأولوية على الدوّار؟", nl: "Wie heeft voorrang op een rotonde?" },
+    a: { ar: "عادةً من هو داخل الدوّار، إذا كانت عند المدخل علامة أسنان القرش.", nl: "Meestal het verkeer op de rotonde, als er haaientanden bij de toegang staan." } },
+  { q: { ar: "من له الأولوية عند الاندماج بالطريق السريع؟", nl: "Wie heeft voorrang bij het invoegen?" },
+    a: { ar: "السيارات اللي على الطريق الرئيسي.", nl: "Het verkeer op de doorgaande rijbaan." } },
+  { q: { ar: "من أي جهة تتجاوز؟", nl: "Aan welke kant haal je in?" },
+    a: { ar: "من اليسار، وممنوع التجاوز فوق الخط المتصل.", nl: "Links, en niet over een doorgetrokken streep." } },
+  { q: { ar: "أي جهة من الطريق تسير فيها عادةً؟", nl: "Welke kant van de weg gebruik je normaal?" },
+    a: { ar: "الجهة اليمنى.", nl: "De rechterkant." } },
+  { q: { ar: "متى تستعمل مسار الطوارئ؟", nl: "Wanneer mag je de vluchtstrook gebruiken?" },
+    a: { ar: "فقط بالطوارئ، مثل عطل بالسيارة.", nl: "Alleen in noodgevallen, zoals bij pech." } },
+  { q: { ar: "ما مسافة الأمان المناسبة بين سيارتين؟", nl: "Welke volgafstand hoor je aan te houden?" },
+    a: { ar: "على الأقل ثانيتين خلف السيارة اللي قدامك.", nl: "Minstens twee seconden achter de auto voor je." } },
+  { q: { ar: "ماذا يحصل لمسافة التوقف على طريق مبلول؟", nl: "Wat gebeurt er met de stopafstand op een nat wegdek?" },
+    a: { ar: "تصير أطول، فلازم تخفف السرعة وتزيد المسافة.", nl: "Die wordt langer, dus rijd rustiger en houd meer afstand." } },
+  { q: { ar: "ماذا تفعل عند الضوء البرتقالي؟", nl: "Wat doe je bij oranje licht?" },
+    a: { ar: "تتوقف، إلا إذا ما تقدر تفرمل بأمان.", nl: "Je stopt, tenzij je niet meer veilig kunt remmen." } },
+  { q: { ar: "ما الأهم: الشرطي أم الإشارة الضوئية؟", nl: "Wat gaat voor: de politie of het verkeerslicht?" },
+    a: { ar: "إشارات الشرطي أو منظّم السير أهم من الإشارات والعلامات.", nl: "Aanwijzingen van politie of een verkeersregelaar gaan voor lichten en borden." } },
+  { q: { ar: "كم نسبة الكحول المسموحة للسائق ذي الخبرة؟", nl: "Hoeveel alcohol mag een ervaren bestuurder hebben?" },
+    a: { ar: "حتى 0.5 بالألف.", nl: "Maximaal 0,5 promille." } },
+  { q: { ar: "وللسائق المبتدئ؟", nl: "En een beginnend bestuurder?" },
+    a: { ar: "حتى 0.2 بالألف، وذلك في أول خمس سنوات.", nl: "Maximaal 0,2 promille, in de eerste vijf jaar." } },
+  { q: { ar: "هل تستعمل الهاتف بيدك أثناء القيادة؟", nl: "Mag je tijdens het rijden je telefoon vasthouden?" },
+    a: { ar: "لا، ممنوع.", nl: "Nee, dat is verboden." } },
+  { q: { ar: "الأطفال الأقصر من متر وخمسة وثلاثين؟", nl: "Kinderen kleiner dan 1,35 meter?" },
+    a: { ar: "لازم يجلسون بمقعد أطفال أو رافع مقعد.", nl: "Zij moeten in een kinderzitje of op een zitverhoger." } },
+  { q: { ar: "هل تحمل رخصتك معك؟", nl: "Moet je je rijbewijs bij je hebben?" },
+    a: { ar: "نعم، وتعطيها للشرطة إذا طلبوها.", nl: "Ja, en je laat het zien als de politie erom vraagt." } },
+  { q: { ar: "ماذا تفعل أول شي عند حادث؟", nl: "Wat doe je eerst bij een ongeval?" },
+    a: { ar: "تأمّن المكان، تتصل بـ112، وتقدّم الإسعاف الأولي.", nl: "Je beveiligt de plek, belt 112 en geeft eerste hulp." } },
+  { q: { ar: "متى تستعمل مثلث التحذير؟", nl: "Wanneer gebruik je de gevarendriehoek?" },
+    a: { ar: "عند عطل أو حادث، لتنبّه السيارات القادمة.", nl: "Bij pech of een ongeval, om naderend verkeer te waarschuwen." } },
+  { q: { ar: "متى تشغّل أضواء الطوارئ؟", nl: "Wanneer gebruik je de alarmlichten?" },
+    a: { ar: "عند الخطر أو العطل، لتنبّه الآخرين.", nl: "Bij gevaar of pech, om anderen te waarschuwen." } },
+  { q: { ar: "متى تستعمل ضوء الضباب الخلفي؟", nl: "Wanneer gebruik je de mistachterlicht?" },
+    a: { ar: "فقط لما الرؤية أقل من خمسين متراً.", nl: "Alleen als het zicht minder is dan 50 meter." } },
+  { q: { ar: "متى تشغّل الضوء القصير؟", nl: "Wanneer gebruik je dimlicht?" },
+    a: { ar: "عند ضعف الرؤية، مثل الضباب أو الظلام.", nl: "Bij slecht zicht, zoals mist of duisternis." } },
+  { q: { ar: "متى تستعمل المنبّه؟", nl: "Wanneer gebruik je de claxon?" },
+    a: { ar: "فقط لتحذير الآخرين من خطر.", nl: "Alleen om anderen voor gevaar te waarschuwen." } },
+  { q: { ar: "ماذا تفعل لما تتعب أثناء القيادة؟", nl: "Wat doe je als je moe wordt tijdens het rijden?" },
+    a: { ar: "توقف وخذ استراحة، ولا تكمّل.", nl: "Stop en neem rust, rijd niet door." } },
+  { q: { ar: "أدوية قد تؤثر على القيادة؟", nl: "Medicijnen die invloed hebben op rijden?" },
+    a: { ar: "اقرأ النشرة، واسأل الطبيب أو الصيدلي قبل القيادة.", nl: "Lees de bijsluiter en vraag je arts of apotheker voordat je rijdt." } },
+  { q: { ar: "ما أثر ضغط الإطارات المنخفض؟", nl: "Wat is het effect van een te lage bandenspanning?" },
+    a: { ar: "يزيد استهلاك الوقود ويضعف التحكم.", nl: "Meer brandstofverbruik en slechtere wegligging." } },
+  { q: { ar: "ما خطر النقطة العمياء قرب الشاحنات؟", nl: "Wat is het gevaar van de dode hoek bij vrachtwagens?" },
+    a: { ar: "السائق ما يشوفك، فابتعد ولا تبقَ بجانبه.", nl: "De chauffeur ziet je niet, dus blijf er niet naast rijden." } },
+  { q: { ar: "من له الأولوية عند الرجوع للخلف؟", nl: "Wie heeft voorrang als je achteruit rijdt?" },
+    a: { ar: "كل السير الآخر.", nl: "Al het andere verkeer." } },
+  { q: { ar: "من له الأولوية عند الاستدارة؟", nl: "Wie heeft voorrang als je keert?" },
+    a: { ar: "كل السير الآخر.", nl: "Al het andere verkeer." } },
+  { q: { ar: "من له الأولوية عند الخروج من مدخل بيت أو موقف؟", nl: "Wie heeft voorrang als je een uitrit verlaat?" },
+    a: { ar: "أنت تعطي الأولوية لكل من على الطريق.", nl: "Jij verleent voorrang aan het verkeer op de weg." } },
+  { q: { ar: "ماذا تفعل عند معبر سكة حديد وأضواء حمراء وامضة؟", nl: "Wat doe je bij een spoorwegovergang met knipperende rode lichten?" },
+    a: { ar: "تتوقف ولا تعبر.", nl: "Je stopt en rijdt niet door." } },
+  { q: { ar: "كيف تقود على طريق زلق؟", nl: "Hoe rijd je op een gladde weg?" },
+    a: { ar: "بهدوء، مع مسافة أكبر وفرملة لطيفة.", nl: "Rustig, met meer afstand en zachte remacties." } },
+  { q: { ar: "كيف تقود بالضباب؟", nl: "Hoe rijd je in mist?" },
+    a: { ar: "تخفف السرعة، تزيد المسافة، وتشغّل الأضواء.", nl: "Rustiger, meer afstand en je zet je lichten aan." } },
+  { q: { ar: "ماذا تعني العلامة المستديرة بإطار أحمر؟", nl: "Wat betekent een rond bord met rode rand?" },
+    a: { ar: "علامة منع أو تحديد.", nl: "Een verbod of beperking." } },
+  { q: { ar: "ماذا تعني العلامة المستديرة الزرقاء؟", nl: "Wat betekent een rond blauw bord?" },
+    a: { ar: "علامة إلزام، لازم تتبعها.", nl: "Een gebod, dat moet je opvolgen." } },
+  { q: { ar: "ماذا تعني المثلث بإطار أحمر؟", nl: "Wat betekent een driehoek met rode rand?" },
+    a: { ar: "علامة تحذير من خطر قدّامك.", nl: "Een waarschuwing voor gevaar vooruit." } },
+  { q: { ar: "هل تسدّ التقاطع إذا كان الطريق زحمة؟", nl: "Mag je een kruispunt blokkeren bij file?" },
+    a: { ar: "لا، لا تدخل إذا ما تقدر تخرج منه.", nl: "Nee, rijd niet door als je niet kunt doorrijden." } },
+  { q: { ar: "ماذا تفعل لما تريد حافلة الخروج من المحطة داخل المنطقة السكنية؟", nl: "Wat doe je als een bus de halte wil verlaten binnen de bebouwde kom?" },
+    a: { ar: "تتركها تمشي إذا شغّلت إشارتها.", nl: "Je laat de bus voorgaan als hij richting aangeeft." } },
+  { q: { ar: "كيف تتصرف بالحي السكني (erf)؟", nl: "Hoe gedraag je je op een erf?" },
+    a: { ar: "تمشي ببطء ولا تعيق المشاة، فهم يستعملون الشارع كله.", nl: "Je rijdt stapvoets en let op voetgangers, zij mogen de hele weg gebruiken." } },
+  { q: { ar: "ماذا تفعل بحمولة السيارة؟", nl: "Wat moet je met lading doen?" },
+    a: { ar: "تثبّتها جيداً حتى ما تتحرك أو تقع.", nl: "Goed vastzetten, zodat ze niet verschuift of valt." } },
+  { q: { ar: "ماذا تفعل داخل النفق؟", nl: "Wat doe je in een tunnel?" },
+    a: { ar: "تشغّل الضوء القصير وتحافظ على المسافة.", nl: "Dimlicht aan en afstand houden." } },
+  { q: { ar: "هل قاعدة اليمين تنطبق بمنطقة الثلاثين؟", nl: "Geldt voorrang van rechts in een 30-zone?" },
+    a: { ar: "نعم، إلا إذا العلامات تقول غير ذلك.", nl: "Ja, tenzij borden iets anders aangeven." } },
+  { q: { ar: "هل تقود بعد تعاطي المخدرات؟", nl: "Mag je rijden na het gebruik van drugs?" },
+    a: { ar: "لا، ممنوع تماماً.", nl: "Nee, dat is streng verboden." } }
+];
 
-(function initImportant() {
-  const container = document.getElementById("v-important");
-  const rawImp = [
-    {
-      q: { ar: "ماذا تفعل عند إشارة STOP؟", nl: "Wat doe je bij een STOP-bord?", en: "What do you do at a STOP sign?", ku: "Li ber STOP çi dikî?", tr: "STOP levhasında ne yaparsınız?" },
-      o: {
-        ar: ["تتوقف توقفاً كاملاً دائماً", "تخفف السرعة فقط", "تتوقف ليلاً فقط", "تطلق المنبه"],
-        nl: ["Altijd volledig stoppen", "Alleen vaart minderen", "Alleen 's nachts stoppen", "Claxonneren"],
-        en: ["Always come to a full stop", "Only slow down", "Stop only at night", "Honk"],
-        ku: ["Her dem bi tevahî rawestî", "Tenê hêdî bibe", "Tenê bi şev", "Korna lêxe"],
-        tr: ["Her zaman tam durursunuz", "Sadece yavaşlarsınız", "Sadece gece durursunuz", "Korna çalarsınız"]
-      },
-      a: 0,
-      e: { ar: "التوقف التام إلزامي عند STOP.", nl: "Volledig stoppen is verplicht.", en: "A full stop is mandatory.", ku: "Rawestana tevahî pêwîst e.", tr: "Tam duruş zorunludur." }
-    }
-  ];
+function renderImportant() {
+  const lang = currentLang() === "ar" ? "ar" : "nl";
+  const title = lang === "ar" ? "الأسئلة المهمة" : "Belangrijke vragen";
+  document.getElementById("v-important").innerHTML = `
+    <h1>${title}</h1>
+    ${IMPORTANT.map(i => `
+      <details class="card">
+        <summary><strong>${i.q[lang]}</strong></summary>
+        <p>${i.a[lang]}</p>
+      </details>`).join("")}`;
+}
 
-  let unlocked = false;
-  let seconds = 30;
-  let interval = null;
-  let qs = prepareUniqueQuestions(rawImp);
-  let idx = 0;
-  let picked = Array(qs.length).fill(null);
-
-  function startCountdown() {
-    if (interval) clearInterval(interval);
-    seconds = 30;
-    render();
-    interval = setInterval(() => {
-      seconds--;
-      if (seconds <= 0) {
-        seconds = 0;
-        clearInterval(interval);
-        interval = null;
-        unlocked = true;
-        qs = prepareUniqueQuestions(rawImp);
-        idx = 0;
-        picked = Array(qs.length).fill(null);
-      }
-      render();
-    }, 1000);
-  }
-
-  function render() {
-    if (!unlocked) {
-      container.innerHTML = `
-        <h2>${t("navImportant")}</h2>
-        <div class="card">
-          <p><strong>${seconds}s</strong></p>
-          <button class="btn accent" id="startAdBtn" ${interval ? "disabled" : ""}>30s</button>
-        </div>
-      `;
-      const btn = container.querySelector("#startAdBtn");
-      if (btn && !interval) btn.addEventListener("click", startCountdown);
-      return;
-    }
-
-    if (idx >= qs.length) {
-      const score = picked.reduce((sum, ans, i) => sum + (ans === qs[i].a ? 1 : 0), 0);
-      container.innerHTML = `
-        <h2>${t("navImportant")}</h2>
-        <div class="card">
-          <h3>${t("score")}: ${score} / ${qs.length}</h3>
-          <button class="btn accent" id="impAgain">${t("restart")}</button>
-        </div>
-      `;
-      container.querySelector("#impAgain").addEventListener("click", () => {
-        unlocked = false;
-        render();
-      });
-      return;
-    }
-
-    const item = qs[idx];
-    const ans = picked[idx];
-    container.innerHTML = `
-      <h2>${t("navImportant")} (${idx + 1} / ${qs.length})</h2>
-      <div class="card">
-        <h3>${item.q[currentLang]}</h3>
-        <div class="opts">
-          ${item.o[currentLang].map((opt, i) => {
-            let cls = "opt";
-            if (ans !== null) {
-              if (i === item.a) cls += " right";
-              else if (i === ans) cls += " wrong";
-            }
-            return `<button class="${cls}" data-io="${i}" ${ans !== null ? "disabled" : ""}>${opt}</button>`;
-          }).join("")}
-        </div>
-        ${ans !== null ? `<div class="explain">${item.e[currentLang]}</div>` : ""}
-        <div class="row">
-          <button class="btn ghost" id="impPrev" ${idx === 0 ? "disabled" : ""}>${t("prev")}</button>
-          <button class="btn primary" id="impNext">${idx === qs.length - 1 ? t("finish") : t("next")}</button>
-        </div>
-      </div>
-    `;
-    container.querySelectorAll("[data-io]").forEach(btn => {
-      btn.addEventListener("click", () => { picked[idx] = Number(btn.dataset.io); render(); });
-    });
-    container.querySelector("#impPrev").addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
-    container.querySelector("#impNext").addEventListener("click", () => { idx++; render(); });
-  }
-
-  onLangChange(render);
-  render();
-})();
+document.addEventListener("langchange", renderImportant);
