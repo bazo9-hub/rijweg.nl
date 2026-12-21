@@ -1,39 +1,39 @@
-
-(function initLessons() {
-  const container = document.getElementById("v-lessons");
-  const lessons = [
-    {
-      title: { ar: "الأولوية من اليمين", nl: "Voorrang van rechts", en: "Right of way from right", ku: "Pêşînî ji rastê", tr: "Sağdan geçiş önceliği" },
-      body: { ar: "في التقاطعات المتساوية بدون إشارات، القادم من اليمين له الأفضلية.", nl: "Op gelijkwaardige kruispunten gaat verkeer van rechts voor.", en: "At equal intersections, traffic from the right has priority.", ku: "Li xaçerêyên wekhev yê ji rastê pêşînî digire.", tr: "Eşdeğer kavşaklarda sağdan gelen önceliklidir." }
-    },
-    {
-      title: { ar: "السرعة داخل المدينة", nl: "Snelheid binnen bebouwde kom", en: "Urban speed limit", ku: "Leza nav bajêr", tr: "Yerleşim içi hız sınırı" },
-      body: { ar: "الحد الأقصى الافتراضي داخل المدينة هو 50 كم/س.", nl: "Binnen de bebouwde kom geldt standaard 50 km/u.", en: "Default speed limit inside built-up areas is 50 km/h.", ku: "Di nav bajêr de leza asayî 50 km/saet e.", tr: "Yerleşim içi standart hız sınırı 50 km/s'dir." }
+// lessons.js
+const LESSONS = [
+  {
+    id: "voorrang",
+    title: { ar: "الأولوية في الطريق", nl: "Voorrang" },
+    points: {
+      ar: [
+        "عند تقاطع بدون إشارات ولا علامات، تعطي الأولوية لمن يأتي من يمينك.",
+        "مثلث مقلوب أبيض بإطار أحمر، أو أسنان القرش على الأرض، معناه: أعطِ الأولوية.",
+        "علامة قف الحمراء: توقف تماماً حتى لو الطريق فاضي، ثم أعطِ الأولوية.",
+        "المعين الأصفر بإطار أبيض يعني أنك على طريق ذي أولوية. وإذا انتهت العلامة ترجع القاعدة العامة.",
+        "أعطِ الطريق دائماً للإسعاف والإطفاء والشرطة عندما تسمع صفارتها وترى أضواءها."
+      ],
+      nl: [
+        "Bij een kruising zonder borden of markeringen geef je voorrang aan verkeer van rechts.",
+        "Een omgekeerde witte driehoek met rode rand, of haaientanden op het wegdek, betekent: voorrang verlenen.",
+        "Bij een stopbord moet je altijd volledig stoppen, ook als er niemand komt, en daarna voorrang verlenen.",
+        "Een geel ruit met witte rand betekent dat je op een voorrangsweg rijdt. Valt het bord weg, dan geldt weer de regel van rechts.",
+        "Voertuigen met sirene en zwaailicht, zoals ambulance, brandweer en politie, geef je altijd ruim baan."
+      ]
     }
-  ];
-  let selected = 0;
-
-  function render() {
-    container.innerHTML = `
-      <h2>${t("navLessons")}</h2>
-      <div class="grid">
-        ${lessons.map((item, i) => `
-          <button class="opt ${i === selected ? "right" : ""}" data-l="${i}">${item.title[currentLang]}</button>
-        `).join("")}
-      </div>
-      <div class="card">
-        <h3>${lessons[selected].title[currentLang]}</h3>
-        <p>${lessons[selected].body[currentLang]}</p>
-      </div>
-    `;
-    container.querySelectorAll("[data-l]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        selected = Number(btn.dataset.l);
-        render();
-      });
-    });
   }
+];
 
-  onLangChange(render);
-  render();
-})();
+function currentLang() {
+  return document.documentElement.lang === "nl" ? "nl" : "ar";
+}
+
+function renderLessons() {
+  const lang = currentLang();
+  document.getElementById("v-lessons").innerHTML = LESSONS.map(l => `
+    <article class="card">
+      <h2>${l.title[lang]}</h2>
+      <ol>${l.points[lang].map(p => `<li>${p}</li>`).join("")}</ol>
+    </article>
+  `).join("");
+}
+
+document.addEventListener("langchange", renderLessons);
