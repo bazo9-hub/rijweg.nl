@@ -2,7 +2,7 @@
 const I18N = {
   ar: {
     navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات",
-    navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا",
+    navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا", dayMode: "الوضع النهاري", nightMode: "الوضع الليلي",
     heroTitle: "ادرس نظري السواقة الهولندي مع RijWeg NL",
     heroSub: "دروس وامتحانات وكلمات مهمة بالعربية والهولندية، للتحضير لامتحان الرخصة B.",
     contactTitle: "تواصل معنا",
@@ -10,7 +10,7 @@ const I18N = {
   },
   nl: {
     navHome: "Home", navLessons: "Lessen", navExams: "Examens",
-    navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact",
+    navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact", dayMode: "Dagmodus", nightMode: "Nachtmodus",
     heroTitle: "Leer de Nederlandse autotheorie met RijWeg NL",
     heroSub: "Lessen, examens en belangrijke woorden in het Arabisch en Nederlands voor je theorie-examen B.",
     contactTitle: "Contact",

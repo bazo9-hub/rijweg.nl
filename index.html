@@ -4,25 +4,35 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>RijWeg NL</title>
+  <script>
+    // Set day or night mode before the page is drawn: the saved choice, otherwise the setting of the device.
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem("theme"); } catch {}
+    document.documentElement.dataset.theme = savedTheme ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <nav>
     <div class="wrap nav-bar">
-      <div class="logo">NL · B — RijWeg NL</div>
-      <button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <div class="logo"><span><span class="logo-extra">NL · B — </span>RijWeg NL</span></div>
       <div class="tabs" id="tabs">
         <button data-view="home" aria-current="true" data-i18n="navHome"></button>
         <button data-view="lessons" data-i18n="navLessons"></button>
-        <button data-view="exams" data-i18n="navExams"></button>
-        <button data-view="important" data-i18n="navImportant"></button>
         <button data-view="words" data-i18n="navWords"></button>
+        <button data-view="important" data-i18n="navImportant"></button>
+        <button data-view="exams" data-i18n="navExams"></button>
         <button data-view="contact" data-i18n="navContact"></button>
       </div>
-      <select id="langPicker">
-        <option value="ar">العربية</option>
-        <option value="nl">Nederlands</option>
-      </select>
+      <div class="nav-tools">
+        <button id="themeBtn"></button>
+        <select id="langPicker" aria-label="Taal / اللغة">
+          <option value="ar">العربية</option>
+          <option value="nl">Nederlands</option>
+        </select>
+        <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="tabs">☰</button>
+      </div>
     </div>
   </nav>
 
@@ -80,6 +90,22 @@
       menuBtn.setAttribute("aria-expanded", String(open));
     });
     document.getElementById("langPicker").addEventListener("change", e => setLanguage(e.target.value));
+
+    // Day and night mode. The button shows the mode you switch to.
+    const themeBtn = document.getElementById("themeBtn");
+    function updateThemeBtn() {
+      const dark = document.documentElement.dataset.theme === "dark";
+      themeBtn.textContent = dark ? "☀️" : "🌙";
+      themeBtn.title = t(dark ? "dayMode" : "nightMode");
+      themeBtn.setAttribute("aria-label", themeBtn.title);
+    }
+    themeBtn.addEventListener("click", () => {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem("theme", theme); } catch {}
+      updateThemeBtn();
+    });
+    document.addEventListener("langchange", updateThemeBtn);
 
     setLanguage("ar");
     window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
