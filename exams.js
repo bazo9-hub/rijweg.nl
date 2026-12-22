@@ -1,8 +1,9 @@
 // exams.js
 const EXAMS = [];
 
-// qa/qn: question, oa/on: options, c: index of the correct option, ea/en: explanation (Arabic/Dutch)
-const Q = (qa, qn, oa, on, c, ea, en) => ({ q: { ar: qa, nl: qn }, o: { ar: oa, nl: on }, c, e: { ar: ea, nl: en } });
+// qa/qn: question, oa/on: options, c: index of the correct option, ea/en: explanation (Arabic/Dutch),
+// img: optional sign image. Only use it when the sign itself is the question, never when it gives away the answer.
+const Q = (qa, qn, oa, on, c, ea, en, img) => ({ q: { ar: qa, nl: qn }, o: { ar: oa, nl: on }, c, e: { ar: ea, nl: en }, img });
 
 const EXAM_TEXT = {
   ar: {
@@ -61,6 +62,7 @@ function renderQuestion(q, n, lang) {
   return `
       <div class="card ${done ? (ok ? "correct" : "wrong") : ""}" id="q${n}">
         <p><strong>${n + 1}. ${q.q[lang]}</strong></p>
+        ${q.img ? `<img class="sign" src="images/${q.img}" alt="">` : ""}
         ${q.o[lang].map((opt, k) => `
           <label class="${optionClass(k)}">
             <input type="radio" name="q${n}" value="${k}"${k === chosen ? " checked" : ""}${done ? " disabled" : ""}> ${opt}
