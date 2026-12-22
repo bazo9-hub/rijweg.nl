@@ -55,11 +55,16 @@ function startExam(i) {
 // Photo of the situation with a credit line. The photos and their questions are listed in exam-photos.js.
 function renderPhoto(name, lang) {
   if (!name) return "";
-  const [id, author, ar, nl] = PHOTOS[name];
+  const [id, author, ar, nl, licence] = PHOTOS[name];
+  const page = licence ? `https://commons.wikimedia.org/?curid=${id}` : `https://www.pexels.com/photo/${id}/`;
+  // "CC BY-SA 4.0" -> creativecommons.org/licenses/by-sa/4.0/
+  const [, type, version] = (licence || "").split(" ");
+  const licenceUrl = "https://creativecommons.org/" + (type ? `licenses/${type.toLowerCase()}/${version}/` : "publicdomain/zero/1.0/");
+  const licenceLink = licence ? ` · <a href="${licenceUrl}" target="_blank" rel="noopener"><bdi>${licence}</bdi></a>` : "";
   return `
         <figure class="photo">
           <img src="images/photos/${name}.jpg" alt="${lang === "ar" ? ar : nl}" loading="lazy">
-          <figcaption>${EXAM_TEXT[lang].photo}: <a href="https://www.pexels.com/photo/${id}/" target="_blank" rel="noopener"><bdi>${author}</bdi> / Pexels</a></figcaption>
+          <figcaption>${EXAM_TEXT[lang].photo}: <a href="${page}" target="_blank" rel="noopener"><bdi>${author}</bdi> / ${licence ? "Wikimedia Commons" : "Pexels"}</a>${licenceLink}</figcaption>
         </figure>`;
 }
 

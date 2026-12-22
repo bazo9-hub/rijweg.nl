@@ -1,25 +1,26 @@
 // exam-photos.js
 // Photos that show the situation of a question. A photo must never give away the answer.
-// All photos come from pexels.com and are free to use under the Pexels licence (https://www.pexels.com/license/).
-// Each entry: [Pexels photo number, photographer, Arabic alt text, Dutch alt text]. File: images/photos/<name>.jpg
+// Photos from Pexels are free to use under the Pexels licence (https://www.pexels.com/license/).
+// Photos with a licence at the end come from Wikimedia Commons; their author and licence must stay visible. They are made smaller.
+// Each entry: [Pexels photo number or Commons page number, photographer, Arabic alt text, Dutch alt text, Commons licence].
+// File: images/photos/<name>.jpg
 const PHOTOS = {
-  ambulance: [4164378, "Antonio Batinić", "سيارة إسعاف", "Ambulance"],
+  ambulance: [71587565, "Ties Salden", "سيارة إسعاف", "Ambulance", "CC0"],
   autumn: [29052827, "Luke Miller", "طريق مبلل في الخريف", "Natte weg in de herfst"],
   bikelane: [33891993, "Mario Johnson", "مسار دراجات بجانب الطريق", "Fietsstrook langs de weg"],
-  bus: [34002709, "Frederik Wrobel", "حافلات عند الموقف", "Bussen bij een halte"],
+  bus: [37626437, "Alfenaar", "حافلة في محطة الحافلات", "Bus op een busstation", "CC BY-SA 2.0"],
   cane: [4971098, "Gustavo Fring", "شخص يحمل عصا بيضاء", "Iemand met een witte stok"],
-  country: [764293, "Andrea Piacquadio", "طريق خارج المدينة", "Weg buiten de stad"],
+  country: [57148785, "Jan dijkstra", "طريق خارج المدينة", "Weg buiten de stad", "CC BY-SA 4.0"],
   crossing: [18800455, "Matheus Bertelli", "تقاطع مزدحم في المدينة", "Druk kruispunt in de stad"],
-  curve: [14776793, "Quang Nguyen Vinh", "منعطف في الطريق", "Bocht in de weg"],
   cyclist: [16202344, "Jakub Pabis", "راكبة دراجة في شارع", "Fietser in een straat"],
   door: [14541142, "Alan Quirván", "يد على باب سيارة", "Hand aan een autoportier"],
-  elderly: [5637721, "RDNE Stock project", "كبار في السن يعبرون الشارع", "Ouderen steken de straat over"],
-  firetruck: [34584636, "Ball Snow", "سيارة إطفاء", "Brandweerwagen"],
-  fog: [4695098, "Erik Mclean", "طريق فيه ضباب", "Weg in de mist"],
-  forest: [1546901, "Craig Adderley", "طريق في الغابة", "Weg door het bos"],
+  elderly: [19890785, "Rollz International", "امرأة مسنة مع مشاية", "Oudere vrouw met een rollator"],
+  firetruck: [88146013, "Guillaume Vachey", "سيارة إطفاء", "Brandweerwagen", "CC0"],
+  fog: [15576547, "Denitsa Kireva", "طريق فيه ضباب", "Weg in de mist"],
+  forest: [18342470, "Arthur Graham", "طريق في الغابة", "Weg door het bos"],
   headlights: [11914217, "Ricardo Martínez González", "أضواء سيارة قادمة في الليل", "Koplampen van een tegenligger in het donker"],
   jam: [1445653, "Aayush Srivastava", "سيارات متقاربة في الزحام", "Auto's dicht op elkaar in druk verkeer"],
-  light: [4928592, "Erik Mclean", "سيارة عند إشارة ضوئية", "Auto bij een verkeerslicht"],
+  light: [51838543, "Hänsel und Gretel", "إشارة ضوئية حمراء", "Rood verkeerslicht", "CC BY-SA 3.0"],
   mirror: [19157331, "Parveen Singh", "مرآة جانبية لسيارة", "Buitenspiegel van een auto"],
   motorcycle: [4993451, "Vlad Fonsark", "دراجة نارية بين السيارات", "Motor tussen auto's"],
   motorway: [221284, "Pixabay", "طريق سريع", "Snelweg"],
@@ -32,17 +33,17 @@ const PHOTOS = {
   parking: [17051849, "Tony Wu", "موقف سيارات", "Parkeerterrein"],
   phone: [1028742, "Acharaporn Kamornboonyarush", "هاتف في السيارة", "Telefoon in de auto"],
   rain: [3796234, "Lucas Pezeta", "مطر على الزجاج الأمامي", "Regen op de voorruit"],
-  roundabout: [4294494, "Mikkel Kvist", "دوار من الأعلى", "Rotonde van bovenaf"],
+  roundabout: [40818809, "Grasmat", "دوار", "Rotonde", "CC BY-SA 4.0"],
   snow: [6829926, "Ilya", "طريق في الثلج", "Weg in de sneeuw"],
   street: [5215031, "Gotta Be Worth It", "شارع سكني هادئ", "Rustige woonstraat"],
   sun: [9476491, "Milada Vigerova", "شمس منخفضة أثناء القيادة", "Laagstaande zon tijdens het rijden"],
   tractor: [771146, "Andrea Piacquadio", "جرار زراعي على الطريق", "Tractor op de weg"],
   tram: [38439868, "Martijn Stoof", "ترام في أمستردام", "Tram in Amsterdam"],
-  truck: [31239241, "Cedé Joey", "شاحنة على الطريق السريع", "Vrachtwagen op de snelweg"],
-  tunnel: [1253049, "Burak The Weekender", "نفق", "Tunnel"],
+  truck: [90836493, "Rab Lawrence", "شاحنة على الطريق السريع", "Vrachtwagen op de snelweg", "CC BY 2.0"],
+  tunnel: [40442683, "Tim Scheir", "نفق", "Tunnel", "CC BY-SA 4.0"],
   tyre: [16685597, "Erik Mclean", "إطار سيارة", "Autoband"],
-  works: [12228684, "David McElwee", "أعمال على الطريق", "Wegwerkzaamheden"],
-  zebra: [5970621, "cottonbro studio", "ممر مشاة", "Zebrapad"]
+  works: [41663715, "FaceMePLS", "أعمال على الطريق", "Wegwerkzaamheden", "CC BY 2.0"],
+  zebra: [55812377, "G.Lanting", "ممر مشاة", "Zebrapad", "CC BY-SA 4.0"]
 };
 
 // Per exam: question number (as shown on the page) -> photo name.
@@ -57,13 +58,13 @@ const EXAM_PHOTOS = {
   },
   snelheid: {
     1: "oldtown", 2: "country", 4: "street", 6: "motorway3", 9: "rain", 10: "fog", 13: "night", 17: "street",
-    18: "curve", 19: "rain", 20: "snow", 21: "country", 23: "motorway3", 24: "truck", 25: "tunnel", 26: "zebra",
-    27: "cyclist", 30: "motorway", 31: "country", 32: "motorway3", 34: "crossing", 36: "curve", 37: "forest",
-    38: "rain", 39: "snow", 40: "night", 41: "motorway3", 42: "mirror", 43: "jam", 45: "forest", 46: "tyre",
+    19: "rain", 20: "snow", 21: "country", 23: "motorway3", 24: "truck", 25: "tunnel", 26: "zebra",
+    27: "cyclist", 30: "motorway", 31: "country", 32: "motorway3", 34: "crossing", 36: "forest", 37: "fog",
+    38: "rain", 39: "snow", 40: "night", 41: "motorway3", 42: "mirror", 43: "jam", 45: "country", 46: "tyre",
     53: "motorway"
   },
   manoeuvres: {
-    1: "parking", 2: "oldtown", 3: "motorway", 6: "curve", 7: "zebra", 9: "motorway", 10: "motorway3",
+    1: "parking", 2: "oldtown", 3: "motorway", 6: "forest", 7: "zebra", 9: "motorway", 10: "motorway3",
     11: "cyclist", 12: "motorway2", 13: "motorway2", 14: "motorway", 15: "jam", 16: "zebra", 17: "parked",
     18: "parked", 19: "door", 20: "parking", 22: "crossing", 23: "parking", 24: "motorway", 25: "motorway2",
     26: "motorway", 27: "motorway3", 30: "crossing", 31: "street", 32: "crossing", 33: "roundabout", 34: "country",
