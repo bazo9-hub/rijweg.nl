@@ -4,7 +4,7 @@ const WORDS = [
   { nl: "kruispunt", ar: "تقاطع" },
   { nl: "rotonde", ar: "دوّار" },
   { nl: "voorrangsweg", ar: "طريق ذو أولوية" },
-  { nl: "bebouwde kom", ar: "المنطقة السكنية" },
+  { nl: "bebouwde kom", ar: "المدينة أو البلدة" },
   { nl: "autosnelweg", ar: "طريق سريع" },
   { nl: "autoweg", ar: "طريق للسيارات" },
   { nl: "inhalen", ar: "تجاوز" },
