@@ -3,17 +3,20 @@ const EXAMS = [];
 
 // qa/qn: question, oa/on: options, c: index of the correct option, ea/en: explanation (Arabic/Dutch),
 // img: optional sign image. Only use it when the sign itself is the question, never when it gives away the answer.
+// With an image, a short standard question is shown and qa/qn (a description of the sign) becomes the alt text.
 const Q = (qa, qn, oa, on, c, ea, en, img) => ({ q: { ar: qa, nl: qn }, o: { ar: oa, nl: on }, c, e: { ar: ea, nl: en }, img });
 
 const EXAM_TEXT = {
   ar: {
     title: "الامتحانات", questions: "سؤال", start: "ابدأ", submit: "إنهاء وتصحيح", retry: "إعادة الامتحان", back: "رجوع",
+    signQuestion: "ماذا تعني هذه العلامة؟",
     pass: "نجحت! 🎉", fail: need => `لم تنجح. المطلوب ${need} إجابة صحيحة.`,
     review: "راجع شرح الأسئلة الخاطئة بالأسفل.",
     yourAnswer: "إجابتك", none: "لم تُجب", rightAnswer: "الإجابة الصحيحة", why: "الشرح"
   },
   nl: {
     title: "Examens", questions: "vragen", start: "Start", submit: "Nakijken", retry: "Opnieuw proberen", back: "Terug",
+    signQuestion: "Wat betekent dit bord?",
     pass: "Geslaagd! 🎉", fail: need => `Niet geslaagd. Je had ${need} goed nodig.`,
     review: "Bekijk hieronder de uitleg bij je foute antwoorden.",
     yourAnswer: "Jouw antwoord", none: "Niet beantwoord", rightAnswer: "Goede antwoord", why: "Uitleg"
@@ -61,8 +64,8 @@ function renderQuestion(q, n, lang) {
   };
   return `
       <div class="card ${done ? (ok ? "correct" : "wrong") : ""}" id="q${n}">
-        <p><strong>${n + 1}. ${q.q[lang]}</strong></p>
-        ${q.img ? `<img class="sign" src="images/${q.img}" alt="">` : ""}
+        <p><strong>${n + 1}. ${q.img ? txt.signQuestion : q.q[lang]}</strong></p>
+        ${q.img ? `<img class="sign" src="images/${q.img}" alt="${q.q[lang]}">` : ""}
         ${q.o[lang].map((opt, k) => `
           <label class="${optionClass(k)}">
             <input type="radio" name="q${n}" value="${k}"${k === chosen ? " checked" : ""}${done ? " disabled" : ""}> ${opt}
