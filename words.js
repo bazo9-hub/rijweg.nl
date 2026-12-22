@@ -20,7 +20,7 @@ const WORDS = [
   { nl: "gordel", ar: "حزام الأمان" },
   { nl: "remmen", ar: "الفرملة" },
   { nl: "stopafstand", ar: "مسافة التوقف" },
-  { nl: "parkeren", ar: "الوقوف" },
+  { nl: "parkeren", ar: "ركن السيارة" },
   { nl: "tegenligger", ar: "مركبة قادمة من الاتجاه المعاكس" },
   { nl: "dode hoek", ar: "النقطة العمياء" },
   { nl: "bandenspanning", ar: "ضغط الإطارات" },

@@ -6,7 +6,7 @@ const I18N = {
     heroTitle: "ادرس نظري السواقة الهولندي مع RijWeg NL",
     heroSub: "دروس وامتحانات وكلمات مهمة بالعربية والهولندية، للتحضير لامتحان الرخصة B.",
     contactTitle: "تواصل معنا",
-    contactText: "عندك سؤال أو ملاحظة؟ راسلنا على:"
+    contactText: "ستتوفر طريقة التواصل معنا هنا قريباً."
   },
   nl: {
     navHome: "Home", navLessons: "Lessen", navExams: "Examens",
@@ -14,7 +14,7 @@ const I18N = {
     heroTitle: "Leer de Nederlandse autotheorie met RijWeg NL",
     heroSub: "Lessen, examens en belangrijke woorden in het Arabisch en Nederlands voor je theorie-examen B.",
     contactTitle: "Contact",
-    contactText: "Heb je een vraag of opmerking? Mail ons via:"
+    contactText: "Binnenkort vind je hier hoe je contact met ons kunt opnemen."
   }
 };
 

@@ -1,63 +1,116 @@
 // exams.js
 const EXAMS = [];
 
-const Q = (qa, qn, oa, on, c) => ({ q: { ar: qa, nl: qn }, o: { ar: oa, nl: on }, c });
+// qa/qn: question, oa/on: options, c: index of the correct option, ea/en: explanation (Arabic/Dutch)
+const Q = (qa, qn, oa, on, c, ea, en) => ({ q: { ar: qa, nl: qn }, o: { ar: oa, nl: on }, c, e: { ar: ea, nl: en } });
 
-function lq() { return currentLang() === "ar" ? "ar" : "nl"; }
+const EXAM_TEXT = {
+  ar: {
+    title: "الامتحانات", questions: "سؤال", start: "ابدأ", submit: "إنهاء وتصحيح", retry: "إعادة الامتحان", back: "رجوع",
+    pass: "نجحت! 🎉", fail: need => `لم تنجح. المطلوب ${need} إجابة صحيحة.`,
+    review: "راجع شرح الأسئلة الخاطئة بالأسفل.",
+    yourAnswer: "إجابتك", none: "لم تُجب", rightAnswer: "الإجابة الصحيحة", why: "الشرح"
+  },
+  nl: {
+    title: "Examens", questions: "vragen", start: "Start", submit: "Nakijken", retry: "Opnieuw proberen", back: "Terug",
+    pass: "Geslaagd! 🎉", fail: need => `Niet geslaagd. Je had ${need} goed nodig.`,
+    review: "Bekijk hieronder de uitleg bij je foute antwoorden.",
+    yourAnswer: "Jouw antwoord", none: "Niet beantwoord", rightAnswer: "Goede antwoord", why: "Uitleg"
+  }
+};
+
+// The exam being taken, or null when the list is shown. Kept so switching language does not lose answers.
+let current = null;
+
+function renderExams() {
+  if (current) renderExam();
+  else renderExamList();
+}
 
 function renderExamList() {
-  const lang = lq();
+  current = null;
+  const lang = currentLang();
+  const txt = EXAM_TEXT[lang];
   const box = document.getElementById("v-exams");
-  box.innerHTML = `<h1>${lang === "ar" ? "الامتحانات" : "Examens"}</h1>` + EXAMS.map((e, i) => `
+  box.innerHTML = `<h1>${txt.title}</h1>` + EXAMS.map((e, i) => `
       <div class="card">
         <h2>${e.title[lang]}</h2>
-        <p>${e.questions.length} ${lang === "ar" ? "سؤال" : "vragen"}</p>
-        <button class="btn accent" data-exam="${i}">${lang === "ar" ? "ابدأ" : "Start"}</button>
+        <p>${e.questions.length} ${txt.questions}</p>
+        <button class="btn accent" data-exam="${i}">${txt.start}</button>
       </div>`).join("");
   box.querySelectorAll("[data-exam]").forEach(b =>
     b.addEventListener("click", () => startExam(Number(b.dataset.exam))));
 }
 
 function startExam(i) {
-  const lang = lq();
-  const exam = EXAMS[i];
+  current = { index: i, answers: EXAMS[i].questions.map(() => null), submitted: false };
+  renderExam();
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion(q, n, lang) {
+  const txt = EXAM_TEXT[lang];
+  const chosen = current.answers[n];
+  const done = current.submitted;
+  const ok = chosen === q.c;
+  const optionClass = k => {
+    if (!done) return "option";
+    if (k === q.c) return "option right";
+    return k === chosen ? "option chosen-wrong" : "option";
+  };
+  return `
+      <div class="card ${done ? (ok ? "correct" : "wrong") : ""}" id="q${n}">
+        <p><strong>${n + 1}. ${q.q[lang]}</strong></p>
+        ${q.o[lang].map((opt, k) => `
+          <label class="${optionClass(k)}">
+            <input type="radio" name="q${n}" value="${k}"${k === chosen ? " checked" : ""}${done ? " disabled" : ""}> ${opt}
+          </label>`).join("")}
+        ${done && !ok ? `
+        <div class="explain">
+          <p>❌ ${txt.yourAnswer}: ${chosen === null ? txt.none : q.o[lang][chosen]}</p>
+          <p>✅ ${txt.rightAnswer}: <strong>${q.o[lang][q.c]}</strong></p>
+          <p>💡 ${txt.why}: ${q.e[lang]}</p>
+        </div>` : ""}
+      </div>`;
+}
+
+function renderResult(exam, txt) {
+  const total = exam.questions.length;
+  const score = exam.questions.filter((q, n) => current.answers[n] === q.c).length;
+  const need = Math.ceil(total * 0.88);
+  return `
+      <div class="card" id="result"><h2><span dir="ltr">${score} / ${total}</span></h2>
+      <p>${score >= need ? txt.pass : txt.fail(need)}</p>
+      ${score < total ? `<p>${txt.review}</p>` : ""}</div>`;
+}
+
+function renderExam() {
+  const lang = currentLang();
+  const txt = EXAM_TEXT[lang];
+  const exam = EXAMS[current.index];
   const box = document.getElementById("v-exams");
   box.innerHTML = `
     <h1>${exam.title[lang]}</h1>
-    ${exam.questions.map((q, n) => `
-      <div class="card" id="q${n}">
-        <p><strong>${n + 1}. ${q.q[lang]}</strong></p>
-        ${q.o[lang].map((opt, k) => `
-          <label style="display:block;margin:6px 0">
-            <input type="radio" name="q${n}" value="${k}"> ${opt}
-          </label>`).join("")}
-      </div>`).join("")}
-    <button class="btn accent" id="submitExam">${lang === "ar" ? "إنهاء وتصحيح" : "Nakijken"}</button>
-    <button class="btn ghost" id="backExams">${lang === "ar" ? "رجوع" : "Terug"}</button>
-    <div id="result"></div>`;
+    ${current.submitted ? renderResult(exam, txt) : ""}
+    ${exam.questions.map((q, n) => renderQuestion(q, n, lang)).join("")}
+    <button class="btn accent" id="submitExam">${current.submitted ? txt.retry : txt.submit}</button>
+    <button class="btn ghost" id="backExams">${txt.back}</button>`;
 
-  document.getElementById("backExams").addEventListener("click", renderExamList);
+  box.querySelectorAll("input[type=radio]").forEach(r =>
+    r.addEventListener("change", () => { current.answers[Number(r.name.slice(1))] = Number(r.value); }));
+  document.getElementById("backExams").addEventListener("click", () => {
+    renderExamList();
+    window.scrollTo(0, 0);
+  });
   document.getElementById("submitExam").addEventListener("click", () => {
-    let score = 0;
-    exam.questions.forEach((q, n) => {
-      const card = document.getElementById("q" + n);
-      const chosen = card.querySelector("input:checked");
-      const ok = chosen && Number(chosen.value) === q.c;
-      if (ok) score++;
-      card.classList.remove("correct", "wrong");
-      void card.offsetWidth;
-      card.classList.add(ok ? "correct" : "wrong");
-    });
-    const total = exam.questions.length;
-    const need = Math.ceil(total * 0.88);
-    const pass = score >= need;
-    document.getElementById("result").innerHTML = `
-      <div class="card"><h2>${score} / ${total}</h2>
-      <p>${pass
-        ? (lang === "ar" ? "نجحت! 🎉" : "Geslaagd! 🎉")
-        : (lang === "ar" ? `لم تنجح. المطلوب ${need} إجابة صحيحة.` : `Niet geslaagd. Je had ${need} goed nodig.`)}</p></div>`;
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    if (current.submitted) {
+      startExam(current.index);
+      return;
+    }
+    current.submitted = true;
+    renderExam();
+    window.scrollTo(0, 0);
   });
 }
 
-document.addEventListener("langchange", renderExamList);
+document.addEventListener("langchange", renderExams);

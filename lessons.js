@@ -8,14 +8,14 @@ const LESSONS = [
         "عند تقاطع بدون إشارات ولا علامات، تعطي الأولوية لمن يأتي من يمينك.",
         "مثلث مقلوب أبيض بإطار أحمر، أو أسنان القرش على الأرض، معناه: أعطِ الأولوية.",
         "علامة قف الحمراء: توقف تماماً حتى لو الطريق فاضي، ثم أعطِ الأولوية.",
-        "المعين الأصفر بإطار أبيض يعني أنك على طريق ذي أولوية. وإذا انتهت العلامة ترجع القاعدة العامة.",
+        "المعين الأصفر بإطار أبيض يعني أنك على طريق ذي أولوية. وعند علامة نهاية الطريق ذي الأولوية ترجع القاعدة العامة.",
         "أعطِ الطريق دائماً للإسعاف والإطفاء والشرطة عندما تسمع صفارتها وترى أضواءها."
       ],
       nl: [
         "Bij een kruising zonder borden of markeringen geef je voorrang aan verkeer van rechts.",
         "Een omgekeerde witte driehoek met rode rand, of haaientanden op het wegdek, betekent: voorrang verlenen.",
         "Bij een stopbord moet je altijd volledig stoppen, ook als er niemand komt, en daarna voorrang verlenen.",
-        "Een geel ruit met witte rand betekent dat je op een voorrangsweg rijdt. Valt het bord weg, dan geldt weer de regel van rechts.",
+        "Een gele ruit met witte rand betekent dat je op een voorrangsweg rijdt. Na het bord einde voorrangsweg geldt weer de regel van rechts.",
         "Voertuigen met sirene en zwaailicht, zoals ambulance, brandweer en politie, geef je altijd ruim baan."
       ]
     }

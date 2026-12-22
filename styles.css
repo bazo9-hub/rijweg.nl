@@ -97,6 +97,15 @@ a { color: var(--blue-600); }
   background: #fff; border: 1px solid var(--blue-100); border-radius: var(--radius);
   padding: 16px; box-shadow: var(--shadow); margin-block-end: 14px;
 }
+.option { display: block; margin: 6px 0; }
+.option.right { color: #17703f; font-weight: 700; }
+.option.chosen-wrong { color: #b3261e; text-decoration: line-through; }
+.explain {
+  margin-block-start: 12px; padding: 10px 14px; border-radius: 10px;
+  background: var(--blue-100); border-inline-start: 4px solid var(--orange);
+}
+.explain p { margin: 4px 0; }
+
 .correct { animation: pulse .5s ease; border-color: #1f9d55 !important; }
 .wrong { animation: shake .4s ease; border-color: #d33 !important; }
 @keyframes pulse { 50% { transform: scale(1.03); } }
