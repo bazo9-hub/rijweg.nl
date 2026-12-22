@@ -1,0 +1,81 @@
+// exam-photos.js
+// Photos that show the situation of a question. A photo must never give away the answer.
+// All photos come from pexels.com and are free to use under the Pexels licence (https://www.pexels.com/license/).
+// Each entry: [Pexels photo number, photographer, Arabic alt text, Dutch alt text]. File: images/photos/<name>.jpg
+const PHOTOS = {
+  ambulance: [4164378, "Antonio Batinić", "سيارة إسعاف", "Ambulance"],
+  autumn: [29052827, "Luke Miller", "طريق مبلل في الخريف", "Natte weg in de herfst"],
+  bikelane: [33891993, "Mario Johnson", "مسار دراجات بجانب الطريق", "Fietsstrook langs de weg"],
+  bus: [34002709, "Frederik Wrobel", "حافلات عند الموقف", "Bussen bij een halte"],
+  cane: [4971098, "Gustavo Fring", "شخص يحمل عصا بيضاء", "Iemand met een witte stok"],
+  country: [764293, "Andrea Piacquadio", "طريق خارج المدينة", "Weg buiten de stad"],
+  crossing: [18800455, "Matheus Bertelli", "تقاطع مزدحم في المدينة", "Druk kruispunt in de stad"],
+  curve: [14776793, "Quang Nguyen Vinh", "منعطف في الطريق", "Bocht in de weg"],
+  cyclist: [16202344, "Jakub Pabis", "راكبة دراجة في شارع", "Fietser in een straat"],
+  door: [14541142, "Alan Quirván", "يد على باب سيارة", "Hand aan een autoportier"],
+  elderly: [5637721, "RDNE Stock project", "كبار في السن يعبرون الشارع", "Ouderen steken de straat over"],
+  firetruck: [34584636, "Ball Snow", "سيارة إطفاء", "Brandweerwagen"],
+  fog: [4695098, "Erik Mclean", "طريق فيه ضباب", "Weg in de mist"],
+  forest: [1546901, "Craig Adderley", "طريق في الغابة", "Weg door het bos"],
+  headlights: [11914217, "Ricardo Martínez González", "أضواء سيارة قادمة في الليل", "Koplampen van een tegenligger in het donker"],
+  jam: [1445653, "Aayush Srivastava", "سيارات متقاربة في الزحام", "Auto's dicht op elkaar in druk verkeer"],
+  light: [4928592, "Erik Mclean", "سيارة عند إشارة ضوئية", "Auto bij een verkeerslicht"],
+  mirror: [19157331, "Parveen Singh", "مرآة جانبية لسيارة", "Buitenspiegel van een auto"],
+  motorcycle: [4993451, "Vlad Fonsark", "دراجة نارية بين السيارات", "Motor tussen auto's"],
+  motorway: [221284, "Pixabay", "طريق سريع", "Snelweg"],
+  motorway2: [20296571, "Aleksander Dumała", "طريق سريع من الأعلى", "Snelweg van bovenaf"],
+  motorway3: [31390896, "Muhammed Hanefi", "سيارات على الطريق السريع", "Auto's op de snelweg"],
+  navigation: [9182457, "Sami Aksu", "نظام ملاحة في السيارة", "Navigatie in de auto"],
+  night: [17716287, "Erik Mclean", "سيارة على الطريق في الليل", "Auto op de weg in het donker"],
+  oldtown: [2784384, "Daan Rink", "شارع في المدينة", "Straat in de stad"],
+  parked: [5933956, "Victor de Dompablo", "شارع فيه سيارات متوقفة", "Straat met geparkeerde auto's"],
+  parking: [17051849, "Tony Wu", "موقف سيارات", "Parkeerterrein"],
+  phone: [1028742, "Acharaporn Kamornboonyarush", "هاتف في السيارة", "Telefoon in de auto"],
+  rain: [3796234, "Lucas Pezeta", "مطر على الزجاج الأمامي", "Regen op de voorruit"],
+  roundabout: [4294494, "Mikkel Kvist", "دوار من الأعلى", "Rotonde van bovenaf"],
+  snow: [6829926, "Ilya", "طريق في الثلج", "Weg in de sneeuw"],
+  street: [5215031, "Gotta Be Worth It", "شارع سكني هادئ", "Rustige woonstraat"],
+  sun: [9476491, "Milada Vigerova", "شمس منخفضة أثناء القيادة", "Laagstaande zon tijdens het rijden"],
+  tractor: [771146, "Andrea Piacquadio", "جرار زراعي على الطريق", "Tractor op de weg"],
+  tram: [38439868, "Martijn Stoof", "ترام في أمستردام", "Tram in Amsterdam"],
+  truck: [31239241, "Cedé Joey", "شاحنة على الطريق السريع", "Vrachtwagen op de snelweg"],
+  tunnel: [1253049, "Burak The Weekender", "نفق", "Tunnel"],
+  tyre: [16685597, "Erik Mclean", "إطار سيارة", "Autoband"],
+  works: [12228684, "David McElwee", "أعمال على الطريق", "Wegwerkzaamheden"],
+  zebra: [5970621, "cottonbro studio", "ممر مشاة", "Zebrapad"]
+};
+
+// Per exam: question number (as shown on the page) -> photo name.
+// The numbers follow the order of the questions: update them when you add, move or replace a question.
+const EXAM_PHOTOS = {
+  voorrang: {
+    1: "oldtown", 5: "cyclist", 6: "tram", 7: "roundabout", 8: "bikelane", 9: "light", 10: "ambulance",
+    11: "parking", 12: "motorway2", 13: "crossing", 14: "crossing", 15: "bus", 16: "zebra", 17: "street",
+    18: "bikelane", 21: "street", 25: "oldtown", 26: "crossing", 27: "country", 28: "crossing", 29: "firetruck",
+    30: "bikelane", 31: "motorcycle", 32: "roundabout", 36: "crossing", 38: "crossing", 39: "headlights",
+    41: "street", 42: "zebra", 43: "zebra", 45: "oldtown", 46: "motorcycle", 47: "works", 50: "country"
+  },
+  snelheid: {
+    1: "oldtown", 2: "country", 4: "street", 6: "motorway3", 9: "rain", 10: "fog", 13: "night", 17: "street",
+    18: "curve", 19: "rain", 20: "snow", 21: "country", 23: "motorway3", 24: "truck", 25: "tunnel", 26: "zebra",
+    27: "cyclist", 30: "motorway", 31: "country", 32: "motorway3", 34: "crossing", 36: "curve", 37: "forest",
+    38: "rain", 39: "snow", 40: "night", 41: "motorway3", 42: "mirror", 43: "jam", 45: "forest", 46: "tyre",
+    53: "motorway"
+  },
+  manoeuvres: {
+    1: "parking", 2: "oldtown", 3: "motorway", 6: "curve", 7: "zebra", 9: "motorway", 10: "motorway3",
+    11: "cyclist", 12: "motorway2", 13: "motorway2", 14: "motorway", 15: "jam", 16: "zebra", 17: "parked",
+    18: "parked", 19: "door", 20: "parking", 22: "crossing", 23: "parking", 24: "motorway", 25: "motorway2",
+    26: "motorway", 27: "motorway3", 30: "crossing", 31: "street", 32: "crossing", 33: "roundabout", 34: "country",
+    36: "motorway2", 40: "parking", 41: "parking", 42: "jam", 43: "motorway2", 44: "motorway3", 45: "zebra",
+    46: "mirror", 47: "street", 48: "oldtown", 50: "parked"
+  },
+  risico: {
+    1: "oldtown", 2: "country", 4: "jam", 5: "parked", 6: "oldtown", 7: "bus", 8: "cyclist", 9: "bikelane",
+    10: "elderly", 11: "cane", 13: "crossing", 14: "sun", 16: "headlights", 17: "headlights", 19: "snow",
+    20: "autumn", 21: "truck", 23: "truck", 24: "phone", 26: "navigation", 27: "navigation", 28: "night",
+    30: "motorway3", 33: "country", 34: "jam", 35: "jam", 36: "motorway", 37: "oldtown", 38: "crossing",
+    40: "bikelane", 41: "motorcycle", 43: "forest", 44: "tractor", 45: "works", 46: "oldtown",
+    47: "motorway3", 50: "jam"
+  }
+};

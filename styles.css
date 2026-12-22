@@ -98,6 +98,9 @@ a { color: var(--blue-600); }
   padding: 16px; box-shadow: var(--shadow); margin-block-end: 14px;
 }
 .sign { display: block; height: 130px; max-width: 100%; object-fit: contain; margin: 4px 0 12px; }
+.photo { margin: 4px 0 12px; }
+.photo img { display: block; height: 220px; max-width: 100%; object-fit: contain; border-radius: 8px; }
+.photo figcaption { font-size: 12px; margin-top: 4px; opacity: .8; }
 .option { display: block; margin: 6px 0; }
 .option.right { color: #17703f; font-weight: 700; }
 .option.chosen-wrong { color: #b3261e; text-decoration: line-through; }

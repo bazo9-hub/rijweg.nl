@@ -9,14 +9,14 @@ const Q = (qa, qn, oa, on, c, ea, en, img) => ({ q: { ar: qa, nl: qn }, o: { ar:
 const EXAM_TEXT = {
   ar: {
     title: "الامتحانات", questions: "سؤال", start: "ابدأ", submit: "إنهاء وتصحيح", retry: "إعادة الامتحان", back: "رجوع",
-    signQuestion: "ماذا تعني هذه العلامة؟",
+    signQuestion: "ماذا تعني هذه العلامة؟", photo: "الصورة",
     pass: "نجحت! 🎉", fail: need => `لم تنجح. المطلوب ${need} إجابة صحيحة.`,
     review: "راجع شرح الأسئلة الخاطئة بالأسفل.",
     yourAnswer: "إجابتك", none: "لم تُجب", rightAnswer: "الإجابة الصحيحة", why: "الشرح"
   },
   nl: {
     title: "Examens", questions: "vragen", start: "Start", submit: "Nakijken", retry: "Opnieuw proberen", back: "Terug",
-    signQuestion: "Wat betekent dit bord?",
+    signQuestion: "Wat betekent dit bord?", photo: "Foto",
     pass: "Geslaagd! 🎉", fail: need => `Niet geslaagd. Je had ${need} goed nodig.`,
     review: "Bekijk hieronder de uitleg bij je foute antwoorden.",
     yourAnswer: "Jouw antwoord", none: "Niet beantwoord", rightAnswer: "Goede antwoord", why: "Uitleg"
@@ -52,6 +52,17 @@ function startExam(i) {
   window.scrollTo(0, 0);
 }
 
+// Photo of the situation with a credit line. The photos and their questions are listed in exam-photos.js.
+function renderPhoto(name, lang) {
+  if (!name) return "";
+  const [id, author, ar, nl] = PHOTOS[name];
+  return `
+        <figure class="photo">
+          <img src="images/photos/${name}.jpg" alt="${lang === "ar" ? ar : nl}" loading="lazy">
+          <figcaption>${EXAM_TEXT[lang].photo}: <a href="https://www.pexels.com/photo/${id}/" target="_blank" rel="noopener"><bdi>${author}</bdi> / Pexels</a></figcaption>
+        </figure>`;
+}
+
 function renderQuestion(q, n, lang) {
   const txt = EXAM_TEXT[lang];
   const chosen = current.answers[n];
@@ -66,6 +77,7 @@ function renderQuestion(q, n, lang) {
       <div class="card ${done ? (ok ? "correct" : "wrong") : ""}" id="q${n}">
         <p><strong>${n + 1}. ${q.img ? txt.signQuestion : q.q[lang]}</strong></p>
         ${q.img ? `<img class="sign" src="images/${q.img}" alt="${q.q[lang]}">` : ""}
+        ${renderPhoto(EXAM_PHOTOS[EXAMS[current.index].id]?.[n + 1], lang)}
         ${q.o[lang].map((opt, k) => `
           <label class="${optionClass(k)}">
             <input type="radio" name="q${n}" value="${k}"${k === chosen ? " checked" : ""}${done ? " disabled" : ""}> ${opt}
