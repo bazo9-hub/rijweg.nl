@@ -5,7 +5,7 @@ const I18N = {
     navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا",
     dayMode: "الوضع النهاري", nightMode: "الوضع الليلي",
     navPrivacy: "سياسة الخصوصية", navTerms: "شروط الاستخدام", navCopyright: "حقوق النشر",
-    heroTitle: "ادرس نظري السواقة الهولندي مع RijWeg NL",
+    heroTitle: "دروس نظرية القيادة الهولندية",
     heroSub: "دروس وامتحانات وكلمات مهمة بالعربية والهولندية، للتحضير لامتحان الرخصة B.",
     contactTitle: "تواصل معنا",
     contactText: "ستتوفر طريقة التواصل معنا هنا قريباً."
@@ -15,7 +15,7 @@ const I18N = {
     navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact",
     dayMode: "Dagmodus", nightMode: "Nachtmodus",
     navPrivacy: "Privacybeleid", navTerms: "Gebruiksvoorwaarden", navCopyright: "Auteursrecht",
-    heroTitle: "Leer de Nederlandse autotheorie met RijWeg NL",
+    heroTitle: "Nederlandse theorielessen",
     heroSub: "Lessen, examens en belangrijke woorden in het Arabisch en Nederlands voor je theorie-examen B.",
     contactTitle: "Contact",
     contactText: "Binnenkort vind je hier hoe je contact met ons kunt opnemen."

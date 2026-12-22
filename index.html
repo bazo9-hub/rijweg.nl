@@ -2,8 +2,23 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>RijWeg NL</title>
+  <meta name="description" content="دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B. Gratis theorielessen en oefenexamens." />
+  <!-- Preview when the link is shared, for example on WhatsApp. The addresses must be complete: change them if the site moves to its own domain. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RijWeg NL" />
+  <meta property="og:title" content="RijWeg NL | دروس نظرية القيادة الهولندية" />
+  <meta property="og:description" content="دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B. Gratis theorielessen en oefenexamens." />
+  <meta property="og:url" content="https://bazo9-hub.github.io/rijweg.nl/" />
+  <meta property="og:image" content="https://bazo9-hub.github.io/rijweg.nl/images/logo-share.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="RijWeg NL" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script>
     // Set day or night mode before the page is drawn: the saved choice, otherwise the setting of the device.
     let savedTheme = null;
@@ -79,13 +94,18 @@
     const tabs = document.getElementById("tabs");
     const menuBtn = document.getElementById("menuBtn");
 
+    function openMenu(open) {
+      tabs.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "✕" : "☰";
+    }
+
     function showView(name) {
       if (!document.getElementById("v-" + name)) name = "home";
       document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "v-" + name);
       document.querySelectorAll("#tabs button").forEach(b =>
         b.setAttribute("aria-current", String(b.dataset.view === name)));
-      tabs.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
+      openMenu(false);
       window.scrollTo(0, 0);
     }
 
@@ -98,9 +118,18 @@
       b.addEventListener("click", () => goTo(b.dataset.view)));
     document.querySelectorAll("[data-go]").forEach(b =>
       b.addEventListener("click", () => goTo(b.dataset.go)));
-    menuBtn.addEventListener("click", () => {
-      const open = tabs.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.addEventListener("click", () => openMenu(!tabs.classList.contains("open")));
+    // A tap next to the open menu, or Escape, only closes the menu.
+    document.addEventListener("click", e => {
+      if (!tabs.classList.contains("open") || e.target.closest("nav")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openMenu(false);
+    }, true);
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !tabs.classList.contains("open")) return;
+      openMenu(false);
+      menuBtn.focus();
     });
     document.getElementById("langPicker").addEventListener("change", e => setLanguage(e.target.value));
 

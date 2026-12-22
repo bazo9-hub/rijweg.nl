@@ -4,7 +4,11 @@
   --blue-100: #e8f0fd;
   --orange: #ff7a1a;
   --orange-dark: #e06200;
-  --bg: #f6f9ff;
+  --bg: #eef4fd;
+  --glow-1: #d6e5fb;
+  --glow-2: #dcf0f1;
+  --glow-3: #e6e4f8;
+  --panel: rgba(255, 255, 255, .62);
   --text: #14213d;
   --surface: #fff;
   --heading: #0b2a5b;
@@ -20,7 +24,11 @@
 :root[data-theme="dark"] {
   --blue-900: #081a38;
   --blue-100: #1b3157;
-  --bg: #0a1426;
+  --bg: #0b1629;
+  --glow-1: #14305c;
+  --glow-2: #0f3345;
+  --glow-3: #22264f;
+  --panel: rgba(18, 33, 61, .62);
   --text: #dce6f7;
   --surface: #12213d;
   --heading: #f0f5ff;
@@ -41,6 +49,20 @@ body {
   color: var(--text);
   font-family: "Cairo", "Tajawal", "Inter", system-ui, sans-serif;
   line-height: 1.7;
+}
+
+/* Calm background: three soft colours that drift slowly. It stands still with reduced motion (see the end of this file). */
+body::before {
+  content: ""; position: fixed; inset: -30%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle at 25% 30%, var(--glow-1), transparent 45%),
+    radial-gradient(circle at 75% 35%, var(--glow-2), transparent 45%),
+    radial-gradient(circle at 50% 75%, var(--glow-3), transparent 45%);
+  animation: drift 50s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from { transform: translate(-8%, -5%) rotate(0deg); }
+  to { transform: translate(8%, 6%) rotate(25deg); }
 }
 
 .wrap { max-width: 1100px; margin-inline: auto; padding-inline: 16px; }
@@ -88,7 +110,7 @@ footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20p
 footer .wrap span { margin-inline-end: auto; }
 footer .link { color: #cfe0ff; }
 
-.panel { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
+.panel { background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
 .panel:not([hidden]) { animation: fade .25s ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -112,7 +134,6 @@ a { color: var(--link); }
 
 #v-home {
   position: relative; overflow: hidden; padding-block-end: 90px;
-  background: linear-gradient(160deg, var(--surface) 60%, var(--blue-100));
 }
 #v-home::after {
   content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 44px;
@@ -151,6 +172,9 @@ a { color: var(--link); }
 .credits { font-size: .9rem; }
 
 /* Exam: progress on top, one question, Back and Next always in view below */
+#v-exams:has(.exam-actions) { background: var(--surface); }
+#v-exams:not([hidden]) { animation-name: appear; }
+@keyframes appear { from { opacity: 0; } }
 .exam-top { position: sticky; top: 60px; z-index: 5; background: var(--surface); padding-block: 8px; }
 .exam-info { display: flex; align-items: center; justify-content: space-between; }
 .progress { height: 10px; border-radius: 5px; background: var(--blue-100); overflow: hidden; }
@@ -184,33 +208,54 @@ a { color: var(--link); }
 
 @media (max-width: 1100px) {
   #menuBtn { display: block; }
-  .nav-bar { flex-wrap: wrap; }
   .nav-tools { margin-inline-start: auto; }
-  .tabs { display: none; order: 3; width: 100%; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .tabs.open { display: grid; }
-  .tabs button { background: rgba(255, 255, 255, .08); border-radius: 10px; padding: 10px 8px; white-space: normal; }
+  /* The menu drops down over the page, so nothing jumps when it opens */
+  .tabs {
+    display: none; position: absolute; inset-inline: 0; top: 100%;
+    flex-direction: column; gap: 4px; margin: 0; padding: 8px 12px 16px;
+    max-height: calc(100vh - 60px); overflow-y: auto; background: var(--blue-900);
+    box-shadow: 0 0 0 100vmax rgba(5, 15, 35, .5); clip-path: inset(0 0 -100vmax 0);
+  }
+  .tabs.open { display: flex; }
+  .tabs button { min-height: 48px; padding: 8px 16px; border-radius: 10px; font-size: 1.05rem; text-align: start; }
 }
 
 @media (max-width: 600px) {
   .wrap { padding-inline: 12px; }
-  .nav-bar { gap: 8px; }
+  .nav-bar { gap: 8px; padding-block: 8px; }
   .nav-tools { gap: 4px; }
-  .nav-tools button { width: 38px; }
+  .nav-tools button, #langPicker { height: 44px; }
   .logo { gap: 6px; font-size: .95rem; }
   .logo::before { width: 20px; height: 20px; border-width: 3px; }
   .logo-extra { display: none; }
   #langPicker { font-size: .85rem; padding: 0 4px; }
-  h1 { font-size: 1.7rem; }
-  .panel { padding: 16px; }
   main { padding-block: 12px 24px; }
+  h1 { font-size: 1.6rem; }
+  .panel { padding: 16px 14px; }
+  .card { padding: 14px; }
+  .card ul { padding-inline-start: 20px; }
+  .btn { display: block; width: 100%; min-height: 48px; margin: 10px 0 0; }
   .photo { margin-bottom: 6px; }
   .photo img { height: 150px; }
   .exam-top { padding-block: 0 6px; }
   .question { font-size: 1.1rem; margin: 6px 0; }
   .option { margin: 6px 0; padding: 7px 12px; }
-  .exam-actions { padding-block: 8px; }
-  .card { padding: 14px; }
-  .card ul { padding-inline-start: 20px; }
+
+  /* Back and Next stay at the same place at the bottom of the screen */
+  .exam-actions {
+    position: fixed; inset-inline: 0; bottom: 0;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(11, 42, 91, .15);
+  }
+  body:has(#v-exams:not([hidden]) .exam-actions) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+
+  footer .wrap { justify-content: center; gap: 0 20px; padding-block: 10px; }
+  footer .wrap span { width: 100%; text-align: center; }
+  footer .link { min-height: 44px; font-size: .9rem; }
+}
+
+@media (max-width: 345px) {
+  .logo span { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

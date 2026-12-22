@@ -1,5 +1,5 @@
 // legal.js
-// The pages in the footer: privacy policy, terms of use and copyright.
+// The pages in the footer: privacy, terms of use and copyright.
 // Update the privacy page when the site starts to use a form, statistics, advertising or cookies.
 const LEGAL_DATE = { ar: "آخر تحديث: 22 ديسمبر 2026", nl: "Laatst bijgewerkt: 22 december 2026" };
 
@@ -7,69 +7,55 @@ const LEGAL = {
   privacy: {
     ar: {
       title: "سياسة الخصوصية",
-      parts: [
-        ["باختصار", "يمكنك استعمال RijWeg NL بدون حساب. لا نطلب اسمك ولا بريدك، ولا نستعمل إعلانات ولا برامج إحصاء ولا ملفات تعريف الارتباط (cookies)."],
-        ["ما يُحفظ في متصفحك", "عندما تختار الوضع النهاري أو الليلي، يُحفظ هذا الاختيار في متصفحك فقط (localStorage). لا يُرسل إلينا، ويمكنك حذفه من إعدادات المتصفح."],
-        ["إجابات الامتحانات", "تبقى إجاباتك ونتيجتك في الصفحة المفتوحة فقط. تختفي عندما تغلق الصفحة أو تعيد تحميلها، ولا نراها."],
-        ["الاستضافة", "لكي تصلك الصفحة، تعالج الشركة التي تستضيف الموقع بيانات تقنية مثل عنوان IP. قد تحفظها مؤقتاً لأسباب أمنية."],
-        ["روابط إلى مواقع أخرى", "تحت الصور روابط إلى Pexels وWikimedia Commons وCreative Commons. إذا فتحتها، تنطبق سياسة الخصوصية لتلك المواقع."],
-        ["حقوقك", "يعطيك قانون الخصوصية الأوروبي (AVG) الحق في الاطلاع على بياناتك وتصحيحها وحذفها. لديك أيضاً الحق في تقديم شكوى إلى هيئة حماية البيانات الهولندية (Autoriteit Persoonsgegevens)."]
+      text: [
+        "لا نجمع بيانات شخصية: لا حساب ولا إعلانات ولا إحصاءات ولا ملفات تعريف ارتباط (cookies).",
+        "يحفظ متصفحك فقط اختيارك للوضع النهاري أو الليلي. إجاباتك في الامتحانات تبقى على جهازك وتختفي عند إغلاق الصفحة.",
+        "الموقع مستضاف على GitHub Pages. تعالج GitHub عنوان IP الخاص بك لعرض الموقع وحمايته.",
+        "لديك حقوق حسب قانون الخصوصية (AVG)، ويمكنك تقديم شكوى إلى Autoriteit Persoonsgegevens."
       ]
     },
     nl: {
       title: "Privacybeleid",
-      parts: [
-        ["In het kort", "Je gebruikt RijWeg NL zonder account. We vragen niet om je naam of e-mailadres en gebruiken geen advertenties, geen statistiekprogramma's en geen cookies."],
-        ["Wat je browser bewaart", "Kies je de dag- of nachtmodus, dan wordt die keuze alleen in je eigen browser bewaard (localStorage). Ze wordt niet naar ons gestuurd en je kunt haar wissen in je browserinstellingen."],
-        ["Antwoorden in de examens", "Je antwoorden en score staan alleen in de geopende pagina. Ze verdwijnen als je de pagina sluit of opnieuw laadt. Wij zien ze niet."],
-        ["Hosting", "Om de pagina te kunnen tonen, verwerkt het bedrijf dat de website host technische gegevens, zoals je IP-adres. Die kunnen tijdelijk worden bewaard voor de beveiliging."],
-        ["Links naar andere websites", "Onder de foto's staan links naar Pexels, Wikimedia Commons en Creative Commons. Open je die, dan geldt het privacybeleid van die websites."],
-        ["Je rechten", "De privacywet (AVG) geeft je het recht om je gegevens in te zien, te verbeteren en te laten verwijderen. Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens."]
+      text: [
+        "We verzamelen geen persoonsgegevens: geen account, geen advertenties, geen statistieken en geen cookies.",
+        "Je browser bewaart alleen je keuze voor dag- of nachtmodus. Je examenantwoorden blijven op je apparaat en verdwijnen als je de pagina sluit.",
+        "De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen.",
+        "Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens."
       ]
     }
   },
   terms: {
     ar: {
       title: "شروط الاستخدام",
-      parts: [
-        ["الغرض من الموقع", "يساعدك RijWeg NL على التدرب لامتحان النظري للرخصة B. الموقع مجاني."],
-        ["ليس موقعاً رسمياً", "الموقع ليس تابعاً لـ CBR. أسئلتنا أسئلة تدريب وليست أسئلة الامتحان الرسمي. النجاح هنا لا يضمن النجاح في CBR."],
-        ["صحة المعلومات", "نكتب المحتوى بعناية، لكن قد توجد أخطاء وقد تتغير القوانين. القانون الهولندي والعلامات على الطريق هي المرجع دائماً."],
-        ["مسؤوليتك", "أنت مسؤول عن قيادتك في الطريق. لا تستعمل الموقع أثناء القيادة. ضمن ما يسمح به القانون، لسنا مسؤولين عن أضرار ناتجة عن استعمال الموقع."],
-        ["الاستعمال المسموح", "يمكنك استعمال الموقع للتعلم الشخصي. لا تعطل الموقع ولا تنسخ محتواه إلى موقع أو تطبيق آخر بدون إذن."],
-        ["التغييرات والقانون", "يمكننا تعديل الموقع وهذه الشروط. التاريخ أعلاه يبين آخر تعديل. ينطبق القانون الهولندي."]
+      text: [
+        "RijWeg NL موقع مجاني للتدريب الشخصي. ليس تابعاً لـ CBR، وأسئلتنا ليست أسئلة الامتحان الرسمي.",
+        "نكتب المحتوى بعناية، لكن قد توجد أخطاء. القانون والعلامات على الطريق هي المرجع دائماً.",
+        "أنت مسؤول عن قيادتك. ضمن ما يسمح به القانون، لسنا مسؤولين عن أضرار ناتجة عن استعمال الموقع. ينطبق القانون الهولندي."
       ]
     },
     nl: {
       title: "Gebruiksvoorwaarden",
-      parts: [
-        ["Waar de website voor is", "RijWeg NL helpt je oefenen voor het theorie-examen B. De website is gratis."],
-        ["Geen officiële website", "Deze website hoort niet bij het CBR. Onze vragen zijn oefenvragen en geen echte examenvragen. Slagen op deze website garandeert niet dat je bij het CBR slaagt."],
-        ["Juistheid van de informatie", "We maken de inhoud met zorg, maar er kunnen fouten in staan en regels kunnen veranderen. De wet en de borden op de weg gaan altijd voor."],
-        ["Je eigen verantwoordelijkheid", "Je bent zelf verantwoordelijk voor hoe je rijdt. Gebruik de website niet tijdens het rijden. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website."],
-        ["Wat je mag doen", "Je mag de website gebruiken om zelf te leren. Verstoor de website niet en neem de inhoud niet zonder toestemming over in een andere website of app."],
-        ["Wijzigingen en recht", "We kunnen de website en deze voorwaarden aanpassen. De datum hierboven laat de laatste wijziging zien. Het Nederlandse recht is van toepassing."]
+      text: [
+        "RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen.",
+        "We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor.",
+        "Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing."
       ]
     }
   },
   copyright: {
     ar: {
       title: "حقوق النشر",
-      parts: [
-        ["نصوص الموقع", "© 2026 RijWeg NL. الدروس والأسئلة والشروحات وتصميم الموقع محمية بحقوق النشر. لا تنسخها أو تنشرها بدون إذن. الاقتباس القصير مع ذكر المصدر مسموح ضمن القانون."],
-        ["علامات المرور", "صور العلامات من Wikimedia Commons وهي في الملكية العامة. يمكن لأي شخص استعمالها."],
-        ["الصور", "الصور ليست ملكنا، وحقوقها لأصحابها. صور Pexels مستعملة حسب <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener\">رخصة Pexels</a>، وصور Wikimedia Commons حسب الرخصة المذكورة بجانب كل صورة. صغّرنا حجم الصور فقط."],
-        ["هل ترى خطأ؟", "إذا كنت صاحب صورة أو نص وتعتقد أننا نستعمله بشكل غير صحيح، أخبرنا عبر صفحة «تواصل معنا»، وسنصحح ذلك أو نحذفه."]
+      text: [
+        "© 2026 RijWeg NL. لا تنسخ الدروس أو الأسئلة أو الشروحات بدون إذن.",
+        "علامات المرور من Wikimedia Commons وهي ملكية عامة. حقوق الصور لأصحابها، ونستعملها حسب <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener\">رخصة Pexels</a> أو الرخصة المذكورة بجانب الصورة. صغّرنا الصور فقط."
       ],
       credits: "أصحاب الصور"
     },
     nl: {
       title: "Auteursrecht",
-      parts: [
-        ["Teksten van de website", "© 2026 RijWeg NL. De lessen, vragen, uitleg en vormgeving zijn beschermd door het auteursrecht. Neem ze niet zonder toestemming over. Kort citeren met bronvermelding mag binnen de wet."],
-        ["Verkeersborden", "De afbeeldingen van de borden komen van Wikimedia Commons en zijn publiek domein. Iedereen mag ze gebruiken."],
-        ["Foto's", "De foto's zijn niet van ons; de rechten liggen bij de makers. Foto's van Pexels gebruiken we volgens de <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener\">Pexels-licentie</a> en foto's van Wikimedia Commons volgens de licentie die erbij staat. We hebben de foto's alleen verkleind."],
-        ["Klopt er iets niet?", "Ben je de maker van een foto of tekst en denk je dat we die niet goed gebruiken? Laat het weten via de pagina Contact. Dan passen we het aan of halen we het weg."]
+      text: [
+        "© 2026 RijWeg NL. Neem de lessen, vragen en uitleg niet over zonder toestemming.",
+        "De verkeersborden komen van Wikimedia Commons en zijn publiek domein. De rechten op de foto's liggen bij de makers. We gebruiken ze volgens de <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener\">Pexels-licentie</a> of de licentie die bij de foto staat. We hebben ze alleen verkleind."
       ],
       credits: "Makers van de foto's"
     }
@@ -79,15 +65,19 @@ const LEGAL = {
 function renderLegal() {
   const lang = currentLang();
   for (const [name, page] of Object.entries(LEGAL)) {
-    const { title, parts, credits } = page[lang];
+    const { title, text, credits } = page[lang];
     // The list of photographers is made from exam-photos.js, so it is always complete.
-    const list = credits ? `<h2>${credits}</h2><ul class="credits">` + Object.entries(PHOTOS).map(([photo, p]) =>
-      `<li>${lang === "ar" ? p[2] : p[3]}: ${photoCredit(photo)}</li>`).join("") + "</ul>" : "";
+    const list = credits ? `
+      <details class="card">
+        <summary>${credits}</summary>
+        <ul class="credits">${Object.entries(PHOTOS).map(([photo, p]) =>
+          `<li>${lang === "ar" ? p[2] : p[3]}: ${photoCredit(photo)}</li>`).join("")}</ul>
+      </details>` : "";
     document.getElementById("v-" + name).innerHTML = `
       <h1>${title}</h1>
-      <p class="small">${LEGAL_DATE[lang]}</p>
-      ${parts.map(([head, text]) => `<h2>${head}</h2><p>${text}</p>`).join("")}
-      ${list}`;
+      ${text.map(p => `<p>${p}</p>`).join("")}
+      ${list}
+      <p class="small">${LEGAL_DATE[lang]}</p>`;
   }
 }
 
