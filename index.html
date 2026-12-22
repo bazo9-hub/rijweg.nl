@@ -48,7 +48,19 @@
     <section id="v-important" class="panel" hidden></section>
     <section id="v-words" class="panel" hidden></section>
     <section id="v-contact" class="panel" hidden></section>
+    <section id="v-privacy" class="panel legal" hidden></section>
+    <section id="v-terms" class="panel legal" hidden></section>
+    <section id="v-copyright" class="panel legal" hidden></section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 RijWeg NL</span>
+      <button class="link" data-go="privacy" data-i18n="navPrivacy"></button>
+      <button class="link" data-go="terms" data-i18n="navTerms"></button>
+      <button class="link" data-go="copyright" data-i18n="navCopyright"></button>
+    </div>
+  </footer>
 
   <script src="i18n.js"></script>
   <script src="lessons.js"></script>
@@ -62,6 +74,7 @@
   <script src="important.js"></script>
   <script src="words.js"></script>
   <script src="contact.js"></script>
+  <script src="legal.js"></script>
   <script>
     const tabs = document.getElementById("tabs");
     const menuBtn = document.getElementById("menuBtn");

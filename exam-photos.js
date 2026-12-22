@@ -60,8 +60,7 @@ const EXAM_PHOTOS = {
     1: "oldtown", 2: "country", 4: "street", 6: "motorway3", 9: "rain", 10: "fog", 13: "night", 17: "street",
     19: "rain", 20: "snow", 21: "country", 23: "motorway3", 24: "truck", 25: "tunnel", 26: "zebra",
     27: "cyclist", 30: "motorway", 31: "country", 32: "motorway3", 34: "crossing", 36: "forest", 37: "fog",
-    38: "rain", 39: "snow", 40: "night", 41: "motorway3", 42: "mirror", 43: "jam", 45: "country", 46: "tyre",
-    53: "motorway"
+    38: "rain", 39: "snow", 40: "night", 41: "motorway3", 42: "mirror", 43: "jam", 45: "country", 46: "tyre"
   },
   manoeuvres: {
     1: "parking", 2: "oldtown", 3: "motorway", 6: "forest", 7: "zebra", 9: "motorway", 10: "motorway3",

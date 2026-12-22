@@ -279,12 +279,6 @@ EXAMS.push({
       ["De remafstand wordt langer en het risico op slippen groter", "Niets", "Je remt beter"], 0,
       "النقوش القليلة لا تصرف الماء جيداً، فيقل التماسك ويزيد خطر الانزلاق على الماء.",
       "Met weinig profiel voeren je banden het water slecht af. Je hebt minder grip en meer kans op aquaplaning."),
-    Q("علامة مستديرة بإطار أحمر وفيها 80. ماذا تعني؟",
-      "Een rond bord met rode rand en het getal 80. Wat betekent het?",
-      ["لا تتجاوز 80 كم/س", "الحد الأدنى 80", "يجب أن تقود 80 دائماً"],
-      ["Niet harder dan 80 km/u", "Minimaal 80", "Altijd precies 80 rijden"], 0,
-      "الرقم داخل الإطار الأحمر هو أعلى سرعة مسموحة. القيادة أبطأ حسب الظروف مسموحة.",
-      "Het getal in de rode rand is de hoogste toegestane snelheid. Langzamer rijden mag als de omstandigheden dat vragen."),
     Q("ماذا تفعل عندما تحتاج للتوقف بسرعة وأمامك خطر؟",
       "Wat doe je als je snel moet stoppen voor een gevaar?",
       ["أرفع قدمي وأفرمل بحسب الحاجة", "أنبّه فقط", "أنحرف دون النظر"],
@@ -308,18 +302,6 @@ EXAMS.push({
       ["عند المطر أو الضباب أو الجليد", "عند الجو الصافي", "لا حاجة لزيادتها أبداً"],
       ["Bij regen, mist of gladheid", "Bij helder weer", "Nooit nodig"], 0,
       "في هذه الظروف ترى أقل أو يكون التماسك أضعف، فتحتاج مسافة أكبر لتتوقف.",
-      "In die omstandigheden zie je minder of heb je minder grip, dus heb je meer afstand nodig om te stoppen."),
-    Q("ما أفضل وقت لتخفيف السرعة قبل علامة تحدد سرعة أقل؟",
-      "Wanneer is het beste moment om te vertragen voor een bord met een lagere snelheid?",
-      ["قبل الوصول للعلامة", "بعد تجاوزها", "لا فرق"],
-      ["Voordat je het bord bereikt", "Nadat je het bord gepasseerd bent", "Geen verschil"], 0,
-      "السرعة الجديدة تسري من مكان العلامة. خفف بهدوء قبلها حتى تصل بالسرعة الصحيحة.",
-      "De nieuwe snelheid geldt vanaf het bord. Minder dus rustig vaart, zodat je bij het bord al goed rijdt."),
-    Q("تقود بسرعة أعلى بكثير من الازدحام حولك. ما الخطر؟",
-      "Je rijdt veel harder dan het verkeer om je heen. Wat is het gevaar?",
-      ["تقل قدرتك على التوقف وتزيد خطورة الحادث", "لا خطر", "تصل أسرع فقط"],
-      ["Je kunt moeilijker stoppen en een ongeval is ernstiger", "Geen gevaar", "Je bent alleen sneller"], 0,
-      "الفرق الكبير في السرعة يترك وقتاً قليلاً للرد عندما يفرمل أحد أو يغيّر مساره، ويكون الاصطدام أقوى.",
-      "Door het grote snelheidsverschil heb je weinig tijd als iemand remt of van rijstrook wisselt, en is een botsing harder.")
+      "In die omstandigheden zie je minder of heb je minder grip, dus heb je meer afstand nodig om te stoppen.")
   ]
 });
