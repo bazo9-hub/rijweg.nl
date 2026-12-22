@@ -87,7 +87,7 @@ EXAMS.push({
       ["Hij", "Ik", "Wie het eerst knippert"], 1,
       "عندما ينعطف الاثنان إلى نفس الطريق، يمر أولاً من ينعطف يميناً، وينتظر من ينعطف يساراً.",
       "Slaan jullie allebei af naar dezelfde weg, dan gaat degene die rechtsaf slaat voor. Wie linksaf slaat, wacht."),
-    Q("حافلة تريد الخروج من المحطة داخل المدينة أو البلدة وأضاءت إشارتها. ماذا تفعل؟",
+    Q("حافلة تريد الخروج من المحطة داخل المدينة أو البلدة (bebouwde kom) وأضاءت إشارتها. ماذا تفعل؟",
       "Een bus wil de halte verlaten binnen de bebouwde kom en geeft richting aan. Wat doe je?",
       ["أتركها تمشي", "أسرّع", "أنبّه"],
       ["De bus laten voorgaan", "Versnellen", "Toeteren"], 0,
