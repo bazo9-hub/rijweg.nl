@@ -1,5 +1,6 @@
 // lessons.js
 // One lesson per topic. exam: id of the exam that fits best. cover: photo in the list.
+// test: optional, the exam that the button at the end opens when that is another one.
 // Each part: S(Arabic title, Dutch title, Arabic points, Dutch points, options), with these options:
 //   photo: name from exam-photos.js, signs: traffic signs from the images folder,
 //   ex: questions that are shown as examples: a number in the exam of the lesson, or [exam id, number] for another exam.
@@ -741,7 +742,7 @@ const LESSONS = [
     ]
   },
   {
-    exam: "voorrang", cover: "light",
+    exam: "voorrang", test: "lichten", cover: "light",
     title: { ar: "الإشارات الضوئية", nl: "Verkeerslichten" },
     intro: {
       ar: "الإشارة الضوئية تخبرك متى تقف ومتى تمر. لكن حتى مع الضوء الأخضر تنظر بنفسك أولاً.",
@@ -841,11 +842,51 @@ const LESSONS = [
          "انطلق أبكر في المرة القادمة."],
         ["Met haast win je maar een paar minuten en de kans op een ongeval wordt groter.",
          "Vertrek de volgende keer eerder."],
-        { ex: [["risico", 50]] })
+        { ex: [["risico", 50]] }),
+      S("أين تتوقف عند الأحمر؟", "Waar stop je bij rood?",
+        ["إذا كان هناك خط توقف، تتوقف قبله.",
+         "هكذا يبقى التقاطع وممر المشاة خاليين."],
+        ["Ligt er een stopstreep, dan stop je ervoor.",
+         "Zo blijven het kruispunt en de oversteekplaats vrij."],
+        { ex: [["lichten", 1]] }),
+      S("إشارة فيها سهم", "Een verkeerslicht met een pijl",
+        ["الضوء الذي فيه سهم ينطبق فقط على اتجاه السهم.",
+         "انظر إلى الضوء الخاص باتجاهك، وليس إلى الضوء الذي بجانبه."],
+        ["Een licht met een pijl geldt alleen voor de richting van die pijl.",
+         "Kijk naar het licht voor jouw richting, niet naar het licht ernaast."],
+        { ex: [["lichten", 8], ["lichten", 9]] }),
+      S("الإشارة لا تعمل", "Het verkeerslicht werkt niet",
+        ["تتبع علامات الأولوية عند التقاطع.",
+         "إذا لم توجد علامات، يمر القادم من اليمين أولاً.",
+         "اقترب بهدوء، لأن الآخرين قد يكونون غير متأكدين."],
+        ["Volg de voorrangsborden bij het kruispunt.",
+         "Staan er geen borden, dan gaat rechts voor.",
+         "Nader rustig, want anderen kunnen twijfelen."],
+        { ex: [["lichten", 5], ["lichten", 6]] }),
+      S("ضوء أصفر يومض", "Geel knipperlicht",
+        ["يحذّر من مكان خطر، فكن حذراً.",
+         "لا يعطيك الأولوية. تتبع العلامات أو القواعد العامة."],
+        ["Het waarschuwt voor een gevaarlijk punt, dus wees voorzichtig.",
+         "Het geeft je geen voorrang. Volg de borden of de algemene regels."],
+        { ex: [["lichten", 7]] }),
+      S("إشارات للدراجات والترام", "Lichten voor fietsers en trams",
+        ["الإشارة التي فيها رسم دراجة لراكبي الدراجات.",
+         "الترام له أحياناً إشارة خاصة: الأبيض يعني أنه يستطيع السير.",
+         "أنت تنتظر ضوءك أنت."],
+        ["Een licht met een fiets is voor fietsers.",
+         "Een tram heeft soms een eigen licht: wit betekent dat hij mag rijden.",
+         "Jij wacht op je eigen licht."],
+        { photo: "tram", ex: [["lichten", 10], ["lichten", 14]] }),
+      S("الجسر وسكة القطار", "Brug en overweg",
+        ["ضوء أحمر عند جسر: توقف، حتى لو لم يتحرك الجسر بعد.",
+         "ضوء أبيض يومض عند سكة القطار: لا يقترب قطار. انظر دائماً بنفسك أيضاً."],
+        ["Rood licht bij een brug: stoppen, ook als de brug nog niet beweegt.",
+         "Wit knipperlicht bij een overweg: er nadert geen trein. Kijk altijd ook zelf."],
+        { ex: [["lichten", 12], ["lichten", 11]] })
     ]
   },
   {
-    exam: "voorrang", cover: "roundabout",
+    exam: "voorrang", test: "lichten", cover: "roundabout",
     title: { ar: "الدوار", nl: "De rotonde" },
     intro: {
       ar: "على الدوار يسير الجميع في اتجاه واحد. خفف السرعة، انظر من يمر أولاً، ثم ادخل بهدوء.",
@@ -923,7 +964,61 @@ const LESSONS = [
          "دعه يمر إذا كان ذلك ضرورياً."],
         ["Minder vaart en maak oogcontact.",
          "Laat de ander zo nodig voorgaan."],
-        { ex: [45] })
+        { ex: [45] }),
+      S("في أي اتجاه تسير؟", "Welke kant rijd je op?",
+        ["تدخل الدوار يميناً وتدور عكس عقارب الساعة.",
+         "لا ترجع للخلف ولا تستدر على الدوار."],
+        ["Je gaat naar rechts de rotonde op en rijdt tegen de klok in.",
+         "Rijd op de rotonde niet achteruit en keer er niet."],
+        { ex: [["lichten", 16]] }),
+      S("الإشارة عند الدخول", "Richting aangeven bij het oprijden",
+        ["عند الدخول ليست واجبة وليست ممنوعة.",
+         "عند الخروج يجب أن تشغّل إشارة اليمين."],
+        ["Bij het oprijden is het niet verplicht en niet verboden.",
+         "Bij het verlaten moet je rechts richting aangeven."],
+        { ex: [["lichten", 17]] }),
+      S("الدوار ليس طريقاً ذا أولوية", "Een rotonde is geen voorrangsweg",
+        ["من هو داخل الدوار لا يمر أولاً بشكل تلقائي.",
+         "انظر دائماً إلى العلامات وأسنان القرش عند المدخل."],
+        ["Wie op de rotonde rijdt, gaat niet vanzelf voor.",
+         "Kijk altijd naar de borden en haaientanden bij de toegang."],
+        { ex: [["lichten", 18]] }),
+      S("دوار بدون علامات", "Een rotonde zonder borden",
+        ["بدون علامات ولا أسنان قرش تنطبق قاعدة اليمين.",
+         "إذا كنت داخل الدوار، تترك من يدخل من يمينك يمر أولاً."],
+        ["Zonder borden en haaientanden gaat rechts voor.",
+         "Rijd je op de rotonde, dan laat je dus de auto voorgaan die van rechts komt."],
+        { ex: [["lichten", 19]] }),
+      S("دوار التوربو (turborotonde)", "De turborotonde",
+        ["كل مسار يؤدي إلى اتجاهات محددة. اختر مسارك قبل الدوار.",
+         "داخل الدوار لا تغيّر المسار، حتى لو كنت في المسار الخطأ."],
+        ["Elke rijstrook leidt naar bepaalde richtingen. Kies je strook vóór de rotonde.",
+         "Op de rotonde wissel je niet van strook, ook niet als je verkeerd zit."],
+        { ex: [["lichten", 20], ["lichten", 21]] }),
+      S("السهم على مسارك", "De pijl op je rijstrook",
+        ["السهم على مسار الانعطاف قبل الدوار أو التقاطع إلزامي.",
+         "إذا كنت في المسار الخطأ، اتبع السهم وابحث بعد ذلك عن طريق آخر."],
+        ["De pijl op een voorsorteerstrook voor een rotonde of kruispunt is verplicht.",
+         "Sta je verkeerd, volg dan de pijl en zoek daarna een andere route."],
+        { ex: [["lichten", 30], ["lichten", 13]] }),
+      S("فاتك المخرج أو تريد العودة", "Afslag gemist of terug",
+        ["فاتك المخرج على دوار عادي؟ در مرة أخرى.",
+         "تريد العودة؟ در حول الدوار مع السير واخرج في اتجاه العودة."],
+        ["Afslag gemist op een gewone rotonde? Rijd nog een rondje.",
+         "Wil je terug? Rijd met het verkeer mee rond en ga terug."],
+        { photo: "roundabout", ex: [["lichten", 22], ["lichten", 28]] }),
+      S("الخروج وراكب دراجة بجانبك", "Eraf met een fietser naast je",
+        ["راكب دراجة بجانبك يكمل على الدوار: يمر أولاً.",
+         "مسار دراجات يقطع طريقك: من أمامه أسنان القرش يعطي الأولوية. ابقَ منتبهاً."],
+        ["Een fietser naast je die de rotonde blijft volgen, gaat voor.",
+         "Kruis je een fietspad, dan verleent voorrang wie de haaientanden voor zich heeft. Blijf opletten."],
+        { photo: "cyclist", ex: [["lichten", 24], ["lichten", 26]] }),
+      S("الدوار ممتلئ", "De rotonde staat vol",
+        ["لا يجوز أن تسدّ الدوار.",
+         "انتظر قبل الدوار حتى توجد مساحة لك."],
+        ["Je mag de rotonde niet blokkeren.",
+         "Wacht ervoor tot er ruimte voor je is."],
+        { ex: [["lichten", 27]] })
     ]
   },
   {
@@ -1390,7 +1485,7 @@ function renderLesson() {
   const txt = LESSON_TEXT[lang];
   const i = currentLesson;
   const lesson = LESSONS[i];
-  const examIndex = EXAMS.findIndex(e => e.id === lesson.exam);
+  const examIndex = EXAMS.findIndex(e => e.id === (lesson.test || lesson.exam));
   const box = document.getElementById("v-lessons");
   box.innerHTML = `
     <button class="link" data-lesson-back>${txt.back}</button>
