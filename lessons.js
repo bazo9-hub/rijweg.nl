@@ -1,9 +1,9 @@
 // lessons.js
-// One lesson per exam. exam: id of the exam. cover: photo in the list.
+// One lesson per topic. exam: id of the exam that fits best. cover: photo in the list.
 // Each part: S(Arabic title, Dutch title, Arabic points, Dutch points, options), with these options:
 //   photo: name from exam-photos.js, signs: traffic signs from the images folder,
-//   ex: numbers of questions in the same exam that are shown as examples.
-//   Update these numbers when you add, move or replace a question in the exam.
+//   ex: questions that are shown as examples: a number in the exam of the lesson, or [exam id, number] for another exam.
+//   Update these numbers when you add, move or replace a question in an exam.
 const S = (ta, tn, pa, pn, more = {}) => ({ title: { ar: ta, nl: tn }, points: { ar: pa, nl: pn }, ...more });
 
 const LESSONS = [
@@ -204,7 +204,7 @@ const LESSONS = [
       S("المنعطفات والليل والنفق", "Bochten, nacht en tunnel",
         ["فرمل قبل المنعطف، لا داخله.",
          "في الليل يجب أن تستطيع التوقف ضمن المسافة التي تضيئها أضواؤك.",
-         "في النفق شغّل الضوء المنخفض واترك مسافة."],
+         "في النفق شغّل الضوء القصير واترك مسافة."],
         ["Rem vóór de bocht, niet erin.",
          "In het donker moet je kunnen stoppen binnen het bereik van je lichten.",
          "In een tunnel zet je je dimlicht aan en houd je afstand."],
@@ -351,7 +351,7 @@ const LESSONS = [
         { photo: "truck", ex: [22, 23, 41] }),
       S("الضوء والجو", "Licht en weer",
         ["شمس منخفضة أمامك: خفف واستعمل حاجب الشمس وزد المسافة.",
-         "في الليل حوّل إلى الضوء المنخفض عندما يأتي أحد من الأمام.",
+         "في الليل حوّل إلى الضوء القصير عندما يأتي أحد من الأمام.",
          "حول درجة التجمد يصبح الجسر زلقاً قبل باقي الطريق."],
         ["Laagstaande zon voor je: minder vaart, gebruik de zonneklep en houd meer afstand.",
          "Schakel 's nachts over op dimlicht als er een tegenligger komt.",
@@ -374,21 +374,299 @@ const LESSONS = [
          "Laat je niet opjagen door een andere bestuurder, je vrienden of de tijd."],
         { photo: "night", ex: [28, 29, 30] })
     ]
+  },
+  {
+    exam: "voorrang", cover: "light",
+    title: { ar: "الإشارات الضوئية", nl: "Verkeerslichten" },
+    intro: {
+      ar: "الإشارة الضوئية تخبرك متى تقف ومتى تمر. لكن حتى مع الضوء الأخضر تنظر بنفسك أولاً.",
+      nl: "Een verkeerslicht vertelt wanneer je stopt en wanneer je mag rijden. Maar ook bij groen kijk je eerst zelf."
+    },
+    parts: [
+      S("أحمر وبرتقالي وأخضر", "Rood, oranje en groen",
+        ["أحمر: توقف.",
+         "برتقالي: توقف، إلا إذا لم تعد تستطيع أن تفرمل بأمان.",
+         "أخضر: يمكنك المرور إذا كانت هناك مساحة بعد التقاطع."],
+        ["Rood: stoppen.",
+         "Oranje: stoppen, tenzij je niet meer veilig kunt remmen.",
+         "Groen: je mag rijden als er ruimte is voorbij het kruispunt."],
+        { photo: "light", ex: [28] }),
+      S("عندما تقترب من الإشارة", "Als je een verkeerslicht nadert",
+        ["إذا صار الضوء أحمر وأنت بعيد، ارفع قدمك عن البنزين ودع السيارة تبطئ.",
+         "إذا كان الضوء أخضر منذ وقت طويل، فقد يصير برتقالياً. كن مستعداً للتوقف.",
+         "لا تسرّع لتلحق بالضوء الأخضر."],
+        ["Springt het licht ver voor je op rood, laat dan het gas los en rol uit.",
+         "Is het licht al lang groen, dan kan het oranje worden. Wees klaar om te stoppen.",
+         "Ga niet harder rijden om het groen te halen."],
+        { photo: "crossing", ex: [["borden", 44], ["risico", 3], ["risico", 38]] }),
+      S("الضوء صار أخضر", "Het licht wordt groen",
+        ["انظر أولاً إن كان أحد ما زال يعبر، ثم انطلق.",
+         "قد يمر سائق متأخر رغم الضوء الأحمر."],
+        ["Kijk eerst of er nog iemand oversteekt en rijd dan pas weg.",
+         "Een ander kan nog door rood rijden."],
+        { ex: [["risico", 39]] }),
+      S("الانعطاف مع الضوء الأخضر", "Afslaan bij groen",
+        ["إلى اليسار: اترك القادم من الأمام الذي يسير مستقيماً يمر أولاً.",
+         "إلى اليمين: اترك راكب الدراجة الذي يسير مستقيماً بجانبك يمر أولاً.",
+         "اترك أيضاً المشاة الذين يعبرون الشارع الذي تدخله."],
+        ["Linksaf: laat de tegenligger die rechtdoor gaat voorgaan.",
+         "Rechtsaf: laat de fietser naast je die rechtdoor gaat voorgaan.",
+         "Laat ook voetgangers voorgaan die de zijstraat oversteken."],
+        { photo: "bikelane", ex: [36, 18, 38] }),
+      S("الشرطي أهم من الإشارة", "De agent gaat boven het licht",
+        ["إشارات الشرطي أو منظم المرور تتغلب على الإشارة الضوئية والعلامات.",
+         "إذا سمح لك الشرطي بالمرور، تمر حتى مع الضوء الأحمر.",
+         "إذا رفع منظم المرور علامة قف، تتوقف."],
+        ["Aanwijzingen van een agent of verkeersregelaar gaan boven verkeerslichten en borden.",
+         "Gebaart een agent dat je mag rijden, dan rijd je ook bij rood.",
+         "Houdt een verkeersregelaar een stopbord omhoog, dan stop je."],
+        { ex: [9, 48] }),
+      S("أضواء أخرى فوق الطريق وعند القطار", "Andere lichten: overweg en rijstrook",
+        ["ضوء أحمر يومض عند سكة القطار: توقف، فالقطار قادم.",
+         "علامة X حمراء فوق المسار: المسار مغلق. اتركه بأسرع ما يمكن وبأمان.",
+         "سهم أخضر فوق المسار: المسار مفتوح."],
+        ["Rood knipperlicht bij een overweg: stoppen, er nadert een trein.",
+         "Rood kruis boven een rijstrook: dicht. Verlaat de rijstrook zo snel als veilig kan.",
+         "Groene pijl boven een rijstrook: open."],
+        { ex: [37, ["manoeuvres", 28], ["manoeuvres", 29]] })
+    ]
+  },
+  {
+    exam: "voorrang", cover: "roundabout",
+    title: { ar: "الدوار", nl: "De rotonde" },
+    intro: {
+      ar: "على الدوار يسير الجميع في اتجاه واحد. خفف السرعة، انظر من يمر أولاً، ثم ادخل بهدوء.",
+      nl: "Op een rotonde rijdt iedereen dezelfde kant op. Minder vaart, kijk wie voorgaat en rijd dan rustig de rotonde op."
+    },
+    parts: [
+      S("كيف تعرف الدوار؟", "Hoe herken je een rotonde?",
+        ["مثلث تحذير فيه ثلاثة أسهم: الدوار قريب.",
+         "علامة زرقاء مستديرة بنفس الأسهم: أنت عند الدوار. سر في اتجاه الأسهم."],
+        ["Waarschuwingsdriehoek met drie pijlen: er komt een rotonde aan.",
+         "Rond blauw bord met dezelfde pijlen: je bent bij de rotonde. Volg de richting van de pijlen."],
+        { ex: [["borden", 45], ["borden", 17]] }),
+      S("الدخول إلى الدوار", "De rotonde oprijden",
+        ["خفف السرعة مبكراً، فيكون لديك وقت للنظر.",
+         "إذا كانت هناك أسنان قرش (haaientanden)، يمر أولاً من هو داخل الدوار.",
+         "إذا لم يأتِ أحد، تدخل بدون توقف."],
+        ["Minder op tijd vaart, dan heb je tijd om te kijken.",
+         "Staan er haaientanden, dan gaat het verkeer op de rotonde voor.",
+         "Komt er niemand, dan hoef je niet te stoppen."],
+        { photo: "roundabout", ex: [7, 24] }),
+      S("الخروج من الدوار", "De rotonde verlaten",
+        ["شغّل الإشارة لليمين قبل أن تخرج، فيعرف الآخرون ماذا ستفعل.",
+         "لا تعتمد على إشارة سائق آخر وحدها. انتظر حتى ترى أنه يخرج فعلاً."],
+        ["Geef rechts richting aan voordat je de rotonde verlaat, zodat anderen weten wat je gaat doen.",
+         "Vertrouw niet alleen op de richtingaanwijzer van een ander. Wacht tot je ziet dat hij echt afslaat."],
+        { ex: [32, 33] }),
+      S("راكبو الدراجات والمشاة", "Fietsers en voetgangers",
+        ["قبل أن تخرج، انظر في المرآة اليمنى وفوق كتفك الأيمن.",
+         "إذا كانت أمامك أسنان قرش قبل مسار الدراجات، تعطي الأولوية لراكبي الدراجات.",
+         "عند ممر المشاة تترك من يعبر أو يريد العبور يمر أولاً."],
+        ["Kijk voor je afslaat in je rechterspiegel en over je rechterschouder.",
+         "Staan er haaientanden voor het fietspad, dan verleen je voorrang aan de fietsers.",
+         "Bij een zebrapad laat je iedereen voorgaan die oversteekt of wil oversteken."],
+        { photo: "bikelane", ex: [30, 16, ["risico", 9]] }),
+      S("نفس القواعد للجميع", "Voor iedereen dezelfde regels",
+        ["سيارة مع مقطورة أو دراجة نارية ليس لها أولوية خاصة.",
+         "السيارة مع مقطورة أطول وأبطأ، فاحسب وقتاً أكثر.",
+         "اضبط الملاحة قبل الانطلاق، وليس على الدوار."],
+        ["Een auto met aanhanger of een motor heeft geen speciale voorrang.",
+         "Met een aanhanger ben je langer en langzamer. Neem dus meer tijd.",
+         "Stel je navigatie in voor je vertrekt, niet op de rotonde."],
+        { ex: [35, 31, ["risico", 26]] })
+    ]
+  },
+  {
+    exam: "manoeuvres", cover: "parking",
+    title: { ar: "الركن والتوقف", nl: "Parkeren en stilstaan" },
+    intro: {
+      ar: "قبل أن تركن اسأل نفسك: هل هذا مسموح هنا؟ وهل ما زال الآخرون يرون جيداً ويستطيعون المرور؟",
+      nl: "Vraag je voor het parkeren af: mag het hier? En kunnen anderen nog goed kijken en erlangs?"
+    },
+    parts: [
+      S("توقف أم ركن؟", "Stilstaan of parkeren?",
+        ["التوقف القصير لنزول راكب أو صعوده أو للتحميل مباشرة ليس ركناً.",
+         "إذا بقيت أطول، فهذا ركن."],
+        ["Kort stoppen om iemand in of uit te laten stappen of om direct te laden is geen parkeren.",
+         "Sta je langer, dan parkeer je."],
+        { ex: [18] }),
+      S("العلامات", "De borden",
+        ["علامة زرقاء مستديرة بخط أحمر واحد: لا تركن. التوقف القصير مسموح.",
+         "بخطين متقاطعين: لا تتوقف أيضاً.",
+         "حرف P على مربع أزرق: الركن مسموح هنا."],
+        ["Rond blauw bord met één rode streep: niet parkeren. Kort stoppen mag wel.",
+         "Met een rood kruis: ook niet stilstaan.",
+         "Een P op een blauw vierkant: hier mag je parkeren."],
+        { ex: [["borden", 8], ["borden", 9], ["borden", 7]] }),
+      S("أين الركن ممنوع؟", "Waar mag het niet?",
+        ["ضمن 5 أمتار من تقاطع، لأن سيارتك تحجب الرؤية.",
+         "على ممر المشاة أو ضمن 5 أمتار منه. هنا التوقف ممنوع أيضاً.",
+         "أمام مدخل أو مخرج، في كل الأيام.",
+         "على الرصيف، إلا في الأماكن المخصصة لذلك."],
+        ["Binnen 5 meter van een kruispunt, omdat je auto het zicht wegneemt.",
+         "Op een zebrapad of binnen 5 meter ervan. Hier mag je ook niet stilstaan.",
+         "Voor een inrit of uitrit, op alle dagen.",
+         "Op het trottoir, behalve op plekken die daarvoor zijn aangegeven."],
+        { photo: "parked", ex: [30, 16, 31, 17] }),
+      S("أين وكيف تركن؟", "Waar en hoe wel?",
+        ["على جانب الطريق: على اليمين وفي اتجاه السير.",
+         "في الحي السكني (woonerf): فقط في الأماكن المحددة.",
+         "مكان عليه كرسي متحرك: فقط مع بطاقة موقف سارية للمعاقين وموضوعة بشكل ظاهر."],
+        ["Langs de weg: rechts, in de rijrichting.",
+         "In een woonerf: alleen op aangegeven plaatsen.",
+         "Plek met een rolstoel: alleen met een geldige gehandicaptenparkeerkaart die zichtbaar is."],
+        { ex: [38, 47, 20] }),
+      S("الدخول إلى الموقف والخروج منه", "Een parkeervak in en uit",
+        ["الرجوع للخلف والخروج من الموقف حركات خاصة: كل المرور الآخر يمر أولاً.",
+         "ارجع ببطء وانظر من الزجاج الخلفي والجانبي. الكاميرا لا تُظهر كل شيء.",
+         "إذا كانت الرؤية سيئة، انزل وانظر أو اطلب المساعدة."],
+        ["Achteruitrijden en wegrijden uit een vak zijn bijzondere manoeuvres: al het andere verkeer gaat voor.",
+         "Rijd langzaam achteruit en kijk door de achter- en zijruiten. Een camera toont niet alles.",
+         "Zie je slecht, stap dan uit om te kijken of laat iemand je helpen."],
+        { photo: "parking", ex: [41, 49, 23] }),
+      S("بعد الركن", "Na het parkeren",
+        ["أطفئ المحرك وارفع فرامل اليد، حتى لا تتحرك السيارة.",
+         "انظر خلفك قبل أن تفتح الباب، فقد يمر راكب دراجة."],
+        ["Zet de motor uit en trek de handrem aan, zodat je auto niet wegrolt.",
+         "Kijk achterom voor je de deur opent, want er kan een fietser langskomen."],
+        { photo: "door", ex: [50, 19] })
+    ]
+  },
+  {
+    exam: "risico", cover: "headlights",
+    title: { ar: "الأضواء والرؤية", nl: "Verlichting en zicht" },
+    intro: {
+      ar: "الأضواء لها هدفان: أن ترى، وأن يراك الآخرون. استعملها بدون أن تبهر أحداً.",
+      nl: "Licht heeft twee doelen: zelf zien en gezien worden. Gebruik het zonder anderen te verblinden."
+    },
+    parts: [
+      S("الضوء القصير (dimlicht)", "Dimlicht",
+        ["شغّل الضوء القصير عندما تكون الرؤية سيئة، مثلاً في الظلام أو الضباب.",
+         "شغّله أيضاً في النفق، حتى يراك الآخرون."],
+        ["Gebruik dimlicht bij slecht zicht, zoals in het donker of bij mist.",
+         "Zet het ook aan in een tunnel, zodat anderen je zien."],
+        { photo: "tunnel", ex: [["snelheid", 25]] }),
+      S("الضوء الطويل (grootlicht) والإبهار", "Grootlicht en verblinding",
+        ["الضوء الطويل يبهر القادم من الأمام. حوّل إلى الضوء القصير حتى يمر.",
+         "إذا بهرك سائق آخر، خفف السرعة وانظر إلى الحافة اليمنى من الطريق.",
+         "لا تنظر إلى أضوائه، ولا تشغّل الضوء الطويل رداً عليه."],
+        ["Grootlicht verblindt tegenliggers. Schakel over op dimlicht tot de ander voorbij is.",
+         "Word je zelf verblind, minder dan vaart en kijk naar de rechterkant van de weg.",
+         "Kijk niet in de lampen van de ander en zet niet ook je grootlicht aan."],
+        { photo: "headlights", ex: [17, 16] }),
+      S("ضوء الضباب الخلفي", "Mistachterlicht",
+        ["فقط عند ضباب أو ثلج مع رؤية أقل من 50 متراً.",
+         "ليس عند المطر، لأن الضوء قوي ويبهر من خلفك."],
+        ["Alleen bij mist of sneeuw met minder dan 50 meter zicht.",
+         "Niet bij regen, want het felle licht verblindt het verkeer achter je."],
+        { photo: "fog", ex: [["snelheid", 11]] }),
+      S("القيادة في الظلام", "Rijden in het donker",
+        ["ترى فقط ما تضيئه أضواؤك.",
+         "سر بسرعة تسمح لك بالتوقف ضمن هذه المسافة."],
+        ["Je ziet alleen wat je lampen verlichten.",
+         "Rijd zo dat je binnen die afstand kunt stoppen."],
+        { photo: "night", ex: [["snelheid", 40], ["snelheid", 37]] }),
+      S("الشمس المنخفضة", "Laagstaande zon",
+        ["الشمس أمامك: خفف السرعة، استعمل حاجب الشمس، وزد المسافة.",
+         "الشمس خلفك: أنت ترى جيداً، لكن القادم من الأمام قد لا يراك."],
+        ["Zon voor je: minder vaart, gebruik de zonneklep en houd meer afstand.",
+         "Zon achter je: jij ziet alles goed, maar een tegenligger ziet jou misschien niet."],
+        { photo: "sun", ex: [14, 15] }),
+      S("الأضواء التي تنبّه الآخرين", "Licht dat anderen waarschuwt",
+        ["أضواء التحذير: عند العطل، أو إذا كنت الأخير في ازدحام مفاجئ.",
+         "إشارة الانعطاف: قبل أن تغيّر اتجاهك، لا بعد ذلك.",
+         "إذا أومض لك سائق بأضوائه، فهذه ليست إشارة رسمية. تأكد بنفسك أن الطريق خالٍ."],
+        ["Alarmlichten: bij pech, of als je de laatste bent in een plotselinge file.",
+         "Richtingaanwijzer: vóór je van richting verandert, niet erna.",
+         "Knippert iemand met zijn lichten, dan is dat geen officieel teken. Kijk zelf of de weg vrij is."],
+        { ex: [35, ["manoeuvres", 32], ["voorrang", 39]] }),
+      S("عندما يحجب شيء رؤيتك", "Als iets je zicht blokkeert",
+        ["خلف شاحنة: اترك مسافة أكبر. هكذا ترى أكثر ويراك السائق في مراياه.",
+         "بجانب سيارات متوقفة: سر ببطء واترك مساحة على الجانب.",
+         "قرب حافلة في المحطة: كن مستعداً للتوقف، فقد يعبر الركاب فجأة."],
+        ["Achter een vrachtwagen: houd meer afstand. Dan zie je meer en ziet de chauffeur jou in zijn spiegels.",
+         "Langs geparkeerde auto's: rijd langzaam en houd ruimte opzij.",
+         "Bij een bus op de halte: wees klaar om te stoppen, want passagiers kunnen ineens oversteken."],
+        { photo: "truck", ex: [["snelheid", 24], 5, 7] })
+    ]
+  },
+  {
+    exam: "snelheid", cover: "snow",
+    title: { ar: "القيادة في الجو السيئ", nl: "Rijden bij slecht weer" },
+    intro: {
+      ar: "المطر والضباب والجليد تختلف، لكن الجواب الأول واحد: سرعة أقل، ومسافة أكبر، وحركات هادئة.",
+      nl: "Regen, mist en ijs zijn verschillend, maar het begin is steeds hetzelfde: minder snelheid, meer afstand en rustige bewegingen."
+    },
+    parts: [
+      S("القاعدة الأساسية", "De basisregel",
+        ["السرعة القصوى حد وليست هدفاً. في الجو السيئ تسير أبطأ.",
+         "ثانيتان خلف السيارة التي أمامك لا تكفيان عند المطر أو الضباب أو الجليد. اترك أكثر.",
+         "يجب أن تستطيع التوقف ضمن المسافة التي تراها خالية."],
+        ["De maximumsnelheid is een grens, geen doel. Bij slecht weer rijd je langzamer.",
+         "Twee seconden afstand is te weinig bij regen, mist of gladheid. Houd meer.",
+         "Je moet kunnen stoppen binnen de afstand die je kunt overzien en die vrij is."],
+        { ex: [16, 50] }),
+      S("المطر", "Regen",
+        ["على الطريق المبلل تصبح مسافة الفرملة أطول.",
+         "أول مطر بعد الجفاف يجعل الطريق زلقاً، لأن الماء يختلط بالغبار والزيت."],
+        ["Op een nat wegdek wordt je remafstand langer.",
+         "De eerste regen na een droge periode maakt de weg glad, door stof en olie op het wegdek."],
+        { photo: "rain", ex: [9, 38] }),
+      S("الانزلاق على الماء (aquaplaning)", "Aquaplaning",
+        ["الإطارات تطفو على الماء ولا تمسك بالطريق.",
+         "ارفع قدمك عن البنزين ولا تفرمل بقوة، حتى يعود التماسك.",
+         "الإطارات المهترئة تزيد هذا الخطر، لأنها تصرف الماء بشكل سيئ."],
+        ["Je banden drijven op het water en hebben geen grip.",
+         "Laat het gas los en rem niet hard, tot je weer grip hebt.",
+         "Met versleten banden is de kans groter, omdat ze water slecht afvoeren."],
+        { ex: [19, 46] }),
+      S("الضباب", "Mist",
+        ["ترى الخطر متأخراً، فخفف السرعة وزد المسافة.",
+         "شغّل أضواءك. ضوء الضباب الخلفي فقط إذا كانت الرؤية أقل من 50 متراً.",
+         "لا تلتصق بالسيارة التي أمامك لتتبع أضواءها."],
+        ["Je ziet gevaar pas laat, dus rijd langzamer en houd meer afstand.",
+         "Zet je lichten aan. Mistachterlicht alleen bij minder dan 50 meter zicht.",
+         "Ga niet dicht achter een ander rijden om zijn lichten te volgen."],
+        { photo: "fog", ex: [10, 11] }),
+      S("الثلج والجليد", "Sneeuw en ijs",
+        ["التماسك ضعيف جداً، ومسافة الفرملة أطول بكثير.",
+         "حول درجة التجمد يصبح الجسر زلقاً قبل باقي الطريق.",
+         "إذا بدأت السيارة تنزلق، ارفع قدمك عن البنزين، وانظر إلى حيث تريد الذهاب، ووجّه المقود بهدوء."],
+        ["Je hebt heel weinig grip en je remafstand is veel langer.",
+         "Rond het vriespunt wordt het op bruggen en viaducten het eerst glad.",
+         "Begint je auto te glijden, laat dan het gas los, kijk waar je heen wilt en stuur rustig."],
+        { photo: "snow", ex: [20, 39, ["risico", 18], ["risico", 19]] }),
+      S("أوراق الشجر المبللة", "Natte bladeren",
+        ["أوراق الشجر المبللة في الخريف زلقة جداً.",
+         "خفف السرعة ولا تفرمل بقوة فوقها."],
+        ["Natte bladeren in de herfst zijn erg glad.",
+         "Rijd langzamer en rem er niet hard op."],
+        { photo: "autumn", ex: [["risico", 20]] }),
+      S("الريح القوية", "Harde wind",
+        ["الريح الجانبية قد تدفعك من مسارك، خصوصاً على الجسور وقرب الشاحنات.",
+         "أمسك المقود بكلتا يديك وخفف السرعة.",
+         "انتبه عندما تتجاوز شاحنة: بعدها تضربك الريح فجأة."],
+        ["Zijwind kan je uit je rijstrook duwen, vooral op bruggen en bij vrachtwagens.",
+         "Houd het stuur met twee handen vast en rijd langzamer.",
+         "Let op als je een vrachtwagen inhaalt: daarna krijg je ineens een windstoot."],
+        { ex: [21, ["risico", 21]] })
+    ]
   }
 ];
 
 const LESSON_TEXT = {
   ar: {
-    title: "الدروس", sub: "درس واحد لكل امتحان. اقرأ الدرس، جرّب الأمثلة، ثم ابدأ الامتحان.",
+    title: "الدروس", sub: "درس واحد لكل موضوع. اقرأ الدرس، جرّب الأمثلة، ثم ابدأ الامتحان.",
     lesson: "الدرس", parts: "أجزاء", open: "ابدأ الدرس", back: "رجوع إلى الدروس",
     examples: "أمثلة من الامتحان", hint: "فكّر في الجواب ثم اضغط على السؤال.",
-    exam: "ابدأ امتحان هذا الموضوع", next: "الدرس التالي"
+    exam: "ابدأ", next: "الدرس التالي"
   },
   nl: {
-    title: "Lessen", sub: "Eén les per examen. Lees de les, probeer de voorbeelden en start dan het examen.",
+    title: "Lessen", sub: "Eén les per onderwerp. Lees de les, probeer de voorbeelden en start dan het examen.",
     lesson: "Les", parts: "onderdelen", open: "Start de les", back: "Terug naar de lessen",
     examples: "Voorbeelden uit het examen", hint: "Bedenk eerst je antwoord en tik dan op de vraag.",
-    exam: "Start het examen over dit onderwerp", next: "Volgende les"
+    exam: "Start", next: "Volgende les"
   }
 };
 
@@ -435,7 +713,10 @@ function renderSigns(signs, lang) {
   }).join("") + "</div>";
 }
 
-function renderExample(q, lang) {
+// ref: a question number in the exam of the lesson, or [exam id, number].
+function renderExample(lesson, ref, lang) {
+  const [exam, n] = Array.isArray(ref) ? ref : [lesson.exam, ref];
+  const q = EXAMS.find(e => e.id === exam).questions[n - 1];
   return `
         <details class="example">
           <summary>${questionText(q, lang)}${q.img ? `<img class="sign" src="images/${q.img}" alt="${q.q[lang]}">` : ""}</summary>
@@ -450,7 +731,6 @@ function renderLesson() {
   const i = currentLesson;
   const lesson = LESSONS[i];
   const examIndex = EXAMS.findIndex(e => e.id === lesson.exam);
-  const questions = EXAMS[examIndex].questions;
   const box = document.getElementById("v-lessons");
   box.innerHTML = `
     <button class="link" data-lesson-back>${txt.back}</button>
@@ -465,9 +745,9 @@ function renderLesson() {
       <ul>${p.points[lang].map(x => `<li>${x}</li>`).join("")}</ul>
       <h3>${txt.examples}</h3>
       <p class="small">${txt.hint}</p>
-      ${p.ex.map(n => renderExample(questions[n - 1], lang)).join("")}
+      ${p.ex.map(ref => renderExample(lesson, ref, lang)).join("")}
     </article>`).join("")}
-    <button class="btn accent" id="lessonExam">${txt.exam}</button>
+    <button class="btn accent" id="lessonExam">${txt.exam}: ${EXAMS[examIndex].title[lang]}</button>
     ${LESSONS[i + 1] ? `<button class="btn ghost" id="lessonNext">${txt.next}: ${LESSONS[i + 1].title[lang]}</button>` : ""}
     <button class="btn ghost" data-lesson-back>${txt.back}</button>`;
   box.querySelectorAll("[data-lesson-back]").forEach(b => b.addEventListener("click", () => openLesson(null)));
