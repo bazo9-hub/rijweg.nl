@@ -1,7 +1,7 @@
 // legal.js
 // The pages in the footer: privacy, terms of use and copyright.
 // Update the privacy page when the site starts to use a form, statistics, advertising or cookies.
-const LEGAL_DATE = { ar: "آخر تحديث: 22 ديسمبر 2026", nl: "Laatst bijgewerkt: 22 december 2026" };
+const LEGAL_DATE = { ar: "آخر تحديث: 23 ديسمبر 2026", nl: "Laatst bijgewerkt: 23 december 2026" };
 
 const LEGAL = {
   privacy: {
@@ -9,7 +9,7 @@ const LEGAL = {
       title: "سياسة الخصوصية",
       text: [
         "لا نجمع بيانات شخصية: لا حساب ولا إعلانات ولا إحصاءات ولا ملفات تعريف ارتباط (cookies).",
-        "يحفظ متصفحك فقط اختيارك للوضع النهاري أو الليلي. إجاباتك في الامتحانات تبقى على جهازك وتختفي عند إغلاق الصفحة.",
+        "يحفظ متصفحك فقط اختيارك للوضع النهاري أو الليلي، ونتائجك ونجومك واختيار الصوت في اللعبة. هذه البيانات تبقى على جهازك. إجاباتك في الامتحانات تبقى على جهازك وتختفي عند إغلاق الصفحة.",
         "الموقع مستضاف على GitHub Pages. تعالج GitHub عنوان IP الخاص بك لعرض الموقع وحمايته.",
         "لديك حقوق حسب قانون الخصوصية (AVG)، ويمكنك تقديم شكوى إلى Autoriteit Persoonsgegevens."
       ]
@@ -18,7 +18,7 @@ const LEGAL = {
       title: "Privacybeleid",
       text: [
         "We verzamelen geen persoonsgegevens: geen account, geen advertenties, geen statistieken en geen cookies.",
-        "Je browser bewaart alleen je keuze voor dag- of nachtmodus. Je examenantwoorden blijven op je apparaat en verdwijnen als je de pagina sluit.",
+        "Je browser bewaart alleen je keuze voor dag- of nachtmodus en, van het spel, je beste scores, sterren en geluidskeuze. Die gegevens blijven op je apparaat. Je examenantwoorden blijven op je apparaat en verdwijnen als je de pagina sluit.",
         "De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen.",
         "Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens."
       ]

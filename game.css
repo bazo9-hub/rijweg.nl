@@ -1,0 +1,154 @@
+/* game.css: the driving game. The drawings are made in game.js. */
+
+/* Colours of the scene per time of day */
+.stage {
+  --sky1: #7db8f0; --sky2: #dcefff; --fog: #dfe8f2; --leaf1: #3f8f5a; --leaf2: #55a86c; --win: #bcd8f2;
+  --hills: #a9c4dd; --ground: #8fc48a; --band: #86bb82; --walk: #c5cedb; --road: #56627a; --sun: #ffd76a;
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit;
+}
+.stage.place-city, .stage.place-homes { --ground: #b7c3d2; --band: #afbccc; }
+.stage.look-sunset { --sky1: #5b6fb5; --sky2: #ffc08a; --leaf1: #4d7a4a; --leaf2: #6d8f4d; --hills: #8a7aa6; --ground: #a9a45f; --band: #a19c59; --walk: #b9ad9c; --road: #535a72; --sun: #ff9d4d; }
+.stage.look-rain { --sky1: #6d7f97; --sky2: #aebccc; --fog: #aebccc; --leaf1: #3b7352; --leaf2: #4a8562; --win: #ffe3a1; --hills: #8595aa; --ground: #8d9bae; --band: #8694a8; --walk: #9ba8b9; --road: #424d62; }
+.stage.look-night { --sky1: #0a1733; --sky2: #274472; --fog: #51637f; --leaf1: #24523f; --leaf2: #2f654c; --win: #ffd98a; --hills: #1b3055; --ground: #2c4a44; --band: #29453f; --walk: #55627a; --road: #333d52; --sun: #f0f3ff; }
+
+.stage svg { display: block; width: 100%; height: 100%; direction: ltr; }
+.stage .ground { fill: var(--ground); }
+.stage .bands { fill: var(--band); }
+.stage .hills, .stage .mill, .stage .blades { fill: var(--hills); }
+.stage .sun { fill: var(--sun); }
+.stage .walk { fill: var(--walk); }
+.stage .kerb { fill: #eef2f7; opacity: .7; }
+.stage .road { fill: var(--road); }
+.stage .edge, .stage .dashes, .stage .marks { fill: #fff; opacity: .88; }
+.stage .bikepath { fill: #b0523f; }
+.stage .island { fill: #63a469; stroke: #eef2f7; stroke-width: 3; }
+.stage .rails { fill: #c3ccda; }
+.stage .stars, .stage .dark, .stage .beam, .stage .night-only, .stage .rain, .stage .fog { opacity: 0; }
+.stage .clouds { opacity: .75; }
+.stage .fog, .stage .who { transition: opacity .3s; }
+.stage .fog { transition-duration: 2s; }
+.stage.foggy .fog { opacity: .92; }
+.stage.look-sunset .sun { transform: translateY(66px) scale(1.15); transform-origin: 610px 70px; }
+.stage.look-rain .sun, .stage.look-night .clouds { opacity: 0; }
+.stage.look-rain .night-only { opacity: .45; }
+.stage.look-night .stars, .stage.look-night .beam { opacity: .9; }
+.stage.look-night .night-only { opacity: 1; }
+.stage .dark { fill: #071127; }
+.stage.look-night .dark { opacity: .3; }
+.stage .after { display: none; }
+
+.stage .brake .tail { fill: #ff4a3d; }
+.stage .me .tail { transition: fill .2s; }
+.stage .blink { opacity: .25; }
+.stage .blink.on { opacity: 1; animation: g-blink .9s steps(1) infinite; }
+.stage .blink.on.late { animation-delay: -.45s; }
+@keyframes g-blink { 0% { opacity: 1; } 50% { opacity: .2; } }
+
+.stage .clouds { animation: g-clouds 60s ease-in-out infinite alternate; }
+@keyframes g-clouds { from { transform: translateX(-30px); } to { transform: translateX(50px); } }
+.stage .spin { animation: spin 14s linear infinite; }
+.stage .bounce { animation: g-bounce .5s ease-in-out infinite alternate; }
+@keyframes g-bounce { to { transform: translateY(-1.6px); } }
+.stage .leg { transform-box: fill-box; transform-origin: 50% 0; }
+.stage .walking .leg { animation: g-leg .45s ease-in-out infinite alternate; }
+.stage .walking .leg.b { animation-direction: alternate-reverse; }
+@keyframes g-leg { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+
+/* The rain layer is larger than the picture and only moves by one tile, so it costs little */
+.stage .rain {
+  position: absolute; inset: -200px 0 0 -100px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='200'%3E%3Cg stroke='%23fff' stroke-width='1.4' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M20 10l-9 18M70 40l-9 18M40 84l-9 18M90 118l-9 18M24 146l-9 18M66 170l-9 18'/%3E%3C/g%3E%3C/svg%3E");
+}
+.stage.look-rain .rain { opacity: .6; animation: g-rain .7s linear infinite; }
+@keyframes g-rain { from { transform: translate(100px, 0); } to { transform: translate(0, 200px); } }
+.stage.still *, .stage.still .rain { animation-play-state: paused !important; }
+
+/* Frame around the scene, with lives and score on top of it */
+.g-stage { position: relative; aspect-ratio: 800 / 460; border-radius: 16px; background: #274472; box-shadow: var(--shadow); }
+.g-stage::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 0 transparent; transition: box-shadow .25s; }
+.g-stage.yes::after { box-shadow: inset 0 0 0 5px #2fae6b; }
+.g-stage.no::after { box-shadow: inset 0 0 0 5px #e0574f; }
+.g-hud { position: absolute; z-index: 1; inset: 8px 8px auto; display: flex; align-items: center; gap: 6px; }
+.g-tools { display: flex; gap: 6px; margin-inline-start: auto; }
+.g-hearts, .g-score, .g-tool { height: 40px; border: 0; border-radius: 12px; background: rgba(8, 26, 56, .78); color: #fff; }
+.g-hearts, .g-score { display: flex; white-space: nowrap; align-items: center; gap: 2px; padding-inline: 10px; font-weight: 700; }
+.g-hearts svg { width: 20px; fill: #ff6b5e; }
+.g-hearts .lost { fill: #5b6b88; }
+.g-tool { width: 40px; padding: 0; cursor: pointer; }
+.g-tool svg { display: block; width: 24px; margin: auto; fill: currentColor; }
+.g-tool:disabled { opacity: .5; cursor: default; }
+#v-game :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+#gQuestion:focus-visible { outline: none; }
+
+/* Start screen */
+.g-hero { aspect-ratio: auto; height: 400px; }
+.g-title {
+  position: absolute; inset-inline: 0; bottom: 0; padding: 60px 24px 16px; color: #fff; border-radius: 0 0 16px 16px;
+  background: linear-gradient(transparent, rgba(8, 26, 56, .88) 55%);
+}
+.g-title h1 { color: #fff; margin: 0; font-size: 2.6rem; }
+.g-title p { margin: 4px 0; }
+.g-chip { display: inline-block; margin: 6px 0; padding: 2px 14px; border-radius: 999px; background: var(--orange); color: #14213d; font-weight: 700; }
+.g-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-block-start: 18px; }
+.g-level { display: flex; align-items: center; gap: 12px; margin: 0; color: inherit; font: inherit; line-height: 1.5; text-align: start; cursor: pointer; transition: transform .15s, border-color .15s; }
+.g-level:not(:disabled):hover { transform: translateY(-2px); border-color: var(--orange); }
+.g-level:disabled { opacity: .65; cursor: default; }
+.g-icon { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--blue-100); font-size: 1.6rem; }
+.g-info { flex: 1; display: flex; flex-direction: column; }
+.g-info > strong { color: var(--heading); font-size: 1.1rem; }
+.g-info .small { margin: 0; }
+.g-stars { display: inline-flex; flex: none; direction: ltr; }
+.g-stars svg { width: 22px; fill: var(--border); stroke: #8ea3c4; stroke-width: 1; }
+.g-stars .won { fill: #ffb02e; stroke: #e08a00; }
+
+/* Question next to the scene, or below it on a phone */
+.g-panel { min-height: 300px; }
+.g-time { display: flex; align-items: center; gap: 10px; color: var(--heading); }
+.g-time b { min-width: 1.6em; text-align: end; font-variant-numeric: tabular-nums; }
+.g-bar { flex: 1; height: 10px; border-radius: 5px; background: var(--blue-100); overflow: hidden; }
+.g-bar i { display: block; height: 100%; border-radius: 5px; background: var(--orange); transform-origin: left; }
+[dir="rtl"] .g-bar i { transform-origin: right; }
+.g-time.low { color: var(--wrong); }
+.g-time.low i { background: #d9483f; }
+.g-wait { padding-block: 40px; text-align: center; opacity: .8; }
+.g-option { width: 100%; align-items: center; background: var(--surface); color: inherit; font: inherit; text-align: start; }
+.g-option kbd { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--blue-100); color: var(--heading); font: inherit; font-weight: 700; }
+.g-told { animation: appear .25s ease; }
+.g-told h2 { margin: 10px 0 4px; }
+.g-told p { margin: 6px 0; }
+.g-plus { color: #1f9d55; }
+:root[data-theme="dark"] .g-plus { color: #5fd693; }
+
+/* Results */
+.g-result { text-align: center; margin-block-end: 20px; }
+.g-result .g-stars svg { width: 64px; }
+.g-result .won { animation: g-star .5s ease backwards; }
+.g-result .won:nth-child(2) { animation-delay: .2s; }
+.g-result .won:nth-child(3) { animation-delay: .4s; }
+@keyframes g-star { from { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.12); } }
+
+@media (min-width: 860px) {
+  .g-play { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: start; }
+}
+
+@media (max-width: 600px) {
+  #v-game { padding: 8px 8px 16px; }
+  .g-hero { height: 300px; }
+  .g-hud { gap: 5px; }
+  .g-tools { gap: 4px; }
+  .g-hearts, .g-score { padding-inline: 7px; }
+  .g-hearts svg { width: 16px; }
+  .g-title { padding: 50px 14px 10px; }
+  .g-title h1 { font-size: 1.9rem; }
+  .g-levels { grid-template-columns: 1fr; gap: 10px; }
+  .g-panel { padding: 6px 6px 0; }
+  .g-line { line-height: 1.2; }
+  .g-panel .btn { margin-block-start: 12px; }
+  .g-option kbd { display: none; }
+  .g-option { min-height: 46px; }
+  .g-wait { padding-block: 24px; }
+}
+
+@media (max-width: 350px) {
+  .g-fire { display: none; }
+}
