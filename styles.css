@@ -166,6 +166,12 @@ a { color: var(--link); }
 .example { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-block-start: 8px; }
 .example summary, .card summary { cursor: pointer; font-weight: 700; }
 .example .sign { height: 80px; margin: 8px 0 0; }
+.contents { columns: 2; column-gap: 32px; margin-block: 8px 0; padding: 0; counter-reset: part; }
+.contents li { display: flex; align-items: baseline; gap: 8px; break-inside: avoid; counter-increment: part; }
+.contents li::before { content: counter(part) "."; min-width: 1.6em; }
+.contents .link { text-align: start; }
+/* A part you jump to stays clear of the menu bar */
+#v-lessons .card { scroll-margin-top: 80px; outline: none; }
 .legal { line-height: 1.8; }
 .legal h2 { font-size: 1.15rem; margin-block-end: 0; }
 .legal p { max-width: 75ch; margin-block-start: 4px; }
@@ -234,6 +240,8 @@ a { color: var(--link); }
   .panel { padding: 16px 14px; }
   .card { padding: 14px; }
   .card ul { padding-inline-start: 20px; }
+  .contents { columns: 1; }
+  .contents .link { min-height: 44px; }
   .btn { display: block; width: 100%; min-height: 48px; margin: 10px 0 0; }
   .photo { margin-bottom: 6px; }
   .photo img { height: 150px; }
