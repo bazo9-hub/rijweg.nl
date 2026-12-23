@@ -77,5 +77,9 @@ const EXAM_PHOTOS = {
     30: "motorway3", 33: "country", 34: "jam", 35: "jam", 36: "motorway", 37: "oldtown", 38: "crossing",
     40: "bikelane", 41: "motorcycle", 43: "forest", 44: "tractor", 45: "works", 46: "oldtown",
     47: "motorway3", 50: "jam"
+  },
+  lichten: {
+    2: "crossing", 6: "oldtown", 14: "tram", 15: "ambulance", 17: "roundabout", 22: "roundabout",
+    25: "zebra", 28: "roundabout", 29: "firetruck"
   }
 };
