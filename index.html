@@ -37,6 +37,7 @@
   <link rel="stylesheet" href="game.css" />
   <link rel="stylesheet" href="games.css" />
   <link rel="stylesheet" href="signgame.css" />
+  <link rel="stylesheet" href="signguide.css" />
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="daily.css" />
 </head>
@@ -52,7 +53,13 @@
         <button data-view="important" data-i18n="navImportant"></button>
         <button data-view="exams" data-i18n="navExams"></button>
         <button data-view="games" data-i18n="navGames"></button>
-        <button data-view="contact" data-i18n="navContact"></button>
+        <div class="more" id="more">
+          <button id="moreBtn" aria-expanded="false" aria-controls="moreMenu"><span data-i18n="navMore"></span></button>
+          <div id="moreMenu">
+            <button data-view="bordenwijzer" data-i18n="navGuide"></button>
+            <button data-view="contact" data-i18n="navContact"></button>
+          </div>
+        </div>
         <button class="only-menu" data-view="account" data-i18n="navAccount"></button>
         <button class="only-menu" data-view="daily"><span data-i18n="navDaily"></span> <span class="m-badge" data-streak></span></button>
         <button class="only-menu" data-view="mistakes"><span data-i18n="navMistakes"></span> <span class="m-badge" data-mistakes></span></button>
@@ -181,12 +188,14 @@
     <section id="v-account" class="wrap panel" hidden></section>
     <section id="v-daily" class="wrap panel" hidden></section>
     <section id="v-mistakes" class="wrap panel" hidden></section>
+    <section id="v-bordenwijzer" class="wrap panel" hidden></section>
     <section id="v-contact" class="wrap panel" hidden></section>
     <section id="v-privacy" class="wrap panel legal" hidden></section>
     <section id="v-terms" class="wrap panel legal" hidden></section>
     <section id="v-copyright" class="wrap panel legal" hidden></section>
   </main>
 
+  <dialog class="window" id="signWindow" aria-labelledby="sName"></dialog>
   <p id="toast" role="status"></p>
 
   <footer>
@@ -202,6 +211,7 @@
         <li><button data-go="exams"><span data-icon="exams"></span><span data-i18n="navExams"></span></button></li>
         <li><button data-go="lessons"><span data-icon="lessons"></span><span data-i18n="navLessons"></span></button></li>
         <li><button data-go="important"><span data-icon="important"></span><span data-i18n="navImportant"></span></button></li>
+        <li><button data-go="bordenwijzer"><span data-icon="sign"></span><span data-i18n="navGuide"></span></button></li>
         <li><button data-go="words"><span data-icon="words"></span><span data-i18n="navWords"></span></button></li>
         <li><button data-go="account"><span data-icon="account"></span><span data-i18n="navAccount"></span></button></li>
         <li><button data-go="contact"><span data-icon="contact"></span><span data-i18n="navContact"></span></button></li>
@@ -231,6 +241,7 @@
   <script src="game.js"></script>
   <script src="signgame.js"></script>
   <script src="games.js"></script>
+  <script src="signguide.js"></script>
   <script src="mistakes.js"></script>
   <script src="daily.js"></script>
   <script src="important.js"></script>
@@ -255,9 +266,25 @@
       document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "v-" + name);
       document.querySelectorAll("nav [data-view]").forEach(b =>
         b.setAttribute("aria-current", String(b.dataset.view === (name === "game" || name === "signs" ? "games" : name))));
+      document.getElementById("moreBtn").classList.toggle("now", !!document.querySelector(`#moreMenu [data-view="${name}"]`));
       openMenu(false);
       window.scrollTo(0, 0);
     }
+
+    // "More" in the bar of a wide screen
+    const moreBox = document.getElementById("more"), moreBtn = document.getElementById("moreBtn");
+    function openMore(open) {
+      moreBox.classList.toggle("open", open);
+      moreBtn.setAttribute("aria-expanded", String(open));
+    }
+    moreBtn.addEventListener("click", () => openMore(!moreBox.classList.contains("open")));
+    document.addEventListener("click", e => { if (!moreBtn.contains(e.target)) openMore(false); });
+    moreBox.addEventListener("focusout", e => { if (e.relatedTarget && !moreBox.contains(e.relatedTarget)) openMore(false); });
+    moreBox.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || !moreBox.classList.contains("open")) return;
+      openMore(false);
+      moreBtn.focus();
+    });
 
     function goTo(name) {
       if (location.hash.slice(1) !== name) location.hash = name;
