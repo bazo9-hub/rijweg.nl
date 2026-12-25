@@ -1477,6 +1477,7 @@ function renderExample(lesson, ref, lang) {
           <summary>${questionText(q, lang)}${q.img ? `<img class="sign" src="images/${q.img}" alt="${q.q[lang]}">` : ""}</summary>
           <p>${icon("good")} <strong>${q.o[lang][q.c]}</strong></p>
           <p>${icon("bulb")} ${q.e[lang]}</p>
+          ${questionTools(`${exam}-${n}`)}
         </details>`;
 }
 

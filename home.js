@@ -107,6 +107,7 @@ function renderSample() {
   document.getElementById("sample").innerHTML = `
     <img src="images/${sample.img}" alt="${sample.q[lang]}" width="112" height="112">
     <h3>${questionText(sample, lang)}</h3>
+    ${questionTools(`borden-${SIGN_EXAM.indexOf(sample) + 1}`, sampleOrder)}
     ${sampleOrder.map(k => `<button class="option ${told && k === sample.c ? "correct" : told && k === sampleAnswer ? "wrong" : ""}" data-sample="${k}" aria-pressed="${k === sampleAnswer}">${sample.o[lang][k]}</button>`).join("")}
     <div role="status">${told ? `<p class="explain"><strong>${sampleAnswer === sample.c ? txt.right : `${txt.wrong} ${sample.o[lang][sample.c]}`}</strong><br>${sample.e[lang]}</p>` : ""}</div>`;
   document.querySelectorAll("[data-sample]").forEach(b => b.addEventListener("click", () => {
@@ -128,7 +129,7 @@ function renderHome() {
   document.getElementById("asks").innerHTML = IMPORTANT.slice(0, 4).map(i =>
     `<details class="card"><summary>${i.q[lang]}</summary><p>${i.a[lang]}</p></details>`).join("");
   document.getElementById("pairs").innerHTML = WORDS.slice(0, 6).map(w =>
-    `<li><span lang="nl" dir="ltr">${w.nl}</span><span lang="ar" dir="rtl">${w.ar}</span></li>`).join("");
+    `<li><span lang="nl" dir="ltr">${w.nl}${listenButton([w.nl], true)}</span><span lang="ar" dir="rtl">${w.ar}</span></li>`).join("");
 }
 
 document.getElementById("startBtn").addEventListener("click", () => { openLesson(0); goTo("lessons"); });

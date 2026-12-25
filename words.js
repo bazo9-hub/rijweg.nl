@@ -113,7 +113,7 @@ function renderWords() {
         <tr><th>${head[0]}</th><th>${head[1]}</th></tr>
         ${WORDS.map(w => `
           <tr>
-            <td dir="ltr">${w.nl}</td>
+            <td dir="ltr">${w.nl}${listenButton([w.nl], true)}</td>
             <td dir="rtl">${w.ar}</td>
           </tr>`).join("")}
       </table>

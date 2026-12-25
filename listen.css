@@ -1,0 +1,12 @@
+/* listen.css: the buttons that belong to a question or a word */
+.q-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.can-speak .q-tools { margin-block: 4px 12px; }
+.listen { display: none; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 999px; background: var(--blue-100); color: var(--heading); font: inherit; font-size: var(--t0); font-weight: 600; cursor: pointer; transition: background .15s; }
+.can-speak .listen { display: inline-flex; }
+.listen .icon { width: 22px; height: 22px; }
+.listen:hover { box-shadow: inset 0 0 0 1.5px var(--focus); }
+.listen[aria-pressed="true"] { background: var(--orange); color: var(--on-orange); }
+.listen[aria-pressed="true"] .detail { stroke: currentColor; animation: l-wave .9s ease-in-out infinite alternate; }
+@keyframes l-wave { from { opacity: .2; } }
+.small-listen { width: 44px; padding: 0; margin-inline-start: 6px; vertical-align: middle; background: none; }
+.can-speak .word-table td { padding-block: 3px; }

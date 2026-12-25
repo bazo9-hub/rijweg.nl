@@ -136,6 +136,7 @@ function renderExamQuestion() {
       </div>
     </div>
     <h2 class="question" id="question" tabindex="-1">${questionText(q, lang)}</h2>
+    ${questionTools(`${exam.id}-${n + 1}`, current.order[n])}
     ${questionPicture(exam, n, lang)}
     <div role="radiogroup" aria-labelledby="question">
       ${current.order[n].map(k => `
@@ -188,6 +189,7 @@ function renderReview(exam, n, lang) {
       <details class="card ${ok ? "correct" : "wrong"}"${ok ? "" : " open"}>
         <summary>${icon(ok ? "good" : "bad")} ${n + 1}. ${questionText(q, lang)}</summary>
         ${questionPicture(exam, n, lang)}
+        ${questionTools(`${exam.id}-${n + 1}`)}
         <div class="explain">
           ${ok ? "" : `<p>${icon("bad")} ${txt.yourAnswer}: ${chosen === null ? txt.none : q.o[lang][chosen]}</p>`}
           <p>${icon("good")} ${txt.rightAnswer}: <strong>${q.o[lang][q.c]}</strong></p>

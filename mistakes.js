@@ -170,6 +170,7 @@ function renderDrillQuestion() {
     </div>
     <p class="small">${exam.title[lang]}</p>
     <h2 class="question" id="mQuestion" tabindex="-1">${questionText(q, lang)}</h2>
+    ${questionTools(drill.ids[drill.at], drill.order)}
     ${questionPicture(exam, n, lang)}
     <div role="radiogroup" aria-labelledby="mQuestion">
       ${drill.order.map(k => `
