@@ -411,9 +411,11 @@ function renderAccount() {
       </div>
     </div>
     <div class="card" id="myCar"></div>
-    <div class="card" id="badges"></div>`;
+    <div class="card" id="badges"></div>
+    <div class="card" id="certificate"></div>`;
   renderMyCar();
   renderBadges();
+  renderCertificate();
   renderCountdown();
   filled.forEach(([id, value]) => {
     const input = document.getElementById(id);

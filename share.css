@@ -3,3 +3,4 @@
 .h-share h2 { margin: 0; }
 .h-share .a-check { justify-content: center; text-align: start; }
 .h-picture { display: block; width: min(420px, 100%); height: auto; margin: var(--s3) auto; border-radius: 18px; box-shadow: var(--shadow); }
+#certificate { margin-block-start: 16px; }

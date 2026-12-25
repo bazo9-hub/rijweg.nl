@@ -34,6 +34,8 @@ async function drawPicture(width, height, draw) {
   draw(ctx, write);
   return canvas;
 }
+// A nickname keeps its own direction, also in a text in the other language.
+const nameDir = name => /^[^\p{L}]*[\u0590-\u08ff]/u.test(name) ? "rtl" : "ltr";
 function roundBox(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -111,7 +113,7 @@ function drawResult({ title, score, total, need, nickname }) {
     const width = nickname ? 460 : 560;
     ctx.fillStyle = ok ? "#1f7a45" : "#0b2a5b"; roundBox(ctx, 540 - width / 2, 784, width, 84, 42); ctx.fill();
     write(ok ? txt.pass : txt.fail, 540, 841, 44, { max: width - 50 });
-    if (nickname) write(nickname, 540, 916, 42);
+    if (nickname) write(nickname, 540, 916, 42, { dir: nameDir(nickname) });
     write(txt.foot, 540, nickname ? 954 : 936, 28, { weight: 400, color: "#cfe0ff" });
     write(SITE_ADDRESS.replace(/^https:\/\/|\/$/g, ""), 540, nickname ? 988 : 980, 28, { dir: "ltr" });
   });
