@@ -81,8 +81,8 @@ async function saveSite(pageVersion, files) {
   const todo = [];
   for (const file of ["./", ...files]) {
     const url = new URL(file, SCOPE).href, old = url.startsWith(SCOPE) && await cache.match(url);
-    // A file with another time may be from just before the deploy: ask for it again.
-    if (url.startsWith(SCOPE) && (!old || timeOf(old) !== version)) todo.push(url);
+    // The files of one deploy differ a few seconds. A file that is clearly older may be from the deploy before: ask again.
+    if (url.startsWith(SCOPE) && (!old || Math.abs(timeOf(old) - version) > 6e4)) todo.push(url);
   }
   const work = async () => {
     for (let url; url = todo.pop();) {
