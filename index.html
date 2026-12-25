@@ -35,6 +35,12 @@
     try { savedTheme = localStorage.getItem("theme"); } catch {}
     document.documentElement.dataset.theme = savedTheme ||
       (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    // The picture of the car is the first thing on the home page: ask for it early. The same choice is made in car.css.
+    if (/^(#home)?$/.test(location.hash)) document.head.append(Object.assign(document.createElement("link"), {
+      rel: "preload", as: "image", fetchPriority: "high",
+      href: `rijweg-car/hero-${matchMedia("(min-width: 900px), (min-width: 600px) and (orientation: landscape)").matches ? "wide" : "tall"}-${document.documentElement.dataset.theme === "dark" ? "night" : "day"}.webp`
+    }));
+    else document.documentElement.dataset.away = "";
   </script>
   <link rel="preload" href="fonts/readex-arabic.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -106,8 +112,9 @@
 
   <main>
     <section id="v-home">
-      <div class="hero">
-        <svg id="land" viewBox="0 0 1440 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"></svg>
+      <!-- The hero: a still picture of the car at once (car.css), the moving car later in the same place (car.js) -->
+      <div class="hero" id="car">
+        <rijweg-car plain fit="#carSpot"></rijweg-car>
         <div class="wrap">
           <div class="signpost">
             <p class="hello-line" id="homeHello" hidden></p>
@@ -115,15 +122,9 @@
             <p data-i18n="heroSub"></p>
             <button class="btn accent" id="startBtn"><span data-i18n="heroBtn"></span><span data-icon="arrow"></span></button>
           </div>
+          <div id="carSpot" aria-hidden="true"><div class="car-still"></div></div>
         </div>
       </div>
-
-      <!-- The 3D car: loaded by car.js when it is almost on the screen -->
-      <section class="wrap car" id="car" aria-labelledby="hCar">
-        <h2 id="hCar" data-i18n="carTitle"></h2>
-        <p data-i18n="carLine"></p>
-        <rijweg-car plain></rijweg-car>
-      </section>
 
       <div class="wrap" id="installHint" hidden></div>
 

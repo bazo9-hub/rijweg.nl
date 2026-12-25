@@ -1,5 +1,5 @@
 // home.js
-// The home page: the landscape behind the sign, and a small sample of every section.
+// The home page: a small sample of every section. The car at the top is in car.js.
 // The samples come from the game, exams, lessons, questions and words themselves.
 
 const HOME_TEXT = {
@@ -8,7 +8,8 @@ const HOME_TEXT = {
 };
 const homeBox = document.getElementById("v-home");
 
-/* ---------- The landscape in the hero, with drawings from the game ---------- */
+/* ---------- The landscape with the windmill: not used now that the car is the hero ---------- */
+// To use it again: put <svg id="land" viewBox="0 0 1440 400"> in the page and call renderLand().
 
 function renderLand() {
   const put = (x, y, s, drawing, more = "") => `<g transform="translate(${x} ${y}) scale(${s})" ${more}>${drawing}</g>`;
@@ -142,6 +143,5 @@ const reveal = new IntersectionObserver(list => list.forEach(x => {
 }), { rootMargin: "0px 0px -8% 0px" });
 document.querySelectorAll(".reveal").forEach(el => reveal.observe(el));
 
-renderLand();
 buildPreview();
 document.addEventListener("langchange", renderHome);

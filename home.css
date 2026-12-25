@@ -1,14 +1,7 @@
 /* home.css: the home page and the footer. The colours, sizes and spaces come from styles.css. */
 
-/* Hero: a Dutch road sign in front of the landscape */
-.hero {
-  --win: #cfe3f5; --leaf1: #3f8f6a; --leaf2: #57a57d;
-  position: relative; overflow: hidden; display: flex; align-items: flex-end;
-  min-height: min(calc(100vh - 60px), 720px); padding-block-start: var(--s5);
-  background: linear-gradient(#bcd8f5, #e3edf6 52%, #ffe9d2 78%);
-}
-.hero > .wrap { position: relative; width: 100%; }
-#land { position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 400px; }
+/* The landscape with the windmill (renderLand in home.js): not used now that the car is the hero (car.css) */
+#land { --win: #cfe3f5; --leaf1: #3f8f6a; --leaf2: #57a57d; position: absolute; inset-inline: 0; bottom: 0; width: 100%; height: 400px; }
 [dir="rtl"] #land { transform: scaleX(-1); }
 .land-sun { fill: #ffc58c; }
 .land-far { fill: #a9c6dc; }
@@ -18,27 +11,12 @@
 .sails { animation: spin 40s linear infinite; }
 .rider { animation: ride 70s linear infinite; }
 @keyframes ride { from { transform: translateX(1500px); } to { transform: translateX(-60px); } }
-:root[data-theme="dark"] .hero { --win: #ffd98a; --leaf1: #1f4d43; --leaf2: #2a6152; background: linear-gradient(#081530, #17305a 55%, #3b4470 78%); }
 :root[data-theme="dark"] .land-sun { fill: #f4ecd8; }
 :root[data-theme="dark"] .land-far { fill: #1f3c66; }
 :root[data-theme="dark"] .land-dike { fill: #24504d; }
 :root[data-theme="dark"] #land .leaves { fill: #1d443f; }
 :root[data-theme="dark"] #land .tulips { fill: #a9562a; }
 
-.signpost {
-  position: relative; max-width: 620px; margin-block-end: 128px; padding: 44px 48px 48px;
-  border-radius: 22px; background: var(--sign); color: #fff;
-  box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 9px #fff, 0 18px 40px rgba(8, 26, 56, .28);
-}
-.signpost::before, .signpost::after {
-  content: ""; position: absolute; top: 100%; width: 16px; height: 128px;
-  background: linear-gradient(90deg, #8794a8, #dfe5ee 45%, #77849a);
-}
-.signpost::before { inset-inline-start: 16%; }
-.signpost::after { inset-inline-end: 16%; }
-.signpost h1 { margin: 0 0 var(--s3); color: #fff; font-size: var(--t5); text-wrap: balance; }
-.signpost p { max-width: 44ch; margin: 0 0 var(--s4); font-size: var(--t2); }
-.signpost .btn { margin: 0; padding: 15px 28px; font-size: var(--t2); box-shadow: none; }
 
 /* The road along the sections. The car stays halfway down the screen, so it drives as you scroll. */
 .trip { position: relative; padding-block-end: var(--s6); }
@@ -110,12 +88,6 @@
   }
 }
 
-@media (max-width: 899px) {
-  .hero { min-height: 0; }
-  #land { height: 220px; }
-  .signpost { margin-block-end: 176px; padding: 30px 26px 32px; }
-  .signpost::before, .signpost::after { height: 140px; width: 12px; }
-}
 
 /* Footer: every section, also reachable from the bottom of the page */
 footer { background: var(--blue-900); color: #cfe0ff; }

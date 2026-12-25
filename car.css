@@ -1,22 +1,70 @@
-/* car.css: the 3D car on the home page. The component itself is in rijweg-car/, its size and colours are set here. */
+/* car.css: the hero of the home page, a 3D car with the road sign beside it (wide screen) or below it (phone).
+   #carSpot is the free space for the car. The still picture and the moving car (rijweg-car/) both take their place
+   and size from it, so the one changes into the other without a jump. */
 
-.car { padding-block-start: var(--s6); }
-.car h2 { margin: 0 0 var(--s2); font-size: var(--t4); text-wrap: balance; }
-.car p { max-width: 52ch; margin: 0 0 var(--s4); font-size: var(--t2); }
-
-/* The size is fixed before the component is loaded, so the page does not jump. */
-rijweg-car {
-  --car-edge: 24px; /* space around the hint and the pause button */
-  display: block; height: clamp(360px, 44vw, 540px); border-radius: var(--radius-l); box-shadow: var(--shadow);
-  background: linear-gradient(#0b2a5b, #1a4f9e 42%, #0b2a5b);
+.hero {
+  --far: #0b2a5b; --near: #1a4f9e; /* the colours of the scene, for the edges of the picture */
+  position: relative; isolation: isolate; overflow: hidden; display: flex; color: #fff;
+  min-height: calc(100vh - 60px); min-height: calc(100svh - 60px);
+  background: linear-gradient(var(--far), var(--near) 40%, var(--far) 85%);
 }
-:root[data-theme="dark"] rijweg-car { background: linear-gradient(#050d1e, #0a2248 42%, #050d1e); }
+:root[data-theme="dark"] .hero { --far: #02050d; --near: #08204a; }
+.hero > .wrap { display: grid; grid-template-rows: minmax(190px, 1fr) auto; width: 100%; padding: 0 12px 12px; }
 
-@media (max-width: 640px) {
-  rijweg-car { --car-edge: 16px; height: min(100vw, 70vh); min-height: 320px; }
+rijweg-car { --car-edge: 16px; position: absolute; inset: 0; z-index: 1; height: auto; background: none; }
+rijweg-car::part(hint) { inset-block-start: 14px; }
+rijweg-car::part(pause) { inset-block: 12px auto; }
+
+#carSpot { order: -1; display: grid; place-items: center; min-width: 0; min-height: 0; container-type: size; }
+/* Sizes of the pictures, in lengths of the car: wide 2.9 x 1.5, tall 1.5 x 2.1 */
+.car-still {
+  --car: min(100cqw, 220cqh);
+  position: absolute; width: calc(1.5 * var(--car)); aspect-ratio: 1.5 / 2.1; translate: 0 11.9%; /* the car is above the middle */
+  background: url("rijweg-car/hero-tall-day.webp") 0 0 / 100% 100%;
+  -webkit-mask: linear-gradient(transparent, #000 12% 80%, transparent); mask: linear-gradient(transparent, #000 12% 80%, transparent);
+}
+:root[data-theme="dark"] .car-still { background-image: url("rijweg-car/hero-tall-night.webp"); }
+
+/* The visit starts on another page (set at the top of index.html, removed in car.js): no picture yet */
+:root[data-away] .car-still { background: none !important; }
+
+/* The sign: blue with a white line, like the signs above a Dutch road */
+.signpost {
+  position: relative; z-index: 2; padding: 22px 22px 24px; border-radius: var(--radius-l); background: var(--sign); color: #fff;
+  box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 6px #fff, 0 18px 40px rgba(2, 8, 22, .4);
+}
+.signpost h1 { margin: 0 0 var(--s2); color: #fff; font-size: clamp(1.5rem, 6.4vw, 2.2rem); text-wrap: balance; }
+.signpost p { margin: 0 0 var(--s3); line-height: 1.55; text-wrap: pretty; }
+.signpost .btn { margin: 0; box-shadow: none; }
+
+@media (min-width: 900px), (min-width: 600px) and (orientation: landscape) {
+  .hero > .wrap {
+    grid-template: minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 7fr); gap: var(--s4);
+    max-width: 1720px; padding: var(--s4) clamp(20px, 4vw, 64px);
+  }
+  .hero { min-height: max(calc(100vh - 64px), 300px); min-height: max(calc(100svh - 64px), 300px); }
+  .signpost { align-self: center; padding: clamp(22px, 3vw, 44px) clamp(24px, 3.2vw, 48px); }
+  .signpost h1 { font-size: clamp(1.6rem, .8rem + 2.6vw, 3.4rem); line-height: 1.2; margin-block-end: var(--s3); }
+  .signpost p { max-width: 46ch; margin-block-end: var(--s4); text-wrap: balance; font-size: clamp(1rem, .85rem + .4vw, 1.2rem); }
+  .signpost .btn { width: auto; white-space: nowrap; padding: 15px 28px; font-size: var(--t2); }
+  #carSpot { order: 0; }
+  .car-still {
+    width: calc(2.9 * var(--car)); aspect-ratio: 2.9 / 1.5; translate: none; background-image: url("rijweg-car/hero-wide-day.webp");
+    -webkit-mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 10% 90%, transparent); -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent, #000 14% 86%, transparent), linear-gradient(transparent, #000 10% 90%, transparent); mask-composite: intersect;
+  }
+  :root[data-theme="dark"] .car-still { background-image: url("rijweg-car/hero-wide-night.webp"); }
+  rijweg-car { --car-edge: 24px; }
+  rijweg-car::part(pause) { inset-block: auto 24px; }
+  rijweg-car::part(hint) { inset-block: auto 34px; inset-inline: auto 88px; }
 }
 
-/* On a wide screen the road of the page comes out from under the car. */
-@media (min-width: 900px) {
-  .car:has(+ #installHint[hidden]) { position: relative; z-index: 1; margin-block-end: calc(-1 * var(--radius-l)); }
+/* A phone held sideways: little height, so a small sign */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero > .wrap { gap: 16px; padding-block: 10px; }
+  .signpost { padding: 16px 20px 18px; }
+  .signpost h1 { font-size: 1.3rem; margin-block-end: 4px; }
+  .signpost p { margin-block-end: 12px; font-size: .92rem; line-height: 1.45; }
+  .signpost .btn { min-height: 44px; padding: 8px 20px; font-size: 1rem; }
+  rijweg-car::part(hint) { display: none; }
 }
