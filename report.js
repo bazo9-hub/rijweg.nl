@@ -22,7 +22,7 @@ const REPORT_TEXT = {
 const reportText = () => REPORT_TEXT[currentLang()];
 
 const reportButton = id => `<button type="button" class="report" data-report="${id}">${icon("flag")}<span>${reportText().button}</span></button>`;
-const reportRow = id => `<div class="q-tools">${reportButton(id)}</div>`;
+const reportRow = id => `<div class="q-tools">${starButton(id)}${reportButton(id)}</div>`;
 
 // What the report is about, for people.
 function reportSubject(id) {

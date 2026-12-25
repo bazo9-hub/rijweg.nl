@@ -1,0 +1,18 @@
+/* saved.css: the star at a question or lesson part, and the page with saved items */
+.q-tools { margin-block: 4px 12px; }
+.star { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 14px; border: 0; border-radius: 999px; background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--border); font: inherit; font-size: var(--t0); font-weight: 600; cursor: pointer; transition: background .15s; }
+.star .icon { width: 20px; height: 20px; }
+.star:hover { background: var(--blue-100); }
+.star[aria-pressed="true"] { background: var(--blue-100); color: var(--heading); box-shadow: none; }
+.star[aria-pressed="true"] .icon { fill: #ffb21a; color: #b86a00; }
+:root[data-theme="dark"] .star[aria-pressed="true"] .icon { color: #ffd27a; }
+#vDone, #vTold { outline: none; }
+#v-bewaard h2 { display: flex; align-items: center; gap: 10px; margin-block: var(--s4) var(--s2); }
+#v-bewaard .question { margin: 12px 0; }
+#v-bewaard .m-empty h2 { justify-content: center; }
+#v-bewaard .v-start { margin-block: 0 var(--s3); }
+.v-part h3 { margin: 0; }
+#v-bewaard:has(.exam-actions) { background: var(--surface); }
+#v-bewaard:not([hidden]) { animation-name: appear; }
+#v-bewaard .option:has(input:disabled) { cursor: default; }
+@media (max-width: 600px) { body:has(#v-bewaard:not([hidden]) .exam-actions) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }

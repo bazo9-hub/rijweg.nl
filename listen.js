@@ -31,7 +31,7 @@ function listenButton(texts, small = false) {
 // Without it the right answer and the explanation are read.
 function questionTools(id, order) {
   const { q } = findQuestion(id);
-  return `<div class="q-tools">${listenButton([questionText(q, "nl"), ...order ? order.map(k => q.o.nl[k]) : [q.o.nl[q.c], q.e.nl]])}${reportButton(id)}</div>`;
+  return `<div class="q-tools">${listenButton([questionText(q, "nl"), ...order ? order.map(k => q.o.nl[k]) : [q.o.nl[q.c], q.e.nl]])}${starButton(id)}${reportButton(id)}</div>`;
 }
 
 function stopListening() {
