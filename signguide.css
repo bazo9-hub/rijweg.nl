@@ -56,3 +56,6 @@
   .s-type { flex: none; }
   .window { padding: 20px; }
 }
+/* Long Dutch words stay inside their card. */
+.s-sign strong, .s-sign span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .s-sign { padding-inline: 6px; } .s-sign strong { font-size: .92rem; } }

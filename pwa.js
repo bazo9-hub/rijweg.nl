@@ -20,7 +20,7 @@ const APP_TEXT = {
 // Everything the site is made of. The photos and signs come from the lists of the site itself.
 const siteFiles = () => [
   ...[...document.scripts].map(s => s.getAttribute("src")), ...[...document.querySelectorAll('link[rel~="stylesheet"], link[rel="preload"], link[rel="manifest"], link[rel~="icon"], link[rel="apple-touch-icon"]')].map(l => l.getAttribute("href")),
-  ...Object.keys(SIGNS).map(id => `images/${id}.svg`), ...Object.keys(PHOTOS).map(name => `images/photos/${name}.jpg`),
+  ...[...Object.keys(SIGNS), ...Object.keys(MORE_SIGNS)].map(id => `images/${id}.svg`), ...Object.keys(PHOTOS).map(name => `images/photos/${name}.jpg`),
   "images/icon-192.png", "images/icon-512.png", "images/icon-maskable.png", ...CAR_FILES
 ].filter((file, k, all) => file && all.indexOf(file) === k);
 const pageVersion = Date.parse(document.lastModified); // the time of the deploy, in seconds
