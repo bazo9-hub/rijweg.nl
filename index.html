@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="account.css" />
   <link rel="stylesheet" href="daily.css" />
   <link rel="stylesheet" href="listen.css" />
+  <link rel="stylesheet" href="cards.css" />
 </head>
 <body>
   <nav>
@@ -58,6 +59,7 @@
           <button id="moreBtn" aria-expanded="false" aria-controls="moreMenu"><span data-i18n="navMore"></span></button>
           <div id="moreMenu">
             <button data-view="bordenwijzer" data-i18n="navGuide"></button>
+            <button data-view="kaarten"><span data-i18n="navCards"></span> <span class="m-badge" data-cards></span></button>
             <button data-view="contact" data-i18n="navContact"></button>
           </div>
         </div>
@@ -190,6 +192,7 @@
     <section id="v-daily" class="wrap panel" hidden></section>
     <section id="v-mistakes" class="wrap panel" hidden></section>
     <section id="v-bordenwijzer" class="wrap panel" hidden></section>
+    <section id="v-kaarten" class="wrap panel" hidden></section>
     <section id="v-contact" class="wrap panel" hidden></section>
     <section id="v-privacy" class="wrap panel legal" hidden></section>
     <section id="v-terms" class="wrap panel legal" hidden></section>
@@ -214,6 +217,7 @@
         <li><button data-go="important"><span data-icon="important"></span><span data-i18n="navImportant"></span></button></li>
         <li><button data-go="bordenwijzer"><span data-icon="sign"></span><span data-i18n="navGuide"></span></button></li>
         <li><button data-go="words"><span data-icon="words"></span><span data-i18n="navWords"></span></button></li>
+        <li><button data-go="kaarten"><span data-icon="cards"></span><span data-i18n="navCards"></span></button></li>
         <li><button data-go="account"><span data-icon="account"></span><span data-i18n="navAccount"></span></button></li>
         <li><button data-go="contact"><span data-icon="contact"></span><span data-i18n="navContact"></span></button></li>
       </ul>
@@ -248,6 +252,7 @@
   <script src="daily.js"></script>
   <script src="important.js"></script>
   <script src="words.js"></script>
+  <script src="cards.js"></script>
   <script src="contact.js"></script>
   <script src="legal.js"></script>
   <script src="home.js"></script>
