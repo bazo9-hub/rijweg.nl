@@ -55,7 +55,7 @@ function writeStore(key, value) {
 let guest = mergeProgress(readStore("progress") || readStore("game"));
 if (pointsOf(guest)) writeStore("progress", guest);
 let account = readStore("account"); // { uid, nickname, progress } while someone is signed in
-if (account) account = { uid: account.uid, nickname: account.nickname, progress: mergeProgress(account.progress), mistakes: account.mistakes, streak: account.streak };
+if (account) account = { uid: account.uid, nickname: account.nickname, progress: mergeProgress(account.progress), mistakes: account.mistakes, streak: account.streak, extra: account.extra || {} };
 
 const activeProgress = () => account ? account.progress : guest;
 function saveProgress() {

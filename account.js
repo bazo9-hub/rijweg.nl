@@ -1,7 +1,7 @@
 // account.js
 // Accounts and the leaderboard, with Firebase (settings: firebase-config.js). The site works without it:
 // Firebase is only loaded when it is needed, and points always count on the device first (progress.js).
-//   users/{uid}:       private. nickname, points, lessons, exams, best, stars, mistakes, streak and the other kinds of progress.js
+//   users/{uid}:       private. nickname, points, lessons, exams, best, stars, mistakes, streak, extra (own.js) and the other kinds of progress.js
 //   leaderboard/{uid}: public.  exactly nickname and points
 
 const FIREBASE_CDN = "https://www.gstatic.com/firebasejs/10.14.1/";
@@ -159,12 +159,14 @@ function userChanged(next) {
     account = null;
     document.dispatchEvent(new Event("mistakes"));
     document.dispatchEvent(new Event("daily"));
+    document.dispatchEvent(new CustomEvent("own", { detail: Object.keys(OWN) }));
   }
   else {
-    if (account?.uid !== user.uid) account = { uid: user.uid, nickname: "", progress: emptyProgress(), mistakes: {}, streak: mergeStreak() };
+    if (account?.uid !== user.uid) account = { uid: user.uid, nickname: "", progress: emptyProgress(), mistakes: {}, streak: mergeStreak(), extra: {} };
     if (previousUid !== user.uid) drill = daily = null;
     takeDeviceMistakes();
     takeDeviceStreak();
+    takeDeviceOwn();
     if (takeDevice) takeDevicePoints();
     if (newNickname) account.nickname = newNickname;
     newNickname = null;
@@ -237,11 +239,12 @@ async function saveUser(uid) {
     keepFirstDaily(progress, old);
     const mistakes = mergeMistakes(old.mistakes, account.mistakes);
     const streak = mergeStreak(old.streak, account.streak);
-    const data = { nickname, points: pointsOf(progress), ...progress, mistakes, streak };
-    const same = old.streak && sameStreak(mergeStreak(old.streak), streak) && old.mistakes && sameMistakes(old.mistakes, mistakes) && old.nickname === nickname && old.points === data.points && KINDS.every(k =>
+    const extra = mergeOwn(old.extra, account.extra);
+    const data = { nickname, points: pointsOf(progress), ...progress, mistakes, streak, extra };
+    const same = textOf(old.extra || {}) === textOf(extra) && old.streak && sameStreak(mergeStreak(old.streak), streak) && old.mistakes && sameMistakes(old.mistakes, mistakes) && old.nickname === nickname && old.points === data.points && KINDS.every(k =>
       Object.keys(old[k] || {}).length === Object.keys(data[k]).length && Object.entries(data[k]).every(([key, n]) => old[k]?.[key] === n));
     if (!same) tx.set(own, data);
-    return { nickname, progress, mistakes, streak };
+    return { nickname, progress, mistakes, streak, extra };
   });
   if (!result || !mine()) return;
   if (needsNickname !== !result.nickname) {
@@ -253,6 +256,11 @@ async function saveUser(uid) {
   account.nickname = result.nickname;
   account.progress = mergeProgress(account.progress, result.progress); // new points may have come in meanwhile
   keepFirstDaily(account.progress, result.progress);
+  const extra = mergeOwn(result.extra, account.extra);
+  if (textOf(extra) !== textOf(account.extra)) {
+    account.extra = extra;
+    saveOwn(...Object.keys(OWN));
+  }
   const streak = mergeStreak(result.streak, account.streak);
   if (!sameStreak(streak, account.streak)) {
     account.streak = streak;
@@ -293,7 +301,7 @@ document.addEventListener("progress", () => {
   clearTimeout(syncTimer);
   syncTimer = setTimeout(sync, 3000);
 });
-for (const event of ["mistakes", "daily"]) document.addEventListener(event, () => {
+for (const event of ["mistakes", "daily", "own"]) document.addEventListener(event, () => {
   if (!user) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(sync, 3000);
