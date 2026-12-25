@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="listen.css" />
   <link rel="stylesheet" href="cards.css" />
   <link rel="stylesheet" href="countdown.css" />
+  <link rel="stylesheet" href="duel.css" />
 </head>
 <body>
   <nav>
@@ -61,6 +62,7 @@
           <div id="moreMenu">
             <button data-view="bordenwijzer" data-i18n="navGuide"></button>
             <button data-view="kaarten"><span data-i18n="navCards"></span> <span class="m-badge" data-cards></span></button>
+            <button data-view="duel" data-i18n="navDuel"></button>
             <button data-view="contact" data-i18n="navContact"></button>
           </div>
         </div>
@@ -203,6 +205,7 @@
     <section id="v-mistakes" class="wrap panel" hidden></section>
     <section id="v-bordenwijzer" class="wrap panel" hidden></section>
     <section id="v-kaarten" class="wrap panel" hidden></section>
+    <section id="v-duel" class="wrap panel" hidden></section>
     <section id="v-contact" class="wrap panel" hidden></section>
     <section id="v-privacy" class="wrap panel legal" hidden></section>
     <section id="v-terms" class="wrap panel legal" hidden></section>
@@ -228,6 +231,7 @@
         <li><button data-go="bordenwijzer"><span data-icon="sign"></span><span data-i18n="navGuide"></span></button></li>
         <li><button data-go="words"><span data-icon="words"></span><span data-i18n="navWords"></span></button></li>
         <li><button data-go="kaarten"><span data-icon="cards"></span><span data-i18n="navCards"></span></button></li>
+        <li><button data-go="duel"><span data-icon="duel"></span><span data-i18n="navDuel"></span></button></li>
         <li><button data-go="account"><span data-icon="account"></span><span data-i18n="navAccount"></span></button></li>
         <li><button data-go="contact"><span data-icon="contact"></span><span data-i18n="navContact"></span></button></li>
       </ul>
@@ -264,6 +268,7 @@
   <script src="words.js"></script>
   <script src="cards.js"></script>
   <script src="countdown.js"></script>
+  <script src="duel.js"></script>
   <script src="contact.js"></script>
   <script src="legal.js"></script>
   <script src="home.js"></script>
@@ -280,6 +285,7 @@
     }
 
     function showView(name) {
+      name = openDuelLink(name); // #duel-483920-8 is a challenge of a friend
       if (!document.getElementById("v-" + name)) name = "home";
       document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "v-" + name);
       document.querySelectorAll("nav [data-view]").forEach(b =>

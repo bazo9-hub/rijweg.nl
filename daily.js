@@ -315,7 +315,9 @@ function renderDailyResult() {
       <p>${txt.tomorrow}</p>
       <button class="btn accent" id="dHome">${txt.home}</button>
       <button class="btn ghost" id="dAgain">${txt.again}</button>
+      ${shareBlock(dayNumber(daily.day), right)}
     </div>`;
+  wireShare(dailyBox, dayNumber(daily.day), right);
   document.getElementById("dHome").addEventListener("click", () => { daily = null; goTo("home"); renderDaily(); });
   document.getElementById("dAgain").addEventListener("click", startDaily);
 }

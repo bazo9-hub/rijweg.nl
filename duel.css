@@ -1,0 +1,28 @@
+/* duel.css: challenge a friend. A question looks like in an exam (styles.css). */
+#v-duel:has(.exam-actions) { background: var(--surface); }
+#v-duel:not([hidden]) { animation-name: appear; }
+#v-duel .option:has(input:disabled) { cursor: default; }
+#uTold, #uDone { outline: none; }
+.u-card { max-width: 640px; margin-inline: auto; padding: var(--s4); }
+.u-card h1 { margin: 0 0 var(--s2); }
+#v-duel .a-notice { max-width: 640px; }
+
+/* Two scores next to each other, each on its own step */
+.u-sides { display: flex; justify-content: center; align-items: flex-end; gap: 14px; min-height: 170px; margin-block: var(--s2) var(--s3); }
+.u-sides div { display: grid; justify-items: center; width: min(150px, 42%); }
+.u-sides strong { color: var(--heading); font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+.u-sides i { display: block; width: 100%; border-radius: 12px 12px 4px 4px; background: linear-gradient(#9db7dc, #6f8fbe); }
+.u-sides .best i { background: linear-gradient(var(--orange), #f4943f); }
+
+.u-share { margin-block: var(--s3); padding: var(--s3); border-radius: 16px; background: var(--blue-100); text-align: center; }
+.u-share h2 { margin: 0; font-size: var(--t2); }
+.u-share p { margin: 2px 0 14px; }
+.u-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.u-buttons .btn { flex: 1 1 150px; min-height: 48px; margin: 0; padding-inline: 14px; text-decoration: none; }
+.u-buttons .btn.ghost { background: var(--surface); }
+.u-buttons .btn.accent .detail { stroke: currentColor; }
+.u-link { width: 100%; margin-block-start: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: inherit; font: inherit; font-size: var(--t0); text-align: center; text-overflow: ellipsis; }
+@media (max-width: 600px) {
+  body:has(#v-duel:not([hidden]) .exam-actions) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .u-card { padding: 20px 14px; }
+}
