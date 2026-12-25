@@ -19,6 +19,12 @@
   <meta property="og:locale" content="nl_NL" />
   <meta property="og:locale:alternate" content="ar_AR" />
   <meta name="twitter:card" content="summary_large_image" />
+  <!-- The site as an app (pwa.js, sw.js). All paths are relative, so nothing changes on an own domain. -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
+  <link rel="apple-touch-icon" href="images/icon-apple.png" />
+  <meta name="theme-color" content="#0b2a5b" />
+  <meta name="apple-mobile-web-app-title" content="RijWeg NL" />
   <script>
     // Dutch is the default. Someone who chose Arabic before gets it at once, before anything is drawn.
     try {
@@ -44,6 +50,7 @@
   <link rel="stylesheet" href="cards.css" />
   <link rel="stylesheet" href="countdown.css" />
   <link rel="stylesheet" href="duel.css" />
+  <link rel="stylesheet" href="pwa.css" />
 </head>
 <body>
   <nav>
@@ -91,6 +98,7 @@
         <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="tabs" data-icon="menu"></button>
       </div>
     </div>
+    <div id="siteNote" role="status" hidden></div>
   </nav>
 
   <main>
@@ -106,6 +114,8 @@
           </div>
         </div>
       </div>
+
+      <div class="wrap" id="installHint" hidden></div>
 
       <div class="wrap trip">
         <div class="lane" aria-hidden="true">
@@ -274,6 +284,7 @@
   <script src="home.js"></script>
   <script src="firebase-config.js"></script>
   <script src="account.js"></script>
+  <script src="pwa.js"></script>
   <script>
     const tabs = document.getElementById("tabs");
     const menuBtn = document.getElementById("menuBtn");

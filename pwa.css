@@ -1,0 +1,18 @@
+/* pwa.css: messages under the top bar, and the hint to put the site on the home screen */
+#siteNote { background: #fff3dc; color: #3d2a05; border-block-end: 1px solid #f0d49b; font-size: var(--t0); line-height: 1.5; }
+:root[data-theme="dark"] #siteNote { background: #3a2c10; color: #ffe6b8; border-color: #5f4a1e; }
+#siteNote .wrap { display: flex; align-items: center; gap: 12px; padding-block: 4px; }
+#siteNote p { flex: 1; margin: 0; }
+.p-close { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
+.p-reload { min-height: 40px; padding: 4px 16px; border: 0; border-radius: 10px; background: var(--orange); color: var(--on-orange); font: inherit; font-weight: 600; cursor: pointer; }
+.p-install { display: flex; align-items: center; gap: 16px; margin-block-start: var(--s4); padding: 14px 16px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.p-install img { flex: none; border-radius: 14px; }
+.p-install div { flex: 1; min-width: 0; }
+.p-install strong { color: var(--heading); }
+.p-install p { margin: 0; font-size: var(--t0); line-height: 1.5; }
+.p-install .btn { margin: 0; }
+@media (max-width: 600px) {
+  .p-install { position: relative; flex-wrap: wrap; }
+  .p-install div { flex-basis: 60%; padding-inline-end: 30px; }
+  .p-install .p-close { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; }
+}
