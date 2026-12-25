@@ -169,6 +169,7 @@ function renderExamQuestion() {
   document.getElementById("nextBtn").addEventListener("click", () => {
     if (!last) return goToQuestion(n + 1);
     current.submitted = true;
+    record("exams", exam.id, exam.questions.filter((q, k) => current.answers[k] === q.c).length);
     renderExams();
     window.scrollTo(0, 0);
   });

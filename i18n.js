@@ -1,7 +1,7 @@
 // i18n.js
 const I18N = {
   ar: {
-    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة",
+    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navAccount: "حسابي",
     navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا",
     dayMode: "الوضع النهاري", nightMode: "الوضع الليلي",
     navPrivacy: "سياسة الخصوصية", navTerms: "شروط الاستخدام", navCopyright: "حقوق النشر",
@@ -11,13 +11,14 @@ const I18N = {
     lessonsTitle: "اتبع اللوحات", lessonsLine: "اختر موضوعاً. كل لوحة تفتح درساً.", lessonsBtn: "كل الدروس",
     importantTitle: "سؤال قصير وجواب قصير", importantLine: "اضغط على السؤال لترى الجواب.", importantBtn: "كل الأسئلة المهمة",
     wordsTitle: "كلمات الطريق باللغتين", wordsLine: "الكلمة الهولندية، ومعناها بالعربية بجانبها.", wordsBtn: "كل الكلمات",
+    boardTitle: "لوحة المتصدرين", boardLine: "اجمع النقاط من الدروس والامتحانات واللعبة. الكل يرى الاسم المستعار والنقاط فقط.",
     footLine: "موقع مجاني للتدرّب على نظرية القيادة الهولندية.",
     heroSub: "دروس وامتحانات وكلمات مهمة بالعربية والهولندية، للتحضير لامتحان الرخصة B.",
     contactTitle: "تواصل معنا",
     contactText: "ستتوفر طريقة التواصل معنا هنا قريباً."
   },
   nl: {
-    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel",
+    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navAccount: "Account",
     navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact",
     dayMode: "Dagmodus", nightMode: "Nachtmodus",
     navPrivacy: "Privacybeleid", navTerms: "Gebruiksvoorwaarden", navCopyright: "Auteursrecht",
@@ -27,6 +28,7 @@ const I18N = {
     lessonsTitle: "Volg de borden", lessonsLine: "Kies een onderwerp. Elk bord opent een les.", lessonsBtn: "Alle lessen",
     importantTitle: "Korte vraag, kort antwoord", importantLine: "Tik op een vraag voor het antwoord.", importantBtn: "Alle belangrijke vragen",
     wordsTitle: "Verkeerswoorden in twee talen", wordsLine: "Het Nederlandse woord, met de Arabische betekenis ernaast.", wordsBtn: "Alle woorden",
+    boardTitle: "Ranglijst", boardLine: "Verdien punten met lessen, examens en het spel. Iedereen ziet alleen je bijnaam en je punten.",
     footLine: "Een gratis website om te oefenen voor de Nederlandse rijtheorie.",
     heroSub: "Lessen, examens en belangrijke woorden in het Arabisch en Nederlands voor je theorie-examen B.",
     contactTitle: "Contact",

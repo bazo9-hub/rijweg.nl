@@ -92,6 +92,7 @@ body::before {
 .wrap { max-width: 1160px; margin-inline: auto; padding-inline: 20px; }
 
 nav { position: sticky; top: 0; z-index: 10; background: var(--blue-900); box-shadow: var(--shadow); }
+.nav-bar.wrap { max-width: 1240px; }
 .nav-bar { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
 
 .logo {
@@ -130,9 +131,11 @@ nav { position: sticky; top: 0; z-index: 10; background: var(--blue-900); box-sh
 #langPicker { padding: 0 10px; }
 /* The house icon is there when the menu, with its Home button, is closed */
 #themeBtn { display: inline-flex; }
+#accountBtn { display: inline-flex; }
+.tabs .only-menu { display: none; }
 #menuBtn, #homeBtn { display: none; }
-#homeBtn[aria-current="true"] { background: var(--orange); color: var(--on-orange); }
-#homeBtn[aria-current="true"] .detail { stroke: currentColor; }
+#accountBtn[aria-current="true"], #homeBtn[aria-current="true"] { background: var(--orange); color: var(--on-orange); }
+#accountBtn[aria-current="true"] .detail, #homeBtn[aria-current="true"] .detail { stroke: currentColor; }
 nav :focus-visible, footer :focus-visible, .hero :focus-visible { outline-color: #ffb26b; }
 
 main { flex: 1 0 auto; width: 100%; }
@@ -241,8 +244,9 @@ a { color: var(--link); }
 @keyframes pulse { 50% { transform: scale(1.03); } }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
   #menuBtn, #homeBtn { display: inline-flex; }
+  .tabs .only-menu { display: block; }
   .nav-tools { margin-inline-start: auto; }
   /* The menu drops down over the page, so nothing jumps when it opens */
   .tabs {
@@ -259,6 +263,7 @@ a { color: var(--link); }
   .wrap { padding-inline: 16px; }
   .nav-bar { gap: 8px; padding-block: 8px; }
   .nav-tools { gap: 4px; }
+  #accountBtn { display: none; } /* no room: it is in the menu and the footer */
   .nav-tools button, #langPicker { height: 44px; }
   .logo { gap: 6px; min-height: 44px; font-size: .95rem; }
   .logo::before { width: 20px; height: 20px; border-width: 3px; }

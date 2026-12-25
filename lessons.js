@@ -1526,6 +1526,7 @@ function renderLesson() {
     startExam(examIndex);
     goTo("exams");
   });
+  watchParts(i);
 }
 
 document.addEventListener("langchange", renderLessons);

@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="home.css" />
   <link rel="stylesheet" href="game.css" />
+  <link rel="stylesheet" href="account.css" />
 </head>
 <body>
   <nav>
@@ -44,9 +45,11 @@
         <button data-view="exams" data-i18n="navExams"></button>
         <button data-view="game" data-i18n="navGame"></button>
         <button data-view="contact" data-i18n="navContact"></button>
+        <button class="only-menu" data-view="account" data-i18n="navAccount"></button>
       </div>
       <div class="nav-tools">
         <button id="homeBtn" data-view="home" data-icon="home"></button>
+        <button id="accountBtn" data-view="account" data-icon="account"></button>
         <button id="themeBtn"></button>
         <select id="langPicker" aria-label="Taal / اللغة">
           <option value="ar">العربية</option>
@@ -125,6 +128,16 @@
           </div>
           <ul class="pairs reveal" id="pairs"></ul>
         </section>
+
+        <section class="stop" aria-labelledby="hBoard">
+          <span class="marker" data-icon="cup"></span>
+          <div class="stop-text reveal">
+            <h2 id="hBoard" data-i18n="boardTitle"></h2>
+            <p data-i18n="boardLine"></p>
+            <button class="btn accent" id="joinBtn"></button>
+          </div>
+          <div class="reveal" id="board" aria-live="polite"></div>
+        </section>
       </div>
     </section>
     <section id="v-lessons" class="wrap panel" hidden></section>
@@ -132,11 +145,14 @@
     <section id="v-game" class="wrap panel" hidden></section>
     <section id="v-important" class="wrap panel" hidden></section>
     <section id="v-words" class="wrap panel" hidden></section>
+    <section id="v-account" class="wrap panel" hidden></section>
     <section id="v-contact" class="wrap panel" hidden></section>
     <section id="v-privacy" class="wrap panel legal" hidden></section>
     <section id="v-terms" class="wrap panel legal" hidden></section>
     <section id="v-copyright" class="wrap panel legal" hidden></section>
   </main>
+
+  <p id="toast" role="status"></p>
 
   <footer>
     <div class="wrap">
@@ -151,6 +167,7 @@
         <li><button data-go="lessons"><span data-icon="lessons"></span><span data-i18n="navLessons"></span></button></li>
         <li><button data-go="important"><span data-icon="important"></span><span data-i18n="navImportant"></span></button></li>
         <li><button data-go="words"><span data-icon="words"></span><span data-i18n="navWords"></span></button></li>
+        <li><button data-go="account"><span data-icon="account"></span><span data-i18n="navAccount"></span></button></li>
         <li><button data-go="contact"><span data-icon="contact"></span><span data-i18n="navContact"></span></button></li>
       </ul>
       <div class="foot-legal">
@@ -164,6 +181,7 @@
 
   <script src="i18n.js"></script>
   <script src="icons.js"></script>
+  <script src="progress.js"></script>
   <script src="lessons.js"></script>
   <script src="exams.js"></script>
   <script src="exam-photos.js"></script>
@@ -179,6 +197,8 @@
   <script src="contact.js"></script>
   <script src="legal.js"></script>
   <script src="home.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="account.js"></script>
   <script>
     const tabs = document.getElementById("tabs");
     const menuBtn = document.getElementById("menuBtn");
@@ -240,6 +260,7 @@
     // The logo and the house icon need a name for screen readers, in the chosen language.
     document.addEventListener("langchange", () => {
       document.getElementById("homeBtn").setAttribute("aria-label", t("navHome"));
+      document.getElementById("accountBtn").setAttribute("aria-label", t("navAccount"));
       document.getElementById("logoBtn").setAttribute("aria-label", "RijWeg NL, " + t("navHome"));
     });
 

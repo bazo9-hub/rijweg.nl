@@ -398,12 +398,13 @@ function drawWorld() {
 
 /* ---------- Saved on this device: best scores, stars and the sound choice ---------- */
 
-const saved = { best: {}, stars: {}, sound: false };
-try {
-  const old = JSON.parse(localStorage.getItem("game"));
-  if (old) { Object.assign(saved.best, old.best); Object.assign(saved.stars, old.stars); saved.sound = old.sound === true; }
-} catch {}
-const saveGame = () => { try { localStorage.setItem("game", JSON.stringify(saved)); } catch {} };
+// The scores and stars belong to the progress of the player (see progress.js).
+const saved = {
+  get best() { return activeProgress().best; },
+  get stars() { return activeProgress().stars; },
+  sound: readStore("game")?.sound === true
+};
+const saveGame = () => writeStore("game", { sound: saved.sound });
 
 /* ---------- Sound: short soft tones, made by the browser ---------- */
 
@@ -491,8 +492,8 @@ function goOn() {
   run.stars = run.lives; // three lives left: three stars
   if (run.stars) {
     run.record = run.score > (saved.best[run.i] || 0);
-    if (run.record) saved.best[run.i] = run.score;
-    saved.stars[run.i] = Math.max(saved.stars[run.i] || 0, run.stars);
+    record("stars", run.i, run.stars);
+    record("best", run.i, run.score);
     saveGame();
     SOUND.end();
   }
