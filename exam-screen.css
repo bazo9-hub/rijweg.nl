@@ -1,0 +1,60 @@
+/* exam-screen.css: taking an exam as on a computer. A dark bar with the clock, the numbers of all questions, and the
+   picture next to the question on a wide screen. Our own design: it is not a copy of the official exam. */
+#v-exams:has(.x-top) { padding-block-start: var(--s3); }
+.x-top { padding-block: 0 10px; border-block-end: 1px solid var(--border); }
+.x-bar { display: flex; align-items: center; gap: 8px 20px; padding: 8px 16px; border-radius: 12px 12px 0 0; background: #22314a; color: #fff; }
+.x-title { font-weight: 600; }
+.x-count { margin-inline: auto; }
+.x-time { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.x-title + .x-time { margin-inline-start: auto; }
+.x-time .icon { width: 20px; height: 20px; }
+.x-exit { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 8px; background: none; color: #fff; font: inherit; font-size: var(--t0); cursor: pointer; }
+.x-exit:hover { background: rgba(255, 255, 255, .14); }
+.x-bar :focus-visible { outline-color: #ffb26b; }
+
+.x-numbers { display: flex; flex-wrap: wrap; gap: 5px; padding: 10px; border: 1px solid var(--border); border-block: 0; background: var(--blue-100); }
+.x-number { position: relative; display: grid; place-items: center; flex: none; width: 36px; height: 34px; padding: 0; border: 1.5px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--t0); font-variant-numeric: tabular-nums; cursor: pointer; }
+.x-number:hover { border-color: var(--focus); }
+.x-number.done { border-color: var(--sign); background: var(--sign); color: #fff; }
+.x-number.flag::after { content: ""; position: absolute; inset-block-start: -1.5px; inset-inline-end: -1.5px; width: 14px; height: 14px; border-start-end-radius: 5px; background: var(--orange); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+[dir="rtl"] .x-number.flag::after { clip-path: polygon(0 0, 100% 0, 0 100%); }
+.x-number[aria-current] { outline: 3px solid var(--orange); outline-offset: 1px; font-weight: 700; }
+
+.x-page { display: grid; gap: 0 var(--s4); padding-block: var(--s3); }
+.x-page .question { margin-block-start: 0; }
+.x-page .photo, .x-page .sign { margin-block: 0 12px; }
+.x-letter { display: grid; place-items: center; flex: none; width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--blue-100); color: var(--heading); font-size: .95rem; font-weight: 600; line-height: 1; }
+.x-page .option { align-items: center; }
+.x-page .option input { margin: 0; }
+.x-page .option:has(input:checked) .x-letter { background: var(--orange); color: var(--on-orange); }
+.x-flag[aria-pressed="true"] { background: #ffe3cc; color: #5a2a00; box-shadow: inset 0 0 0 2px var(--orange); }
+.x-flag[aria-pressed="true"] .icon { fill: var(--orange); }
+.x-more { margin: 0; text-align: center; }
+.x-overview { padding-block: var(--s4); }
+#overview { outline: none; }
+.x-totals { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: var(--s3) 0; padding: 0; list-style: none; }
+.x-totals li { display: flex; align-items: center; gap: 8px; }
+.x-totals .x-number { width: 26px; height: 26px; cursor: default; }
+
+@media (min-width: 900px) {
+  .x-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; min-height: 340px; }
+  .x-page.x-plain { grid-template-columns: minmax(0, 820px); justify-content: center; }
+  .x-picture .photo img { width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+  .x-picture .sign { height: 240px; margin-inline: auto; }
+}
+@media (max-width: 899px) { .x-picture { order: 1; } .x-page { grid-template-columns: minmax(0, 1fr); } .x-page > :not(.x-picture) { display: contents; } .x-page .question { order: 0; } .x-page .q-tools { order: 0; } .x-page [role="radiogroup"] { order: 2; } }
+@media (max-width: 600px) {
+  .x-top { margin-inline: -16px; }
+  .x-bar { gap: 4px 12px; padding: 4px 12px; border-radius: 0; font-size: var(--t0); }
+  .x-title { display: none; }
+  .x-count { margin-inline: 0 auto; }
+  .x-exit { min-height: 44px; border: 0; padding-inline: 4px; }
+  .x-numbers { flex-wrap: nowrap; gap: 6px; padding: 8px 12px; overflow-x: auto; scrollbar-width: none; }
+  .x-number { width: 44px; height: 40px; }
+  .x-overview .x-title { display: block; }
+  .x-page { padding-block: 12px; }
+  .x-actions .x-flag { flex: 0 0 56px; padding-inline: 0; }
+  .x-actions .x-flag span { display: none; }
+}
+/* The overview shows all the numbers at once, also on a phone. */
+@media (max-width: 600px) { #v-exams:has(.x-overview) .x-numbers { flex-wrap: wrap; justify-content: center; } }

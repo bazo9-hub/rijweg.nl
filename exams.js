@@ -15,6 +15,8 @@ const EXAM_TEXT = {
     signQuestion: "ماذا تعني هذه العلامة؟", photo: "الصورة",
     pass: "نجحت! 🎉", fail: need => `لم تنجح. المطلوب ${need} إجابة صحيحة.`,
     review: "الشرح لكل سؤال", reviewHint: "اضغط على سؤال أجبت عنه بشكل صحيح لترى شرحه أيضاً.",
+    time: "الوقت", flag: "ضع علامة للمراجعة", flagged: "عليه علامة", overview: "نظرة عامة", overviewText: "راجع أسئلتك قبل الإنهاء. اضغط على رقم لتعود إلى السؤال.", numbers: "أسئلة الامتحان",
+    answered: "أجبت عنها", unanswered: "بدون إجابة", toQuestions: "رجوع إلى الأسئلة", practice: "هذا امتحان تدريبي من RijWeg NL، وليس الامتحان الرسمي. لا يوجد حد للوقت.",
     yourAnswer: "إجابتك", none: "لم تُجب", rightAnswer: "الإجابة الصحيحة", why: "الشرح"
   },
   nl: {
@@ -25,18 +27,22 @@ const EXAM_TEXT = {
     signQuestion: "Wat betekent dit bord?", photo: "Foto",
     pass: "Geslaagd! 🎉", fail: need => `Niet geslaagd. Je had ${need} goed nodig.`,
     review: "Uitleg per vraag", reviewHint: "Tik op een vraag die je goed had om ook daarvan de uitleg te zien.",
+    time: "Tijd", flag: "Markeer om terug te kijken", flagged: "Gemarkeerd", overview: "Overzicht", overviewText: "Kijk je vragen na voordat je klaar bent. Tik op een nummer om terug te gaan naar die vraag.", numbers: "Vragen van dit examen",
+    answered: "Beantwoord", unanswered: "Niet beantwoord", toQuestions: "Terug naar de vragen", practice: "Dit is een oefenexamen van RijWeg NL, niet het officiële examen. Er is geen tijdslimiet.",
     yourAnswer: "Jouw antwoord", none: "Niet beantwoord", rightAnswer: "Goede antwoord", why: "Uitleg"
   }
 };
 
 // The exam being taken, or null when the list is shown. Kept so switching language does not lose answers.
 // at: number of the question on the screen, starting at 0.
+// overview: the list of all questions is on the screen. flags: questions to look at again. started and time: for the clock.
 // order: per question the order in which the options are shown. answers keeps the option numbers of the exam file.
 let current = null;
 
 function renderExams() {
   if (!current) renderExamList();
   else if (current.submitted) renderExamResult();
+  else if (current.overview) renderExamOverview();
   else renderExamQuestion();
 }
 
@@ -77,7 +83,8 @@ function startExam(i) {
   noteMistakes(); // of an exam that is left for this one
   const questions = EXAMS[i].questions;
   current = {
-    index: i, at: 0, submitted: false,
+    index: i, at: 0, submitted: false, overview: false, started: Date.now(),
+    flags: questions.map(() => false),
     answers: questions.map(() => null),
     order: questions.map(q => shuffled(q.o.nl.length))
   };
@@ -115,7 +122,73 @@ function questionPicture(exam, n, lang) {
   return renderPhoto(EXAM_PHOTOS[exam.id]?.[n + 1], lang);
 }
 
-// One question on the screen, with the progress on top and Back and Next below.
+/* ---------- The exam screen: a bar with the clock, one question, and a number for every question ---------- */
+
+// The clock only shows how long you are busy. There is no time limit.
+const examTime = () => {
+  const s = Math.floor(((current.time ?? Date.now()) - current.started) / 1000), two = n => String(n).padStart(2, "0");
+  return `${s >= 3600 ? `${Math.floor(s / 3600)}:` : ""}${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+};
+setInterval(() => {
+  const clock = document.getElementById("examClock");
+  if (clock && current) clock.textContent = examTime();
+}, 1000);
+
+function examBar(exam, middle, lang) {
+  const txt = EXAM_TEXT[lang];
+  return `
+    <div class="exam-top x-top">
+      <div class="x-bar">
+        <span class="x-title">${exam.title[lang]}</span>
+        ${middle}
+        <span class="x-time" role="timer" aria-live="off"><span class="sr-only">${txt.time}: </span>${icon("clock")} <bdi id="examClock" dir="ltr">${examTime()}</bdi></span>
+        <button class="x-exit" id="exitExam">${icon("close")} ${txt.exit}</button>
+      </div>
+      ${numberStrip(lang)}
+    </div>`;
+}
+
+function numberLabel(k, lang) {
+  const txt = EXAM_TEXT[lang];
+  return `${txt.question} ${k + 1}, ${current.answers[k] === null ? txt.unanswered : txt.answered}${current.flags[k] ? `, ${txt.flagged}` : ""}`;
+}
+function numberStrip(lang) {
+  return `<div class="x-numbers" role="group" aria-label="${EXAM_TEXT[lang].numbers}">${current.answers.map((_, k) =>
+    `<button type="button" class="x-number" data-to-question="${k}">${k + 1}</button>`).join("")}</div>`;
+}
+// Colours and names of the numbers. Also after an answer or a flag, without drawing the page again.
+function showNumbers() {
+  const lang = currentLang();
+  document.querySelectorAll("#v-exams [data-to-question]").forEach(b => {
+    const k = Number(b.dataset.toQuestion), here = !current.overview && k === current.at;
+    b.classList.toggle("done", current.answers[k] !== null);
+    b.classList.toggle("flag", current.flags[k]);
+    b.setAttribute("aria-label", numberLabel(k, lang));
+    if (here) b.setAttribute("aria-current", "true");
+  });
+}
+function goToQuestion(to) {
+  current.overview = false;
+  current.at = to;
+  renderExams();
+  window.scrollTo(0, 0);
+  document.getElementById("question").focus({ preventScroll: true });
+}
+function goToOverview() {
+  current.overview = true;
+  renderExams();
+  window.scrollTo(0, 0);
+  document.getElementById("overview").focus({ preventScroll: true });
+}
+function wireExam(box) {
+  showNumbers();
+  document.getElementById("exitExam").addEventListener("click", leaveExam);
+  box.querySelectorAll("[data-to-question]").forEach(b => b.addEventListener("click", () => goToQuestion(Number(b.dataset.toQuestion))));
+  // On a phone the numbers are one line: keep this question in the middle of it.
+  const strip = box.querySelector(".x-numbers"), now = strip.querySelector("[aria-current]");
+  if (now) strip.scrollLeft += now.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - now.offsetWidth) / 2;
+}
+
 function renderExamQuestion() {
   const lang = currentLang();
   const txt = EXAM_TEXT[lang];
@@ -125,58 +198,76 @@ function renderExamQuestion() {
   const total = exam.questions.length;
   const last = n === total - 1;
   const box = document.getElementById("v-exams");
+  const picture = questionPicture(exam, n, lang);
   box.innerHTML = `
-    <div class="exam-top">
-      <div class="exam-info">
-        <span><strong>${txt.question} ${n + 1}</strong> ${txt.of} ${total}</span>
-        <button class="link" id="exitExam">${icon("close")} ${txt.exit}</button>
-      </div>
-      <div class="progress" role="progressbar" aria-label="${exam.title[lang]}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n + 1}">
-        <div style="width:${(n + 1) / total * 100}%"></div>
+    ${examBar(exam, `<span class="x-count"><strong>${txt.question} ${n + 1}</strong> ${txt.of} ${total}</span>`, lang)}
+    <div class="x-page${picture ? "" : " x-plain"}">
+      ${picture ? `<div class="x-picture">${picture}</div>` : ""}
+      <div>
+        <h2 class="question" id="question" tabindex="-1">${questionText(q, lang)}</h2>
+        ${questionTools(`${exam.id}-${n + 1}`, current.order[n])}
+        <div role="radiogroup" aria-labelledby="question">
+          ${current.order[n].map((k, place) => `
+          <label class="option">
+            <input type="radio" name="answer" value="${k}"${k === current.answers[n] ? " checked" : ""}> <b class="x-letter" aria-hidden="true">${"ABCD"[place]}</b> <span>${q.o[lang][k]}</span>
+          </label>`).join("")}
+        </div>
       </div>
     </div>
-    <h2 class="question" id="question" tabindex="-1">${questionText(q, lang)}</h2>
-    ${questionTools(`${exam.id}-${n + 1}`, current.order[n])}
-    ${questionPicture(exam, n, lang)}
-    <div role="radiogroup" aria-labelledby="question">
-      ${current.order[n].map(k => `
-      <label class="option">
-        <input type="radio" name="answer" value="${k}"${k === current.answers[n] ? " checked" : ""}> <span>${q.o[lang][k]}</span>
-      </label>`).join("")}
-    </div>
-    <p class="open-note" id="openNote"></p>
-    <div class="exam-actions">
+    <div class="exam-actions x-actions">
       <button class="btn ghost" id="backBtn">${txt.back}</button>
-      <button class="btn accent" id="nextBtn">${last ? txt.submit : txt.next}</button>
-    </div>`;
+      <button class="btn ghost x-flag" id="flagBtn" aria-pressed="${current.flags[n]}" aria-label="${txt.flag}" title="${txt.flag}">${icon("flag")} <span>${txt.flag}</span></button>
+      <button class="btn accent" id="nextBtn">${last ? txt.overview : txt.next}</button>
+    </div>
+    ${last ? "" : `<p class="x-more"><button class="link" id="overviewBtn">${txt.overview}</button></p>`}`;
 
-  // On the last question, tell how many questions still have no answer.
-  const showOpen = () => {
-    const open = current.answers.filter(a => a === null).length;
-    document.getElementById("openNote").textContent = last && open ? txt.open(open) : "";
-  };
-  showOpen();
   box.querySelectorAll("input[type=radio]").forEach(r => r.addEventListener("change", () => {
     current.answers[n] = Number(r.value);
-    showOpen();
+    showNumbers();
   }));
-  const goToQuestion = to => {
-    current.at = to;
-    renderExams();
-    window.scrollTo(0, 0);
-    document.getElementById("question").focus({ preventScroll: true });
-  };
-  document.getElementById("exitExam").addEventListener("click", leaveExam);
+  document.getElementById("flagBtn").addEventListener("click", e => {
+    current.flags[n] = !current.flags[n];
+    e.currentTarget.setAttribute("aria-pressed", String(current.flags[n]));
+    showNumbers();
+  });
   // Back goes to the previous question; on the first question it goes to the list of exams.
   document.getElementById("backBtn").addEventListener("click", () => n ? goToQuestion(n - 1) : leaveExam());
-  document.getElementById("nextBtn").addEventListener("click", () => {
-    if (!last) return goToQuestion(n + 1);
+  document.getElementById("nextBtn").addEventListener("click", () => last ? goToOverview() : goToQuestion(n + 1));
+  document.getElementById("overviewBtn")?.addEventListener("click", goToOverview);
+  wireExam(box);
+}
+
+// All questions once more, before the exam is checked.
+function renderExamOverview() {
+  const lang = currentLang(), txt = EXAM_TEXT[lang], exam = EXAMS[current.index], box = document.getElementById("v-exams");
+  const open = current.answers.filter(a => a === null).length, flags = current.flags.filter(Boolean).length;
+  box.innerHTML = `
+    ${examBar(exam, "", lang)}
+    <div class="x-overview">
+      <h1 id="overview" tabindex="-1">${txt.overview}</h1>
+      <p>${txt.overviewText}</p>
+      <ul class="x-totals">
+        <li><i class="x-number done" aria-hidden="true"></i> ${txt.answered}: <strong>${current.answers.length - open}</strong></li>
+        <li><i class="x-number" aria-hidden="true"></i> ${txt.unanswered}: <strong>${open}</strong></li>
+        <li><i class="x-number flag" aria-hidden="true"></i> ${txt.flagged}: <strong>${flags}</strong></li>
+      </ul>
+      ${open ? `<p class="open-note">${txt.open(open)}</p>` : ""}
+      <p class="small">${txt.practice}</p>
+    </div>
+    <div class="exam-actions">
+      <button class="btn ghost" id="backBtn">${txt.toQuestions}</button>
+      <button class="btn accent" id="submitBtn">${txt.submit}</button>
+    </div>`;
+  document.getElementById("backBtn").addEventListener("click", () => goToQuestion(current.at));
+  document.getElementById("submitBtn").addEventListener("click", () => {
     noteMistakes();
     current.submitted = true;
+    current.time = Date.now();
     record("exams", exam.id, exam.questions.filter((q, k) => current.answers[k] === q.c).length);
     renderExams();
     window.scrollTo(0, 0);
   });
+  wireExam(box);
 }
 
 // Explanation of one question after the exam. A wrong answer is shown open, a right one can be opened.
@@ -212,6 +303,7 @@ function renderExamResult() {
       <p class="score" dir="ltr">${score} / ${total}</p>
       <div class="progress"><div style="width:${score / total * 100}%"></div></div>
       <p>${score >= need ? txt.pass : txt.fail(need)}</p>
+      <p class="small">${txt.time}: <bdi dir="ltr">${examTime()}</bdi></p>
     </div>
     <div id="resultMore"></div>
     <h2>${txt.review}</h2>
