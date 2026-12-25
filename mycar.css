@@ -1,0 +1,22 @@
+/* mycar.css: the car next to the welcome and the choice on the account page */
+.my-car { display: block; flex: none; width: 56px; height: auto; }
+[dir="rtl"] .my-car { transform: scaleX(-1); }
+.signpost .hello-line .my-car { width: 74px; }
+#helloBtn .my-car { width: 30px; }
+#helloBtn .hello-row { gap: 6px; }
+.mc-stage { display: flex; justify-content: center; margin-block: var(--s3); padding: 24px 16px 14px; border-radius: 14px; background: linear-gradient(#cfe3fb 0 74%, #59647a 74%); }
+:root[data-theme="dark"] .mc-stage { background: linear-gradient(#24406b 0 74%, #3a455c 74%); }
+.mc-stage .my-car { width: min(260px, 80%); }
+#myCar fieldset { min-width: 0; margin: var(--s3) 0 0; padding: 0; border: 0; }
+#myCar legend { margin-block-end: 8px; padding: 0; color: var(--heading); font-weight: 600; }
+.mc-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.mc-choice { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 12px 6px; border: 2px solid var(--border); border-radius: 12px; font-size: var(--t0); line-height: 1.35; text-align: center; cursor: pointer; }
+.mc-choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.mc-choice:has(:checked) { border-color: var(--orange); background: var(--blue-100); }
+.mc-choice:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.mc-choice.closed { cursor: default; }
+.mc-choice.closed .my-car, .mc-choice.closed i { opacity: .4; }
+.mc-choice .my-car { width: 72px; }
+.mc-choice i { width: 34px; height: 34px; border: 2px solid var(--border); border-radius: 50%; }
+.mc-from { display: inline-flex; align-items: center; gap: 4px; }
+.mc-from .icon { width: 16px; height: 16px; }

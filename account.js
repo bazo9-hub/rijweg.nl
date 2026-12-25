@@ -410,7 +410,9 @@ function renderAccount() {
         <h3>${txt.rules}</h3><ul>${txt.ruleList.map(r => `<li>${r}</li>`).join("")}</ul>
       </div>
     </div>
+    <div class="card" id="myCar"></div>
     <div class="card" id="badges"></div>`;
+  renderMyCar();
   renderBadges();
   renderCountdown();
   filled.forEach(([id, value]) => {
@@ -525,7 +527,7 @@ function renderHello() {
   document.documentElement.classList.toggle("signed-in", !!name);
   if (!name) return openHello(false);
   const { level } = levelOf(pointsOf(account.progress));
-  const line = `<span class="hello-name">${accountText().hello} <bdi title="${safe(name)}">${safe(name)}</bdi></span> <span class="hello-row"><span class="hello-level">${POINT_TEXT[currentLang()].level} ${level}</span><span class="hello-streak" role="img" aria-label="${streakLabel()}">${streakBadge()}</span></span>`;
+  const line = `<span class="hello-name">${accountText().hello} <bdi title="${safe(name)}">${safe(name)}</bdi></span> <span class="hello-row">${carPicture(myCar())}<span class="hello-level">${POINT_TEXT[currentLang()].level} ${level}</span><span class="hello-streak" role="img" aria-label="${streakLabel()}">${streakBadge()}</span></span>`;
   [helloBtn, homeHello, menuHello.querySelector("p")].forEach(el => { el.innerHTML = line; });
   document.querySelectorAll("[data-signout]").forEach(b => { b.textContent = accountText().signOut; b.disabled = working; });
 }
