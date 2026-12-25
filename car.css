@@ -1,0 +1,22 @@
+/* car.css: the 3D car on the home page. The component itself is in rijweg-car/, its size and colours are set here. */
+
+.car { padding-block-start: var(--s6); }
+.car h2 { margin: 0 0 var(--s2); font-size: var(--t4); text-wrap: balance; }
+.car p { max-width: 52ch; margin: 0 0 var(--s4); font-size: var(--t2); }
+
+/* The size is fixed before the component is loaded, so the page does not jump. */
+rijweg-car {
+  --car-edge: 24px; /* space around the hint and the pause button */
+  display: block; height: clamp(360px, 44vw, 540px); border-radius: var(--radius-l); box-shadow: var(--shadow);
+  background: linear-gradient(#0b2a5b, #1a4f9e 42%, #0b2a5b);
+}
+:root[data-theme="dark"] rijweg-car { background: linear-gradient(#050d1e, #0a2248 42%, #050d1e); }
+
+@media (max-width: 640px) {
+  rijweg-car { --car-edge: 16px; height: min(100vw, 70vh); min-height: 320px; }
+}
+
+/* On a wide screen the road of the page comes out from under the car. */
+@media (min-width: 900px) {
+  .car:has(+ #installHint[hidden]) { position: relative; z-index: 1; margin-block-end: calc(-1 * var(--radius-l)); }
+}

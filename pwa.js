@@ -21,7 +21,7 @@ const APP_TEXT = {
 const siteFiles = () => [
   ...[...document.scripts].map(s => s.getAttribute("src")), ...[...document.querySelectorAll('link[rel~="stylesheet"], link[rel="preload"], link[rel="manifest"], link[rel~="icon"], link[rel="apple-touch-icon"]')].map(l => l.getAttribute("href")),
   ...Object.keys(SIGNS).map(id => `images/${id}.svg`), ...Object.keys(PHOTOS).map(name => `images/photos/${name}.jpg`),
-  "images/icon-192.png", "images/icon-512.png", "images/icon-maskable.png"
+  "images/icon-192.png", "images/icon-512.png", "images/icon-maskable.png", ...CAR_FILES
 ].filter((file, k, all) => file && all.indexOf(file) === k);
 const pageVersion = Date.parse(document.lastModified); // the time of the deploy, in seconds
 

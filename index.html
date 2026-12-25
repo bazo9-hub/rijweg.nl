@@ -40,6 +40,7 @@
   <link rel="preload" href="fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="car.css" />
   <link rel="stylesheet" href="game.css" />
   <link rel="stylesheet" href="games.css" />
   <link rel="stylesheet" href="signgame.css" />
@@ -116,6 +117,13 @@
           </div>
         </div>
       </div>
+
+      <!-- The 3D car: loaded by car.js when it is almost on the screen -->
+      <section class="wrap car" id="car" aria-labelledby="hCar">
+        <h2 id="hCar" data-i18n="carTitle"></h2>
+        <p data-i18n="carLine"></p>
+        <rijweg-car plain></rijweg-car>
+      </section>
 
       <div class="wrap" id="installHint" hidden></div>
 
@@ -288,6 +296,7 @@
   <script src="contact.js"></script>
   <script src="legal.js"></script>
   <script src="home.js"></script>
+  <script src="car.js"></script>
   <script src="firebase-config.js"></script>
   <script src="account.js"></script>
   <script src="pwa.js"></script>
