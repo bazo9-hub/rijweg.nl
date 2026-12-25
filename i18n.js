@@ -1,7 +1,7 @@
 // i18n.js
 const I18N = {
   ar: {
-    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navAccount: "حسابي", navMistakes: "مراجعة أخطائي",
+    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navGames: "الألعاب", navAccount: "حسابي", navMistakes: "مراجعة أخطائي",
     navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا",
     dayMode: "الوضع النهاري", nightMode: "الوضع الليلي",
     navPrivacy: "سياسة الخصوصية", navTerms: "شروط الاستخدام", navCopyright: "حقوق النشر",
@@ -18,7 +18,7 @@ const I18N = {
     contactText: "ستتوفر طريقة التواصل معنا هنا قريباً."
   },
   nl: {
-    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navAccount: "Account", navMistakes: "Mijn fouten oefenen",
+    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navGames: "Spelletjes", navAccount: "Account", navMistakes: "Mijn fouten oefenen",
     navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact",
     dayMode: "Dagmodus", nightMode: "Nachtmodus",
     navPrivacy: "Privacybeleid", navTerms: "Gebruiksvoorwaarden", navCopyright: "Auteursrecht",

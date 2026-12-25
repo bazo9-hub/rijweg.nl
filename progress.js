@@ -4,6 +4,7 @@
 //   lessons: { "0-3": 1 }     part 4 of lesson 1 is read (numbers of the lists in lessons.js, so keep their order)
 //   exams:   { voorrang: 42 } most right answers in one exam
 //   best:    { 0: 1750 }      best score per game level, stars: { 0: 3 }
+//   signs:   { 0: 900 }       the same for the sign game (signgame.js), signStars: { 0: 3 }
 
 const POINTS = { part: 2, answer: 5, game: 1 / 10 }; // per lesson part, per right exam answer, per game point
 const LEVEL_FROM = [0, 40, 100, 200, 350, 550, 800, 1150, 1600, 2200]; // points where each level starts
@@ -13,8 +14,8 @@ const POINT_TEXT = {
   nl: { points: "punten", level: "Niveau", up: "Je bent nu op niveau" }
 };
 
-const KINDS = ["lessons", "exams", "best", "stars"];
-const emptyProgress = () => ({ lessons: {}, exams: {}, best: {}, stars: {} });
+const KINDS = ["lessons", "exams", "best", "stars", "signs", "signStars"];
+const emptyProgress = () => ({ lessons: {}, exams: {}, best: {}, stars: {}, signs: {}, signStars: {} });
 
 // Puts progress together: the highest number of every item wins. Anything that is not a positive number is left out.
 function mergeProgress(...list) {
@@ -26,7 +27,7 @@ function mergeProgress(...list) {
 
 function pointsOf(p) {
   const sum = (kind, each) => Object.values(p[kind]).reduce((total, n) => total + each(n), 0);
-  return sum("lessons", () => POINTS.part) + sum("exams", n => n * POINTS.answer) + sum("best", n => Math.floor(n * POINTS.game));
+  return sum("lessons", () => POINTS.part) + sum("exams", n => n * POINTS.answer) + sum("best", n => Math.floor(n * POINTS.game)) + sum("signs", n => Math.floor(n * POINTS.game));
 }
 
 function levelOf(points) {

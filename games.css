@@ -1,0 +1,47 @@
+/* games.css: the page with all games */
+
+/* A road sign on two posts, like on the home page. The posts stand behind the cards. */
+.games-top { position: relative; z-index: 0; margin-block-end: 34px; }
+.games-sign {
+  position: relative; max-width: 620px; padding: 28px 34px 30px; border-radius: 18px; background: var(--sign); color: #fff;
+  box-shadow: inset 0 0 0 5px var(--sign), inset 0 0 0 7.5px #fff, var(--shadow);
+}
+.games-sign::before, .games-sign::after { content: ""; position: absolute; top: 100%; width: 12px; height: 40px; background: linear-gradient(90deg, #8794a8, #dfe5ee 45%, #77849a); }
+.games-sign::before { inset-inline-start: 14%; }
+.games-sign::after { inset-inline-end: 14%; }
+.games-sign h1 { margin: 0; color: #fff; font-size: var(--t5); line-height: 1.3; }
+.games-sign p { margin: 6px 0 0; font-size: var(--t2); }
+
+.games-list { position: relative; display: grid; gap: var(--s4); }
+.game-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow); }
+.game-art { position: relative; aspect-ratio: 2; overflow: hidden; }
+.game-art > svg { display: block; width: 100%; height: 100%; direction: ltr; transition: transform .5s cubic-bezier(.2, .7, .3, 1); }
+.game-card:hover .game-art > svg { transform: scale(1.035); }
+.game-art { --leaf1: #3f8f5a; --leaf2: #55a86c; --win: #cfe3f5; --hills: #a9c4dd; --verge: #8fc48a; --bike: #b0523f; --road: #56627a; --c-grass: #a9a45f; --c-hills: #8a7aa6; --c-road: #535a72; }
+.game-art-game { background: linear-gradient(#5b6fb5, #ffc08a 58%); }
+.game-art-signs { background: linear-gradient(#8fc3f2, #e3f1fc 74%); }
+:root[data-theme="dark"] .game-art { --leaf1: #24523f; --leaf2: #2f654c; --win: #ffd98a; --hills: #1f3c66; --verge: #2c4a44; --bike: #6b3a35; --road: #333d52; --c-grass: #2f4a40; --c-hills: #2b3a66; --c-road: #2d364a; }
+:root[data-theme="dark"] .game-art-game { background: linear-gradient(#142450, #6a5583 58%); }
+:root[data-theme="dark"] .game-art-signs { background: linear-gradient(#0a1733, #2b4a7a 74%); }
+.game-body { display: flex; flex-direction: column; flex: 1; padding: var(--s4); }
+.game-body h2 { margin: 0 0 var(--s1); font-size: var(--t4); line-height: 1.35; }
+.game-body p { margin: 0 0 var(--s3); max-width: 44ch; }
+.game-facts { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: auto 0 var(--s3); padding-block-start: var(--s3); border-block-start: 1px solid var(--line); }
+.game-facts dt { font-size: var(--t0); }
+.game-facts dd { margin: 0; color: var(--heading); font-size: var(--t3); font-weight: 700; line-height: 1.6; }
+.game-facts dd .small { font-weight: 400; }
+.game-star { width: 1.4em; vertical-align: -.35em; fill: #ffb02e; stroke: #e08a00; }
+.game-body .btn { align-self: flex-start; margin: 0; padding: 13px 28px; }
+
+@media (min-width: 800px) {
+  .games-list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .games-sign { padding: 20px 24px 22px; }
+  .game-body { padding: 18px; }
+  .game-body .btn { align-self: stretch; }
+}
+/* The word "Spelletjes" is long: a little less space in the bar next to the name of a signed-in user */
+@media (min-width: 1241px) and (max-width: 1320px) {
+  .signed-in .tabs button { padding-inline: 7px; }
+}

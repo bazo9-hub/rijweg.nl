@@ -35,6 +35,8 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="home.css" />
   <link rel="stylesheet" href="game.css" />
+  <link rel="stylesheet" href="games.css" />
+  <link rel="stylesheet" href="signgame.css" />
   <link rel="stylesheet" href="account.css" />
 </head>
 <body>
@@ -48,7 +50,7 @@
         <button data-view="words" data-i18n="navWords"></button>
         <button data-view="important" data-i18n="navImportant"></button>
         <button data-view="exams" data-i18n="navExams"></button>
-        <button data-view="game" data-i18n="navGame"></button>
+        <button data-view="games" data-i18n="navGames"></button>
         <button data-view="contact" data-i18n="navContact"></button>
         <button class="only-menu" data-view="account" data-i18n="navAccount"></button>
         <button class="only-menu" data-view="mistakes"><span data-i18n="navMistakes"></span> <span class="m-badge" data-mistakes></span></button>
@@ -159,7 +161,9 @@
     </section>
     <section id="v-lessons" class="wrap panel" hidden></section>
     <section id="v-exams" class="wrap panel" hidden></section>
+    <section id="v-games" class="wrap panel" hidden></section>
     <section id="v-game" class="wrap panel" hidden></section>
+    <section id="v-signs" class="wrap panel" hidden></section>
     <section id="v-important" class="wrap panel" hidden></section>
     <section id="v-words" class="wrap panel" hidden></section>
     <section id="v-account" class="wrap panel" hidden></section>
@@ -180,7 +184,7 @@
       </div>
       <ul class="foot-links">
         <li><button data-go="home"><span data-icon="home"></span><span data-i18n="navHome"></span></button></li>
-        <li><button data-go="game"><span data-icon="game"></span><span data-i18n="navGame"></span></button></li>
+        <li><button data-go="games"><span data-icon="game"></span><span data-i18n="navGames"></span></button></li>
         <li><button data-go="exams"><span data-icon="exams"></span><span data-i18n="navExams"></span></button></li>
         <li><button data-go="lessons"><span data-icon="lessons"></span><span data-i18n="navLessons"></span></button></li>
         <li><button data-go="important"><span data-icon="important"></span><span data-i18n="navImportant"></span></button></li>
@@ -210,6 +214,8 @@
   <script src="exam-risico.js"></script>
   <script src="exam-lichten.js"></script>
   <script src="game.js"></script>
+  <script src="signgame.js"></script>
+  <script src="games.js"></script>
   <script src="mistakes.js"></script>
   <script src="important.js"></script>
   <script src="words.js"></script>
@@ -232,7 +238,7 @@
       if (!document.getElementById("v-" + name)) name = "home";
       document.querySelectorAll("main > section").forEach(s => s.hidden = s.id !== "v-" + name);
       document.querySelectorAll("nav [data-view]").forEach(b =>
-        b.setAttribute("aria-current", String(b.dataset.view === name)));
+        b.setAttribute("aria-current", String(b.dataset.view === (name === "game" || name === "signs" ? "games" : name))));
       openMenu(false);
       window.scrollTo(0, 0);
     }
