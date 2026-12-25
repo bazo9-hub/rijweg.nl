@@ -1,7 +1,7 @@
 // i18n.js
 const I18N = {
   ar: {
-    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navGames: "الألعاب", navAccount: "حسابي", navMistakes: "مراجعة أخطائي", navDaily: "التحدي اليومي", navGuide: "موسوعة العلامات", navMore: "المزيد", navCards: "بطاقات الكلمات", navDuel: "تحدَّ صديقاً", navSaved: "المحفوظات", countdownTitle: "كم بقي على امتحانك؟", countdownLine: "هدف صغير كل يوم، حتى تجيب عن كل الأسئلة قبل امتحانك.", dailyLine: "10 أسئلة كل يوم، وهي نفسها للجميع. كم يوماً متتالياً تستطيع؟",
+    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navGames: "الألعاب", navAccount: "حسابي", navMistakes: "مراجعة أخطائي", navDaily: "التحدي اليومي", navGuide: "موسوعة العلامات", navMore: "المزيد", navCards: "بطاقات الكلمات", navDuel: "تحدَّ صديقاً", navSaved: "المحفوظات", navScenes: "من يمر أولاً؟", countdownTitle: "كم بقي على امتحانك؟", countdownLine: "هدف صغير كل يوم، حتى تجيب عن كل الأسئلة قبل امتحانك.", dailyLine: "10 أسئلة كل يوم، وهي نفسها للجميع. كم يوماً متتالياً تستطيع؟",
     navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا",
     dayMode: "الوضع النهاري", nightMode: "الوضع الليلي",
     navPrivacy: "سياسة الخصوصية", navTerms: "شروط الاستخدام", navCopyright: "حقوق النشر",
@@ -18,7 +18,7 @@ const I18N = {
     contactText: "ستتوفر طريقة التواصل معنا هنا قريباً."
   },
   nl: {
-    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navGames: "Spelletjes", navAccount: "Account", navMistakes: "Mijn fouten oefenen", navDaily: "Dagelijkse uitdaging", navGuide: "Bordenwijzer", navMore: "Meer", navCards: "Woordkaarten", navDuel: "Daag een vriend uit", navSaved: "Bewaard", countdownTitle: "Op weg naar je examen", countdownLine: "Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet.", dailyLine: "Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij?",
+    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navGames: "Spelletjes", navAccount: "Account", navMistakes: "Mijn fouten oefenen", navDaily: "Dagelijkse uitdaging", navGuide: "Bordenwijzer", navMore: "Meer", navCards: "Woordkaarten", navDuel: "Daag een vriend uit", navSaved: "Bewaard", navScenes: "Wie gaat eerst?", countdownTitle: "Op weg naar je examen", countdownLine: "Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet.", dailyLine: "Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij?",
     navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact",
     dayMode: "Dagmodus", nightMode: "Nachtmodus",
     navPrivacy: "Privacybeleid", navTerms: "Gebruiksvoorwaarden", navCopyright: "Auteursrecht",

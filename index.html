@@ -63,6 +63,7 @@
   <link rel="stylesheet" href="share.css" />
   <link rel="stylesheet" href="saved.css" />
   <link rel="stylesheet" href="wordtap.css" />
+  <link rel="stylesheet" href="scenes.css" />
 </head>
 <body>
   <nav>
@@ -81,6 +82,7 @@
           <div id="moreMenu">
             <button data-view="bordenwijzer" data-i18n="navGuide"></button>
             <button data-view="kaarten"><span data-i18n="navCards"></span> <span class="m-badge" data-cards></span></button>
+            <button data-view="situaties" data-i18n="navScenes"></button>
             <button data-view="bewaard" data-i18n="navSaved"></button>
             <button data-view="duel" data-i18n="navDuel"></button>
             <button data-view="contact" data-i18n="navContact"></button>
@@ -230,6 +232,7 @@
     <section id="v-mistakes" class="wrap panel" hidden></section>
     <section id="v-bordenwijzer" class="wrap panel" hidden></section>
     <section id="v-kaarten" class="wrap panel" hidden></section>
+    <section id="v-situaties" class="wrap panel" hidden></section>
     <section id="v-bewaard" class="wrap panel" hidden></section>
     <section id="v-duel" class="wrap panel" hidden></section>
     <section id="v-contact" class="wrap panel" hidden></section>
@@ -259,6 +262,7 @@
         <li><button data-go="bordenwijzer"><span data-icon="sign"></span><span data-i18n="navGuide"></span></button></li>
         <li><button data-go="words"><span data-icon="words"></span><span data-i18n="navWords"></span></button></li>
         <li><button data-go="kaarten"><span data-icon="cards"></span><span data-i18n="navCards"></span></button></li>
+        <li><button data-go="situaties"><span data-icon="junction"></span><span data-i18n="navScenes"></span></button></li>
         <li><button data-go="bewaard"><span data-icon="star"></span><span data-i18n="navSaved"></span></button></li>
         <li><button data-go="duel"><span data-icon="duel"></span><span data-i18n="navDuel"></span></button></li>
         <li><button data-go="account"><span data-icon="account"></span><span data-i18n="navAccount"></span></button></li>
@@ -303,6 +307,8 @@
   <script src="share.js"></script>
   <script src="saved.js"></script>
   <script src="wordtap.js"></script>
+  <script src="scenes-data.js"></script>
+  <script src="scenes.js"></script>
   <script src="contact.js"></script>
   <script src="legal.js"></script>
   <script src="home.js"></script>

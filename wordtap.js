@@ -3,7 +3,7 @@
 // The texts themselves are not changed. When a page is drawn, the words in it are marked afterwards.
 
 const TAP_TEXT = { ar: { show: "المعنى", close: "إغلاق" }, nl: { show: "betekenis", close: "Sluiten" } };
-const TAP_VIEWS = ["lessons", "exams", "mistakes", "daily", "duel", "bewaard", "important"];
+const TAP_VIEWS = ["lessons", "exams", "mistakes", "daily", "duel", "bewaard", "important", "situaties"];
 const TAP_PLACES = "article.card > ul > li, .example summary, .example > p, .question, .option span, .explain p, details.card > summary, details.card > p";
 
 // Other forms of the first 100 words. An empty list: never marked, because the word also means something else in the

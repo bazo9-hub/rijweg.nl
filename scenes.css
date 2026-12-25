@@ -1,0 +1,34 @@
+/* scenes.css: the junction from above */
+.n-scene { display: block; width: 100%; height: auto; border-radius: 18px; }
+.n-grass { fill: #b9d89a; }
+.n-island { stroke: #fff; stroke-width: 3; }
+.n-road { fill: #59647a; }
+:root[data-theme="dark"] .n-grass { fill: #2c4a35; }
+:root[data-theme="dark"] .n-road { fill: #3a455c; }
+.n-line { fill: none; stroke: #fff; stroke-width: 2.500; stroke-dasharray: 12 10; opacity: .85; }
+.n-arrow { fill: none; stroke: #fff; stroke-width: 5; opacity: .8; }
+.n-arrow.me { stroke: #ffb26b; opacity: .95; }
+.n-way { fill: none; stroke: none; }
+.n-number circle { fill: #fff; stroke: #0b2a5b; stroke-width: 2.500; }
+.n-number text { fill: #0b2a5b; font-size: 15px; font-weight: 700; }
+.n-page { display: grid; gap: var(--s3); margin-block: var(--s3); }
+.n-stage { max-width: 520px; width: 100%; margin-inline: auto; }
+.n-stage .btn { margin-block-start: 10px; }
+.n-icon { flex: none; width: 34px; height: 34px; margin-inline-start: auto; border-radius: 8px; background: #59647a; transform: rotate(90deg); }
+.n-page .option { align-items: center; }
+.n-page .option input { margin: 0; }
+.n-page .option:has(input:disabled) { cursor: default; }
+#nTold, #nDone { outline: none; }
+.n-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-block-start: var(--s3); }
+.n-group { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 10px; color: inherit; font: inherit; text-align: start; cursor: pointer; transition: border-color .15s; }
+.n-group:hover { border-color: var(--orange); }
+.n-group strong { display: block; color: var(--heading); font-weight: 600; line-height: 1.4; }
+#v-situaties:has(.exam-actions) { background: var(--surface); }
+#v-situaties:not([hidden]) { animation-name: appear; }
+@media (min-width: 860px) { .n-page { grid-template-columns: minmax(0, 1.100fr) minmax(0, 1fr); align-items: start; } .n-stage { max-width: 560px; } }
+@media (max-width: 600px) {
+  body:has(#v-situaties:not([hidden]) .exam-actions) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .n-stage { max-width: min(100%, 46vh); }
+  .n-page { gap: 0; margin-block: 8px; }
+  .n-groups { grid-template-columns: 1fr 1fr; gap: 10px; }
+}
