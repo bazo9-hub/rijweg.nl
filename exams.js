@@ -15,7 +15,7 @@ const EXAM_TEXT = {
     signQuestion: "ماذا تعني هذه العلامة؟", photo: "الصورة",
     pass: "نجحت! 🎉", fail: need => `لم تنجح. المطلوب ${need} إجابة صحيحة.`,
     review: "الشرح لكل سؤال", reviewHint: "اضغط على سؤال أجبت عنه بشكل صحيح لترى شرحه أيضاً.",
-    time: "الوقت", flag: "ضع علامة للمراجعة", flagged: "عليه علامة", overview: "نظرة عامة", overviewText: "راجع أسئلتك قبل الإنهاء. اضغط على رقم لتعود إلى السؤال.", numbers: "أسئلة الامتحان",
+    inOther: { nl: "اعرض هذا السؤال بالهولندية", ar: "اعرض هذا السؤال بالعربية" }, time: "الوقت", flag: "ضع علامة للمراجعة", flagged: "عليه علامة", overview: "نظرة عامة", overviewText: "راجع أسئلتك قبل الإنهاء. اضغط على رقم لتعود إلى السؤال.", numbers: "أسئلة الامتحان",
     answered: "أجبت عنها", unanswered: "بدون إجابة", toQuestions: "رجوع إلى الأسئلة", practice: "هذا امتحان تدريبي من RijWeg NL، وليس الامتحان الرسمي. لا يوجد حد للوقت.",
     yourAnswer: "إجابتك", none: "لم تُجب", rightAnswer: "الإجابة الصحيحة", why: "الشرح"
   },
@@ -27,7 +27,7 @@ const EXAM_TEXT = {
     signQuestion: "Wat betekent dit bord?", photo: "Foto",
     pass: "Geslaagd! 🎉", fail: need => `Niet geslaagd. Je had ${need} goed nodig.`,
     review: "Uitleg per vraag", reviewHint: "Tik op een vraag die je goed had om ook daarvan de uitleg te zien.",
-    time: "Tijd", flag: "Markeer om terug te kijken", flagged: "Gemarkeerd", overview: "Overzicht", overviewText: "Kijk je vragen na voordat je klaar bent. Tik op een nummer om terug te gaan naar die vraag.", numbers: "Vragen van dit examen",
+    inOther: { nl: "Toon deze vraag in het Nederlands", ar: "Toon deze vraag in het Arabisch" }, time: "Tijd", flag: "Markeer om terug te kijken", flagged: "Gemarkeerd", overview: "Overzicht", overviewText: "Kijk je vragen na voordat je klaar bent. Tik op een nummer om terug te gaan naar die vraag.", numbers: "Vragen van dit examen",
     answered: "Beantwoord", unanswered: "Niet beantwoord", toQuestions: "Terug naar de vragen", practice: "Dit is een oefenexamen van RijWeg NL, niet het officiële examen. Er is geen tijdslimiet.",
     yourAnswer: "Jouw antwoord", none: "Niet beantwoord", rightAnswer: "Goede antwoord", why: "Uitleg"
   }
@@ -36,6 +36,7 @@ const EXAM_TEXT = {
 // The exam being taken, or null when the list is shown. Kept so switching language does not lose answers.
 // at: number of the question on the screen, starting at 0.
 // overview: the list of all questions is on the screen. flags: questions to look at again. started and time: for the clock.
+// langs: the language of a question when it is not the language of the site.
 // order: per question the order in which the options are shown. answers keeps the option numbers of the exam file.
 let current = null;
 
@@ -85,6 +86,7 @@ function startExam(i) {
   current = {
     index: i, at: 0, submitted: false, overview: false, started: Date.now(),
     flags: questions.map(() => false),
+    langs: questions.map(() => null),
     answers: questions.map(() => null),
     order: questions.map(q => shuffled(q.o.nl.length))
   };
@@ -189,6 +191,9 @@ function wireExam(box) {
   if (now) strip.scrollLeft += now.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - now.offsetWidth) / 2;
 }
 
+// A question can only change language when everything on the screen has a translation.
+const inBoth = q => ["nl", "ar"].every(l => q.q[l] && q.o[l]?.length === q.o.nl.length && q.o[l].every(Boolean));
+
 function renderExamQuestion() {
   const lang = currentLang();
   const txt = EXAM_TEXT[lang];
@@ -198,18 +203,20 @@ function renderExamQuestion() {
   const total = exam.questions.length;
   const last = n === total - 1;
   const box = document.getElementById("v-exams");
+  const shown = inBoth(q) && current.langs[n] || lang, other = shown === "nl" ? "ar" : "nl";
+  const inLang = `lang="${shown}" dir="${shown === "ar" ? "rtl" : "ltr"}"`;
   const picture = questionPicture(exam, n, lang);
   box.innerHTML = `
     ${examBar(exam, `<span class="x-count"><strong>${txt.question} ${n + 1}</strong> ${txt.of} ${total}</span>`, lang)}
     <div class="x-page${picture ? "" : " x-plain"}">
       ${picture ? `<div class="x-picture">${picture}</div>` : ""}
       <div>
-        <h2 class="question" id="question" tabindex="-1">${questionText(q, lang)}</h2>
-        ${questionTools(`${exam.id}-${n + 1}`, current.order[n])}
-        <div role="radiogroup" aria-labelledby="question">
+        <h2 class="question" id="question" tabindex="-1" ${inLang}>${questionText(q, shown)}</h2>
+        <div class="x-tools">${inBoth(q) ? `<button type="button" class="x-lang" id="questionLang" aria-label="${txt.inOther[other]}" title="${txt.inOther[other]}">${icon("words")} <span lang="${other}">${other === "ar" ? "العربية" : "Nederlands"}</span></button>` : ""}${questionTools(`${exam.id}-${n + 1}`, current.order[n])}</div>
+        <div role="radiogroup" aria-labelledby="question" ${inLang}>
           ${current.order[n].map((k, place) => `
           <label class="option">
-            <input type="radio" name="answer" value="${k}"${k === current.answers[n] ? " checked" : ""}> <b class="x-letter" aria-hidden="true">${"ABCD"[place]}</b> <span>${q.o[lang][k]}</span>
+            <input type="radio" name="answer" value="${k}"${k === current.answers[n] ? " checked" : ""}> <b class="x-letter" aria-hidden="true">${"ABCD"[place]}</b> <span>${q.o[shown][k]}</span>
           </label>`).join("")}
         </div>
       </div>
@@ -225,6 +232,11 @@ function renderExamQuestion() {
     current.answers[n] = Number(r.value);
     showNumbers();
   }));
+  document.getElementById("questionLang")?.addEventListener("click", () => {
+    current.langs[n] = other;
+    renderExamQuestion();
+    document.getElementById("questionLang").focus({ preventScroll: true });
+  });
   document.getElementById("flagBtn").addEventListener("click", e => {
     current.flags[n] = !current.flags[n];
     e.currentTarget.setAttribute("aria-pressed", String(current.flags[n]));
