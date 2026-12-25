@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="daily.css" />
   <link rel="stylesheet" href="listen.css" />
   <link rel="stylesheet" href="cards.css" />
+  <link rel="stylesheet" href="countdown.css" />
 </head>
 <body>
   <nav>
@@ -116,6 +117,15 @@
             <p data-i18n="dailyLine"></p>
           </div>
           <div class="d-home reveal" id="dailyHome"></div>
+        </section>
+
+        <section class="stop" aria-labelledby="hCountdown">
+          <span class="marker" data-icon="calendar"></span>
+          <div class="stop-text reveal">
+            <h2 id="hCountdown" data-i18n="countdownTitle"></h2>
+            <p data-i18n="countdownLine"></p>
+          </div>
+          <div class="e-box reveal" id="homeCountdown"></div>
         </section>
 
         <section class="stop stop-game" aria-labelledby="hGame">
@@ -253,6 +263,7 @@
   <script src="important.js"></script>
   <script src="words.js"></script>
   <script src="cards.js"></script>
+  <script src="countdown.js"></script>
   <script src="contact.js"></script>
   <script src="legal.js"></script>
   <script src="home.js"></script>

@@ -159,6 +159,7 @@ function checkDaily() {
   daily.told = true;
   daily.missed = daily.chosen !== findQuestion(id).q.c;
   if (daily.missed) { setMistake(id, 0); saveMistakes(); }
+  else noteRight([id]);
   if (!daily.practice) {
     const all = daily.answers.length === DAILY_COUNT;
     writeStore("dailyNow", all ? null : { day: daily.day, who: whoNow(), answers: daily.answers });

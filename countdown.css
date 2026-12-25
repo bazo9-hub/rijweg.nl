@@ -1,0 +1,25 @@
+/* countdown.css: the days until the exam, as a Dutch motorway sign, with the goal of today */
+.e-box { max-width: 640px; padding: var(--s4); border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow); }
+.e-box p { margin: 0; }
+.e-box .btn { margin: 0; }
+.e-ask h3 { margin: 0 0 4px; font-size: var(--t2); }
+.e-form { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block-start: 14px; }
+.e-form label { width: 100%; font-weight: 600; }
+.e-form input { flex: 1 1 190px; min-width: 0; max-width: 260px; min-height: 50px; padding: 0 14px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: inherit; font: inherit; }
+.e-form input:focus { border-color: var(--focus); outline: 0; }
+.e-form input[aria-invalid] { border-color: #d9483f; }
+.e-form .open-note { width: 100%; order: 1; }
+:root[data-theme="dark"] .e-form input { color-scheme: dark; }
+.e-sign { padding: 16px 20px; border-radius: 16px; background: var(--sign); color: #fff; box-shadow: inset 0 0 0 4px var(--sign), inset 0 0 0 7px #fff; }
+.e-sign > p:first-child { font-weight: 600; }
+.e-days { display: flex; align-items: baseline; gap: 12px; line-height: 1.15; }
+.e-days strong { font-size: 3.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.e-days span { font-size: var(--t2); }
+.e-now { padding-block: 10px; font-size: var(--t3); font-weight: 650; }
+.e-goal { display: grid; gap: 6px; margin-block-start: var(--s3); }
+.e-goal > p:first-child { display: flex; justify-content: space-between; gap: 12px; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.e-goal .d-status { margin: 0; }
+.e-box > .d-status { margin-block: var(--s3) 0; }
+.e-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-block-start: var(--s3); }
+.e-buttons .link { min-height: 44px; }
+#accountCountdown { margin-block: 16px; }

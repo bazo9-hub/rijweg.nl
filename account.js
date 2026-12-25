@@ -400,6 +400,7 @@ function renderAccount() {
     <h1>${txt.title}</h1>${user ? "" : `<p>${txt.intro}</p>`}
     <button class="card m-entry" data-page="daily">${icon("flame")}<span>${t("navDaily")}</span><span class="m-badge" data-streak></span></button>
     <button class="card m-entry" data-page="mistakes">${icon("mistakes")}<span>${t("navMistakes")}</span><span class="m-badge" data-mistakes></span></button>
+    <div class="e-box" id="accountCountdown"></div>
     <div class="a-page">
       <div class="card">
         ${notice ? `<p class="a-notice ${notice.error ? "error" : ""}" role="${notice.error ? "alert" : "status"}">${notice.text()}</p>` : ""}
@@ -409,6 +410,7 @@ function renderAccount() {
         <h3>${txt.rules}</h3><ul>${txt.ruleList.map(r => `<li>${r}</li>`).join("")}</ul>
       </div>
     </div>`;
+  renderCountdown();
   filled.forEach(([id, value]) => {
     const input = document.getElementById(id);
     if (input) input[input.type === "checkbox" ? "checked" : "value"] = value;

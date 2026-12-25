@@ -74,6 +74,7 @@ function setMistake(id, r) {
 function noteMistakes() {
   if (!current || current.submitted) return;
   const exam = EXAMS[current.index];
+  noteRight(exam.questions.map((q, n) => n).filter(n => current.answers[n] === exam.questions[n].c).map(n => `${exam.id}-${n + 1}`));
   const wrong = exam.questions.map((q, n) => n).filter(n => current.answers[n] !== null && current.answers[n] !== exam.questions[n].c);
   if (!wrong.length) return;
   wrong.forEach(n => setMistake(`${exam.id}-${n + 1}`, 0));
@@ -106,6 +107,7 @@ function checkDrill() {
   const times = ok ? Math.min(RIGHT_NEEDED, (activeMistakes()[id]?.r || 0) + 1) : 0;
   setMistake(id, times);
   Object.assign(drill, { told: true, times });
+  if (ok) noteRight([id]);
   if (ok) drill.right++;
   if (times === RIGHT_NEEDED) drill.gone++;
   saveMistakes();
