@@ -11,6 +11,7 @@ const ACCOUNT_TEXT = {
   ar: {
     title: "حسابي", intro: "الحساب اختياري. تحفظ به نقاطك وتظهر في لوحة المتصدرين.",
     signUp: "إنشاء حساب", signIn: "تسجيل الدخول", signOut: "تسجيل الخروج", reset: "نسيت كلمة السر؟",
+    hello: "أهلاً",
     toSignIn: "لديك حساب؟ سجّل الدخول", toSignUp: "ليس لديك حساب؟ أنشئ حساباً", back: "رجوع إلى تسجيل الدخول",
     resetTitle: "كلمة سر جديدة", resetText: "اكتب بريدك الإلكتروني، ونرسل لك رابطاً لاختيار كلمة سر جديدة.", resetSend: "أرسل الرابط",
     resetDone: "إذا كان هناك حساب بهذا البريد، ستصلك رسالة. انظر أيضاً في البريد غير المرغوب فيه.",
@@ -31,6 +32,7 @@ const ACCOUNT_TEXT = {
   nl: {
     title: "Mijn account", intro: "Een account is niet verplicht. Je bewaart er je punten mee en komt op de ranglijst.",
     signUp: "Account maken", signIn: "Inloggen", signOut: "Uitloggen", reset: "Wachtwoord vergeten?",
+    hello: "Welkom",
     toSignIn: "Heb je al een account? Log in", toSignUp: "Nog geen account? Maak er een", back: "Terug naar inloggen",
     resetTitle: "Nieuw wachtwoord", resetText: "Vul je e-mailadres in. We sturen je een link om een nieuw wachtwoord te kiezen.", resetSend: "Stuur de link",
     resetDone: "Als er een account is met dit e-mailadres, krijg je een e-mail. Kijk ook bij je ongewenste e-mail.",
@@ -165,6 +167,7 @@ function userChanged(next) {
   renderAccount();
   renderBoard();
   sync();
+  document.dispatchEvent(new Event("accountready"));
 }
 
 // The list of game levels shows the scores of the player. A game that is being played is left alone.
@@ -275,6 +278,7 @@ function pointsBlock() {
 function renderPoints() {
   const box = document.getElementById("aPoints");
   if (box) box.innerHTML = pointsBlock();
+  renderHello();
 }
 
 function renderSaveState() {
@@ -364,6 +368,7 @@ function renderAccount() {
   });
   if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
   renderSaveState();
+  renderHello();
   const on = (id, event, work) => document.getElementById(id)?.addEventListener(event, work);
   accountBox.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => openForm(b.dataset.mode)));
   accountBox.querySelector("[data-page]")?.addEventListener("click", () => goTo("privacy"));
@@ -453,6 +458,60 @@ async function send(name) {
   working = false;
   renderAccount();
 }
+
+/* ---------- The welcome for someone who is signed in ---------- */
+
+const helloBox = document.getElementById("hello"), helloBtn = document.getElementById("helloBtn");
+const helloMenu = document.getElementById("helloMenu"), menuHello = document.getElementById("menuHello");
+
+// The nickname always comes from the account. Until it is known, the page looks the same as without an account.
+function renderHello() {
+  const name = account?.nickname, homeHello = document.getElementById("homeHello");
+  helloBox.hidden = menuHello.hidden = homeHello.hidden = !name;
+  document.getElementById("accountBtn").hidden = !!name;
+  document.documentElement.classList.toggle("signed-in", !!name);
+  if (!name) return openHello(false);
+  const { level } = levelOf(pointsOf(account.progress));
+  const line = `<span class="hello-name">${accountText().hello} <bdi title="${safe(name)}">${safe(name)}</bdi></span> <span class="hello-level">${POINT_TEXT[currentLang()].level} ${level}</span>`;
+  [helloBtn, homeHello, menuHello.querySelector("p")].forEach(el => { el.innerHTML = line; });
+  document.querySelectorAll("[data-signout]").forEach(b => { b.textContent = accountText().signOut; b.disabled = working; });
+}
+
+function openHello(open) {
+  helloMenu.hidden = !open;
+  helloBtn.setAttribute("aria-expanded", String(open));
+}
+
+helloBtn.addEventListener("click", () => {
+  openMenu(false);
+  openHello(helloMenu.hidden);
+});
+helloMenu.addEventListener("click", () => openHello(false));
+document.addEventListener("click", e => { if (!helloBox.contains(e.target)) openHello(false); });
+helloBox.addEventListener("focusout", e => { if (e.relatedTarget && !helloBox.contains(e.relatedTarget)) openHello(false); });
+helloBox.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || helloMenu.hidden) return;
+  openHello(false);
+  helloBtn.focus();
+});
+
+// Right after the page loads, the login may still be loading. Wait for it, so the last points are saved first.
+async function signOutHere() {
+  if (authState !== "ready") {
+    const ready = new Promise(done => document.addEventListener("accountready", done, { once: true }));
+    await startAuth();
+    if (authState === "failed") return goTo("account"); // the message is shown there
+    await ready;
+  }
+  if (!user) return;
+  await send("signOut");
+  if (notice?.error) return goTo("account");
+  if (!user) {
+    openMenu(false);
+    [document.getElementById("accountBtn"), menuBtn].find(b => b.offsetWidth)?.focus({ preventScroll: true });
+  }
+}
+document.querySelectorAll("[data-signout]").forEach(b => b.addEventListener("click", signOutHere));
 
 /* ---------- The leaderboard on the home page ---------- */
 

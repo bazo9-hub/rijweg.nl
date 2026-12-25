@@ -38,6 +38,7 @@
     <div class="wrap nav-bar">
       <button class="logo" id="logoBtn" data-go="home"><span><span class="logo-extra">NL · B — </span>RijWeg NL</span></button>
       <div class="tabs" id="tabs">
+        <div class="menu-hello" id="menuHello" hidden><p class="hello-line"></p><button data-signout></button></div>
         <button data-view="home" aria-current="true" data-i18n="navHome"></button>
         <button data-view="lessons" data-i18n="navLessons"></button>
         <button data-view="words" data-i18n="navWords"></button>
@@ -50,6 +51,14 @@
       <div class="nav-tools">
         <button id="homeBtn" data-view="home" data-icon="home"></button>
         <button id="accountBtn" data-view="account" data-icon="account"></button>
+        <!-- Only for someone who is signed in: filled by account.js -->
+        <div class="hello" id="hello" hidden>
+          <button id="helloBtn" aria-expanded="false" aria-controls="helloMenu"></button>
+          <div id="helloMenu" hidden>
+            <button data-view="account"><span data-icon="account"></span><span data-i18n="navAccount"></span></button>
+            <button data-signout></button>
+          </div>
+        </div>
         <button id="themeBtn"></button>
         <select id="langPicker" aria-label="Taal / اللغة">
           <option value="ar">العربية</option>
@@ -66,6 +75,7 @@
         <svg id="land" viewBox="0 0 1440 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"></svg>
         <div class="wrap">
           <div class="signpost">
+            <p class="hello-line" id="homeHello" hidden></p>
             <h1 data-i18n="heroTitle"></h1>
             <p data-i18n="heroSub"></p>
             <button class="btn accent" id="startBtn"><span data-i18n="heroBtn"></span><span data-icon="arrow"></span></button>
