@@ -76,3 +76,23 @@
   .menu-hello .hello-name { max-width: 100%; }
   .tabs .menu-hello button { flex: none; padding-inline: 12px; border: 1px solid rgba(255, 255, 255, .4); font-size: var(--t0); }
 }
+
+/* Review my mistakes */
+.m-badge { display: inline-grid; place-items: center; min-width: 1.9em; padding: 1px 8px; border-radius: 999px; background: var(--orange); color: var(--on-orange); font-size: var(--t0); font-weight: 600; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.tabs button[aria-current="true"] .m-badge { background: var(--on-orange); color: #fff; }
+.m-entry { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin: var(--s4) 0 0; color: var(--heading); font: inherit; font-weight: 600; text-align: start; cursor: pointer; transition: border-color .15s; }
+.m-entry:hover { border-color: var(--orange); }
+.m-entry .m-badge { margin-inline-start: auto; }
+.nav-tools #helloMenu button { white-space: nowrap; }
+.nav-tools #helloMenu .m-badge { margin-inline-start: auto; }
+.stop-text .m-home { margin-block-start: 10px; }
+.m-start { max-width: 620px; padding: var(--s4); }
+.m-count { margin: 0; }
+.m-count strong { color: var(--heading); font-size: 2.4rem; line-height: 1.2; }
+.m-start ul { margin: var(--s3) 0; padding: 0; list-style: none; }
+.m-start li { display: flex; justify-content: space-between; gap: 16px; padding-block: 8px; border-block-end: 1px solid var(--line); }
+.m-empty { max-width: 620px; padding: var(--s5) var(--s4); text-align: center; }
+.m-empty > .icon { width: 56px; height: 56px; stroke-width: 1.4; }
+.m-empty h2 { margin: var(--s2) 0; }
+#mTold { outline: none; }
+#v-mistakes .option:has(input:disabled) { cursor: default; }

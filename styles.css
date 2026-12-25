@@ -210,8 +210,8 @@ a { color: var(--link); }
 .credits { font-size: .9rem; }
 
 /* Exam: progress on top, one question, Back and Next always in view below */
-#v-exams:has(.exam-actions) { background: var(--surface); }
-#v-exams:not([hidden]) { animation-name: appear; }
+#v-exams:has(.exam-actions), #v-mistakes:has(.exam-actions) { background: var(--surface); }
+#v-exams:not([hidden]), #v-mistakes:not([hidden]) { animation-name: appear; }
 @keyframes appear { from { opacity: 0; } }
 .exam-top { position: sticky; top: 60px; z-index: 5; background: var(--surface); padding-block: 8px; }
 .exam-info { display: flex; align-items: center; justify-content: space-between; }
@@ -288,7 +288,7 @@ a { color: var(--link); }
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     box-shadow: 0 -4px 16px rgba(11, 42, 91, .15);
   }
-  body:has(#v-exams:not([hidden]) .exam-actions) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  body:has(:is(#v-exams, #v-mistakes):not([hidden]) .exam-actions) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 
 }
 

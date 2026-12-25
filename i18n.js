@@ -1,11 +1,11 @@
 // i18n.js
 const I18N = {
   ar: {
-    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navAccount: "حسابي",
+    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navAccount: "حسابي", navMistakes: "مراجعة أخطائي",
     navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا",
     dayMode: "الوضع النهاري", nightMode: "الوضع الليلي",
     navPrivacy: "سياسة الخصوصية", navTerms: "شروط الاستخدام", navCopyright: "حقوق النشر",
-    heroTitle: "نظرية القيادة الهولندية بلغتك", heroBtn: "ابدأ الدرس الأول",
+    heroTitle: "نظرية القيادة الهولندية", heroBtn: "ابدأ الدرس الأول",
     gameTitle: "قُد وقرّر", gameLine: "تقترب سيارتك من موقف على الطريق، والوقت يمر. ماذا تفعل؟", gameBtn: "العب الآن",
     examsTitle: "تدرّب على الأسئلة", examsLine: "اختر جواباً واقرأ السبب فوراً. بعدها ابدأ امتحاناً تدريبياً كاملاً.", examsBtn: "إلى الامتحانات",
     lessonsTitle: "اتبع اللوحات", lessonsLine: "اختر موضوعاً. كل لوحة تفتح درساً.", lessonsBtn: "كل الدروس",
@@ -18,11 +18,11 @@ const I18N = {
     contactText: "ستتوفر طريقة التواصل معنا هنا قريباً."
   },
   nl: {
-    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navAccount: "Account",
+    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navAccount: "Account", navMistakes: "Mijn fouten oefenen",
     navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact",
     dayMode: "Dagmodus", nightMode: "Nachtmodus",
     navPrivacy: "Privacybeleid", navTerms: "Gebruiksvoorwaarden", navCopyright: "Auteursrecht",
-    heroTitle: "De Nederlandse rijtheorie in jouw taal", heroBtn: "Begin met les 1",
+    heroTitle: "Nederlandse rijtheorie", heroBtn: "Begin met les 1",
     gameTitle: "Rijd en beslis", gameLine: "Je rijdt op een situatie af en de klok loopt. Wat doe jij?", gameBtn: "Speel nu",
     examsTitle: "Oefen met vragen", examsLine: "Kies een antwoord en lees meteen waarom. Begin daarna een heel oefenexamen.", examsBtn: "Naar de examens",
     lessonsTitle: "Volg de borden", lessonsLine: "Kies een onderwerp. Elk bord opent een les.", lessonsBtn: "Alle lessen",

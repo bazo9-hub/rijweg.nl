@@ -1,25 +1,29 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="nl" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>RijWeg NL</title>
-  <meta name="description" content="دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B. Gratis theorielessen en oefenexamens." />
+  <title>RijWeg NL | Nederlandse rijtheorie</title>
+  <meta name="description" content="Nederlandse rijtheorie: gratis lessen en oefenexamens in het Arabisch en Nederlands voor rijbewijs B. دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B." />
   <!-- Preview when the link is shared, for example on WhatsApp. The addresses must be complete: change them if the site moves to its own domain. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RijWeg NL" />
-  <meta property="og:title" content="RijWeg NL | دروس نظرية القيادة الهولندية" />
-  <meta property="og:description" content="دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B. Gratis theorielessen en oefenexamens." />
+  <meta property="og:title" content="RijWeg NL | Nederlandse rijtheorie | نظرية القيادة الهولندية" />
+  <meta property="og:description" content="Nederlandse rijtheorie: gratis lessen en oefenexamens in het Arabisch en Nederlands voor rijbewijs B. دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B." />
   <meta property="og:url" content="https://bazo9-hub.github.io/rijweg.nl/" />
   <meta property="og:image" content="https://bazo9-hub.github.io/rijweg.nl/images/logo-share.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="RijWeg NL" />
-  <meta property="og:locale" content="ar_AR" />
-  <meta property="og:locale:alternate" content="nl_NL" />
+  <meta property="og:locale" content="nl_NL" />
+  <meta property="og:locale:alternate" content="ar_AR" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>
+    // Dutch is the default. Someone who chose Arabic before gets it at once, before anything is drawn.
+    try {
+      if (localStorage.getItem("lang") === "ar") Object.assign(document.documentElement, { lang: "ar", dir: "rtl" });
+    } catch {}
     // Set day or night mode before the page is drawn: the saved choice, otherwise the setting of the device.
     let savedTheme = null;
     try { savedTheme = localStorage.getItem("theme"); } catch {}
@@ -47,6 +51,7 @@
         <button data-view="game" data-i18n="navGame"></button>
         <button data-view="contact" data-i18n="navContact"></button>
         <button class="only-menu" data-view="account" data-i18n="navAccount"></button>
+        <button class="only-menu" data-view="mistakes"><span data-i18n="navMistakes"></span> <span class="m-badge" data-mistakes></span></button>
       </div>
       <div class="nav-tools">
         <button id="homeBtn" data-view="home" data-icon="home"></button>
@@ -56,13 +61,14 @@
           <button id="helloBtn" aria-expanded="false" aria-controls="helloMenu"></button>
           <div id="helloMenu" hidden>
             <button data-view="account"><span data-icon="account"></span><span data-i18n="navAccount"></span></button>
+            <button data-view="mistakes"><span data-icon="mistakes"></span><span data-i18n="navMistakes"></span><span class="m-badge" data-mistakes></span></button>
             <button data-signout></button>
           </div>
         </div>
         <button id="themeBtn"></button>
         <select id="langPicker" aria-label="Taal / اللغة">
-          <option value="ar">العربية</option>
           <option value="nl">Nederlands</option>
+          <option value="ar">العربية</option>
         </select>
         <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="tabs" data-icon="menu"></button>
       </div>
@@ -105,6 +111,7 @@
             <h2 id="hExams" data-i18n="examsTitle"></h2>
             <p data-i18n="examsLine"></p>
             <button class="btn ghost" data-go="exams"><span data-i18n="examsBtn"></span><span data-icon="arrow"></span></button>
+            <button class="btn ghost m-home" data-go="mistakes"><span data-icon="mistakes"></span><span data-i18n="navMistakes"></span><span class="m-badge" data-mistakes></span></button>
           </div>
           <div class="sample reveal" id="sample"></div>
         </section>
@@ -156,6 +163,7 @@
     <section id="v-important" class="wrap panel" hidden></section>
     <section id="v-words" class="wrap panel" hidden></section>
     <section id="v-account" class="wrap panel" hidden></section>
+    <section id="v-mistakes" class="wrap panel" hidden></section>
     <section id="v-contact" class="wrap panel" hidden></section>
     <section id="v-privacy" class="wrap panel legal" hidden></section>
     <section id="v-terms" class="wrap panel legal" hidden></section>
@@ -202,6 +210,7 @@
   <script src="exam-risico.js"></script>
   <script src="exam-lichten.js"></script>
   <script src="game.js"></script>
+  <script src="mistakes.js"></script>
   <script src="important.js"></script>
   <script src="words.js"></script>
   <script src="contact.js"></script>
@@ -250,7 +259,10 @@
       openMenu(false);
       menuBtn.focus();
     });
-    document.getElementById("langPicker").addEventListener("change", e => setLanguage(e.target.value));
+    document.getElementById("langPicker").addEventListener("change", e => {
+      setLanguage(e.target.value);
+      try { localStorage.setItem("lang", e.target.value); } catch {}
+    });
 
     // Day and night mode. The button shows the mode you switch to.
     const themeBtn = document.getElementById("themeBtn");
@@ -274,7 +286,7 @@
       document.getElementById("logoBtn").setAttribute("aria-label", "RijWeg NL, " + t("navHome"));
     });
 
-    setLanguage("ar");
+    setLanguage(document.documentElement.lang); // set at the top of the page
     window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
     showView(location.hash.slice(1));
   </script>

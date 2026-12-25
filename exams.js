@@ -58,6 +58,7 @@ function renderExamList() {
 function leaveExam() {
   const busy = current && !current.submitted && current.answers.some(a => a !== null);
   if (busy && !confirm(EXAM_TEXT[currentLang()].exitConfirm)) return;
+  noteMistakes();
   renderExamList();
   window.scrollTo(0, 0);
 }
@@ -73,6 +74,7 @@ function shuffled(count) {
 }
 
 function startExam(i) {
+  noteMistakes(); // of an exam that is left for this one
   const questions = EXAMS[i].questions;
   current = {
     index: i, at: 0, submitted: false,
@@ -168,6 +170,7 @@ function renderExamQuestion() {
   document.getElementById("backBtn").addEventListener("click", () => n ? goToQuestion(n - 1) : leaveExam());
   document.getElementById("nextBtn").addEventListener("click", () => {
     if (!last) return goToQuestion(n + 1);
+    noteMistakes();
     current.submitted = true;
     record("exams", exam.id, exam.questions.filter((q, k) => current.answers[k] === q.c).length);
     renderExams();

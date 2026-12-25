@@ -1,7 +1,7 @@
 // account.js
 // Accounts and the leaderboard, with Firebase (settings: firebase-config.js). The site works without it:
 // Firebase is only loaded when it is needed, and points always count on the device first (progress.js).
-//   users/{uid}:       private. nickname, points, lessons, exams, best, stars
+//   users/{uid}:       private. nickname, points, lessons, exams, best, stars, mistakes
 //   leaderboard/{uid}: public.  exactly nickname and points
 
 const FIREBASE_CDN = "https://www.gstatic.com/firebasejs/10.14.1/";
@@ -153,9 +153,16 @@ function userChanged(next) {
   user = next;
   authState = "ready";
   needsNickname = false;
-  if (!user) account = null;
+  const previousUid = account?.uid;
+  if (!user) {
+    if (account) drill = null; // the quiz was made from the list of the account
+    account = null;
+    document.dispatchEvent(new Event("mistakes"));
+  }
   else {
-    if (account?.uid !== user.uid) account = { uid: user.uid, nickname: "", progress: emptyProgress() };
+    if (account?.uid !== user.uid) account = { uid: user.uid, nickname: "", progress: emptyProgress(), mistakes: {} };
+    if (previousUid !== user.uid) drill = null;
+    takeDeviceMistakes();
     if (takeDevice) takeDevicePoints();
     if (newNickname) account.nickname = newNickname;
     newNickname = null;
@@ -217,11 +224,12 @@ async function saveUser(uid) {
     const nickname = old.nickname || account.nickname;
     if (!nickname) return { nickname: "" };
     const progress = mergeProgress(old, account.progress);
-    const data = { nickname, points: pointsOf(progress), ...progress };
-    const same = old.nickname === nickname && old.points === data.points && KINDS.every(k =>
+    const mistakes = mergeMistakes(old.mistakes, account.mistakes);
+    const data = { nickname, points: pointsOf(progress), ...progress, mistakes };
+    const same = old.mistakes && sameMistakes(old.mistakes, mistakes) && old.nickname === nickname && old.points === data.points && KINDS.every(k =>
       Object.keys(old[k] || {}).length === Object.keys(data[k]).length && Object.entries(data[k]).every(([key, n]) => old[k]?.[key] === n));
     if (!same) tx.set(own, data);
-    return { nickname, progress };
+    return { nickname, progress, mistakes };
   });
   if (!result || !mine()) return;
   if (needsNickname !== !result.nickname) {
@@ -232,6 +240,11 @@ async function saveUser(uid) {
   const before = pointsOf(account.progress), hadName = account.nickname === result.nickname;
   account.nickname = result.nickname;
   account.progress = mergeProgress(account.progress, result.progress); // new points may have come in meanwhile
+  const mistakes = mergeMistakes(account.mistakes, result.mistakes);
+  if (!sameMistakes(mistakes, account.mistakes)) {
+    account.mistakes = mistakes;
+    saveMistakes();
+  }
   saveProgress();
   if (!hadName || pointsOf(account.progress) !== before) { renderAccount(); redrawLevels(); }
   await savePoints(f, board, result.nickname, pointsOf(result.progress));
@@ -257,6 +270,11 @@ async function savePoints(f, board, nickname, target) {
 
 document.addEventListener("progress", () => {
   renderPoints();
+  if (!user) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(sync, 3000);
+});
+document.addEventListener("mistakes", () => {
   if (!user) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(sync, 3000);
@@ -353,6 +371,7 @@ function renderAccount() {
     : authState === "failed" ? `<button class="btn accent" id="aLoad">${txt.retry}</button>` : `<p>${txt.loading}</p>`;
   accountBox.innerHTML = `
     <h1>${txt.title}</h1>${user ? "" : `<p>${txt.intro}</p>`}
+    <button class="card m-entry" data-page="mistakes">${icon("mistakes")}<span>${t("navMistakes")}</span><span class="m-badge" data-mistakes></span></button>
     <div class="a-page">
       <div class="card">
         ${notice ? `<p class="a-notice ${notice.error ? "error" : ""}" role="${notice.error ? "alert" : "status"}">${notice.text()}</p>` : ""}
@@ -369,9 +388,10 @@ function renderAccount() {
   if (focus) document.getElementById(focus)?.focus({ preventScroll: true });
   renderSaveState();
   renderHello();
+  renderMistakeCounts();
   const on = (id, event, work) => document.getElementById(id)?.addEventListener(event, work);
   accountBox.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => openForm(b.dataset.mode)));
-  accountBox.querySelector("[data-page]")?.addEventListener("click", () => goTo("privacy"));
+  accountBox.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => goTo(b.dataset.page)));
   on("aLoad", "click", () => { notice = null; startAuth(); });
   on("aForm", "submit", e => { e.preventDefault(); send(user ? "nickname" : mode); });
   on("aRemoveForm", "submit", e => { e.preventDefault(); send("remove"); });
