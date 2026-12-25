@@ -1,7 +1,7 @@
 // account.js
 // Accounts and the leaderboard, with Firebase (settings: firebase-config.js). The site works without it:
 // Firebase is only loaded when it is needed, and points always count on the device first (progress.js).
-//   users/{uid}:       private. nickname, points, lessons, exams, best, stars, mistakes
+//   users/{uid}:       private. nickname, points, lessons, exams, best, stars, mistakes, streak and the other kinds of progress.js
 //   leaderboard/{uid}: public.  exactly nickname and points
 
 const FIREBASE_CDN = "https://www.gstatic.com/firebasejs/10.14.1/";
@@ -21,7 +21,7 @@ const ACCOUNT_TEXT = {
     take: n => `أضف ${n} نقطة من هذا الجهاز إلى حسابي`, privacy: "ماذا نحفظ؟ اقرأ سياسة الخصوصية",
     devicePoints: "نقاطك على هذا الجهاز", yourPoints: "نقاطك", next: n => `بقي ${n} نقطة للمستوى التالي`, top: "وصلت إلى أعلى مستوى",
     rules: "كيف تجمع النقاط؟",
-    ruleList: ["قراءة جزء من درس: نقطتان، مرة واحدة لكل جزء.", "الامتحان: 5 نقاط لكل إجابة صحيحة. تُحسب أفضل نتيجة لك في كل امتحان.", "اللعبة: نقطة واحدة لكل 10 نقاط لعب. تُحسب أفضل نتيجة لك في كل مستوى تكمله."],
+    ruleList: ["قراءة جزء من درس: نقطتان، مرة واحدة لكل جزء.", "الامتحان: 5 نقاط لكل إجابة صحيحة. تُحسب أفضل نتيجة لك في كل امتحان.", "اللعبة: نقطة واحدة لكل 10 نقاط لعب. تُحسب أفضل نتيجة لك في كل مستوى تكمله.", "التحدي اليومي: 5 نقاط لكل إجابة صحيحة، مرة واحدة في اليوم. و10 نقاط إضافية عندما تصل سلسلتك إلى 7 ثم 30 ثم 100 يوم."],
     saved: "كل شيء محفوظ في حسابك.", saving: "جارٍ الحفظ…", retry: "حاول مرة أخرى", loading: "جارٍ التحميل…", busy: "لحظة من فضلك…",
     signOutAnyway: "لم نتمكن من حفظ آخر نقاطك. إذا خرجت الآن ستفقدها. هل تريد الخروج؟",
     remove: "احذف حسابي", removeText: "نحذف اسمك المستعار ونقاطك وتقدمك، ثم حسابك وبريدك الإلكتروني. لا يمكن التراجع عن ذلك.",
@@ -42,7 +42,7 @@ const ACCOUNT_TEXT = {
     take: n => `Voeg ${n} punten van dit apparaat toe aan mijn account`, privacy: "Wat bewaren we? Lees het privacybeleid",
     devicePoints: "Je punten op dit apparaat", yourPoints: "Je punten", next: n => `Nog ${n} punten tot het volgende niveau`, top: "Je hebt het hoogste niveau",
     rules: "Hoe verdien je punten?",
-    ruleList: ["Een deel van een les lezen: 2 punten, één keer per deel.", "Examen: 5 punten per goed antwoord. Je beste resultaat per examen telt.", "Spel: 1 punt per 10 spelpunten. Je beste score telt, per level dat je haalt."],
+    ruleList: ["Een deel van een les lezen: 2 punten, één keer per deel.", "Examen: 5 punten per goed antwoord. Je beste resultaat per examen telt.", "Spel: 1 punt per 10 spelpunten. Je beste score telt, per level dat je haalt.", "Dagelijkse uitdaging: 5 punten per goed antwoord, één keer per dag. Haalt je reeks 7, 30 en 100 dagen, dan krijg je elke keer 10 punten extra."],
     saved: "Alles is bewaard in je account.", saving: "Bezig met bewaren…", retry: "Probeer opnieuw", loading: "Laden…", busy: "Een moment…",
     signOutAnyway: "Je laatste punten konden niet worden bewaard. Als je nu uitlogt, ben je ze kwijt. Toch uitloggen?",
     remove: "Verwijder mijn account", removeText: "We verwijderen je bijnaam, punten en voortgang, en daarna je account met je e-mailadres. Dit kan niet ongedaan worden gemaakt.",
@@ -155,14 +155,16 @@ function userChanged(next) {
   needsNickname = false;
   const previousUid = account?.uid;
   if (!user) {
-    if (account) drill = null; // the quiz was made from the list of the account
+    if (account) drill = daily = null; // they belong to the account
     account = null;
     document.dispatchEvent(new Event("mistakes"));
+    document.dispatchEvent(new Event("daily"));
   }
   else {
-    if (account?.uid !== user.uid) account = { uid: user.uid, nickname: "", progress: emptyProgress(), mistakes: {} };
-    if (previousUid !== user.uid) drill = null;
+    if (account?.uid !== user.uid) account = { uid: user.uid, nickname: "", progress: emptyProgress(), mistakes: {}, streak: mergeStreak() };
+    if (previousUid !== user.uid) drill = daily = null;
     takeDeviceMistakes();
+    takeDeviceStreak();
     if (takeDevice) takeDevicePoints();
     if (newNickname) account.nickname = newNickname;
     newNickname = null;
@@ -183,8 +185,16 @@ function redrawLevels() {
 }
 
 // The points of this device move to the account, so they cannot be added to a second account.
+// The daily challenge gives points once. So for a day that was already saved, that result stays.
+function keepFirstDaily(progress, first) {
+  Object.assign(progress.daily, mergeProgress(first).daily);
+}
+document.addEventListener("daily", renderHello);
+
 function takeDevicePoints() {
+  const own = account.progress;
   account.progress = mergeProgress(account.progress, guest);
+  keepFirstDaily(account.progress, own);
   guest = emptyProgress();
   saveProgress();
 }
@@ -224,12 +234,14 @@ async function saveUser(uid) {
     const nickname = old.nickname || account.nickname;
     if (!nickname) return { nickname: "" };
     const progress = mergeProgress(old, account.progress);
+    keepFirstDaily(progress, old);
     const mistakes = mergeMistakes(old.mistakes, account.mistakes);
-    const data = { nickname, points: pointsOf(progress), ...progress, mistakes };
-    const same = old.mistakes && sameMistakes(old.mistakes, mistakes) && old.nickname === nickname && old.points === data.points && KINDS.every(k =>
+    const streak = mergeStreak(old.streak, account.streak);
+    const data = { nickname, points: pointsOf(progress), ...progress, mistakes, streak };
+    const same = old.streak && sameStreak(mergeStreak(old.streak), streak) && old.mistakes && sameMistakes(old.mistakes, mistakes) && old.nickname === nickname && old.points === data.points && KINDS.every(k =>
       Object.keys(old[k] || {}).length === Object.keys(data[k]).length && Object.entries(data[k]).every(([key, n]) => old[k]?.[key] === n));
     if (!same) tx.set(own, data);
-    return { nickname, progress, mistakes };
+    return { nickname, progress, mistakes, streak };
   });
   if (!result || !mine()) return;
   if (needsNickname !== !result.nickname) {
@@ -240,6 +252,13 @@ async function saveUser(uid) {
   const before = pointsOf(account.progress), hadName = account.nickname === result.nickname;
   account.nickname = result.nickname;
   account.progress = mergeProgress(account.progress, result.progress); // new points may have come in meanwhile
+  keepFirstDaily(account.progress, result.progress);
+  const streak = mergeStreak(result.streak, account.streak);
+  if (!sameStreak(streak, account.streak)) {
+    account.streak = streak;
+    saveStreak();
+  }
+  giveBonus();
   const mistakes = mergeMistakes(account.mistakes, result.mistakes);
   if (!sameMistakes(mistakes, account.mistakes)) {
     account.mistakes = mistakes;
@@ -274,7 +293,7 @@ document.addEventListener("progress", () => {
   clearTimeout(syncTimer);
   syncTimer = setTimeout(sync, 3000);
 });
-document.addEventListener("mistakes", () => {
+for (const event of ["mistakes", "daily"]) document.addEventListener(event, () => {
   if (!user) return;
   clearTimeout(syncTimer);
   syncTimer = setTimeout(sync, 3000);
@@ -371,6 +390,7 @@ function renderAccount() {
     : authState === "failed" ? `<button class="btn accent" id="aLoad">${txt.retry}</button>` : `<p>${txt.loading}</p>`;
   accountBox.innerHTML = `
     <h1>${txt.title}</h1>${user ? "" : `<p>${txt.intro}</p>`}
+    <button class="card m-entry" data-page="daily">${icon("flame")}<span>${t("navDaily")}</span><span class="m-badge" data-streak></span></button>
     <button class="card m-entry" data-page="mistakes">${icon("mistakes")}<span>${t("navMistakes")}</span><span class="m-badge" data-mistakes></span></button>
     <div class="a-page">
       <div class="card">
@@ -389,6 +409,7 @@ function renderAccount() {
   renderSaveState();
   renderHello();
   renderMistakeCounts();
+  renderDailyEntries();
   const on = (id, event, work) => document.getElementById(id)?.addEventListener(event, work);
   accountBox.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => openForm(b.dataset.mode)));
   accountBox.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => goTo(b.dataset.page)));
@@ -492,7 +513,7 @@ function renderHello() {
   document.documentElement.classList.toggle("signed-in", !!name);
   if (!name) return openHello(false);
   const { level } = levelOf(pointsOf(account.progress));
-  const line = `<span class="hello-name">${accountText().hello} <bdi title="${safe(name)}">${safe(name)}</bdi></span> <span class="hello-level">${POINT_TEXT[currentLang()].level} ${level}</span>`;
+  const line = `<span class="hello-name">${accountText().hello} <bdi title="${safe(name)}">${safe(name)}</bdi></span> <span class="hello-row"><span class="hello-level">${POINT_TEXT[currentLang()].level} ${level}</span><span class="hello-streak" role="img" aria-label="${streakLabel()}">${streakBadge()}</span></span>`;
   [helloBtn, homeHello, menuHello.querySelector("p")].forEach(el => { el.innerHTML = line; });
   document.querySelectorAll("[data-signout]").forEach(b => { b.textContent = accountText().signOut; b.disabled = working; });
 }

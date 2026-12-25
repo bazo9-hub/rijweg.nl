@@ -1,0 +1,61 @@
+/* daily.css: the daily challenge and the streak. A question looks like in an exam (styles.css). */
+#v-daily:has(.exam-actions) { background: var(--surface); }
+#v-daily:not([hidden]) { animation-name: appear; }
+#v-daily .option:has(input:disabled) { cursor: default; }
+#dTold, #dDone { outline: none; }
+@media (max-width: 600px) {
+  body:has(#v-daily:not([hidden]) .exam-actions) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+}
+
+/* The flame is grey until the challenge of today is done */
+.flame { display: inline-flex; color: #7d8ba3; }
+.flame .icon { fill: none; }
+.flame .detail { stroke: currentColor; }
+.flame.lit { color: #e05a00; }
+.flame.lit .icon path:first-child { fill: #ffb02e; }
+:root[data-theme="dark"] .flame { color: #93a4c2; }
+:root[data-theme="dark"] .flame.lit { color: #ff9443; }
+
+.d-card { max-width: 640px; padding: var(--s4); }
+.d-card.result { margin-inline: auto; }
+.d-card.result h1 { margin: 0; font-size: var(--t4); }
+.d-status { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--s3); }
+.d-status .icon { flex: none; }
+.d-status.ok strong { color: #17784a; }
+:root[data-theme="dark"] .d-status.ok strong { color: #5fd693; }
+.d-streak { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; text-align: start; }
+.d-streak p { margin: 0; line-height: 1.3; }
+.d-streak > .flame .icon { width: 52px; height: 52px; stroke-width: 1.5; }
+.d-streak > p:not(.d-longest) strong { color: var(--heading); font-size: 2.4rem; font-variant-numeric: tabular-nums; }
+.d-longest { margin-inline-start: auto !important; }
+.d-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-width: 460px; margin: var(--s3) 0 var(--s4) !important; padding: 0 !important; list-style: none; text-align: center; font-size: var(--t0); }
+.result .d-week { margin-inline: auto !important; }
+.d-week i { display: grid; place-items: center; width: min(34px, 100%); aspect-ratio: 1; margin: 2px auto 0; border: 2px solid var(--line); border-radius: 50%; }
+.d-week .today i { border-color: var(--orange); }
+.d-week .today span { color: var(--heading); font-weight: 700; }
+.d-week .ok i { border-color: #1f9d55; background: #1f9d55; color: #fff; }
+.d-week .icon { width: 20px; height: 20px; stroke-width: 2.6; }
+.d-paid { color: #17784a; font-size: var(--t2); font-weight: 700; }
+.d-paid.bonus { color: inherit; }
+:root[data-theme="dark"] .d-paid { color: #5fd693; }
+:root[data-theme="dark"] .d-paid.bonus { color: inherit; }
+
+/* Home page: below the hero, before the road goes on */
+.d-home { max-width: 640px; padding: var(--s4); border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow); }
+.d-home .btn { margin: 0; }
+
+/* Next to the welcome and in the menus */
+.hello-row { display: inline-flex; align-items: center; gap: 8px; }
+.hello-streak { display: inline-flex; align-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hello-line .hello-streak { padding: 2px 10px; border-radius: 999px; background: #fff; color: #14213d; font-size: var(--t0); }
+.hello-line .flame, .m-badge .flame { color: #5d6b84; }
+.hello-line .flame.lit, .m-badge .flame.lit { color: #c94f00; }
+#helloBtn .hello-streak { font-size: .74rem; }
+#helloBtn .flame { color: #dbe7ff; }
+#helloBtn .flame.lit { color: #ffd9a0; }
+.m-badge[data-streak] { background: #fff; color: #14213d; box-shadow: inset 0 0 0 1px var(--border); }
+.nav-tools .hello-streak .icon, .m-badge .icon { width: 1.35em; height: 1.35em; stroke-width: 2.2; }
+.m-badge[data-streak] > span:first-child { display: inline-flex; align-items: center; gap: 2px; }
+/* A long nickname gets the whole line on a phone; level and streak go below it */
+.signpost .hello-line { flex-wrap: wrap; row-gap: 4px; }
+.signpost .hello-name { max-width: 100%; }

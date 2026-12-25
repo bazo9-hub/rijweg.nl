@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="games.css" />
   <link rel="stylesheet" href="signgame.css" />
   <link rel="stylesheet" href="account.css" />
+  <link rel="stylesheet" href="daily.css" />
 </head>
 <body>
   <nav>
@@ -53,6 +54,7 @@
         <button data-view="games" data-i18n="navGames"></button>
         <button data-view="contact" data-i18n="navContact"></button>
         <button class="only-menu" data-view="account" data-i18n="navAccount"></button>
+        <button class="only-menu" data-view="daily"><span data-i18n="navDaily"></span> <span class="m-badge" data-streak></span></button>
         <button class="only-menu" data-view="mistakes"><span data-i18n="navMistakes"></span> <span class="m-badge" data-mistakes></span></button>
       </div>
       <div class="nav-tools">
@@ -63,6 +65,7 @@
           <button id="helloBtn" aria-expanded="false" aria-controls="helloMenu"></button>
           <div id="helloMenu" hidden>
             <button data-view="account"><span data-icon="account"></span><span data-i18n="navAccount"></span></button>
+            <button data-view="daily"><span data-icon="flame"></span><span data-i18n="navDaily"></span><span class="m-badge" data-streak></span></button>
             <button data-view="mistakes"><span data-icon="mistakes"></span><span data-i18n="navMistakes"></span><span class="m-badge" data-mistakes></span></button>
             <button data-signout></button>
           </div>
@@ -95,6 +98,15 @@
         <div class="lane" aria-hidden="true">
           <svg viewBox="0 0 30 60"><rect x="0" y="9" width="30" height="10" rx="3" fill="#161c28"/><rect x="0" y="42" width="30" height="10" rx="3" fill="#161c28"/><rect x="2" y="2" width="26" height="56" rx="9" fill="#1d5fd0"/><path d="M6 40q9 6 18 0l-2-7H8z" fill="#22314a"/><path d="M7 14q8-4 16 0l-1 6H8z" fill="#22314a"/><path d="M5 56h5M20 56h5" stroke="#fff6d6" stroke-width="3" stroke-linecap="round"/><path d="M5 4h5M20 4h5" stroke="#ff4a3d" stroke-width="3" stroke-linecap="round"/><path d="M15 21v11" stroke="#ff7a1a" stroke-width="4"/></svg>
         </div>
+
+        <section class="stop" aria-labelledby="hDaily">
+          <span class="marker" data-icon="flame"></span>
+          <div class="stop-text reveal">
+            <h2 id="hDaily" data-i18n="navDaily"></h2>
+            <p data-i18n="dailyLine"></p>
+          </div>
+          <div class="d-home reveal" id="dailyHome"></div>
+        </section>
 
         <section class="stop stop-game" aria-labelledby="hGame">
           <span class="marker" data-icon="game"></span>
@@ -167,6 +179,7 @@
     <section id="v-important" class="wrap panel" hidden></section>
     <section id="v-words" class="wrap panel" hidden></section>
     <section id="v-account" class="wrap panel" hidden></section>
+    <section id="v-daily" class="wrap panel" hidden></section>
     <section id="v-mistakes" class="wrap panel" hidden></section>
     <section id="v-contact" class="wrap panel" hidden></section>
     <section id="v-privacy" class="wrap panel legal" hidden></section>
@@ -185,6 +198,7 @@
       <ul class="foot-links">
         <li><button data-go="home"><span data-icon="home"></span><span data-i18n="navHome"></span></button></li>
         <li><button data-go="games"><span data-icon="game"></span><span data-i18n="navGames"></span></button></li>
+        <li><button data-go="daily"><span data-icon="flame"></span><span data-i18n="navDaily"></span></button></li>
         <li><button data-go="exams"><span data-icon="exams"></span><span data-i18n="navExams"></span></button></li>
         <li><button data-go="lessons"><span data-icon="lessons"></span><span data-i18n="navLessons"></span></button></li>
         <li><button data-go="important"><span data-icon="important"></span><span data-i18n="navImportant"></span></button></li>
@@ -217,6 +231,7 @@
   <script src="signgame.js"></script>
   <script src="games.js"></script>
   <script src="mistakes.js"></script>
+  <script src="daily.js"></script>
   <script src="important.js"></script>
   <script src="words.js"></script>
   <script src="contact.js"></script>

@@ -5,8 +5,9 @@
 //   exams:   { voorrang: 42 } most right answers in one exam
 //   best:    { 0: 1750 }      best score per game level, stars: { 0: 3 }
 //   signs:   { 0: 900 }       the same for the sign game (signgame.js), signStars: { 0: 3 }
+//   daily:   { "2026-12-25": 8 } right answers in the daily challenge, bonus: { 7: 1 } streaks that gave a bonus (daily.js)
 
-const POINTS = { part: 2, answer: 5, game: 1 / 10 }; // per lesson part, per right exam answer, per game point
+const POINTS = { part: 2, answer: 5, game: 1 / 10, bonus: 10 }; // per lesson part, per right answer, per game point, per streak bonus
 const LEVEL_FROM = [0, 40, 100, 200, 350, 550, 800, 1150, 1600, 2200]; // points where each level starts
 
 const POINT_TEXT = {
@@ -14,8 +15,8 @@ const POINT_TEXT = {
   nl: { points: "punten", level: "Niveau", up: "Je bent nu op niveau" }
 };
 
-const KINDS = ["lessons", "exams", "best", "stars", "signs", "signStars"];
-const emptyProgress = () => ({ lessons: {}, exams: {}, best: {}, stars: {}, signs: {}, signStars: {} });
+const KINDS = ["lessons", "exams", "best", "stars", "signs", "signStars", "daily", "bonus"];
+const emptyProgress = () => ({ lessons: {}, exams: {}, best: {}, stars: {}, signs: {}, signStars: {}, daily: {}, bonus: {} });
 
 // Puts progress together: the highest number of every item wins. Anything that is not a positive number is left out.
 function mergeProgress(...list) {
@@ -27,7 +28,8 @@ function mergeProgress(...list) {
 
 function pointsOf(p) {
   const sum = (kind, each) => Object.values(p[kind]).reduce((total, n) => total + each(n), 0);
-  return sum("lessons", () => POINTS.part) + sum("exams", n => n * POINTS.answer) + sum("best", n => Math.floor(n * POINTS.game)) + sum("signs", n => Math.floor(n * POINTS.game));
+  return sum("lessons", () => POINTS.part) + sum("exams", n => n * POINTS.answer) + sum("best", n => Math.floor(n * POINTS.game)) + sum("signs", n => Math.floor(n * POINTS.game))
+    + sum("daily", n => n * POINTS.answer) + sum("bonus", () => POINTS.bonus);
 }
 
 function levelOf(points) {
@@ -53,7 +55,7 @@ function writeStore(key, value) {
 let guest = mergeProgress(readStore("progress") || readStore("game"));
 if (pointsOf(guest)) writeStore("progress", guest);
 let account = readStore("account"); // { uid, nickname, progress } while someone is signed in
-if (account) account = { uid: account.uid, nickname: account.nickname, progress: mergeProgress(account.progress), mistakes: account.mistakes };
+if (account) account = { uid: account.uid, nickname: account.nickname, progress: mergeProgress(account.progress), mistakes: account.mistakes, streak: account.streak };
 
 const activeProgress = () => account ? account.progress : guest;
 function saveProgress() {
