@@ -409,7 +409,9 @@ function renderAccount() {
       <div class="card"><div id="aPoints">${pointsBlock()}</div>
         <h3>${txt.rules}</h3><ul>${txt.ruleList.map(r => `<li>${r}</li>`).join("")}</ul>
       </div>
-    </div>`;
+    </div>
+    <div class="card" id="badges"></div>`;
+  renderBadges();
   renderCountdown();
   filled.forEach(([id, value]) => {
     const input = document.getElementById(id);

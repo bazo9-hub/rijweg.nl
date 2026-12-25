@@ -220,6 +220,7 @@ function renderDuelQuestion() {
     } else if (!last) showDuelQuestion();
     else {
       duel.done = true;
+      if (duel.from !== null && duelRight() > duel.from) checkBadges("duel");
       renderDuel();
       window.scrollTo(0, 0);
       document.getElementById("uDone").focus({ preventScroll: true });
