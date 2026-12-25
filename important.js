@@ -107,10 +107,11 @@ function renderImportant() {
   const title = lang === "ar" ? "الأسئلة المهمة" : "Belangrijke vragen";
   document.getElementById("v-important").innerHTML = `
     <h1>${title}</h1>
-    ${IMPORTANT.map(i => `
+    ${IMPORTANT.map((i, n) => `
       <details class="card">
         <summary><strong>${i.q[lang]}</strong></summary>
         <p>${i.a[lang]}</p>
+        ${reportRow(`belangrijk-${n + 1}`)}
       </details>`).join("")}`;
 }
 

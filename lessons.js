@@ -1470,6 +1470,7 @@ function renderExample(lesson, ref, lang) {
         <details class="example">
           <summary>${IMPORTANT[n - 1].q[lang]}</summary>
           <p>${icon("good")} ${IMPORTANT[n - 1].a[lang]}</p>
+          ${reportRow(`belangrijk-${n}`)}
         </details>`;
   const q = EXAMS.find(e => e.id === exam).questions[n - 1];
   return `
@@ -1504,6 +1505,7 @@ function renderLesson() {
       ${p.photo ? renderPhoto(p.photo, lang) : ""}
       ${p.signs ? renderSigns(p.signs, lang) : ""}
       <ul>${p.points[lang].map(x => `<li>${x}</li>`).join("")}</ul>
+      ${reportRow(`les-${i + 1}-${k + 1}`)}
       <h3>${p.ex[0][0] === "important" ? txt.important : txt.examples}</h3>
       <p class="small">${txt.hint}</p>
       ${p.ex.map(ref => renderExample(lesson, ref, lang)).join("")}
