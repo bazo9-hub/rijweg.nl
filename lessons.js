@@ -1469,14 +1469,14 @@ function renderExample(lesson, ref, lang) {
   if (exam === "important") return `
         <details class="example">
           <summary>${IMPORTANT[n - 1].q[lang]}</summary>
-          <p>✅ ${IMPORTANT[n - 1].a[lang]}</p>
+          <p>${icon("good")} ${IMPORTANT[n - 1].a[lang]}</p>
         </details>`;
   const q = EXAMS.find(e => e.id === exam).questions[n - 1];
   return `
         <details class="example">
           <summary>${questionText(q, lang)}${q.img ? `<img class="sign" src="images/${q.img}" alt="${q.q[lang]}">` : ""}</summary>
-          <p>✅ <strong>${q.o[lang][q.c]}</strong></p>
-          <p>💡 ${q.e[lang]}</p>
+          <p>${icon("good")} <strong>${q.o[lang][q.c]}</strong></p>
+          <p>${icon("bulb")} ${q.e[lang]}</p>
         </details>`;
 }
 

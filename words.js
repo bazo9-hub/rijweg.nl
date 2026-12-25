@@ -109,11 +109,11 @@ function renderWords() {
   document.getElementById("v-words").innerHTML = `
     <h1>${title}</h1>
     <div class="card">
-      <table style="width:100%; border-collapse:collapse">
+      <table class="word-table">
         <tr><th>${head[0]}</th><th>${head[1]}</th></tr>
         ${WORDS.map(w => `
           <tr>
-            <td dir="ltr" style="padding:6px 0">${w.nl}</td>
+            <td dir="ltr">${w.nl}</td>
             <td dir="rtl">${w.ar}</td>
           </tr>`).join("")}
       </table>

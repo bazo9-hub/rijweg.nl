@@ -77,7 +77,7 @@
 .g-tool { width: 40px; padding: 0; cursor: pointer; }
 .g-tool svg { display: block; width: 24px; margin: auto; fill: currentColor; }
 .g-tool:disabled { opacity: .5; cursor: default; }
-#v-game :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
 #gQuestion:focus-visible { outline: none; }
 
 /* Start screen */
@@ -94,7 +94,7 @@
 .g-level:not(:disabled):hover { transform: translateY(-2px); border-color: var(--orange); }
 .g-level:disabled { opacity: .65; cursor: default; }
 .g-icon { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--blue-100); font-size: 1.6rem; }
-.g-info { flex: 1; display: flex; flex-direction: column; }
+.g-info { flex: 1; min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; }
 .g-info > strong { color: var(--heading); font-size: 1.1rem; }
 .g-info .small { margin: 0; }
 .g-stars { display: inline-flex; flex: none; direction: ltr; }
@@ -132,7 +132,7 @@
 }
 
 @media (max-width: 600px) {
-  #v-game { padding: 8px 8px 16px; }
+  #v-game { padding: 12px 12px 24px; }
   .g-hero { height: 300px; }
   .g-hud { gap: 5px; }
   .g-tools { gap: 4px; }
@@ -151,4 +151,6 @@
 
 @media (max-width: 350px) {
   .g-fire { display: none; }
+  .g-level { gap: 8px; }
+  .g-level .g-stars svg { width: 17px; }
 }

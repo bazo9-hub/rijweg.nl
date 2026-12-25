@@ -26,7 +26,10 @@
     document.documentElement.dataset.theme = savedTheme ||
       (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   </script>
+  <link rel="preload" href="fonts/readex-arabic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home.css" />
   <link rel="stylesheet" href="game.css" />
 </head>
 <body>
@@ -43,45 +46,124 @@
         <button data-view="contact" data-i18n="navContact"></button>
       </div>
       <div class="nav-tools">
-        <button id="homeBtn" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.7V20h5.5v-5.5h3V20H19v-8.3l1.2 1 1.3-1.5z"/></svg></button>
+        <button id="homeBtn" data-view="home" data-icon="home"></button>
         <button id="themeBtn"></button>
         <select id="langPicker" aria-label="Taal / اللغة">
           <option value="ar">العربية</option>
           <option value="nl">Nederlands</option>
         </select>
-        <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="tabs">☰</button>
+        <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="tabs" data-icon="menu"></button>
       </div>
     </div>
   </nav>
 
-  <main class="wrap">
-    <section id="v-home" class="panel">
-      <h1 data-i18n="heroTitle"></h1>
-      <p data-i18n="heroSub"></p>
-      <button class="btn accent" data-go="exams" data-i18n="navExams"></button>
-      <button class="btn ghost" data-go="words" data-i18n="navWords"></button>
+  <main>
+    <section id="v-home">
+      <div class="hero">
+        <svg id="land" viewBox="0 0 1440 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"></svg>
+        <div class="wrap">
+          <div class="signpost">
+            <h1 data-i18n="heroTitle"></h1>
+            <p data-i18n="heroSub"></p>
+            <button class="btn accent" id="startBtn"><span data-i18n="heroBtn"></span><span data-icon="arrow"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap trip">
+        <div class="lane" aria-hidden="true">
+          <svg viewBox="0 0 30 60"><rect x="0" y="9" width="30" height="10" rx="3" fill="#161c28"/><rect x="0" y="42" width="30" height="10" rx="3" fill="#161c28"/><rect x="2" y="2" width="26" height="56" rx="9" fill="#1d5fd0"/><path d="M6 40q9 6 18 0l-2-7H8z" fill="#22314a"/><path d="M7 14q8-4 16 0l-1 6H8z" fill="#22314a"/><path d="M5 56h5M20 56h5" stroke="#fff6d6" stroke-width="3" stroke-linecap="round"/><path d="M5 4h5M20 4h5" stroke="#ff4a3d" stroke-width="3" stroke-linecap="round"/><path d="M15 21v11" stroke="#ff7a1a" stroke-width="4"/></svg>
+        </div>
+
+        <section class="stop stop-game" aria-labelledby="hGame">
+          <span class="marker" data-icon="game"></span>
+          <div class="drive reveal" id="drive">
+            <div class="stop-text glass">
+              <h2 id="hGame" data-i18n="gameTitle"></h2>
+              <p data-i18n="gameLine"></p>
+              <button class="btn accent" data-go="game"><span data-icon="play"></span><span data-i18n="gameBtn"></span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stop" aria-labelledby="hExams">
+          <span class="marker" data-icon="exams"></span>
+          <div class="stop-text reveal">
+            <h2 id="hExams" data-i18n="examsTitle"></h2>
+            <p data-i18n="examsLine"></p>
+            <button class="btn ghost" data-go="exams"><span data-i18n="examsBtn"></span><span data-icon="arrow"></span></button>
+          </div>
+          <div class="sample reveal" id="sample"></div>
+        </section>
+
+        <section class="stop stop-wide" aria-labelledby="hLessons">
+          <span class="marker" data-icon="lessons"></span>
+          <div class="stop-text reveal">
+            <h2 id="hLessons" data-i18n="lessonsTitle"></h2>
+            <p data-i18n="lessonsLine"></p>
+            <button class="btn ghost" data-go="lessons"><span data-i18n="lessonsBtn"></span><span data-icon="arrow"></span></button>
+          </div>
+          <ul class="boards reveal" id="boards"></ul>
+        </section>
+
+        <section class="stop stop-turn" aria-labelledby="hImportant">
+          <span class="marker" data-icon="important"></span>
+          <div class="stop-text reveal">
+            <h2 id="hImportant" data-i18n="importantTitle"></h2>
+            <p data-i18n="importantLine"></p>
+            <button class="btn ghost" data-go="important"><span data-i18n="importantBtn"></span><span data-icon="arrow"></span></button>
+          </div>
+          <div class="asks reveal" id="asks"></div>
+        </section>
+
+        <section class="stop" aria-labelledby="hWords">
+          <span class="marker" data-icon="words"></span>
+          <div class="stop-text reveal">
+            <h2 id="hWords" data-i18n="wordsTitle"></h2>
+            <p data-i18n="wordsLine"></p>
+            <button class="btn ghost" data-go="words"><span data-i18n="wordsBtn"></span><span data-icon="arrow"></span></button>
+          </div>
+          <ul class="pairs reveal" id="pairs"></ul>
+        </section>
+      </div>
     </section>
-    <section id="v-lessons" class="panel" hidden></section>
-    <section id="v-exams" class="panel" hidden></section>
-    <section id="v-game" class="panel" hidden></section>
-    <section id="v-important" class="panel" hidden></section>
-    <section id="v-words" class="panel" hidden></section>
-    <section id="v-contact" class="panel" hidden></section>
-    <section id="v-privacy" class="panel legal" hidden></section>
-    <section id="v-terms" class="panel legal" hidden></section>
-    <section id="v-copyright" class="panel legal" hidden></section>
+    <section id="v-lessons" class="wrap panel" hidden></section>
+    <section id="v-exams" class="wrap panel" hidden></section>
+    <section id="v-game" class="wrap panel" hidden></section>
+    <section id="v-important" class="wrap panel" hidden></section>
+    <section id="v-words" class="wrap panel" hidden></section>
+    <section id="v-contact" class="wrap panel" hidden></section>
+    <section id="v-privacy" class="wrap panel legal" hidden></section>
+    <section id="v-terms" class="wrap panel legal" hidden></section>
+    <section id="v-copyright" class="wrap panel legal" hidden></section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>© 2026 RijWeg NL</span>
-      <button class="link" data-go="privacy" data-i18n="navPrivacy"></button>
-      <button class="link" data-go="terms" data-i18n="navTerms"></button>
-      <button class="link" data-go="copyright" data-i18n="navCopyright"></button>
+      <div class="foot-about">
+        <strong>RijWeg NL</strong>
+        <p data-i18n="footLine"></p>
+      </div>
+      <ul class="foot-links">
+        <li><button data-go="home"><span data-icon="home"></span><span data-i18n="navHome"></span></button></li>
+        <li><button data-go="game"><span data-icon="game"></span><span data-i18n="navGame"></span></button></li>
+        <li><button data-go="exams"><span data-icon="exams"></span><span data-i18n="navExams"></span></button></li>
+        <li><button data-go="lessons"><span data-icon="lessons"></span><span data-i18n="navLessons"></span></button></li>
+        <li><button data-go="important"><span data-icon="important"></span><span data-i18n="navImportant"></span></button></li>
+        <li><button data-go="words"><span data-icon="words"></span><span data-i18n="navWords"></span></button></li>
+        <li><button data-go="contact"><span data-icon="contact"></span><span data-i18n="navContact"></span></button></li>
+      </ul>
+      <div class="foot-legal">
+        <span>© 2026 RijWeg NL</span>
+        <button class="link" data-go="privacy" data-i18n="navPrivacy"></button>
+        <button class="link" data-go="terms" data-i18n="navTerms"></button>
+        <button class="link" data-go="copyright" data-i18n="navCopyright"></button>
+      </div>
     </div>
   </footer>
 
   <script src="i18n.js"></script>
+  <script src="icons.js"></script>
   <script src="lessons.js"></script>
   <script src="exams.js"></script>
   <script src="exam-photos.js"></script>
@@ -96,6 +178,7 @@
   <script src="words.js"></script>
   <script src="contact.js"></script>
   <script src="legal.js"></script>
+  <script src="home.js"></script>
   <script>
     const tabs = document.getElementById("tabs");
     const menuBtn = document.getElementById("menuBtn");
@@ -103,7 +186,7 @@
     function openMenu(open) {
       tabs.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.textContent = open ? "✕" : "☰";
+      menuBtn.innerHTML = icon(open ? "close" : "menu");
     }
 
     function showView(name) {
@@ -143,7 +226,7 @@
     const themeBtn = document.getElementById("themeBtn");
     function updateThemeBtn() {
       const dark = document.documentElement.dataset.theme === "dark";
-      themeBtn.textContent = dark ? "☀️" : "🌙";
+      themeBtn.innerHTML = icon(dark ? "sun" : "moon");
       themeBtn.title = t(dark ? "dayMode" : "nightMode");
       themeBtn.setAttribute("aria-label", themeBtn.title);
     }

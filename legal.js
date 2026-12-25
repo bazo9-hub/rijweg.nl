@@ -1,7 +1,7 @@
 // legal.js
 // The pages in the footer: privacy, terms of use and copyright.
 // Update the privacy page when the site starts to use a form, statistics, advertising or cookies.
-const LEGAL_DATE = { ar: "آخر تحديث: 23 ديسمبر 2026", nl: "Laatst bijgewerkt: 23 december 2026" };
+const LEGAL_DATE = { ar: "آخر تحديث: 25 ديسمبر 2026", nl: "Laatst bijgewerkt: 25 december 2026" };
 
 const LEGAL = {
   privacy: {
@@ -47,7 +47,8 @@ const LEGAL = {
       title: "حقوق النشر",
       text: [
         "© 2026 RijWeg NL. لا تنسخ الدروس أو الأسئلة أو الشروحات بدون إذن.",
-        "علامات المرور من Wikimedia Commons وهي ملكية عامة. حقوق الصور لأصحابها، ونستعملها حسب <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener\">رخصة Pexels</a> أو الرخصة المذكورة بجانب الصورة. صغّرنا الصور فقط."
+        "علامات المرور من Wikimedia Commons وهي ملكية عامة. حقوق الصور لأصحابها، ونستعملها حسب <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener\">رخصة Pexels</a> أو الرخصة المذكورة بجانب الصورة. صغّرنا الصور فقط.",
+        "الخط Readex Pro من مشروع Readex Pro، مجاني حسب <a href=\"fonts/OFL.txt\">رخصة SIL Open Font</a>."
       ],
       credits: "أصحاب الصور"
     },
@@ -55,7 +56,8 @@ const LEGAL = {
       title: "Auteursrecht",
       text: [
         "© 2026 RijWeg NL. Neem de lessen, vragen en uitleg niet over zonder toestemming.",
-        "De verkeersborden komen van Wikimedia Commons en zijn publiek domein. De rechten op de foto's liggen bij de makers. We gebruiken ze volgens de <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener\">Pexels-licentie</a> of de licentie die bij de foto staat. We hebben ze alleen verkleind."
+        "De verkeersborden komen van Wikimedia Commons en zijn publiek domein. De rechten op de foto's liggen bij de makers. We gebruiken ze volgens de <a href=\"https://www.pexels.com/license/\" target=\"_blank\" rel=\"noopener\">Pexels-licentie</a> of de licentie die bij de foto staat. We hebben ze alleen verkleind.",
+        "Het lettertype is Readex Pro van The Readex Pro Project Authors, gratis onder de <a href=\"fonts/OFL.txt\">SIL Open Font License</a>."
       ],
       credits: "Makers van de foto's"
     }

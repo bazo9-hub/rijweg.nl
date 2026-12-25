@@ -37,7 +37,7 @@ const GAME_TEXT = {
 //     Movement: [sideways, away]. Option after: only visible after the answer, so the picture does not give it away.
 const LEVELS = [
   {
-    name: { ar: "حي هادئ", nl: "Rustige wijk" }, icon: "☀️", time: 25, look: "day", place: "homes",
+    name: { ar: "حي هادئ", nl: "Rustige wijk" }, icon: "sun", time: 25, look: "day", place: "homes",
     list: [
       { ask: ["voorrang", 1], road: "cross", who: [["carSide", 640, 1.35, [-520, 0], { c: "#d9534f", flip: 1 }]] },
       { ask: ["voorrang", 2], road: "cross", teeth: 1 },
@@ -50,7 +50,7 @@ const LEVELS = [
     ]
   },
   {
-    name: { ar: "مدينة مزدحمة", nl: "Drukke stad" }, icon: "🏙️", time: 22, look: "day", place: "city",
+    name: { ar: "مدينة مزدحمة", nl: "Drukke stad" }, icon: "city", time: 22, look: "day", place: "city",
     list: [
       { ask: ["lichten", 2], road: "cross", line: 1, light: "orange" },
       { ask: ["voorrang", 6], road: "cross", rails: 1, who: [["tramSide", -900, .8, [620, 0]]] },
@@ -63,7 +63,7 @@ const LEVELS = [
     ]
   },
   {
-    name: { ar: "طريق ريفي عند الغروب", nl: "Landweg bij zonsondergang" }, icon: "🌇", time: 19, look: "sunset", place: "country",
+    name: { ar: "طريق ريفي عند الغروب", nl: "Landweg bij zonsondergang" }, icon: "sunset", time: 19, look: "sunset", place: "country",
     list: [
       { ask: ["voorrang", 22], road: "cross", sign: "B1.svg", who: [["carSide", 760, 1.35, 0, { c: "#d9534f", flip: 1 }]] },
       { ask: ["voorrang", 7], road: "round", teeth: 1, sign: "D1.svg", who: [["carSide", -620, .75, [430, 0], { c: "#7a8aa5" }]] },
@@ -77,7 +77,7 @@ const LEVELS = [
     ]
   },
   {
-    name: { ar: "المدينة تحت المطر", nl: "Stad in de regen" }, icon: "🌧️", time: 17, look: "rain", place: "city",
+    name: { ar: "المدينة تحت المطر", nl: "Stad in de regen" }, icon: "rain", time: 17, look: "rain", place: "city",
     list: [
       { ask: ["snelheid", 9], moving: 1, who: [["carRear", 165, 4, 0, { c: "#7a8aa5" }]] },
       { ask: ["voorrang", 38], road: "cross", turn: "right", who: [["walker", 450, 1.4, [0, -.35], { c: "#ff7a1a" }], ["walker", 510, .9, [0, .35], { c: "#8a5fbf" }]] },
@@ -93,7 +93,7 @@ const LEVELS = [
   },
   {
     // The first five situations are at night, the fog comes in after that. That is why this list is not shuffled.
-    name: { ar: "ليل وضباب", nl: "Nacht en mist" }, icon: "🌙", time: 15, look: "night", place: "country", fogFrom: 5,
+    name: { ar: "ليل وضباب", nl: "Nacht en mist" }, icon: "moon", time: 15, look: "night", place: "country", fogFrom: 5,
     list: [
       { ask: ["snelheid", 40], moving: 1 },
       { ask: ["risico", 17], moving: 1, who: [["carFront", -165, 4, [0, -3], { c: "#546a8c", beam: 1 }]] },
@@ -378,7 +378,7 @@ function drawWorld() {
   const ground = { across: "", bikepath: "", island: "", rails: "", marks: "" };
   if (e) {
     const z = e.w - pos, { sit } = e;
-    e.who.forEach(a => placeOnRoad(a.el, a.x, e.moving ? a.dz + e.lead : z + a.dz, 1));
+    e.who.forEach(a => placeOnRoad(a.el, a.x, e.moving ? a.dz + e.lead : z + a.dz, e.near || 1));
     parts.who.style.opacity = Math.min(1, Math.max(0, (e.moving ? 9 - e.lead * 1.5 : 10 - z) / 3)).toFixed(2);
     if (!e.moving) {
       if (sit.road === "cross" || sit.road === "round") ground.across = quad(-9000, 9000, z + .35, z + 1.75);
@@ -584,7 +584,14 @@ function showTime() {
   box.classList.toggle("low", run.left <= 5);
 }
 
+// The home page has a scene of its own, so this one leaves the document while the game is closed.
+function placeStage() {
+  if (gameBox.hidden) stage.remove();
+  else document.getElementById("gStage")?.prepend(stage);
+}
+
 function syncLoop() {
+  placeStage();
   const on = !gameBox.hidden && !document.hidden;
   if (on && !frame) { lastTime = performance.now(); frame = requestAnimationFrame(step); }
   if (!on && frame) { cancelAnimationFrame(frame); frame = 0; pauseGame(true); }
@@ -630,20 +637,20 @@ function renderGameStart() {
   gameBox.innerHTML = `
     <div class="g-stage g-hero" id="gStage">
       <div class="g-hud"><span></span><span class="g-tools">${soundButton()}</span></div>
-      <div class="g-title"><h1>${txt.title}</h1><p>${txt.sub}</p>${total ? `<p class="g-chip">🏆 ${txt.total}: <strong>${total}</strong></p>` : ""}</div>
+      <div class="g-title"><h1>${txt.title}</h1><p>${txt.sub}</p>${total ? `<p class="g-chip">${icon("cup")} ${txt.total}: <strong>${total}</strong></p>` : ""}</div>
     </div>
     <div class="g-levels">${LEVELS.map((l, i) => {
       const open = unlocked(i);
       return `
       <button class="card g-level" data-level="${i}" ${open ? "" : "disabled"}>
-        <span class="g-icon" aria-hidden="true">${open ? l.icon : "🔒"}</span>
+        <span class="g-icon" aria-hidden="true">${icon(open ? l.icon : "lock")}</span>
         <span class="g-info"><span class="small">${txt.level} ${i + 1}</span><strong>${l.name[lang]}</strong>
         <span class="small">${open ? `${l.list.length} ${txt.situations} · ${l.time} ${txt.seconds}` : txt.locked}</span>
         ${saved.best[i] ? `<span class="small">${txt.best}: <strong>${saved.best[i]}</strong></span>` : ""}</span>
         ${starRow(saved.stars[i] || 0)}
       </button>`;
     }).join("")}</div>`;
-  document.getElementById("gStage").prepend(stage);
+  placeStage();
   gameBox.querySelectorAll("[data-level]").forEach(b => b.addEventListener("click", () => startLevel(Number(b.dataset.level))));
 }
 
@@ -659,10 +666,10 @@ function renderGamePlay() {
       ${run.order.map((k, n) => `<button class="option g-option" data-option="${k}"><kbd>${n + 1}</kbd><span>${q.o[lang][k]}</span></button>`).join("")}`;
   else panel = `
       <div role="status" class="g-told ${run.ok ? "yes" : "no"}">
-        <h2>${run.ok ? `✅ ${txt.good} <span class="g-plus">+${run.gained}</span>` : `❌ ${run.chosen === null ? txt.late : txt.wrong}`}</h2>
-        ${run.bonus ? `<p class="g-chip">🔥 ${run.streak} ${txt.streak}: +${run.bonus}</p>` : ""}
+        <h2>${run.ok ? `${icon("good")} ${txt.good} <span class="g-plus">+${run.gained}</span>` : `${icon("bad")} ${run.chosen === null ? txt.late : txt.wrong}`}</h2>
+        ${run.bonus ? `<p class="g-chip">${icon("flame")} ${run.streak} ${txt.streak}: +${run.bonus}</p>` : ""}
         ${run.ok ? "" : `<p>${txt.right}: <strong>${q.o[lang][q.c]}</strong></p>`}
-        <p class="explain">💡 ${txt.why}: ${q.e[lang]}</p>
+        <p class="explain">${icon("bulb")} ${txt.why}: ${q.e[lang]}</p>
       </div>
       <button class="btn accent" id="gNext">${last ? txt.finish : txt.next}</button>`;
   gameBox.innerHTML = `
@@ -671,7 +678,7 @@ function renderGamePlay() {
         <div class="g-hud">
           <span class="g-hearts" role="img" aria-label="${txt.lives}: ${run.lives}">${[1, 2, 3].map(k => heart(k <= run.lives)).join("")}</span>
           <span class="g-score" aria-label="${txt.score}: ${run.score}">${run.score}</span>
-          ${run.streak > 1 ? `<span class="g-score g-fire" aria-label="${run.streak} ${txt.streak}">🔥 ${run.streak}</span>` : ""}
+          ${run.streak > 1 ? `<span class="g-score g-fire" aria-label="${run.streak} ${txt.streak}">${icon("flame")} ${run.streak}</span>` : ""}
           <span class="g-tools">${soundButton()}${toolButton("gPause", "pause", txt.pause, run.phase === "told" || run.paused ? "disabled" : "")}${toolButton("gExit", "exit", txt.exit)}</span>
         </div>
       </div>
@@ -681,7 +688,7 @@ function renderGamePlay() {
         ${panel}
       </div>
     </div>`;
-  document.getElementById("gStage").prepend(stage);
+  placeStage();
   showTime();
   gameBox.querySelectorAll("[data-option]").forEach(b => b.addEventListener("click", () => answer(Number(b.dataset.option))));
   document.getElementById("gNext")?.addEventListener("click", goOn);
@@ -699,7 +706,7 @@ function renderGameResult() {
       <h1>${run.stars ? txt.done : txt.over}</h1>
       ${starRow(run.stars)}
       <p class="score">${run.score}</p>
-      ${run.record ? `<p class="g-chip">🏆 ${txt.record}</p>` : saved.best[run.i] ? `<p>${txt.best}: <strong>${saved.best[run.i]}</strong></p>` : ""}
+      ${run.record ? `<p class="g-chip">${icon("cup")} ${txt.record}</p>` : saved.best[run.i] ? `<p>${txt.best}: <strong>${saved.best[run.i]}</strong></p>` : ""}
       <p>${run.correct} / ${run.list.length} ${txt.correct} · ${txt.bestStreak}: ${run.longest}</p>
       ${run.stars ? "" : `<p>${txt.overSub}</p>`}
       <div>${run.stars && LEVELS[next] ? `<button class="btn accent" id="gUp">${txt.nextLevel}</button>` : ""}
@@ -707,7 +714,7 @@ function renderGameResult() {
       <button class="btn ghost" id="gLevels">${txt.levels}</button></div>
     </div>
     ${run.missed.length ? `<h2>${txt.review}</h2>` + run.missed.map(q => `
-      <details class="card" open><summary>${questionText(q, lang)}</summary><p>✅ <strong>${q.o[lang][q.c]}</strong></p><p>💡 ${q.e[lang]}</p></details>`).join("") : ""}`;
+      <details class="card" open><summary>${questionText(q, lang)}</summary><p>${icon("good")} <strong>${q.o[lang][q.c]}</strong></p><p>${icon("bulb")} ${q.e[lang]}</p></details>`).join("") : ""}`;
   document.getElementById("gUp")?.addEventListener("click", () => startLevel(next));
   document.getElementById("gAgain").addEventListener("click", () => startLevel(run.i));
   document.getElementById("gLevels").addEventListener("click", leaveLevel);

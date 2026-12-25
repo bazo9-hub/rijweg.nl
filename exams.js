@@ -127,7 +127,7 @@ function renderExamQuestion() {
     <div class="exam-top">
       <div class="exam-info">
         <span><strong>${txt.question} ${n + 1}</strong> ${txt.of} ${total}</span>
-        <button class="link" id="exitExam">✕ ${txt.exit}</button>
+        <button class="link" id="exitExam">${icon("close")} ${txt.exit}</button>
       </div>
       <div class="progress" role="progressbar" aria-label="${exam.title[lang]}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n + 1}">
         <div style="width:${(n + 1) / total * 100}%"></div>
@@ -182,12 +182,12 @@ function renderReview(exam, n, lang) {
   const ok = chosen === q.c;
   return `
       <details class="card ${ok ? "correct" : "wrong"}"${ok ? "" : " open"}>
-        <summary>${ok ? "✅" : "❌"} ${n + 1}. ${questionText(q, lang)}</summary>
+        <summary>${icon(ok ? "good" : "bad")} ${n + 1}. ${questionText(q, lang)}</summary>
         ${questionPicture(exam, n, lang)}
         <div class="explain">
-          ${ok ? "" : `<p>❌ ${txt.yourAnswer}: ${chosen === null ? txt.none : q.o[lang][chosen]}</p>`}
-          <p>✅ ${txt.rightAnswer}: <strong>${q.o[lang][q.c]}</strong></p>
-          <p>💡 ${txt.why}: ${q.e[lang]}</p>
+          ${ok ? "" : `<p>${icon("bad")} ${txt.yourAnswer}: ${chosen === null ? txt.none : q.o[lang][chosen]}</p>`}
+          <p>${icon("good")} ${txt.rightAnswer}: <strong>${q.o[lang][q.c]}</strong></p>
+          <p>${icon("bulb")} ${txt.why}: ${q.e[lang]}</p>
         </div>
       </details>`;
 }
