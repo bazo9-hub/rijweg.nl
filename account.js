@@ -483,6 +483,8 @@ const SEND = {
       const f = await loadDatabase();
       await f.deleteDoc(f.doc(f.db, "leaderboard", who.uid));
       await f.deleteDoc(f.doc(f.db, "users", who.uid));
+      // The stars for the site. If the database rules do not allow it, the account is still deleted.
+      await f.deleteDoc(f.doc(f.db, "ratings", who.uid)).catch(e => { if (e.code !== "permission-denied") throw e; });
       await auth.deleteUser(who);
     } finally {
       stopSync = false;

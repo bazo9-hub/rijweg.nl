@@ -66,6 +66,7 @@
   <link rel="stylesheet" href="scenes.css" />
   <link rel="stylesheet" href="exam-screen.css" />
   <link rel="stylesheet" href="mycar.css" />
+  <link rel="stylesheet" href="rating.css" />
 </head>
 <body>
   <nav>
@@ -217,6 +218,7 @@
             <h2 id="hBoard" data-i18n="boardTitle"></h2>
             <p data-i18n="boardLine"></p>
             <button class="btn accent" id="joinBtn"></button>
+            <p id="siteRating" hidden></p>
           </div>
           <div class="reveal" id="board" aria-live="polite"></div>
         </section>
@@ -318,6 +320,7 @@
   <script src="car.js"></script>
   <script src="firebase-config.js"></script>
   <script src="account.js"></script>
+  <script src="rating.js"></script>
   <script src="pwa.js"></script>
   <script>
     const tabs = document.getElementById("tabs");

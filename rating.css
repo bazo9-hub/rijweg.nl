@@ -1,0 +1,18 @@
+/* rating.css: stars for the site */
+#rating { margin-block-start: var(--s3); text-align: center; }
+#rating fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+#rating legend { width: 100%; padding: 0; color: var(--heading); font-size: 1.15rem; font-weight: 600; }
+.r-stars { display: flex; justify-content: center; }
+.r-stars label { position: relative; padding: 5px; border-radius: 10px; cursor: pointer; }
+.r-stars input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.r-stars svg { display: block; width: 40px; height: 40px; fill: none; stroke: #b26a00; stroke-width: 1.6; stroke-linejoin: round; }
+:root[data-theme="dark"] .r-stars svg { stroke: #ffb84d; }
+.r-stars label:has(:checked) svg, .r-stars label:has(~ label :checked) svg { fill: #ffb020; }
+.r-stars label:has(:focus-visible) { outline: 3px solid var(--focus); }
+.r-note { min-height: 1.6em; margin-block: 6px; }
+#siteRating { margin-block-start: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-weight: 600; }
+#siteRating[hidden] { display: none; }
+.r-row { position: relative; display: inline-flex; flex: none; }
+.r-row svg { flex: none; width: 24px; height: 24px; fill: rgba(130, 145, 170, .45); }
+.r-full { position: absolute; inset-block: 0; inset-inline-start: 0; display: flex; overflow: hidden; }
+.r-full svg { fill: #ffb020; }
