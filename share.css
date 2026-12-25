@@ -1,0 +1,5 @@
+/* share.css: the picture of a result and its buttons (.u-buttons: duel.css) */
+.h-share { max-width: 640px; margin: var(--s4) auto; padding: var(--s4); text-align: center; }
+.h-share h2 { margin: 0; }
+.h-share .a-check { justify-content: center; text-align: start; }
+.h-picture { display: block; width: min(420px, 100%); height: auto; margin: var(--s3) auto; border-radius: 18px; box-shadow: var(--shadow); }

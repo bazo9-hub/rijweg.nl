@@ -213,6 +213,7 @@ function renderExamResult() {
       <div class="progress"><div style="width:${score / total * 100}%"></div></div>
       <p>${score >= need ? txt.pass : txt.fail(need)}</p>
     </div>
+    <div id="resultMore"></div>
     <h2>${txt.review}</h2>
     ${score ? `<p>${txt.reviewHint}</p>` : ""}
     ${exam.questions.map((q, n) => renderReview(exam, n, lang)).join("")}
@@ -222,6 +223,7 @@ function renderExamResult() {
     </div>`;
   document.getElementById("backBtn").addEventListener("click", leaveExam);
   document.getElementById("retryBtn").addEventListener("click", () => startExam(current.index));
+  document.dispatchEvent(new Event("examresult")); // other scripts put their part in #resultMore
 }
 
 document.addEventListener("langchange", renderExams);
