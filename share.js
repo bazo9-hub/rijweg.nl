@@ -17,7 +17,7 @@ const SHARE_TEXT = {
     alt: (s, n, e) => `Afbeelding van het resultaat: ${s} van ${n} bij ${e}`, line: (s, n, e) => `Ik had ${s} van de ${n} goed bij het oefenexamen ‘${e}’ op RijWeg NL.`, foot: "Oefen gratis voor je theorie-examen", file: "rijweg-resultaat"
   }
 };
-const SITE_ADDRESS = document.querySelector('meta[property="og:url"]').content;
+const SITE_ADDRESS = new URL("./", location.href).href; // where the site is open now, without ?… and #…
 
 /* ---------- Drawing: also used for other pictures ---------- */
 
@@ -115,7 +115,7 @@ function drawResult({ title, score, total, need, nickname }) {
     write(ok ? txt.pass : txt.fail, 540, 841, 44, { max: width - 50 });
     if (nickname) write(nickname, 540, 916, 42, { dir: nameDir(nickname) });
     write(txt.foot, 540, nickname ? 954 : 936, 28, { weight: 400, color: "#cfe0ff" });
-    write(SITE_ADDRESS.replace(/^https:\/\/|\/$/g, ""), 540, nickname ? 988 : 980, 28, { dir: "ltr" });
+    write(SITE_ADDRESS.replace(/^https?:\/\/|\/$/g, ""), 540, nickname ? 988 : 980, 28, { dir: "ltr" });
   });
 }
 

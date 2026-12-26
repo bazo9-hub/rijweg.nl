@@ -2,16 +2,21 @@
 <html lang="nl" dir="ltr">
 <head>
   <meta charset="utf-8" />
+  <script>
+    // The old address goes to the new one, with the same ?… and #…. Not without internet: then the saved copy keeps working.
+    if (location.hostname === "bazo9-hub.github.io" && navigator.onLine) location.replace("https://rijwegtheorie.nl/" + location.search + location.hash);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>RijWeg NL | Nederlandse rijtheorie</title>
   <meta name="description" content="Nederlandse rijtheorie: gratis lessen en oefenexamens in het Arabisch en Nederlands voor rijbewijs B. دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B." />
-  <!-- Preview when the link is shared, for example on WhatsApp. The addresses must be complete: change them if the site moves to its own domain. -->
+  <link rel="canonical" href="https://rijwegtheorie.nl/" />
+  <!-- Preview when the link is shared, for example on WhatsApp. The addresses must be complete. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RijWeg NL" />
   <meta property="og:title" content="RijWeg NL | Nederlandse rijtheorie | نظرية القيادة الهولندية" />
   <meta property="og:description" content="Nederlandse rijtheorie: gratis lessen en oefenexamens in het Arabisch en Nederlands voor rijbewijs B. دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B." />
-  <meta property="og:url" content="https://bazo9-hub.github.io/rijweg.nl/" />
-  <meta property="og:image" content="https://bazo9-hub.github.io/rijweg.nl/images/logo-share.png" />
+  <meta property="og:url" content="https://rijwegtheorie.nl/" />
+  <meta property="og:image" content="https://rijwegtheorie.nl/images/logo-share.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -19,6 +24,10 @@
   <meta property="og:locale" content="nl_NL" />
   <meta property="og:locale:alternate" content="ar_AR" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RijWeg NL | Nederlandse rijtheorie | نظرية القيادة الهولندية" />
+  <meta name="twitter:description" content="Nederlandse rijtheorie: gratis lessen en oefenexamens in het Arabisch en Nederlands voor rijbewijs B. دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B." />
+  <meta name="twitter:image" content="https://rijwegtheorie.nl/images/logo-share.png" />
+  <meta name="twitter:image:alt" content="RijWeg NL" />
   <!-- The site as an app (pwa.js, sw.js). All paths are relative, so nothing changes on an own domain. -->
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png" />
