@@ -1,14 +1,15 @@
 // legal.js
 // The pages in the footer: privacy, terms of use and copyright.
 // Update the privacy page when the site starts to use a form, statistics, advertising or cookies.
-const LEGAL_DATE = { ar: "آخر تحديث: 25 ديسمبر 2026", nl: "Laatst bijgewerkt: 25 december 2026" };
+const LEGAL_DATE = { ar: "آخر تحديث: 27 ديسمبر 2026", nl: "Laatst bijgewerkt: 27 december 2026" };
 
 const LEGAL = {
   privacy: {
     ar: {
       title: "سياسة الخصوصية",
       text: [
-        "يمكنك استعمال الموقع كاملاً بدون حساب. لا إعلانات ولا إحصاءات ولا ملفات تعريف ارتباط (cookies).",
+        "يمكنك استعمال الموقع كاملاً بدون حساب. لا إعلانات ولا ملفات تعريف ارتباط (cookies).",
+        "نستعمل Umami، وهي أداة إحصاءات تحترم الخصوصية وتعمل بدون ملفات تعريف ارتباط (cookies)، لعدّ الزيارات بشكل مجهول (الصفحة والبلد ونوع الجهاز). لا تحتوي الإحصاءات على بيانات شخصية ولا عناوين IP.",
         "على جهازك نحفظ: اختيار اللغة، وأنك رأيت الجولة القصيرة، والوضع النهاري أو الليلي، واختيار الصوت، ونقاطك وتقدمك (أجزاء الدروس التي قرأتها، وأفضل نتائجك في الامتحانات واللعبة، والنجوم). بدون حساب تبقى النقاط على جهازك فقط. إجاباتك في الامتحانات لا تُحفظ وتختفي عند إغلاق الصفحة. نحفظ فقط الأسئلة التي أخطأت فيها: على جهازك، وإذا سجّلت الدخول، في حسابك الخاص. ومن لعبة فريق علامات المرور نحفظ على جهازك أيضاً دفتر العلامات (العلامات التي تعرفها) واختيار الوضع الهادئ. نحفظ تقدمك في التحدي اليومي على جهازك، وإذا سجّلت الدخول، في حسابك الخاص. وينطبق هذا أيضاً على تقدمك في بطاقات الكلمات، وتاريخ امتحانك، والأسئلة التي أجبت عنها بشكل صحيح، وأوسمتك، والأسئلة وأجزاء الدروس التي حفظتها بالنجمة، والمواقف التي عرفتها في «من يمر أولاً؟»، وشكل سيارتك ولونها.",
         "إذا أنشأت حساباً نحفظ أيضاً: بريدك الإلكتروني لتسجيل الدخول، واسمك المستعار، ونقاطك وتقدمك، وتقييمك للموقع بالنجوم إن أعطيته. كلمة السر تعالجها Google، ولا نستطيع رؤيتها. إذا بلّغت عن خطأ، نحفظ بلاغك مع معرّف المستخدم الخاص بك.",
         "الاسم المستعار والنقاط معلومات عامة: يراها كل زائر في لوحة المتصدرين. يُحفظ تقييمك (عدد النجوم فقط) مع معرّف المستخدم الخاص بك. يعرض الموقع المتوسط فقط، لكن من لديه معرفة تقنية يستطيع قراءة التقييمات منفردة. أما بريدك الإلكتروني وتقدمك فلا يراهما الزوار الآخرون.",
@@ -21,7 +22,8 @@ const LEGAL = {
     nl: {
       title: "Privacybeleid",
       text: [
-        "Je kunt de hele website zonder account gebruiken. Er zijn geen advertenties, geen statistieken en geen cookies.",
+        "Je kunt de hele website zonder account gebruiken. Er zijn geen advertenties en geen cookies.",
+        "We gebruiken Umami, een privacyvriendelijk statistiekprogramma zonder cookies, om anonieme bezoeken te tellen (pagina, land, soort apparaat). In de statistieken staan geen persoonsgegevens en geen IP-adressen.",
         "Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto.",
         "Maak je een account, dan bewaren we ook: je e-mailadres om in te loggen, je bijnaam, je punten, je voortgang en, als je die geeft, je sterren voor de website. Je wachtwoord wordt verwerkt door Google; wij kunnen het niet zien. Meld je een fout, dan bewaren we je melding met je gebruikers-ID.",
         "Je bijnaam en punten zijn openbaar: elke bezoeker ziet ze op de ranglijst. Je beoordeling (alleen het aantal sterren) bewaren we met je gebruikers-ID. De website toont alleen het gemiddelde, maar iemand met technische kennis kan losse beoordelingen lezen. Je e-mailadres en je voortgang zijn niet zichtbaar voor andere bezoekers.",
