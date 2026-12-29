@@ -1,11 +1,12 @@
 // street.js: lines on the road, signs, traffic lights and parked cars. Drawn by the game over any environment.
 import { flatten, scatter } from "./parts.js";
+import { coloured } from "./materials.js";
 const RAD = Math.PI / 180;
 
-export async function makeStreet(T, roads, assets, quality) {
+export async function makeStreet(T, roads, assets, quality, plain) {
   const group = new T.Group(), trash = [], own = x => (trash.push(x), x), obstacles = [];
   /* ---------- Paint ---------- */
-  const paint = own(new T.MeshStandardMaterial({ color: 0xe8e6df, roughness: .75, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, depthWrite: false }));
+  const paint = own(new T.MeshStandardMaterial({ color: 0xc9c7c0, roughness: .75, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, depthWrite: false }));
   paint.onBeforeCompile = s => { // worn by tyres
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSpot;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSpot = position;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
@@ -13,7 +14,7 @@ export async function makeStreet(T, roads, assets, quality) {
       float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1., 0.)), f.x), mix(h2(i + vec2(0., 1.)), h2(i + 1.), f.x), f.y); }`)
       .replace("#include <map_fragment>", "#include <map_fragment>\n{ float n = n2(vSpot.xz * 1.1) * .45 + n2(vSpot.xz * 9.) * .35 + n2(vSpot.xz * 34.) * .2; diffuseColor.a *= smoothstep(.16, .5, n) * .92; }");
   };
-  const flat = [], tri = (...p) => { const [a, b, c] = p; if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0) p.reverse(); p.forEach(q => flat.push(q[0], .02, -q[1])); };
+  const flat = [], tri = (...p) => { const [a, b, c] = p; if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0) p.reverse(); p.forEach(q => flat.push(q[0], .042, -q[1])); };
   const quad = (a, b, c, d) => { tri(a, b, c); tri(a, c, d); };
   const strip = (a, b, w) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l * w / 2, ny = (b[0] - a[0]) / l * w / 2; quad([a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]); };
   const dashes = (a, b, w, dash, gap) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), at = s => [a[0] + (b[0] - a[0]) * s / l, a[1] + (b[1] - a[1]) * s / l]; for (let s = 0; s < l; s += dash + gap) strip(at(s), at(Math.min(l, s + dash)), w); };
@@ -43,16 +44,18 @@ export async function makeStreet(T, roads, assets, quality) {
     let seed = 5; const worn = [[], [], [], []]; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     for (const way of [[[-86, 81], [-15, 12]], [[2, -7], [100, -108]], [[-82, 86], [-14, 16]], [[-14, -14], [-78, -83]], ...ways.map(w => [w[0], w.at(-1)])]) for (let i = 0; i < 16; i++) {
       const s = rnd(), k = [0, 0, 1, 2, 3][rnd() * 5 | 0], a = Math.atan2(way[1][1] - way[0][1], way[1][0] - way[0][0]);
-      worn[k].push([way[0][0] + (way[1][0] - way[0][0]) * s + (rnd() - .5) * 2.4, way[0][1] + (way[1][1] - way[0][1]) * s + (rnd() - .5) * 2.4, .012,
+      worn[k].push([way[0][0] + (way[1][0] - way[0][0]) * s + (rnd() - .5) * 2.4, way[0][1] + (way[1][1] - way[0][1]) * s + (rnd() - .5) * 2.4, .032,
         a + (k === 2 ? (rnd() - .5) * .12 : k === 1 ? 0 : rnd() * 6), k === 2 ? [7, 1, 2] : k === 1 ? [1.4 + rnd() * 2, 1, 1 + rnd()] : [2.4, 1, 2.4]]);
     }
     worn.forEach((places, k) => own(scatter(T, group, [{ geometry: plane, material: kinds[k] }], places, { cell: 400 })));
   }
 
   /* ---------- Signs ---------- */
-  const steel = own(new T.MeshStandardMaterial({ color: 0x9aa0a5, roughness: .45, metalness: .7 })), black = own(new T.MeshStandardMaterial({ color: 0x15171a, roughness: .6 }));
+  // Posts and housings never move: together they are one object. The lamps are one object too, with a colour for each lamp.
+  const still = [], glow = [], STEEL = [.3, .31, .32], BLACK = [.012, .013, .015];
+  const fixed = (g, at, look) => g.rotateY(look * RAD + Math.PI / 2).translate(at[0], 0, -at[1]);
   const facing = (o, at, look) => { o.position.set(at[0], 0, -at[1]); o.rotation.y = look * RAD + Math.PI / 2; group.add(o); };
-  const post = (h, r = .035) => { const m = new T.Mesh(own(new T.CylinderGeometry(r, r, h, 10).translate(0, h / 2, 0)), steel); m.castShadow = true; return m; };
+  const post = (h, r = .035) => coloured(T, new T.CylinderGeometry(r, r, h, 10).translate(0, h / 2, 0), ...STEEL);
   await Promise.all(roads.SIGNS.map(async sign => {
     const image = new Image(); image.src = new URL("../../images/" + sign.file, import.meta.url).href;
     await image.decode();
@@ -60,47 +63,46 @@ export async function makeStreet(T, roads, assets, quality) {
     const map = own(new T.CanvasTexture(c)); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8;
     const o = new T.Group(), y = sign.low ? 2 : 2.35, w = .66, plate = new T.PlaneGeometry(w, w * k);
     const face = new T.Mesh(own(plate), own(new T.MeshStandardMaterial({ map, transparent: true, alphaTest: .4, roughness: .4 }))), back = new T.Mesh(plate, own(new T.MeshStandardMaterial({ map, alphaTest: .4, color: 0x555555, side: T.DoubleSide })));
-    face.position.set(0, y, .045); back.position.set(0, y, .04); face.castShadow = true; o.add(post(y + w * k / 2 + .05), back, face); facing(o, sign.at, sign.look); obstacles.push({ x: sign.at[0], y: sign.at[1], r: .05 });
+    face.position.set(0, y, .045); back.position.set(0, y, .04); face.castShadow = true; still.push(fixed(post(y + w * k / 2 + .05), sign.at, sign.look)); o.add(back, face); facing(o, sign.at, sign.look); obstacles.push({ x: sign.at[0], y: sign.at[1], r: .05 });
   }));
 
   /* ---------- Traffic lights ---------- */
-  const lights = {}, lens = own(new T.SphereGeometry(.1, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(1, 1, .35)), border = own(new T.MeshStandardMaterial({ color: 0xf2f2ee, roughness: .6 }));
+  const lights = {}, lens = own(new T.SphereGeometry(.1, 14, 4, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(1, 1, .35));
+  const ON = { red: [1, .035, .012], yellow: [1, .36, .01], green: [.02, .82, .33] }, OFF = [.012, .012, .012]; let corner = 0;
   for (const [name, l] of Object.entries(roads.LIGHTS)) {
-    const lamps = { red: 0xff0a02, yellow: 0xff8a00, green: 0x00d860 }; const on = {};
-    for (const [k, c] of Object.entries(lamps)) on[k] = own(new T.MeshStandardMaterial({ color: 0x0c0c0c, emissive: c, emissiveIntensity: 0, roughness: .35 }));
+    const on = { red: [], yellow: [], green: [] };
     for (const at of l.posts) {
-      const o = new T.Group(); o.add(post(3.3, .055));
-      black.side = T.DoubleSide;
-      const plate = new T.Mesh(own(new T.BoxGeometry(.46, 1.1, .03)), border), dark = [new T.BoxGeometry(.38, 1.02, .2).translate(0, 2.85, .14)]; plate.position.set(0, 2.85, .06); o.add(plate);
-      // The small one at eye height, for who stands first in line
-      dark.push(new T.BoxGeometry(.13, .36, .1).translate(0, 1.45, .09));
+      const add = (g, c) => still.push(fixed(coloured(T, g.index ? g.toNonIndexed() : g, ...c), at, l.look));
+      add(post(3.3, .055), STEEL); add(new T.BoxGeometry(.46, 1.1, .03).translate(0, 2.85, .06), [.72, .72, .7]); add(new T.BoxGeometry(.38, 1.02, .2).translate(0, 2.85, .14), BLACK);
+      add(new T.BoxGeometry(.13, .36, .1).translate(0, 1.45, .09), BLACK); // the small one at eye height, for who stands first in line
       ["red", "yellow", "green"].forEach((k, i) => {
-        o.add(new T.Mesh(own(T.mergeGeometries([lens.clone().translate(0, 3.17 - i * .32, .24), lens.clone().scale(.42, .42, .42).translate(0, 1.56 - i * .11, .14)])), on[k]));
-        dark.push(new T.CylinderGeometry(.125, .125, .16, 16, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(0, 3.17 - i * .32, .3));
+        const hood = new T.CylinderGeometry(.125, .125, .16, 16, 1, true, Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(0, 3.17 - i * .32, .3).toNonIndexed(), inside = hood.clone(), p = inside.attributes.position, n = inside.attributes.normal;
+        for (let t = 0; t < p.count; t += 3) { const a = [p.getX(t), p.getY(t), p.getZ(t)]; p.setXYZ(t, p.getX(t + 1), p.getY(t + 1), p.getZ(t + 1)); p.setXYZ(t + 1, ...a); } for (let t = 0; t < n.count; t++) n.setXYZ(t, -n.getX(t), -n.getY(t), -n.getZ(t));
+        add(hood, BLACK); add(inside, BLACK);
+        for (const g of [lens.clone().translate(0, 3.17 - i * .32, .24), lens.clone().scale(.42, .42, .42).translate(0, 1.56 - i * .11, .14)]) { const x = fixed(coloured(T, g.toNonIndexed(), ...OFF), at, l.look), count = x.attributes.position.count; glow.push(x); on[k].push([corner, count]); corner += count; }
       });
-      const house = new T.Mesh(own(T.mergeGeometries(dark)), black); house.castShadow = true; o.add(house);
-      facing(o, at, l.look); obstacles.push({ x: at[0], y: at[1], r: .08 });
+      obstacles.push({ x: at[0], y: at[1], r: .08 });
     }
     lights[name] = on;
   }
+  const lamps = new T.Mesh(own(T.mergeGeometries(glow)), own(new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false }))); lamps.matrixAutoUpdate = false; group.add(lamps);
+  const posts = new T.Mesh(own(T.mergeGeometries(still.map(g => g.index ? g.toNonIndexed() : g))), plain); posts.castShadow = true; posts.receiveShadow = true; posts.matrixAutoUpdate = false; group.add(posts);
 
-  /* ---------- Parked cars ---------- */
-  const models = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
-  const [traffic, covered] = await Promise.all(["traffic", "covered"].map(async n => flatten(T, (await models.loadAsync(new URL(`mod/${n}.glb`, assets).href)).scene)));
-  const PAINT = [0x2d3640, 0x8b1f1a, 0xb9bdc0, 0x1f4b7a].map(c => new T.Color(c));
-  const parked = [[traffic, roads.PARKED.filter(p => p[3] !== 3)], [covered, roads.PARKED.filter(p => p[3] === 3)]].map(([parts, list]) => own(scatter(T, group, parts.map(part => {
-    if (!/^Paint 1/.test(part.material.name)) return part;
-    const material = own(part.material.clone()); material.color.set(0xffffff); return { geometry: part.geometry, material, colour: true };
-  }), list.map(([x, y, a]) => [x, y, 0, a * RAD + Math.PI / 2, 1]), { cell: 60, far: quality === "low" ? 50 : 90, cast: quality !== "low", tint: i => PAINT[(list[i][3] + i) % 4] })));
+  /* ---------- Parked cars: one under a cover. The others are in fleet.js ---------- */
+  const covered = flatten(T, (await new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder).loadAsync(new URL("mod/covered.glb", assets).href)).scene);
+  const list = roads.PARKED.filter(p => p[3] === 3), parked = own(scatter(T, group, covered, list.map(([x, y, a]) => [x, y, 0, a * RAD + Math.PI / 2, 1]), { cell: 60, far: quality === "low" ? 50 : 90, cast: quality !== "low" }));
   for (const [x, y, a] of roads.PARKED) for (const k of [-1.5, 0, 1.5]) obstacles.push({ x: x + Math.cos(a * RAD) * k, y: y + Math.sin(a * RAD) * k, r: .85 });
 
-  let clock = 0;
+  let clock = 0, shown = "";
   return {
-    group, obstacles, traffic, PAINT,
+    group, obstacles,
     update(dt, states, x, y) {
-      for (const p of parked) p.update(x, y);
-      clock += dt;
-      for (const [name, on] of Object.entries(lights)) { const s = states[name]; for (const k in on) on[k].emissiveIntensity = s === k || s === "blink" && k === "yellow" && clock % 1.1 < .55 ? 1.2 : 0; }
+      parked.update(x, y); clock += dt;
+      const now = Object.entries(lights).flatMap(([name, on]) => { const s = states[name]; return Object.keys(on).map(k => s === k || s === "blink" && k === "yellow" && clock % 1.1 < .55 ? 1 : 0); }).join("");
+      if (now === shown) return; shown = now;
+      const c = lamps.geometry.attributes.color; let i = 0;
+      for (const on of Object.values(lights)) for (const [k, places] of Object.entries(on)) { const v = now[i++] === "1" ? ON[k] : OFF; for (const [from, count] of places) for (let n = from; n < from + count; n++) c.setXYZ(n, ...v); }
+      c.needsUpdate = true;
     },
     dispose() { for (const x of trash) x.dispose?.(); }
   };

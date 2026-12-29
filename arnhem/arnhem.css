@@ -1,5 +1,6 @@
 /* arnhem.css: the driving game. Loaded by start.js, only on its own page. Every name starts with ar-. */
-.ar-open, .ar-open body { overflow: hidden; }
+.ar-open, .ar-open body { overflow: hidden; overscroll-behavior: none; }
+.ar-open body > :not(.ar-stage) { display: none !important; } /* the page behind the game cannot scroll and costs nothing */
 .ar-intro { max-width: 900px; margin-inline: auto; }
 .ar-intro h1 { color: var(--heading); font-size: var(--t5); }
 .ar-intro h2 { color: var(--heading); font-size: var(--t3); }
@@ -50,33 +51,67 @@
 .ar-osm { position: absolute; bottom: 2px; right: max(6px, env(safe-area-inset-right)); font-size: 11px; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .ar-osm a { color: inherit; }
 
-.ar-controls { position: absolute; inset: auto max(12px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+.ar-controls { position: absolute; inset: auto max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
 .ar-side { display: flex; align-items: flex-end; gap: 10px; }
-.ar-side > *, .ar-box > * { pointer-events: auto; }
-.ar-row { display: flex; gap: 8px; }
-.ar-touch { display: none; }
+.ar-left { flex-direction: column; align-items: flex-start; }
+.ar-side button { pointer-events: auto; }
+.ar-row { display: flex; align-items: flex-end; gap: 10px; }
+.ar-touch, .ar-is-easy .ar-manual, .ar-stage:not(.ar-is-easy) .ar-easy { display: none !important; }
 .ar-box { display: grid; gap: 8px; }
 .ar-engine { min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: #ff7a1a; color: #0a2146; font: inherit; font-weight: 700; cursor: pointer; }
-.ar-pedal { position: relative; width: 62px; height: 118px; overflow: hidden; border: 2px solid rgba(255, 255, 255, .65); border-radius: 12px; background: rgba(11, 42, 91, .6); touch-action: none; }
-.ar-pedal i { position: absolute; inset: 0; background: #1d5fd0; transform: scaleY(0); transform-origin: top; }
-.ar-gas i { background: #ff7a1a; }
-.ar-pedal span { position: absolute; inset-inline: 0; bottom: 8px; font-size: .74rem; font-weight: 700; text-align: center; }
-.ar-wheel { width: 124px; height: 124px; border-radius: 50%; background: rgba(11, 42, 91, .5); touch-action: none; }
-.ar-wheel svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; }
+.ar-back { font-size: 1.25rem; }
+/* Big buttons for thumbs. input.js follows the fingers and counts a border around each button too. */
+.ar-hands .ar-touch { display: flex !important; justify-content: center; }
+.ar-hands .ar-gate.ar-touch { display: grid !important; }
+.ar-hands.ar-is-easy .ar-manual { display: none !important; }
+.ar-steer, .ar-pedal { position: relative; display: grid; place-items: center; overflow: hidden; border: 2px solid rgba(255, 255, 255, .6); border-radius: 18px; background: rgba(11, 42, 91, .58); pointer-events: auto; touch-action: none; }
+.ar-steer { width: 88px; height: 88px; }
+.ar-steer svg { width: 52px; height: 52px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.ar-steer.down { background: #1d5fd0; border-color: #fff; }
+.ar-pedal { width: 82px; height: 96px; }
+.ar-pedal.ar-gas { height: 128px; }
+.ar-pedal[data-hold="clutch"] { width: 78px; height: 88px; }
+.ar-pedal[data-hold="clutch"] span { font-size: .78rem; }
+.ar-pedal.down { border-color: #fff; }
+.ar-pedal i { position: absolute; inset: 0; background: #1d5fd0; transform: scaleY(0); transform-origin: bottom; }
+.ar-gas i { background: #d95f0b; }
+.ar-pedal span { position: relative; font-size: .9rem; font-weight: 700; }
 .ar-gate { grid-template-columns: repeat(3, 46px); gap: 5px; }
-.ar-gate button { height: 44px; border: 2px solid rgba(255, 255, 255, .65); border-radius: 10px; background: rgba(11, 42, 91, .7); color: #fff; font: 700 1.1rem inherit; font-family: inherit; }
+.ar-gate button { height: 42px; border: 2px solid rgba(255, 255, 255, .6); border-radius: 10px; background: rgba(11, 42, 91, .7); color: #fff; font: 700 1.1rem inherit; font-family: inherit; }
 .ar-gate button.on { background: #ff7a1a; color: #0a2146; }
-.ar-gate .ar-n { grid-column: 1 / -1; height: 40px; }
-@media (pointer: coarse) {
-  .ar-touch { display: block; }
-  .ar-gate { display: grid; }
-}
+.ar-gate .ar-n { grid-column: 1 / -1; height: 34px; }
+
+/* The first time: what does what */
+.ar-teach { position: absolute; inset: 0; display: grid; place-items: center; padding: 10px; background: rgba(8, 26, 56, .4); }
+.ar-teach > div { position: relative; overflow: hidden; width: min(100%, 400px); padding: 14px 20px 18px; border-radius: 18px; background: #0b2a5b; }
+.ar-teach h2 { margin: 0 0 4px; font-size: 1.2rem; color: #fff; }
+.ar-teach ul { margin: 0; padding: 0; list-style: none; }
+.ar-teach li { display: flex; align-items: center; gap: 12px; padding-block: 5px; }
+.ar-teach li b { min-width: 6.2rem; color: #ffa45c; }
+.ar-teach .btn { width: 100%; margin: 10px 0 0; }
+.ar-teach i { position: absolute; bottom: 0; inset-inline-start: 0; height: 5px; width: 100%; background: #ff7a1a; animation: ar-time var(--time) linear forwards; }
+@keyframes ar-time { to { width: 0; } }
+.ar-hands .ar-teach { pointer-events: none; background: none; align-items: start; padding-top: 54px; z-index: 2; }
+.ar-hands .ar-teach > div { width: min(64vw, 580px); padding: 8px 18px 14px; pointer-events: auto; }
+.ar-hands .ar-teach ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+.ar-hands .ar-teach li { gap: 8px; padding-block: 3px; font-size: .9rem; line-height: 1.25; }
+.ar-hands .ar-teach li b { flex: none; min-width: 0; white-space: nowrap; }
+.ar-hands .ar-teach .btn { min-height: 44px; margin-top: 4px; padding-block: 6px; }
+.ar-teaching .ar-tip { opacity: 0; }
+.ar-teaching .ar-steer, .ar-teaching .ar-pedal, .ar-teaching .ar-gate button, .ar-teaching .ar-signal { box-shadow: 0 0 0 3px #ffa45c; }
+
+/* A phone held upright */
+.ar-rotate { display: none; position: absolute; inset: 0; z-index: 5; place-content: center; justify-items: center; gap: 6px; background: #0b2a5b; text-align: center; }
+.ar-rotate svg { width: 120px; height: 120px; margin-bottom: 14px; fill: none; stroke: #ff9443; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ar-rotate .ar-upright { stroke: #6f8fc4; stroke-dasharray: 4 5; }
+.ar-rotate p { margin: 0; font-size: 1.5rem; font-weight: 700; }
+@media (orientation: portrait) { .ar-hands .ar-rotate { display: grid; } }
 
 .ar-load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; background: #0b2a5b; text-align: center; }
 .ar-load div { width: min(70vw, 320px); height: 10px; border-radius: 5px; background: #26406f; overflow: hidden; }
 .ar-load i { display: block; width: 0; height: 100%; background: #ff7a1a; transition: width .3s; }
-.ar-panel { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; background: rgba(8, 26, 56, .62); overflow: auto; touch-action: pan-y; }
-.ar-card { width: min(100%, 560px); padding: 20px 24px; border-radius: 18px; background: var(--surface); color: var(--text); }
+.ar-panel { position: absolute; inset: 0; display: flex; padding: 12px; background: rgba(8, 26, 56, .62); overflow: auto; touch-action: pan-y; }
+.ar-card { margin: auto; width: min(100%, 560px); padding: 20px 24px; border-radius: 18px; background: var(--surface); color: var(--text); }
 .ar-card h2 { margin: 0 0 8px; color: var(--heading); font-size: var(--t3); }
 .ar-card h3 { margin: 16px 0 6px; color: var(--heading); }
 .ar-card .ar-wrong { color: var(--wrong); }
@@ -103,27 +138,18 @@
 .ar-list small { display: block; color: var(--wrong); }
 .ar-list b { display: inline-block; width: 3rem; text-align: end; }
 
-/* A phone held upright: the pedals go in two rows */
-@media (pointer: coarse) and (orientation: portrait) {
-  .ar-controls { bottom: max(14px, env(safe-area-inset-bottom)); }
-  .ar-side { flex-wrap: wrap; width: 47vw; gap: 8px; }
-  .ar-side:last-child { justify-content: flex-end; }
-  .ar-side:last-child .ar-box { order: -1; }
-  .ar-side:first-child .ar-row { order: -1; width: 100%; }
-  .ar-pedal { width: 66px; height: 104px; }
-  .ar-side:first-child .ar-pedal { order: 3; width: 104px; height: 84px; }
-  .ar-wheel { width: 112px; height: 112px; order: 2; }
-  .ar-dash { bottom: 336px; }
-}
-@media (pointer: coarse) and (orientation: landscape) {
-  .ar-dash { gap: 12px; padding: 5px 12px; }
-  .ar-dash b { font-size: 1.4rem; }
-  .ar-rpm { display: none !important; }
-  .ar-side:first-child { display: grid; grid-template-columns: auto auto; }
-  .ar-side:first-child .ar-row { grid-column: 1 / -1; }
-  .ar-pedal { width: 58px; height: 108px; }
-  .ar-wheel { width: 112px; height: 112px; }
-  .ar-osm { bottom: 1px; }
-}
+/* On a phone the numbers go to the top, so that nothing lies over the road */
+.ar-hands .ar-dash { top: max(8px, env(safe-area-inset-top)); bottom: auto; gap: 14px; padding: 5px 16px; }
+.ar-hands .ar-dash b { font-size: 1.35rem; }
+.ar-hands .ar-rpm { display: none; }
+.ar-hands .ar-tip { top: 80px; left: max(14px, env(safe-area-inset-left)); transform: none; max-width: 36vw; padding: 6px 14px; font-size: .92rem; }
+.ar-hands .ar-goal { padding: 6px 12px; max-width: 34vw; }
+.ar-hands .ar-goal b { font-size: .95rem; }
+.ar-hands .ar-limit { width: 46px; height: 46px; border-width: 5px; font-size: 1.05rem; }
+.ar-hands .ar-left .ar-round { width: 88px; height: 44px; }
+.ar-hands .ar-osm { bottom: 0; font-size: 10px; line-height: 12px; left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; }
+.ar-used { margin: 0 0 8px; }
+.ar-mode { margin-block: -6px var(--s3); }
+@media (max-width: 720px) { .ar-hands .ar-steer { width: 76px; height: 80px; } .ar-hands .ar-left .ar-round { width: 76px; } .ar-hands .ar-pedal { width: 70px; } .ar-hands .ar-gate { grid-template-columns: repeat(3, 40px); } .ar-hands .ar-pedal[data-hold="clutch"] { width: 66px; } .ar-hands .ar-pedal[data-hold="clutch"] span { font-size: .7rem; } .ar-hands .ar-side, .ar-hands .ar-row { gap: 7px; } }
 @media (max-width: 560px) { .ar-facts { grid-template-columns: repeat(2, 1fr); } .ar-card { padding: 16px; } }
-@media (prefers-reduced-motion: reduce) { .ar-tip, .ar-load i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ar-teach i { animation-timing-function: steps(5); } .ar-tip, .ar-load i { transition: none; } }

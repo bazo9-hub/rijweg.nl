@@ -12,15 +12,19 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 // Torque with the pedal on the floor, in newton metre
 const fullTorque = rpm => rpm > CAR.limit ? 0 : 152 * Math.max(.35, 1 - ((rpm - 3700) / 4600) ** 2);
 // How hard the clutch grips: nothing with the pedal down, the biting point is about half way
+// The car does not go much faster than 60 km/h: this is a city. Too fast is still possible, and still a mistake.
+const TOP = 60 / 3.6, fade = v => clamp((TOP - Math.abs(v)) / 2.2, 0, 1);
+// How far the front wheels turn at most. In a bend you feel at most a third of your weight, so the car stays calm at speed.
+export const mostSteer = v => Math.min(.6, Math.atan(3.3 * CAR.base / Math.max(1, v * v)));
 export const clutchGrip = pedal => { const x = clamp((1 - pedal - .28) / .5, 0, 1); return x * x * (3 - 2 * x); };
 
 export function createCar(place = { x: 0, y: 0, heading: 0 }) {
   const car = {
-    ...place, v: 0, rpm: 0, gear: "N", on: false, steer: 0, slip: 0, load: 0, accel: 0, yaw: 0, distance: 0,
+    ...place, v: 0, rpm: 0, gear: "N", on: false, steer: 0, slip: 0, load: 0, accel: 0, yaw: 0, distance: 0, easy: false,
     events: [], // "start", "stall", "grind", "shift", emptied by the reader
     get kmh() { return Math.abs(this.v) * 3.6; }
   };
-  let rest = 0;
+  let rest = 0, pushed = 0;
 
   car.start = pedals => {
     if (car.on) return true;
@@ -47,28 +51,35 @@ export function createCar(place = { x: 0, y: 0, heading: 0 }) {
     let torque = 0;
     if (car.on) {
       const idle = clamp((CAR.idle - car.rpm) * .45, 0, 88);
-      torque = Math.max(pedals.gas * fullTorque(car.rpm), idle);
+      torque = Math.max(pedals.gas * fullTorque(car.rpm) * fade(car.v), idle);
     }
     const drag = car.rpm > 1 ? 9 + car.rpm * .0042 : 0;
     // The clutch pulls the engine and the wheels to the same speed, as strong as it grips
     let clutch = 0;
     const grip = clutchGrip(pedals.clutch);
-    if (ratio) {
+    if (ratio && !car.easy) {
       const wheelSide = car.v / CAR.wheel * ratio, slip = w - wheelSide;
       const heavy = CAR.mass * CAR.wheel ** 2 / ratio ** 2;
       clutch = clamp(slip / dt / (1 / ENGINE_INERTIA + 1 / heavy), -CLUTCH_MAX * grip, CLUTCH_MAX * grip);
       car.slip = slip * RPM;
     } else car.slip = 0;
-    w = Math.max(0, w + (torque - drag - clutch) / ENGINE_INERTIA * dt);
+    if (car.easy) { // the gearbox does the work: the engine follows the wheels, and slips a little while pulling away
+      const want = Math.max(CAR.idle + pedals.gas * 1100, Math.abs(car.v / CAR.wheel * ratio) * RPM);
+      w += (want / RPM - w) * Math.min(1, dt * 9);
+    } else w = Math.max(0, w + (torque - drag - clutch) / ENGINE_INERTIA * dt);
     car.rpm = w * RPM;
     car.load = car.on ? pedals.gas : 0;
-    if (car.on && car.rpm < CAR.stall) { car.on = false; car.events.push("stall"); }
+    if (car.on && !car.easy && car.rpm < CAR.stall) { car.on = false; car.events.push("stall"); }
 
     // The forces on the car
-    const pull = clamp(clutch * ratio / CAR.wheel * .93, -CAR.mass * G * .55, CAR.mass * G * .55);
+    // Easy mode: the pedal asks for an acceleration, strong at first and less at speed. Without gas the engine slows the car down.
+    const ask = pedals.gas * (2.7 - 1.1 * Math.min(1, Math.abs(car.v) / 14)) * fade(car.v) - (pedals.gas < .05 ? .45 * Math.min(1, Math.abs(car.v)) : 0);
+    pushed += ((car.easy ? ask : 0) - pushed) * Math.min(1, dt * 7);
+    const pull = car.easy ? pushed * CAR.mass * (car.gear === "R" ? -.6 : 1) + Math.sign(ratio) * pedals.gas * 160 : clamp(clutch * ratio / CAR.wheel * .93, -CAR.mass * G * .55, CAR.mass * G * .55);
     const hill = -CAR.mass * G * slope;
     const push = pull + hill;
-    const hold = pedals.brake * BRAKE_MAX + 150 + .45 * car.v * car.v;
+    // The brake gives way a little just before standing still, as a good driver does
+    const hold = pedals.brake * BRAKE_MAX * (.4 + .6 * Math.min(1, Math.abs(car.v) / 1.6)) + 150 + .45 * car.v * car.v;
     const before = car.v;
     let v = car.v + push / CAR.mass * dt;
     const slow = hold / CAR.mass * dt;
@@ -77,9 +88,8 @@ export function createCar(place = { x: 0, y: 0, heading: 0 }) {
     rest += ((v - before) / dt - car.accel) * .04;
     car.accel += ((v - before) / dt - car.accel) * .04;
 
-    // Steering: the wheels turn less at speed, and the tyres hold at most .75 g
-    const most = .62 / (1 + v * v / 110);
-    car.steer += clamp(clamp(pedals.steer, -1, 1) * most - car.steer, -1.7 * dt, 1.7 * dt);
+    // Steering: the wheels follow the hands, but never suddenly. The tyres hold at most .75 g.
+    car.steer += clamp((clamp(pedals.steer, -1, 1) * mostSteer(v) - car.steer) * 14, -1.5, 1.5) * dt;
     let yaw = -v * Math.tan(car.steer) / CAR.base;
     const cap = 7.4 / Math.max(1, Math.abs(v));
     yaw = clamp(yaw, -cap, cap);

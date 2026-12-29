@@ -7,13 +7,13 @@
 //   group             everything to draw. Metres, y is up, x is east and z is south
 //   surfaceAt(x, y)   what is there, x east and y north: "road", "park", "cycle", "path", "grass", "building" or "water"
 //   obstacles         [{ x, y, r }] things you can hit, such as trees and posts
-//   update(dt, x, y)  called every frame with the place of the car, for moving water or for loading tiles
+//   update(dt, x, y, heading)  called every frame with the place of the car, for moving water or for loading tiles
 //   setQuality(name)  "low", "medium" or "high"
 //   credits           [{ name, by, licence, url, note }], shown in the game
 //   attribution()     text that has to be in view all the time, or "". It may change while driving
 //   dispose()         clean up
 //
-// options: { T: the 3D library, renderer, quality, progress(share) }
+// options: { T: the 3D library, renderer, materials (view/materials.js), kit (trees by name), sun (direction), quality, progress(share) }
 // The lines on the road, traffic lights, signs and road users are not part of it: the game draws them over any environment.
 // To add one: make the folder, add a line below and change CURRENT.
 

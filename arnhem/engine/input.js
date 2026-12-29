@@ -1,44 +1,81 @@
-// input.js: keys and touch become the same pedals, so the car reacts the same everywhere
+// input.js: keys and touch become the same pedals, so the car reacts the same everywhere.
+// Nothing jumps: a pedal goes down and comes up in a fraction of a second, and the steering starts and ends softly.
 const KEYS = { ArrowUp: "gas", ArrowDown: "brake", ArrowLeft: "left", ArrowRight: "right", ShiftLeft: "clutch", ShiftRight: "clutch", KeyC: "clutch", KeyA: "lookLeft", KeyD: "lookRight" };
 const TAPS = { KeyE: "gearUp", KeyQ: "gearDown", Enter: "engine", KeyZ: "signalLeft", KeyX: "signalRight", KeyP: "pause", Escape: "pause" };
+const MARGIN = 26; // pixels around a button that still count, so that a thumb does not have to be exact
 const toward = (now, to, by) => now < to ? Math.min(to, now + by) : Math.max(to, now - by);
 
 export function createInput(box, tap) {
-  const down = {}, touch = { gas: null, brake: null, clutch: null, steer: null, look: 0 };
-  const input = { gas: 0, brake: 0, clutch: 0, steer: 0, look: 0, indicator: null, enabled: false };
+  const down = {}, fingers = new Map();
+  const input = { gas: 0, brake: 0, clutch: 0, steer: 0, look: 0, indicator: null, enabled: false, easy: false };
+  let turning = 0, press = 0, stop = 0, drag = 0;
+
   const key = on => e => {
+    if (!on && KEYS[e.code]) down[KEYS[e.code]] = false; // letting go always counts
     if (!input.enabled || e.ctrlKey || e.metaKey || e.altKey) return;
     // Buttons keep working with Enter for people who use the keyboard
     if (on && e.code === "Enter" && e.target.closest?.(".ar-panel")) return;
     if (KEYS[e.code]) { down[KEYS[e.code]] = on; e.preventDefault(); }
     else if (on && TAPS[e.code]) { e.preventDefault(); if (!e.repeat) tap(TAPS[e.code]); }
   };
-  const press = key(true), release = key(false), clear = () => { for (const k in down) down[k] = false; touch.gas = touch.brake = touch.clutch = touch.steer = null; touch.look = 0; };
-  addEventListener("keydown", press); addEventListener("keyup", release); addEventListener("blur", clear);
 
-  // Pedals: how low the finger is decides how far the pedal goes down
-  const hold = (el, move, end) => {
-    let id = null, from = null;
-    el.addEventListener("pointerdown", e => { if (id !== null) return; id = e.pointerId; from = e; try { el.setPointerCapture(id); } catch {} e.preventDefault(); move(e, from, el.getBoundingClientRect()); });
-    el.addEventListener("pointermove", e => { if (e.pointerId === id) move(e, from, el.getBoundingClientRect()); });
-    for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) el.addEventListener(n, e => { if (e.pointerId === id) { id = null; end(); } });
+  // Touch. Every finger is followed by itself: which button is under it now? Sliding off lets go, sliding to the button
+  // next to it presses that one. The listeners are on the window, so the end of a touch is never missed.
+  const holds = [...box.querySelectorAll("[data-hold]")];
+  const under = (e, group) => {
+    let best = null, near = MARGIN;
+    for (const el of holds) {
+      if (!el.offsetParent || group && el.dataset.group !== group) continue;
+      const r = el.getBoundingClientRect(), d = Math.max(r.left - e.clientX, e.clientX - r.right, r.top - e.clientY, e.clientY - r.bottom, 0);
+      if (d < near || d === 0 && !best) { best = el; near = d; }
+    }
+    return best;
   };
-  for (const name of ["gas", "brake", "clutch"]) { const el = box.querySelector(`[data-pedal="${name}"]`); hold(el, (e, f, r) => { touch[name] = Math.max(.12, Math.min(1, (e.clientY - r.top) / r.height * 1.25)); }, () => { touch[name] = null; }); }
-  hold(box.querySelector("[data-wheel]"), (e, f, r) => { const a = Math.max(-1, Math.min(1, (e.clientX - f.clientX) / (r.width * .62))); touch.steer = Math.sign(a) * Math.abs(a) ** 1.35; }, () => { touch.steer = null; });
-  hold(box.querySelector("canvas"), (e, f, r) => { touch.look = Math.max(-1, Math.min(1, (f.clientX - e.clientX) / r.width * 3)); }, () => { touch.look = 0; });
+  const show = () => { const held = new Set([...fingers.values()].map(f => f.el)); for (const el of holds) el.classList.toggle("down", held.has(el)); };
+  const begin = e => {
+    if (!input.enabled || e.target.closest?.(".ar-panel, [data-tap], [data-shift], a")) return;
+    const el = under(e);
+    if (el) fingers.set(e.pointerId, { el, group: el.dataset.group });
+    else if (e.target.tagName === "CANVAS") fingers.set(e.pointerId, { look: e.clientX });
+    else return;
+    e.preventDefault(); show();
+  };
+  const move = e => {
+    const f = fingers.get(e.pointerId); if (!f) return;
+    if (e.pointerType === "mouse" && !e.buttons) return end(e);
+    if (f.look !== undefined) { drag = Math.max(-1, Math.min(1, (f.look - e.clientX) / box.clientWidth * 3)); return; }
+    const el = under(e, f.group); if (el !== f.el) { f.el = el; show(); }
+  };
+  const end = e => { const f = fingers.get(e.pointerId); if (!f) return; if (f.look !== undefined) drag = 0; fingers.delete(e.pointerId); show(); };
+  // Some browsers forget to say that a finger went away. The list of fingers on the glass never lies.
+  const count = e => { if (!e.touches.length && fingers.size) { fingers.clear(); drag = 0; show(); } };
+
+  const clear = () => { for (const k in down) down[k] = false; fingers.clear(); drag = 0; show(); };
+  const pressKey = key(true), releaseKey = key(false);
+  addEventListener("keydown", pressKey); addEventListener("keyup", releaseKey); addEventListener("blur", clear);
+  box.addEventListener("pointerdown", begin); addEventListener("pointermove", move); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+  addEventListener("touchend", count); addEventListener("touchcancel", count);
 
   input.update = (dt, car) => {
-    const want = (name) => touch[name] ?? (down[name] ? 1 : 0);
-    input.gas = toward(input.gas, want("gas"), dt * (touch.gas === null ? 2.2 : 9));
-    input.brake = toward(input.brake, want("brake"), dt * (touch.brake === null ? 2.6 : 9));
+    const held = {}; for (const f of fingers.values()) if (f.el) held[f.el.dataset.hold] = true;
+    const on = name => !!(down[name] || held[name]);
+    // Gas: in about a second from nothing to full, with a soft start. Brake: quicker, the last part is for a real emergency.
+    press = toward(press, on("gas") && !on("brake") ? 1 : 0, dt * (on("gas") ? 1.15 : 4.5)); input.gas = press * (.4 + .6 * press);
+    stop = toward(stop, on("brake") ? 1 : 0, dt * (on("brake") ? stop < .5 ? 2 : 1.1 : 5)); input.brake = stop * (.45 + .55 * stop);
     // A foot comes up slowly while pulling away. With no gas the engine still stalls, and in a high gear it always does.
-    const up = car.gear === "N" ? 6 : Math.abs(car.v) < 2.5 ? .8 : 2.6, clutch = want("clutch");
-    input.clutch = toward(input.clutch, clutch, dt * (clutch > input.clutch ? 9 : touch.clutch === null ? up : 3));
-    const steer = touch.steer ?? ((down.right ? 1 : 0) - (down.left ? 1 : 0));
-    input.steer = toward(input.steer, steer, dt * (touch.steer !== null ? 9 : steer ? 1.9 : 3.4));
-    input.look = touch.look || (down.lookRight ? 1 : 0) - (down.lookLeft ? 1 : 0);
+    const clutch = on("clutch") ? 1 : 0; input.clutch = toward(input.clutch, clutch, dt * (clutch ? 9 : car.gear === "N" ? 6 : Math.abs(car.v) < 2.5 ? .8 : 2.6));
+    // Steering: a damped spring. It never overshoots, and it comes back to the middle faster than it goes out.
+    const want = (on("right") ? 1 : 0) - (on("left") ? 1 : 0), k = want ? 6.5 : 10;
+    for (let left = Math.min(dt, .1); left > 1e-6; left -= .008) { const h = Math.min(.008, left); turning += (k * k * (want - input.steer) - 2 * k * turning) * h; input.steer = Math.max(-1, Math.min(1, input.steer + turning * h)); }
+    if (!want && Math.abs(input.steer) < .002) input.steer = turning = 0;
+    input.look = drag || (down.lookRight ? 1 : 0) - (down.lookLeft ? 1 : 0);
   };
   input.clear = clear;
-  input.dispose = () => { removeEventListener("keydown", press); removeEventListener("keyup", release); removeEventListener("blur", clear); };
+  // After a panel or a crash all pedals are up
+  input.reset = () => { clear(); input.gas = input.brake = input.clutch = input.steer = input.look = turning = press = stop = 0; };
+  input.dispose = () => {
+    removeEventListener("keydown", pressKey); removeEventListener("keyup", releaseKey); removeEventListener("blur", clear); removeEventListener("pointermove", move);
+    removeEventListener("pointerup", end); removeEventListener("pointercancel", end); removeEventListener("touchend", count); removeEventListener("touchcancel", count);
+  };
   return input;
 }

@@ -2,9 +2,11 @@ Licences of the parts of this game made by others. The full list with links is i
 
 Three.js (three.js): Copyright 2010-2026 Three.js Authors. MIT License, see below.
 Microsoft Rocketbox (assets/mod/man*.glb, woman*.glb, simplified): Copyright (c) 2020 Microsoft. MIT License, see below.
-Car Concept (assets/mod/car.glb, traffic.glb, modified): Car Concept by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Car Concept (assets/mod/car.glb, modified): Car Concept by Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 3DBAG (env/arnhem-static/world.json, adapted): (c) 3DBAG by tudelft3d and 3DGI. CC BY 4.0
 OpenStreetMap (data/roads.js): (c) OpenStreetMap contributors. ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+EZ-Tree (shape of the trees in assets/mod/kit.glb): Copyright (c) 2024 Daniel Greenheck. MIT License, see below.
+Hatchback, estate and pickup (assets/mod/kit.glb, assets/tex/cars.webp, modified, logos removed): OpenRobotics, Gazebo Fuel. CC0 1.0
 BGT, Kadaster / PDOK, and Poly Haven: CC0 1.0
 
 MIT License

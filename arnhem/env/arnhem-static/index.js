@@ -1,6 +1,8 @@
 // arnhem-static: the first environment. A fixed file (world.json) with the real street plan, building heights and roof
 // shapes around Weerdjesstraat and Rijnkade, dressed with materials, windows and trees. It does not load map data itself.
+// Everything of one kind is one object: drawing few objects is much faster than drawing many small ones.
 import { flatten, scatter } from "../../view/parts.js";
+import { Surfaces, LAYERS, coloured, leafLight } from "../../view/materials.js";
 const HERE = new URL(".", import.meta.url), ASSETS = new URL("../../assets/", HERE);
 
 export const CREDITS = [
@@ -8,12 +10,14 @@ export const CREDITS = [
   { name: "BGT", by: "Kadaster / PDOK", licence: "CC0 1.0", url: "https://www.pdok.nl/introductie/-/article/basisregistratie-grootschalige-topografie-bgt-", note: { nl: "wegen, stoepen, bomen en palen", ar: "الطرق والأرصفة والأشجار والأعمدة" } }
 ];
 
-// Colour of the wall per style: [texture, red, green, blue] (multiplied with the picture)
-const WALL = { red: ["brick", 1.02, .84, .78], brown: ["brick", .66, .56, .5], orange: ["brick", 1.3, .92, .66], dark: ["darkbrick", 1.5, 1.35, 1.25], plaster: ["plaster", 1.5, 1.5, 1.46], cream: ["plaster", 1.4, 1.28, 1.02], panel: ["plaster", 1.02, 1.06, 1.1], redband: ["brick", 1, .62, .5] };
-// Ground: [texture, metres per picture, height, red, green, blue]
+// The real average colour of the material (part of the light that comes back) per style of wall
+const WALL = { red: ["brick", .205, .098, .068], brown: ["brick", .148, .094, .07], orange: ["brick", .27, .155, .095], dark: ["darkbrick", .062, .05, .046], plaster: ["plaster", .5, .485, .45], cream: ["plaster", .5, .44, .33], panel: ["plaster", .33, .34, .345], redband: ["brick", .19, .08, .055] };
+// Metres per picture. One brick is 21 x 5 cm, as in a real Dutch wall.
+const METRES = { asphalt: 3, klinker: 1.35, stone: 1.9, tile: 4.4, brick: 1.18, oldbrick: 2.4, darkbrick: 1.4, roof: 2.6, plaster: 3.4, grass: 2.6 };
+// Ground: [layer, height, red, green, blue]
 const GROUND = {
-  roadAsphalt: ["asphalt", 3.2, 0, .34, .345, .36], roadBrick: ["klinker", 1.7, .002, 3, 1.75, 1.5], roadStone: ["stone", 2, .004, 1.5, 1.45, 1.4], parkBrick: ["klinker", 1.7, .003, 1.7, 1.25, 1.15],
-  cycle: ["klinker", 1.5, .012, 3.2, 1.45, 1.15], pathBrick: ["klinker", 1.4, .1, 2.6, 1.8, 1.55], pathTile: ["tile", 2.4, .1, .8, .79, .77], grass: ["grass", 3, .09, .42, .62, .3], yard: ["stone", 2, .095, 1.3, 1.25, 1.15]
+  roadAsphalt: ["asphalt", 0, .088, .087, .085], roadBrick: ["klinker", 0, .155, .092, .07], roadStone: ["stone", 0, .15, .135, .118], parkBrick: ["klinker", 0, .125, .105, .09],
+  cycle: ["klinker", .012, .165, .07, .052], pathBrick: ["klinker", .1, .175, .135, .108], pathTile: ["tile", .1, .235, .23, .218], grass: ["grass", .09, .088, .108, .042], yard: ["stone", .095, .18, .165, .145]
 };
 const KIND = { roadAsphalt: "road", roadBrick: "road", roadStone: "road", parkBrick: "park", cycle: "cycle", pathBrick: "path", pathTile: "path", grass: "grass", yard: "path" };
 const NAMES = ["path", "road", "park", "cycle", "grass", "building", "water"];
@@ -22,51 +26,13 @@ const QUAY = [[-420, 190], [-232, -8], [-168, -59], [-92, -122], [-12, -186.4], 
 // On the aerial photo the junction itself is paved with red brick
 const RED_JUNCTION = [[-12.9, -.3], [-4.2, 8.4], [2, 11.6], [10.8, 11], [12.4, 5.6], [10.6, -2.2], [-3.4, -11.4], [-9.6, -10.4], [-13.4, -6]];
 
-export async function load({ T, renderer, quality, progress = () => {} }) {
-  const small = quality === "low", group = new T.Group(), trash = [];
-  const textures = new T.TextureLoader(), models = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
-  const own = x => (trash.push(x), x);
-
-  const picture = (name, kind) => {
-    const t = own(textures.load(new URL(`tex/${small ? "low/" : ""}${name}_${kind}.webp`, ASSETS).href));
-    t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = small ? 2 : 8;
-    if (kind === "diff") t.colorSpace = T.SRGBColorSpace;
-    return t;
-  };
-  const sets = {};
-  const set = name => sets[name] ||= { map: picture(name, "diff"), normalMap: picture(name, "nor"), ...(small ? {} : { roughnessMap: picture(name, "arm") }) };
-  // A soft, large pattern over the picture, so the same stones do not repeat in view
-  const varied = (material, strength) => {
-    material.onBeforeCompile = shader => {
-      shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSpot;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSpot = position;");
-      shader.fragmentShader = shader.fragmentShader.replace("#include <common>", `#include <common>
-        varying vec3 vSpot;
-        float spotHash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
-        float spotNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(spotHash(i), spotHash(i + vec2(1., 0.)), f.x), mix(spotHash(i + vec2(0., 1.)), spotHash(i + 1.), f.x), f.y); }`)
-        .replace("#include <map_fragment>", `#include <map_fragment>
-        { vec2 q = vSpot.xz + vSpot.y * .7; float n = spotNoise(q * .13) * .5 + spotNoise(q * .55) * .3 + spotNoise(q * 2.3) * .2; diffuseColor.rgb *= 1. + (n - .5) * ${strength.toFixed(2)}; }`);
-    };
-    material.customProgramCacheKey = () => "varied" + strength;
-    return material;
-  };
-  const solid = (name, r, g, b, more = {}) => own(varied(new T.MeshStandardMaterial({ ...set(name), color: new T.Color(r, g, b), roughness: 1, ...more }), .55));
-  const geometry = (position, uv, normal) => {
-    const g = own(new T.BufferGeometry());
-    g.setAttribute("position", new T.Float32BufferAttribute(position, 3));
-    if (uv) g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
-    if (normal) g.setAttribute("normal", new T.Float32BufferAttribute(normal, 3)); else g.computeVertexNormals();
-    return g;
-  };
-  const add = (g, m, { cast = false, receive = true } = {}) => { const mesh = new T.Mesh(g, m); mesh.castShadow = cast; mesh.receiveShadow = receive; mesh.matrixAutoUpdate = false; group.add(mesh); return mesh; };
-  const flat = (t, height, size) => { // triangles in centimetres, seen from above
-    const p = [], uv = [], n = [];
-    for (let i = 0; i < t.length; i += 2) { const x = t[i] / 100, y = t[i + 1] / 100; p.push(x, height, -y); uv.push(x / size, y / size); n.push(0, 1, 0); }
-    return geometry(p, uv, n);
-  };
+export async function load({ T, renderer, materials: M, kit, sun, quality, progress = () => {} }) {
+  const small = quality === "low", group = new T.Group(), trash = [], own = x => (trash.push(x), x);
+  const models = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
   const fan = list => { const t = []; for (let i = 1; i < list.length - 1; i++) { const a = [list[0], list[i], list[i + 1]]; if ((a[1][0] - a[0][0]) * (a[2][1] - a[0][1]) - (a[1][1] - a[0][1]) * (a[2][0] - a[0][0]) < 0) a.reverse(); a.forEach(p => t.push(p[0] * 100, p[1] * 100)); } return t; };
-
+  const pieces = Promise.all(["lamp", "bench"].map(async n => flatten(T, (await models.loadAsync(new URL(`mod/${n}.glb`, ASSETS).href)).scene)));
   const world = await (await fetch(new URL("world.json", HERE))).json();
-  progress(.3);
+  progress(.4);
 
   /* ---------- What is where: a grid of a third of a metre ---------- */
   const CELL = 3, X0 = -235, Y0 = -215, W = 430 * CELL, H = 430 * CELL, grid = new Uint8Array(W * H);
@@ -88,135 +54,152 @@ export async function load({ T, renderer, quality, progress = () => {} }) {
   for (const b of world.buildings) for (let i = 0; i < b.f.length || i < b.r.length; i += 15) for (const s of [b.f, b.r]) if (i < s.length) paint([s[i], s[i + 1], s[i + 5], s[i + 6], s[i + 10], s[i + 11]], 5);
   const surfaceAt = (x, y) => { const c = Math.floor((x - X0) * CELL), r = Math.floor((y - Y0) * CELL); return c < 0 || r < 0 || c >= W || r >= H ? "building" : NAMES[grid[r * W + c]]; };
 
-  /* ---------- Ground, river and bridge ---------- */
-  for (const [k, t] of Object.entries(world.ground)) { const [tex, size, z, r, g, b] = GROUND[k]; if (t.length) add(flat(t, z, size), solid(tex, r, g, b)); }
+  /* ---------- Ground, river, bridge, walls and roofs: two objects ---------- */
+  const ground = new Surfaces(), high = new Surfaces(80); // in squares of 80 metres, so that what is behind you costs nothing
+  const flat = (t, height, [layer, r, g, b]) => { const k = LAYERS.indexOf(layer), m = METRES[layer]; for (let i = 0; i < t.length; i += 2) { const x = t[i] / 100, y = t[i + 1] / 100; ground.corner(x, height, -y, 0, 1, 0, x / m, y / m, k, [r, g, b]); } };
+  const face = (to, layer, c, a, b, d) => { // a triangle standing up, with the pattern in metres along the wall and up
+    const n = [(b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1]), (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]), (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0])], l = Math.hypot(...n) || 1, k = LAYERS.indexOf(layer), m = METRES[layer];
+    // seen from both sides
+    for (const side of [1, -1]) for (const p of [a, b, d]) to.corner(...p, n[0] / l * side, n[1] / l * side, n[2] / l * side, (Math.abs(n[1] / l) > .7 ? p[0] : Math.abs(n[0]) > Math.abs(n[2]) ? p[2] : p[0]) / m, (Math.abs(n[1] / l) > .7 ? p[2] : p[1]) / m, k, c);
+  };
+  for (const [k, t] of Object.entries(world.ground)) if (t.length) { const [layer, z, ...c] = GROUND[k]; flat(t, z, [layer, ...c]); }
   const land = []; for (let i = 1; i < QUAY.length; i++) { const [a, b] = [QUAY[i - 1], QUAY[i]]; land.push(...fan([a, b, [b[0] + 700, b[1] + 700], [a[0] + 700, a[1] + 700]])); }
-  add(flat(land, -.05, 1.6), solid("stone", 1.3, 1.2, 1.1));
-  add(flat(fan(RED_JUNCTION), .006, 1.7), solid("klinker", 3, 1.75, 1.5));
-  { // kerbs
-    const p = []; const c = world.curb;
-    for (let i = 0; i < c.length; i += 4) { const [ax, ay, bx, by] = [c[i] / 100, -c[i + 1] / 100, c[i + 2] / 100, -c[i + 3] / 100]; p.push(ax, 0, ay, bx, 0, by, bx, .1, by, ax, 0, ay, bx, .1, by, ax, .1, ay); }
-    add(geometry(p), own(new T.MeshStandardMaterial({ color: 0x8d8a84, roughness: .95, side: T.DoubleSide })));
+  flat(land, -.14, ["stone", .15, .135, .12]);
+  flat(fan(RED_JUNCTION), .022, ["klinker", .155, .088, .067]);
+  { // kerbs: a side and a top of concrete
+    const c = world.curb, grey = [.3, .295, .28];
+    for (let i = 0; i < c.length; i += 4) {
+      const [ax, ay, bx, by] = [c[i] / 100, -c[i + 1] / 100, c[i + 2] / 100, -c[i + 3] / 100], l = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / l * .06, ny = (bx - ax) / l * .06;
+      for (const k of [-1, 1]) { const A = [ax + nx * k, 0, ay + ny * k], B = [bx + nx * k, 0, by + ny * k]; face(ground, "plaster", grey, A, B, [B[0], .108, B[2]]); face(ground, "plaster", grey, A, [B[0], .108, B[2]], [A[0], .108, A[2]]); }
+      const q = [[ax - nx, ay - ny], [bx - nx, by - ny], [bx + nx, by + ny], [ax + nx, ay + ny]].map(p => [p[0], p[1]]); for (const k of [0, 1, 2, 0, 2, 3]) ground.corner(q[k][0], .108, q[k][1], 0, 1, 0, q[k][0] / 3.4, q[k][1] / 3.4, 8, grey);
+    }
   }
-  const waterMaterial = own(new T.MeshStandardMaterial({ color: 0x4a4f42, roughness: .16, metalness: 0, normalMap: set("plaster").normalMap.clone(), normalScale: new T.Vector2(.5, .5) }));
-  trash.push(waterMaterial.normalMap);
-  add(flat(river, -3.4, 9), waterMaterial);
   { // quay wall and the other side of the river
-    const p = [], uv = []; let u = 0;
-    for (let i = 1; i < QUAY.length; i++) { const [a, b] = [QUAY[i - 1], QUAY[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); p.push(a[0], 0, -a[1], b[0], -4, -b[1], b[0], 0, -b[1], a[0], 0, -a[1], a[0], -4, -a[1], b[0], -4, -b[1]); uv.push(u, 0, u + l / 2, 2, u + l / 2, 0, u, 0, u, 2, u + l / 2, 2); u += l / 2; }
-    add(geometry(p, uv), solid("darkbrick", 1.6, 1.5, 1.4, { side: T.DoubleSide }));
+    for (let i = 1; i < QUAY.length; i++) { const [a, b] = [QUAY[i - 1], QUAY[i]], A = [a[0], 0, -a[1]], B = [b[0], 0, -b[1]]; face(high, "oldbrick", [.13, .11, .1], A, [B[0], -4, B[2]], B); face(high, "oldbrick", [.13, .11, .1], A, [A[0], -4, A[2]], [B[0], -4, B[2]]); }
     const bank = QUAY.map(([x, y]) => [x - 88, y - 100]), t = []; for (let i = 1; i < bank.length; i++) { const [a, b] = [bank[i - 1], bank[i]]; t.push(...fan([a, b, [b[0] - 300, b[1] - 330], [a[0] - 300, a[1] - 330]])); }
-    add(flat(t, -1.5, 6), solid("grass", .4, .58, .28));
+    flat(t, -1.5, ["grass", .085, .1, .042]);
   }
   if (world.deck.length) { // Nelson Mandela bridge: over the river, down towards the city
-    const height = y => 8.2 - Math.max(0, Math.min(1, (y - 40) / 190)) * 4.6, top = [], uv = [], wall = [];
+    const height = y => 8.2 - Math.max(0, Math.min(1, (y - 40) / 190)) * 4.6, grey = [.3, .295, .28];
     for (const d of world.deck) {
-      for (let i = 0; i < d.t.length; i += 2) { const x = d.t[i] / 100, y = d.t[i + 1] / 100; top.push(x, height(y), -y); uv.push(x / 3, y / 3); }
-      for (let i = 0; i < d.e.length; i += 2) { const j = (i + 2) % d.e.length, [ax, ay, bx, by] = [d.e[i] / 100, d.e[i + 1] / 100, d.e[j] / 100, d.e[j + 1] / 100], ha = height(ay), hb = height(by); wall.push(ax, ha + .5, -ay, bx, hb - 1.3, -by, bx, hb + .5, -by, ax, ha + .5, -ay, ax, ha - 1.3, -ay, bx, hb - 1.3, -by); }
+      for (let i = 0; i < d.t.length; i += 6) { const p = [0, 2, 4].map(k => [d.t[i + k] / 100, height(d.t[i + k + 1] / 100), -d.t[i + k + 1] / 100]); face(high, "asphalt", [.09, .09, .09], ...p); face(high, "plaster", grey, ...p.map(q => [q[0], q[1] - 1.2, q[2]])); }
+      for (let i = 0; i < d.e.length; i += 2) { const j = (i + 2) % d.e.length, [ax, ay, bx, by] = [d.e[i] / 100, d.e[i + 1] / 100, d.e[j] / 100, d.e[j + 1] / 100], ha = height(ay), hb = height(by); face(high, "plaster", grey, [ax, ha + .5, -ay], [bx, hb - 1.3, -by], [bx, hb + .5, -by]); face(high, "plaster", grey, [ax, ha + .5, -ay], [ax, ha - 1.3, -ay], [bx, hb - 1.3, -by]); }
     }
-    add(geometry(top, uv), solid("asphalt", .4, .4, .42, { side: T.DoubleSide }), { cast: true });
-    add(geometry(wall), own(new T.MeshStandardMaterial({ color: 0xb9b6ad, roughness: .9, side: T.DoubleSide })), { cast: true });
   }
-
-  /* ---------- Buildings ---------- */
-  const bucket = {};
-  const push = (name, list, size) => { const b = bucket[name] ||= { p: [], uv: [], n: [] }; for (let i = 0; i < list.length; i += 15) {
-    const v = [0, 5, 10].map(k => [list[i + k] / 100, list[i + k + 2] / 100, -list[i + k + 1] / 100]), [a, c, d] = v;
-    const n = [(c[1] - a[1]) * (d[2] - a[2]) - (c[2] - a[2]) * (d[1] - a[1]), (c[2] - a[2]) * (d[0] - a[0]) - (c[0] - a[0]) * (d[2] - a[2]), (c[0] - a[0]) * (d[1] - a[1]) - (c[1] - a[1]) * (d[0] - a[0])], l = Math.hypot(...n) || 1;
-    v.forEach((q, k) => { b.p.push(...q); b.uv.push(list[i + k * 5 + 3] / 100 / size, list[i + k * 5 + 4] / 100 / size); b.n.push(n[0] / l, n[1] / l, n[2] / l); });
-  } };
-  for (const b of world.buildings) { push("w-" + world.styles[b.s], b.w, 1.9); push("roof", b.r, 2.2); push("flat", b.f, 4); }
-  for (const [name, b] of Object.entries(bucket)) {
-    if (!b.p.length) continue;
-    const material = name === "roof" ? solid("roof", .82, .56, .46, { side: T.DoubleSide }) : name === "flat" ? solid("asphalt", .5, .5, .48, { side: T.DoubleSide }) : solid(...WALL[name.slice(2)], { side: T.DoubleSide });
-    add(geometry(b.p, b.uv, b.n), material, { cast: true });
-  }
-
-  /* ---------- Windows and doors ---------- */
-  const one = new T.Matrix4(), turn = new T.Quaternion(), up = new T.Vector3(0, 1, 0), where = new T.Vector3(), scale = new T.Vector3(1, 1, 1);
-  // A box without the side that is against the wall
-  const box = (w, h, d, x, y, z) => { const g = new T.BoxGeometry(w, h, d).translate(x, y, z); g.setIndex([...g.index.array].slice(0, 30)); g.clearGroups(); return g; };
-  const squares = [], copies = (parts, places, options) => { const s = own(scatter(T, group, parts, places, options)); squares.push(s); return s; };
-  const FRAME = {
-    sash: { w: 1.05, h: 1.9, bars: [["h", .95]], sill: 1 }, wide: { w: 2, h: 1.5, bars: [["v", .32]], sill: 1 }, pair: { w: 1.3, h: 1.5, bars: [["v", 0]], sill: 1 }, grid: { w: 1.2, h: 1.45, bars: [], sill: 0 },
-    shop: { w: 1.8, h: 2.5, bars: [["h", 2]], sill: 0 }, door: { w: 1.05, h: 2.35, bars: [["h", 2]], sill: 0, door: 1 }
-  };
-  const glass = own(new T.MeshStandardMaterial({ color: 0xffffff, roughness: .13, metalness: .2, envMapIntensity: 1.1 }));
-  const white = own(new T.MeshStandardMaterial({ color: 0xe9e6dc, roughness: .6 })), green = own(new T.MeshStandardMaterial({ color: 0x24382f, roughness: .5 }));
-  const shades = [0x10161b, 0x182026, 0x222b30, 0x2c3233, 0x141c22, 0x5a564c, 0x7d776a].map(c => new T.Color(c));
-  for (const [type, list] of Object.entries(world.windows)) {
-    const f = FRAME[type], n = list.length / 5, b = small ? .1 : .075;
-    const parts = [box(b, f.h, .09, -f.w / 2 + b / 2, f.h / 2, .02), box(b, f.h, .09, f.w / 2 - b / 2, f.h / 2, .02), box(f.w, b, .09, 0, f.h - b / 2, .02), box(f.w, b, .09, 0, b / 2, .02)];
-    for (const [k, at] of f.bars) parts.push(k === "h" ? box(f.w, .06, .07, 0, at, .02) : box(.06, f.h, .07, at, f.h / 2, .02));
-    if (f.sill && !small) parts.push(box(f.w + .16, .07, .2, 0, -.05, .06));
-    const frame = own(T.mergeGeometries(parts)), pane = own(new T.PlaneGeometry(f.w - .04, f.h - .04).translate(0, f.h / 2, .025));
-    const places = []; for (let i = 0; i < n; i++) { const a = list[i * 5 + 3] / 1000; places.push([list[i * 5] / 100 + Math.cos(a) * .012, list[i * 5 + 1] / 100 + Math.sin(a) * .012, list[i * 5 + 2] / 100, a + Math.PI / 2, 1]); }
-    copies([{ geometry: frame, material: f.door ? green : white }], places, { cell: 90, far: small ? 60 : 110 });
-    copies([{ geometry: pane, material: glass, colour: true }], places, { cell: 90, tint: i => f.door ? green.color : shades[(i * 7919 + (i >> 3)) % shades.length] });
-  }
-  { // white edge along the roofs
-    const c = world.cornice, places = [];
-    for (let i = 0; i < c.length; i += 6) { const a = c[i + 3] / 1000, old = c[i + 5], out = old ? .34 : .16, h = old ? .34 : .26; places.push([c[i] / 100 + Math.cos(a) * out * .4, c[i + 1] / 100 + Math.sin(a) * out * .4, c[i + 2] / 100 - h / 2 + .06, a + Math.PI / 2, [c[i + 4] / 100, h, out]]); }
-    copies([{ geometry: own(new T.BoxGeometry(1, 1, 1)), material: white }], places, { cell: 110, far: 220 });
-  }
+  const ROOF = [[.1, .06, .045], [.075, .07, .068], [.13, .065, .042], [.06, .058, .058]];
+  world.buildings.forEach((b, k) => { // every house a little lighter or darker than the next one
+    const f = .86 + (k * 37 % 11) * .028, style = world.styles[b.s]; let [layer, ...c] = WALL[style]; if (layer === "brick" && b.y < 1930) layer = "oldbrick"; c = c.map((v, i) => v * f * (1 + ((k * 13 + i * 5) % 7 - 3) * .012));
+    const add = (list, layer, c, turned) => { const n = LAYERS.indexOf(layer), m = METRES[layer]; for (let i = 0; i < list.length; i += 15) {
+      const v = [0, 5, 10].map(q => [list[i + q] / 100, list[i + q + 2] / 100, -list[i + q + 1] / 100]), [p, q, d] = v, x = [(q[1] - p[1]) * (d[2] - p[2]) - (q[2] - p[2]) * (d[1] - p[1]), (q[2] - p[2]) * (d[0] - p[0]) - (q[0] - p[0]) * (d[2] - p[2]), (q[0] - p[0]) * (d[1] - p[1]) - (q[1] - p[1]) * (d[0] - p[0])], l = Math.hypot(...x) || 1, up = turned && x[1] < 0 ? -1 : 1;
+      v.forEach((w, j) => high.corner(...w, x[0] / l * up, x[1] / l * up, x[2] / l * up, list[i + j * 5 + 3] / 100 / m, list[i + j * 5 + 4] / 100 / m, n, c)); } };
+    add(b.w, layer, c); add(b.r, "roof", ROOF[k % 4], true); add(b.f, "stone", [.12, .118, .112], true);
+  });
+  for (const [s, cast] of [[ground, false], [high, true]]) for (const g of s.geometries(T)) { const m = new T.Mesh(own(g), M.surface); m.castShadow = cast; m.receiveShadow = true; m.matrixAutoUpdate = false; group.add(m); }
+  const water = own(new T.MeshStandardMaterial({ color: 0x3a4038, roughness: .22 })), stream = new T.Mesh(own(new T.PlaneGeometry(1600, 1600).rotateX(-Math.PI / 2)), water); stream.position.y = -3.4; group.add(stream);
   progress(.55);
+
+  /* ---------- Windows, doors, roof edges and drainpipes ---------- */
+  const squares = [], copies = (parts, places, options) => { const s = own(scatter(T, group, parts, places, options)); squares.push(s); return s; };
+  // A box without the side that is against the wall
+  const cube = own(new T.BoxGeometry(1, 1, 1)); cube.setIndex([...cube.index.array].slice(0, 30)); cube.clearGroups();
+  const strip = own(new T.PlaneGeometry(1, 1).translate(0, 0, .5)), boxes = [], tints = [], fine = [], fineTints = [], sills = [], panes = [], looks = [];
+  const col = (r, g, b) => new T.Color(r, g, b), WHITE = [col(.62, .6, .55), col(.66, .65, .62), col(.5, .47, .4), col(.07, .085, .085), col(.6, .58, .54)], SILL = col(.32, .31, .29), DOOR = [col(.03, .055, .045), col(.05, .03, .025), col(.03, .04, .07), col(.09, .085, .08)];
+  const FRAME = { sash: [1.05, 1.9, [["h", .95]]], wide: [2, 1.5, [["v", .32]]], pair: [1.3, 1.5, [["v", 0]]], grid: [1.2, 1.45, []], shop: [1.8, 2.5, [["h", 2]]], door: [1.05, 2.35, [["h", 2]]] };
+  for (const [type, list] of Object.entries(world.windows)) for (let i = 0; i < list.length; i += 5) {
+    const [w, h, bars] = FRAME[type], x = list[i] / 100, y = list[i + 1] / 100, z = list[i + 2] / 100, a = list[i + 3] / 1000, style = world.styles[list[i + 4]], [layer, ...c] = WALL[style], nx = Math.cos(a), ny = Math.sin(a), house = Math.abs(Math.round(x / 14) * 7 + Math.round(y / 14) * 13), n = Math.abs(Math.round(x * 7.3 + y * 3.1 + z * 5.7));
+    const paint = type === "door" ? DOOR[n % 4] : WHITE[house % 5], t = .07;
+    const bar = (along, up, wide, tall, deep, out, colour, detail) => { (detail ? fine : boxes).push([x - ny * along + nx * (out + deep / 2), y + nx * along + ny * (out + deep / 2), z + up, a + Math.PI / 2, [wide, tall, deep]]); (detail ? fineTints : tints).push(colour); };
+    bar(-w / 2 + t / 2, h / 2, t, h, .05, 0, paint); bar(w / 2 - t / 2, h / 2, t, h, .05, 0, paint); bar(0, h - t / 2, w, t, .05, 0, paint); bar(0, t / 2, w, t, .05, 0, paint);
+    for (const [k, at] of bars) k === "h" ? bar(0, at, w, .055, .045, 0, paint, true) : bar(at, h / 2, .055, h, .045, 0, paint, true);
+    if (type === "door") bar(0, 1, w - .12, 1.96, .035, 0, paint); else sills.push([x + nx * .055, y + ny * .055, z - .045, a + Math.PI / 2, [w + .14, .07, .11]]);
+    if (layer !== "plaster") bar(0, h + .105, w + .2, .21, .012, 0, col(c[0] * .62, c[1] * .6, c[2] * .62), true); // standing bricks over the window
+    if (type !== "door" || !small) { panes.push([x + nx * .012, y + ny * .012, z + (type === "door" ? 2.02 : 0), a + Math.PI / 2, [w - .04, type === "door" ? .3 : h, 1]]); looks.push(type === "shop" ? 7 : n % 7); }
+  }
+  const edges = [], edgeTints = [];
+  { // white edge along the roofs and a pipe down at the end
+    const c = world.cornice;
+    for (let i = 0; i < c.length; i += 6) {
+      const [x, y, z, a, l] = [c[i] / 100, c[i + 1] / 100, c[i + 2] / 100, c[i + 3] / 1000, c[i + 4] / 100], old = c[i + 5], out = old ? .32 : .14, h = old ? .32 : .24, nx = Math.cos(a), ny = Math.sin(a);
+      edges.push([x + nx * out * .4, y + ny * out * .4, z - h / 2 + .06, a + Math.PI / 2, [l, h, out]]); edgeTints.push(old ? WHITE[0] : i % 5 ? col(.42, .41, .39) : col(.12, .125, .13));
+      if (l > 5 && z > 5 && z < 24) { edges.push([x - ny * (l / 2 - .3) + nx * .06, y + nx * (l / 2 - .3) + ny * .06, z / 2, a, [.09, z - .2, .09]]); edgeTints.push(col(.24, .24, .235)); }
+    }
+  }
+  copies([{ geometry: cube, material: M.box, colour: true }], edges, { cell: 90, far: small ? 130 : 260, tint: i => edgeTints[i] });
+  // Far away the frame is only painted on the glass picture
+  copies([{ geometry: cube, material: M.box, colour: true }], boxes, { detail: true, cell: 45, far: small ? 16 : 38, tint: i => tints[i] });
+  copies([{ geometry: cube, material: M.box, colour: true }], sills, { detail: true, cell: 45, far: small ? 30 : 75, tint: () => SILL });
+  copies([{ geometry: strip, material: M.box, colour: true }], fine, { detail: true, cell: 45, far: small ? 22 : 60, tint: i => fineTints[i] });
+  { // behind the glass: curtains, plants and dark rooms, and the shadow of the wall on the glass
+    const glass = own(new T.MeshStandardMaterial({ map: own(roomPicture(T)), roughness: .06, metalness: 0, envMapIntensity: 1.15 })), pane = own(new T.PlaneGeometry(1, 1).translate(0, .5, 0));
+    glass.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\n{ float k = floor(instanceColor.r * 8. + .01); vMapUv = (uv * .98 + .01 + vec2(mod(k, 4.), floor(k / 4.))) * vec2(.25, .5); }"); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", ""); };
+    const code = [...Array(8)].map((_, k) => col(k / 8 + .02, 0, 0));
+    copies([{ geometry: pane, material: glass, colour: true }], panes, { cell: 80, tint: i => code[looks[i]] });
+  }
+  progress(.7);
 
   /* ---------- Trees, lamps, benches and covers in the road ---------- */
   const obstacles = [], P = world.points;
   const each = (list, f) => { for (let i = 0; i < list.length; i += 2) f(list[i] / 100, list[i + 1] / 100, i / 2); };
-  const [tree, lowTree, lamp, bench] = await Promise.all([small ? "tree-low" : "tree", "tree-low", "lamp", "bench"].map(async n => flatten(T, (await models.loadAsync(new URL(`mod/${n}.glb`, ASSETS).href)).scene)));
-  progress(.8);
-  const trees = [], lamps = [], benches = [];
-  each(P.tree, (x, y, i) => { if (["building", "road"].includes(surfaceAt(x, y))) return; trees.push([x, y, 0, i * 2.4, .46 + (i * 37 % 10) * .022]); obstacles.push({ x, y, r: .28 }); });
+  const trees = [], lamps = [], benches = [], posts = [], covers = [];
+  each(P.tree, (x, y, i) => { if (["building", "road"].includes(surfaceAt(x, y))) return; trees.push([x, y, 0, i * 2.4, .84 + (i * 37 % 10) * .045]); obstacles.push({ x, y, r: .28 }); });
   each(P.lamp, (x, y) => { if (surfaceAt(x, y) === "building") return; lamps.push([x, y, .08, 0, 1.25]); obstacles.push({ x, y, r: .12 }); });
   each(P.bench, (x, y, i) => benches.push([x, y, .1, i, 1]));
+  each(P.bollard, (x, y) => { posts.push([x, y, .05, 0, 1]); obstacles.push({ x, y, r: .1 }); }); each(P.quay, (x, y) => posts.push([x, y, .05, 0, 1]));
+  each(P.manhole, (x, y, i) => { if (["road", "park", "cycle"].includes(surfaceAt(x, y))) covers.push([x, y, .036, i, 1]); });
   // the far bank, so the river does not end in nothing
-  for (let i = 0; i < 46; i++) trees.push([-330 + i * 12, -78 - i * 7.4 - (i * 53 % 17), -1.6, i, .5 + (i % 5) * .06]);
-  // Leaves take the light as one round crown, and the same on both sides
-  const oneSide = m => { m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;"); }; return m; };
-  for (const p of [...tree, ...lowTree]) if (p.material.alphaTest) {
-    p.material.color.setRGB(.6, .82, .42); p.material.normalMap = null; oneSide(p.material);
-    const at = p.geometry.attributes.position, n = p.geometry.attributes.normal, v = new T.Vector3(); p.geometry.computeBoundingBox(); const mid = p.geometry.boundingBox.getCenter(new T.Vector3());
-    for (let i = 0; i < at.count; i++) { v.fromBufferAttribute(at, i).sub(mid).normalize(); v.y += .55; v.normalize(); n.setXYZ(i, v.x, v.y, v.z); }
-  }
+  for (let i = 0; i < 46; i++) trees.push([-330 + i * 12, -78 - i * 7.4 - (i * 53 % 17), -1.6, i, .9 + (i % 5) * .11]);
+  const [lampParts, benchParts] = await pieces;
+  const one = (parts, colour) => own(T.mergeGeometries(parts.map(p => coloured(T, p.geometry, ...colour(p.material.name)))));
+  copies([{ geometry: one(lampParts, n => /glass/.test(n) ? [.5, .48, .42] : [.018, .022, .021]), material: M.plain }], lamps, { cell: 70, far: small ? 70 : 130, cast: true });
+  copies([{ geometry: one(benchParts, n => /timber/.test(n) ? [.16, .1, .06] : [.05, .05, .052]), material: M.plain }], benches, { detail: true, cell: 90, far: 60 });
+  copies([{ geometry: own(coloured(T, new T.CylinderGeometry(.07, .09, .9, 10).translate(0, .45, 0), .03, .045, .04)), material: M.plain }], posts, { cell: 90, far: 80 });
+  copies([{ geometry: own(new T.PlaneGeometry(.72, .72).rotateX(-Math.PI / 2)), material: own(new T.MeshStandardMaterial({ map: own(coverPicture(T)), transparent: true, roughness: .6, metalness: .4, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })) }], covers, { detail: true, cell: 90, far: 60 });
   const wood = forest(trees);
-  copies(lamp, lamps, { cast: !small, far: 130 }); copies(bench, benches, { far: 70 });
-  {
-    const post = own(new T.CylinderGeometry(.07, .09, .9, 10).translate(0, .45, 0)), posts = [];
-    each(P.bollard, (x, y) => { posts.push([x, y, .05, 0, 1]); obstacles.push({ x, y, r: .1 }); }); each(P.quay, (x, y) => posts.push([x, y, .05, 0, 1]));
-    copies([{ geometry: post, material: green }], posts, { cast: !small, far: 90 });
-  }
-  { // manhole covers and worn places
-    const covers = []; each(P.manhole, (x, y, i) => { if (["road", "park", "cycle"].includes(surfaceAt(x, y))) covers.push([x, y, .016, i, 1]); });
-    const plane = own(new T.PlaneGeometry(.72, .72).rotateX(-Math.PI / 2));
-    copies([{ geometry: plane, material: own(new T.MeshStandardMaterial({ map: own(coverPicture(T)), transparent: true, roughness: .55, metalness: .5, polygonOffset: true, polygonOffsetFactor: -2 })) }], covers, { far: 60 });
-  }
   progress(1);
 
   // Trees close by in full, further away with less detail, and far away as a picture on two crossed planes
   function forest(places) {
-    const picture = own(new T.WebGLRenderTarget(256, 256, { colorSpace: T.SRGBColorSpace })), box = new T.Box3(), scene = new T.Scene();
-    for (const p of lowTree) { p.geometry.computeBoundingBox(); box.union(p.geometry.boundingBox); scene.add(new T.Mesh(p.geometry, new T.MeshBasicMaterial({ map: p.material.map, color: p.material.color, alphaTest: p.material.alphaTest, side: T.DoubleSide }))); }
+    const picture = own(new T.WebGLRenderTarget(256, 256, { colorSpace: T.SRGBColorSpace, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter })), g0 = kit["treeA-mid"], scene = new T.Scene(); g0.computeBoundingBox(); const box = g0.boundingBox;
+    scene.add(new T.Mesh(g0, new T.MeshBasicMaterial({ map: M.treeMap, vertexColors: true, alphaTest: .42, side: T.DoubleSide })));
     const h = box.max.y, w = Math.max(-box.min.x, box.max.x), eye = new T.OrthographicCamera(-w, w, h, 0, .1, 100); eye.position.z = 50;
-    const tone = renderer.toneMapping, clear = renderer.getClearAlpha(); renderer.toneMapping = T.NoToneMapping; renderer.setClearAlpha(0); renderer.setRenderTarget(picture); renderer.clear(); renderer.render(scene, eye); renderer.setRenderTarget(null); renderer.setClearAlpha(clear); renderer.toneMapping = tone;
-    const plane = new T.PlaneGeometry(w * 2, h).translate(0, h / 2, 0), cross = own(T.mergeGeometries([plane, plane.clone().rotateY(Math.PI / 2)])); cross.attributes.normal.array.forEach((_, i, a) => { a[i] = i % 3 === 1 ? 1 : 0; });
-    const card = [{ geometry: cross, material: own(oneSide(new T.MeshStandardMaterial({ map: picture.texture, alphaTest: .35, side: T.DoubleSide, roughness: 1, color: 0xb8b8b8 }))) }];
-    const levels = [[tree, 26], [lowTree, small ? 38 : 60], [card, Infinity]].map(([parts, to], k) => ({ to, meshes: parts.map(p => { const m = own(new T.InstancedMesh(p.geometry, p.material, places.length)); m.frustumCulled = false; m.castShadow = !small && k < 2; m.receiveShadow = k < 2; m.matrixAutoUpdate = false; group.add(m); return m; }) }));
-    let lastX = 1e9, lastY = 0;
-    return (x, y) => {
-      if (Math.hypot(x - lastX, y - lastY) < 4) return;
-      lastX = x; lastY = y; const n = [0, 0, 0];
-      for (const [px, py, z, a, s] of places) { const d = Math.hypot(px - x, py - y), k = levels.findIndex(l => d < l.to); one.compose(where.set(px, z, -py), turn.setFromAxisAngle(up, a), scale.set(s, s, s)); for (const m of levels[k].meshes) m.setMatrixAt(n[k], one); n[k]++; }
-      levels.forEach((l, k) => l.meshes.forEach(m => { m.count = n[k]; m.instanceMatrix.needsUpdate = true; }));
+    const tone = renderer.toneMapping; renderer.toneMapping = T.NoToneMapping; renderer.setClearColor(0x4a5230, 0); renderer.setRenderTarget(picture); renderer.clear(); renderer.render(scene, eye); renderer.setRenderTarget(null); renderer.setClearColor(0, 1); renderer.toneMapping = tone;
+    const plane = new T.PlaneGeometry(w * 2, h).translate(0, h / 2, 0), cross = own(T.mergeGeometries([plane, plane.clone().rotateY(Math.PI / 2)])); cross.attributes.normal.array.forEach((_, i, a) => { a[i] = i % 3 === 1 ? .8 : i % 3 === 2 ? .3 : 0; });
+    const card = own(leafLight(new T.MeshBasicMaterial({ map: picture.texture, alphaTest: .3, alphaToCoverage: true, side: T.DoubleSide }), sun));
+    const levels = [[["treeA", "treeB"], small ? 0 : 16], [["treeA-mid", "treeB-mid"], small ? 26 : 48], [null, Infinity]].map(([shapes, to], k) => ({ to, meshes: (shapes || ["card"]).map(n => { const m = own(new T.InstancedMesh(shapes ? kit[n] : cross, shapes ? M.trees : card, places.length)); m.frustumCulled = false; m.castShadow = k < 2; m.receiveShadow = false; m.matrixAutoUpdate = false; group.add(m); return m; }) }));
+    const one = new T.Matrix4(), turn = new T.Quaternion(), up = new T.Vector3(0, 1, 0), where = new T.Vector3(), scale = new T.Vector3(); let lastX = 1e9, lastY = 0, lastA = 0;
+    return (x, y, a = 0) => { // a: where the driver looks. Behind the car only the mirror sees the trees.
+      if (Math.hypot(x - lastX, y - lastY) < 4 && Math.cos(a - lastA) > .96) return;
+      lastX = x; lastY = y; lastA = a; const fx = Math.cos(a), fy = Math.sin(a); for (const l of levels) for (const m of l.meshes) m.count = 0;
+      places.forEach(([px, py, z, a, s], i) => { const dx = px - x, dy = py - y, d = Math.hypot(dx, dy) * (dx * fx + dy * fy < -3 ? 2.6 : 1), l = levels.find(l => d < l.to), m = l.meshes[i % l.meshes.length]; m.setMatrixAt(m.count++, one.compose(where.set(px, z, -py), turn.setFromAxisAngle(up, a), scale.set(s, s, s))); });
+      for (const l of levels) for (const m of l.meshes) { m.instanceMatrix.needsUpdate = true; m.visible = m.count > 0; }
     };
   }
 
   return {
     origin: world.origin, group, surfaceAt, obstacles, credits: CREDITS, attribution: () => "",
-    update(dt, x, y) { for (const s of squares) s.update(x, y); wood(x, y); waterMaterial.normalMap.offset.x += dt * .012; waterMaterial.normalMap.offset.y += dt * .007; },
+    update(dt, x, y, heading) { for (const s of squares) s.update(x, y); wood(x, y, heading); },
     setQuality() {},
     dispose() { for (const x of trash) x.dispose?.(); group.clear(); }
   };
+}
+
+// Eight rooms behind a window, drawn once. The dark edge at the top and left is the shadow of the wall: it gives the window depth.
+function roomPicture(T) {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 512; const g = c.getContext("2d"); let s = 77; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let k = 0; k < 8; k++) {
+    const x = k % 4 * 256, y = 256 - (k >> 2) * 256; g.save(); g.beginPath(); g.rect(x, y, 256, 256); g.clip(); g.translate(x, y);
+    const f = g.createLinearGradient(0, 0, 0, 256); f.addColorStop(0, "#1c1d1d"); f.addColorStop(1, "#33312d"); g.fillStyle = f; g.fillRect(0, 0, 256, 256);
+    if (k === 7) { for (let i = 0; i < 9; i++) { g.fillStyle = ["#6b6256", "#4c5560", "#7a6a50"][i % 3]; g.fillRect(12 + i * 27, 130 + r() * 50, 20, 120); } g.fillStyle = "rgba(255,236,200,.35)"; for (let i = 0; i < 5; i++) g.fillRect(24 + i * 48, 26, 26, 5); }
+    const cloth = (x0, w, tone) => { for (let i = 0; i < w; i += 7) { const v = tone + Math.sin(i * .55) * 16 + r() * 8; g.fillStyle = `rgb(${v},${v * .975 | 0},${v * .92 | 0})`; g.fillRect(x0 + i, 0, 8, 256); } };
+    if (k === 0 || k === 4) { cloth(0, 46, 128); cloth(210, 46, 128); } if (k === 1) cloth(0, 74, 104);
+    if (k === 2) for (let i = 0; i < 256; i += 9) { g.fillStyle = i % 18 ? "#8d8a83" : "#a19e96"; g.fillRect(0, i, 256, 7); if (i > 120) break; }
+    if (k === 3 || k === 6) { g.fillStyle = "rgba(168,166,158,.62)"; g.fillRect(0, 132, 256, 124); }
+    if (k === 4 || k === 5) for (let i = 0; i < 26; i++) { g.fillStyle = ["#2c3b22", "#3b4c2b", "#22301c"][i % 3]; g.beginPath(); g.ellipse(70 + r() * 110, 236 - r() * 62, 13, 5, r() * 3, 0, 7); g.fill(); }
+    const top = g.createLinearGradient(0, 0, 0, 52); top.addColorStop(0, "rgba(0,0,0,.72)"); top.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = top; g.fillRect(0, 0, 256, 52);
+    const left = g.createLinearGradient(0, 0, 34, 0); left.addColorStop(0, "rgba(0,0,0,.55)"); left.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = left; g.fillRect(0, 0, 34, 256);
+    g.strokeStyle = "#a9a79f"; g.lineWidth = 17; g.strokeRect(8, 8, 240, 240); g.restore();
+  }
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 
 function coverPicture(T) {
