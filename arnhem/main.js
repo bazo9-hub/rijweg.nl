@@ -2,6 +2,7 @@
 // start.js loads this file when the page #arnhem opens. The 3D part only loads after "Start".
 import { createCar } from "./engine/physics.js";
 import { createRide } from "./engine/ride.js";
+import { createTraffic } from "./engine/traffic.js";
 import { createInput } from "./engine/input.js";
 import { createAuto } from "./engine/auto.js";
 import { createSound } from "./engine/audio.js";
@@ -15,7 +16,7 @@ const lang = () => document.documentElement.lang === "nl" ? "nl" : "ar"; // the 
 const txt = () => TEXT[lang()];
 // These functions belong to the site (progress.js, icons.js)
 const read = () => window.readStore?.("arnhem") || {}, write = part => window.writeStore?.("arnhem", { ...read(), ...part });
-const icon = name => `<span aria-hidden="true">${{ pause: '<svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>' }[name] || ""}</span>`;
+const icon = name => `<span aria-hidden="true">${{ pause: '<svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>', camera: '<svg class="icon" viewBox="0 0 24 24"><path d="M3 8h11v9H3zM14 11l6-3v9l-6-3z"/></svg>' }[name] || ""}</span>`;
 
 // A phone or tablet: big buttons on the glass, and only in landscape
 const HANDS = matchMedia("(pointer: coarse)").matches;
@@ -40,10 +41,11 @@ export function unmount() {
 function onLanguage() { renderIntro(); if (session) { labels(); session.panel?.(); } }
 
 const choice = (name, value, options) => `<div class="ar-choice" role="group" aria-label="${txt()[name]}"><span>${txt()[name]}</span>${options.map(o => `<button type="button" data-${name}="${o}" aria-pressed="${o === value}">${txt()[o]}</button>`).join("")}</div>`;
-const settings = () => choice("mode", mode(), ["easy", "manual"]) + `<p class="ar-note ar-mode">${txt().modeNote[mode()]}</p>` + choice("quality", read().quality || "auto", ["auto", "low", "medium", "high"]) + choice("sound", read().sound === false ? "off" : "on", ["on", "off"]);
+const settings = () => choice("mode", mode(), ["easy", "manual"]) + `<p class="ar-note ar-mode">${txt().modeNote[mode()]}</p>` + choice("clock", read().clock || "cycle", ["cycle", "day", "evening", "night"]) + choice("weather", read().weather || "change", ["change", "sun", "clouds", "rain"]) + choice("quality", read().quality || "auto", ["auto", "low", "medium", "high"]) + choice("sound", read().sound === false ? "off" : "on", ["on", "off"]);
 function listenSettings(el, again) {
   el.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { write({ mode: b.dataset.mode }); session?.setMode(b.dataset.mode); again(); }));
   el.querySelectorAll("[data-quality]").forEach(b => b.addEventListener("click", () => { write({ quality: b.dataset.quality }); if (session) session.setQuality(b.dataset.quality); again(); }));
+  for (const name of ["clock", "weather"]) el.querySelectorAll(`button[data-${name}]`).forEach(b => b.addEventListener("click", () => { write({ [name]: b.dataset[name] }); session?.view.air.set({ [name === "clock" ? "time" : name]: b.dataset[name] }); session?.redraw(); again(); }));
   el.querySelectorAll("[data-sound]").forEach(b => b.addEventListener("click", () => { write({ sound: b.dataset.sound === "on" }); if (session) session.sound.on = b.dataset.sound === "on"; again(); }));
 }
 
@@ -75,7 +77,7 @@ function makeStage() {
   el.className = `ar-stage${HANDS ? " ar-hands" : ""}`;
   el.innerHTML = `
     <canvas></canvas>
-    <div class="ar-top"><div class="ar-goal"><b data-turn></b><span data-situation></span></div><div class="ar-limit" dir="ltr" role="img"><b data-limit></b></div><button type="button" class="ar-round" data-tap="pause">${icon("pause")}</button></div>
+    <div class="ar-top"><div class="ar-goal"><b data-turn></b><span data-situation></span></div><div class="ar-limit" dir="ltr" role="img"><b data-limit></b></div><button type="button" class="ar-round" data-tap="camera">${icon("camera")}</button><button type="button" class="ar-round" data-tap="pause">${icon("pause")}</button></div>
     <div class="ar-tip" data-tip role="status"></div>
     <div class="ar-dash" dir="ltr"><div><b data-speed>0</b><small>km/h</small></div><div class="ar-gear"><b data-gear>N</b><small data-t="gear"></small></div><div class="ar-rpm"><i data-rpm></i><small data-t="rpm"></small></div></div>
     <div class="ar-controls" dir="ltr">
@@ -110,7 +112,7 @@ function labels() {
   const t = txt();
   stage.dir = lang() === "ar" ? "rtl" : "ltr";
   stage.querySelectorAll("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; e.lang = lang(); });
-  for (const [q, name] of [['[data-tap="pause"]', "pause"], ['[data-tap="signalLeft"]', "left"], ['[data-tap="signalRight"]', "right"], ['[data-hold="left"]', "steerLeft"], ['[data-hold="right"]', "steerRight"], ['[data-tap="reverse"]', "reverse"]]) $(q).setAttribute("aria-label", t[name]);
+  for (const [q, name] of [['[data-tap="pause"]', "pause"], ['[data-tap="camera"]', "camera"], ['[data-tap="signalLeft"]', "left"], ['[data-tap="signalRight"]', "right"], ['[data-hold="left"]', "steerLeft"], ['[data-hold="right"]', "steerRight"], ['[data-tap="reverse"]', "reverse"]]) $(q).setAttribute("aria-label", t[name]);
   $("[data-loading]").textContent = t.loading;
 }
 
@@ -134,7 +136,7 @@ async function start() {
     probe.getExtension("WEBGL_lose_context")?.loseContext();
     const { createView, guessQuality } = await import("./view/view.js");
     const wish = read().quality || "auto";
-    const view = await createView({ canvas, roads, quality: wish === "auto" ? guessQuality() : wish, progress: s => { bar.style.width = s * 100 + "%"; } });
+    const view = await createView({ canvas, roads, quality: wish === "auto" ? guessQuality() : wish, time: read().clock, weather: read().weather, progress: s => { bar.style.width = s * 100 + "%"; } });
     if (mine !== loading) { view.dispose(); return; }
     session = makeSession(view, sound, wish);
     await session.begin();
@@ -167,7 +169,9 @@ function makeSession(view, sound, wish) {
   let raf = 0, before = 0, tip = "", tipUntil = 0, turned = false, count = 0, since = 0, slow = 0, automatic = wish === "auto", passed = null, auto = null, easy = false, teaching = 0;
 
   s.begin = async () => { fresh(); await view.addOthers(s.ride); };
-  function fresh() { s.car = createCar(startPlace()); auto = createAuto(s.car); s.modes.clear(); useMode(); s.ride = createRide(roads, SITUATIONS, view.surfaceAt, view.obstacles); input.indicator = null; input.reset(); passed = null; }
+  function fresh() { s.car = createCar(startPlace()); auto = createAuto(s.car); s.modes.clear(); useMode(); s.ride = createRide(roads, SITUATIONS, view.surfaceAt, view.obstacles); input.indicator = null; input.reset(); passed = null;
+    const many = { low: [5, 2, 1], medium: HANDS ? [7, 3, 2] : [9, 4, 3], high: [11, 5, 3] }[view.level]; s.traffic = createTraffic(roads.TRAFFIC, s.ride, { cars: many[0], cyclists: many[1], walkers: many[2], seed: 1 + Math.floor(Math.random() * 1e6) }); s.ride.others = s.traffic.list; }
+  s.redraw = () => { if (s.ride && s.state !== "load") view.draw(0, s.car, input, s.ride); };
   s.run = () => { drive(); raf = requestAnimationFrame(frame); };
 
   function setQuality(name) { automatic = name === "auto"; if (name !== "auto") view.setLevel(name); }
@@ -196,6 +200,7 @@ function makeSession(view, sound, wish) {
   function tap(name) {
     if (name === "pause") return s.state === "drive" ? pause() : s.state === "pause" ? resume() : 0;
     if (s.state !== "drive") return;
+    if (name === "camera") { view.outside = !view.outside; stage.classList.toggle("ar-outside", view.outside); write({ outside: view.outside }); return; }
     if (name === "engine" && !easy) { sound.unlock(); if (!s.car.on && input.clutch < .7 && s.car.gear !== "N") say("clutch"); s.car.start(input); }
     if (easy && ["gearUp", "gearDown", "reverse"].includes(name)) { auto.choose(name === "reverse" ? !auto.back : name === "gearDown"); return; }
     if (name === "gearUp" || name === "gearDown") s.car.shiftBy(name === "gearUp" ? 1 : -1, input);
@@ -225,7 +230,7 @@ function makeSession(view, sound, wish) {
     const { car, ride } = s;
     s.modes.add(easy ? "easy" : "manual"); if (easy) auto.update(dt);
     if (s.driver) s.driver(dt); else input.update(dt, car);
-    car.update(dt, input);
+    car.grip = 1 - .32 * view.air.wet; car.update(dt, input);
     for (const e of car.events.splice(0)) {
       if (e === "stall") { ride.stalled(); say("stalled", 4); sound.play("stall"); }
       else if (e === "noStart") say("clutch");
@@ -234,7 +239,8 @@ function makeSession(view, sound, wish) {
     }
     // The indicator goes off by itself after the bend
     if (input.indicator && !s.driver) { const side = input.indicator === "left" ? 1 : -1; if (car.yaw * side > .2) turned = true; else if (turned && Math.abs(car.yaw) < .06) { input.indicator = null; turned = false; } }
-    ride.update(dt, car, input);
+    ride.update(dt, car, input); s.traffic.update(dt, car);
+    for (const e of s.traffic.events.splice(0)) sound.play(e.type);
     let back = false, wrong = null;
     for (const e of ride.events.splice(0)) {
       if (e.type === "mistake" && e.kind !== "stall") wrong ||= e;
@@ -242,7 +248,7 @@ function makeSession(view, sound, wish) {
       if (e.type === "passed" && e.clean) { passed = e.situation; say("good"); sound.play("good"); }
       if (e.type === "finish") return result();
     }
-    if (back) { car.put(ride.safePlace()); auto.back = false; input.indicator = null; }
+    if (back) { const p = ride.safePlace(); if (wrong?.kind === "crash") view.bump(.4 + wrong.value / 40); car.put(p); s.traffic.clear(p); auto.back = false; input.indicator = null; }
     if (wrong) mistake(wrong);
   }
 
@@ -254,7 +260,7 @@ function makeSession(view, sound, wish) {
     if (s.state !== "drive") return;
     physics(dt);
     if (s.state !== "load") { view.draw(dt, s.car, input, s.ride); hud(now); }
-    sound.update(s.car, s.state === "drive");
+    sound.update(s.car, s.state === "drive", view.air.rain);
     count++; since += real;
     if (since >= 1) { s.fps = count / since; measure(); count = since = 0; }
   }
@@ -297,7 +303,7 @@ function makeSession(view, sound, wish) {
   function pause() { open("pause", () => `<h2>${txt().pause}</h2>${settings()}<div class="ar-actions">${button("resume", txt().resume, "accent")}${button("restart", txt().restart)}${button("exit", txt().exit)}</div>`, { resume, restart: again, exit: stop }); }
 
   function mistake(e) {
-    sound.play("wrong");
+    sound.play(e.kind === "crash" ? "crash" : "wrong");
     open("mistake", () => {
       const t = txt(), l = lang(), sit = e.situation, own = sit && (["giveWay", "light"].includes(e.kind) || e.kind === "speed" && sit.type === "speed-zone");
       const rule = own ? { code: sit.rule.code, text: sit.rule[l], fix: sit.correct[l], why: sit.explain[l] } : t.general[e.kind], said = t.mistake[e.kind];
@@ -322,6 +328,7 @@ function makeSession(view, sound, wish) {
     }, { replay: again, back: () => { stop(); location.hash = "games"; } });
   }
 
+  if (read().outside) { view.outside = true; stage.classList.add("ar-outside"); }
   const hide = () => { if (document.hidden && s.state === "drive") pause(); };
   document.addEventListener("visibilitychange", hide);
   observer = new ResizeObserver(() => { view.resize(); if (s.state !== "load" && s.car && !upright()) view.draw(0, s.car, input, s.ride); }); observer.observe(stage);

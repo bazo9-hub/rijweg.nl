@@ -1,16 +1,27 @@
 // materials.js: the few materials that everything shares. Few materials and few objects is what keeps the game fast.
+import { AIR, AIR_WORDS } from "./air.js";
 export const LAYERS = ["asphalt", "klinker", "stone", "tile", "brick", "oldbrick", "darkbrick", "roof", "plaster", "grass"];
 const SIZE = 512;
 // Light from the sky and from the street, as two colours and not as a picture. The rest of the sum (roughness, relief, the sun)
 // stays the same. Walls, roads and trees fill most of the screen, so this is what makes the game fast on a small graphics chip.
-const SKY_LIGHT = `{ vec3 facing = (vec4(geometryNormal, 0.) * viewMatrix).xyz, mirrored = (vec4(reflect(-geometryViewDir, geometryNormal), 0.) * viewMatrix).xyz;
-  vec3 above = vec3(.60, .69, .80), below = vec3(.33, .315, .29);
-  irradiance += PI * mix(below, above, facing.y * .5 + .5);
+const SKY_LIGHT = `{ vec3 facing = (vec4(geometryNormal, 0.) * viewMatrix).xyz, mirrored = (vec4(reflect(-geometryViewDir, geometryNormal), 0.) * viewMatrix).xyz, world = cameraPosition - (vec4(vViewPosition, 0.) * viewMatrix).xyz;
+  irradiance += PI * mix(uBelow, uAbove, facing.y * .5 + .5);
   #ifdef RE_IndirectSpecular
-  radiance += mix(below, above, smoothstep(-.4, .5, mirrored.y));
+  radiance += mix(uBelow, uAbove, smoothstep(-.4, .5, mirrored.y)) * (1. - uWet * .55 * (1. - smoothstep(.12, .5, mirrored.y))); // low in a wet street you see houses, not the sky
   #endif
+  if (uNight > .01) { // the street lamps: a pool of light, weaker higher up
+    vec2 lampAt = (world.xz - uLampArea.xy) / uLampArea.z; float pool = texture2D(uLamps, lampAt).r * (1. - .75 * smoothstep(1., 6., world.y));
+    irradiance += PI * vec3(1., .66, .34) * pool * uNight * (.16 + .5 * max(0., facing.y) + .16 * (1. - abs(facing.y)));
+    #ifdef RE_IndirectSpecular
+    vec3 calm = normalize(mix((vec4(reflect(-geometryViewDir, normalize(vNormal)), 0.) * viewMatrix).xyz, mirrored, .12)); if (calm.y > .02) { vec2 far = (world.xz + calm.xz * (4.4 - world.y) / max(calm.y, .05) - uLampArea.xy) / uLampArea.z; radiance += vec3(1., .7, .4) * texture2D(uLamps, far).g * uNight * (.5 + 1.9 * uWet); }
+    #endif
+  }
+  if (uBeamOn > .01) { // your headlights
+    vec3 way = world - uBeam; float r = length(way), ahead = dot(way / r, uBeamWay), cone = smoothstep(.55, .99, ahead) * (1. - smoothstep(.0, .09, way.y / r)) + smoothstep(.93, .99, ahead) * .1;
+    irradiance += PI * vec3(1., .94, .82) * uBeamOn * cone * (1. - smoothstep(18., 52., r)) * 2.6 / (1. + r * r * .014) * (.35 + .65 * max(0., dot(facing, -way / r)));
+  }
 }`;
-export const skyLight = s => { s.fragmentShader = s.fragmentShader.replace("#include <lights_fragment_maps>", SKY_LIGHT); };
+export const skyLight = s => { Object.assign(s.uniforms, AIR); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + AIR_WORDS).replace("#include <lights_fragment_maps>", SKY_LIGHT); };
 
 async function pixels(url, options) {
   const answer = await fetch(url); if (!answer.ok) throw new Error(url);
@@ -51,15 +62,18 @@ export async function makeMaterials(T, assets, quality, renderer, sun) {
         float wide = texture(surfaceMap, vec3(vSpot.xz * .041 + vSpot.y * .053, 8.)).g * 4.; // large soft stains, so that the pattern does not repeat in view
         diffuseColor.rgb *= pattern * mix(1., wide, .75);
         float wall = 1. - smoothstep(.3, .6, abs(vSide.y));
-        diffuseColor.rgb *= mix(1., mix(.62, 1., smoothstep(0., 1.3, vSpot.y + wide * .5 - .5)), wall);`)
+        diffuseColor.rgb *= mix(1., mix(.62, 1., smoothstep(0., 1.3, vSpot.y + wide * .5 - .5)), wall);
+        float soaked = uWet * smoothstep(.8, .97, vSide.y), puddle = 0.; // rain: dark stones with puddles in the low places
+        if (soaked > .01) { puddle = smoothstep(1.0, 1.16, texture(surfaceMap, vec3(vSpot.xz * .063 + .31, 8.)).g * 4. + (uWet - 1.) * .3) * soaked; diffuseColor.rgb *= mix(1., mix(.62, .36, puddle), soaked); } diffuseColor.rgb *= 1. - .18 * uWet * wall;`)
       .replace("#include <normal_fragment_maps>", `
         #ifdef RELIEF
         vec4 relief = texture(reliefMap, spot);
         { vec3 up = normalize(vSide), along = abs(up.y) > .95 ? vec3(1., 0., 0.) : normalize(cross(vec3(0., 1., 0.), up)), over = cross(up, along);
           vec2 bump = (relief.xy * 2. - 1.) * vec2(.9, -.9); vec3 bent = normalize(up + along * bump.x + over * bump.y);
-          float seen = dot((viewMatrix * vec4(up, 0.)).xyz, vViewPosition) < 0. ? -1. : 1.; normal = normalize((viewMatrix * vec4(bent, 0.)).xyz) * seen; }
-        #endif`)
-      .replace("#include <lights_physical_fragment>", "#ifdef RELIEF\nroughnessFactor = clamp(relief.b * 1.05, .35, 1.);\n#endif\n#include <lights_physical_fragment>");
+          float seen = dot((viewMatrix * vec4(up, 0.)).xyz, vViewPosition) < 0. ? -1. : 1.; normal = normalize((viewMatrix * vec4(bent, 0.)).xyz) * mix(1., 1., puddle) * seen; }
+        #endif
+        if (puddle > .01) normal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(vSide), 0.)).xyz), puddle * .96));`)
+      .replace("#include <lights_physical_fragment>", "#ifdef RELIEF\nroughnessFactor = clamp(relief.b * 1.05, .35, 1.);\n#endif\nroughnessFactor = mix(roughnessFactor, mix(.4, .05, puddle), soaked);\n#include <lights_physical_fragment>");
   };
 
   /* Things with one flat colour per corner: frames, posts, kerbs */
@@ -70,8 +84,8 @@ export async function makeMaterials(T, assets, quality, renderer, sun) {
   /* Cars. Alpha in the picture tells paint (1), glass (.6) and the rest (.3) apart. */
   const cars = new T.MeshStandardMaterial({ map: carMap, roughness: .5, metalness: 0, side: T.DoubleSide });
   cars.onBeforeCompile = s => {
-    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vPart;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvPart = position;");
-    s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vPart;");
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 signal; varying vec4 vSignal; varying vec3 vPart;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvPart = position; vSignal = signal;");
+    skyLight(s); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec4 vSignal; varying vec3 vPart;");
     s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", `
         vec4 skin = texture2D(map, vMapUv); float paint = smoothstep(.78, .95, skin.a), pane = 1. - smoothstep(.08, .16, abs(skin.a - .6));
         vec3 tint = diffuseColor.rgb, part = vec3(abs(vPart.x), vPart.yz);
@@ -79,6 +93,10 @@ export async function makeMaterials(T, assets, quality, renderer, sun) {
         float lamp = (1. - smoothstep(.03, .06, abs(skin.a - .6))) * smoothstep(.44, .47, part.x), rear = lamp * step(part.z, -1.35) * step(part.y, .98), front = lamp * step(1.2, part.z) * step(part.y, .86);
         diffuseColor.rgb = mix(mix(diffuseColor.rgb, vec3(.3, .008, .006), rear), vec3(.5, .52, .54), front);`)
       .replace("#include <color_fragment>", "\n#ifdef USE_COLOR\n tint *= vColor.rgb;\n#endif\n#ifdef USE_INSTANCING_COLOR\n tint *= vColor.rgb;\n#endif\n diffuseColor.rgb = mix(diffuseColor.rgb, min(vec3(1.), .25 + skin.rgb * .85) * tint, paint); diffuseColor.a = 1.;")
+      // signal: brakes, indicator left, indicator right, lights
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+        float outer = smoothstep(.56, .62, part.x), flash = vPart.x > 0. ? vSignal.y : vSignal.z; totalEmissiveRadiance += vec3(1., .02, .012) * rear * (vSignal.x * 1.5 + vSignal.w * .28) + vec3(1., .96, .86) * front * vSignal.w * 1.7;
+        totalEmissiveRadiance = mix(totalEmissiveRadiance, vec3(1.9, .62, .03), (rear + front) * outer * flash);`)
       .replace("#include <roughnessmap_fragment>", "float roughnessFactor = mix(mix(.8, .26, paint), .07, pane);").replace("#include <metalnessmap_fragment>", "float metalnessFactor = .35 * paint;");
   };
 
@@ -99,14 +117,19 @@ export function leafLight(material, sun) {
         #ifdef USE_INSTANCING
         crown = mat3(instanceMatrix) * crown;
         #endif
-        float sunny = dot(normalize(crown), vec3(${sun.toArray().map(v => v.toFixed(4)).join(", ")}));
-        vec3 light = mix(vec3(.33, .33, .29), vec3(.66, .74, .82), crown.y * .5 + .5) + vec3(.66, .64, .47) * max(0., sunny) + vec3(.16, .2, .05) * max(0., -sunny);
+        float sunny = dot(normalize(crown), uSun);
+        vec3 light = mix(uBelow, uAbove * 1.05, crown.y * .5 + .5) + uSunColor * (vec3(.66, .68, .54) * max(0., sunny) + vec3(.16, .2, .05) * max(0., -sunny));
+        if (uNight > .01) { vec4 spotAt = vec4(transformed, 1.);
+        #ifdef USE_INSTANCING
+        spotAt = instanceMatrix * spotAt;
+        #endif
+        spotAt = modelMatrix * spotAt; light += vec3(1., .66, .34) * uNight * texture2D(uLamps, (spotAt.xz - uLampArea.xy) / uLampArea.z).r * .4 * (1. - smoothstep(2., 8., spotAt.y)); }
         #ifdef USE_COLOR
         vColor.rgb = mix(vec3(dot(vColor.rgb, vec3(.3, .6, .1))), vColor.rgb, .62) * light * .92; // leaves in the street are greyer than in a picture
         #else
         vLeaf = light;
         #endif
-      }`).replace("#include <common>", "#include <common>\nvarying vec3 vLeaf;");
+      }`).replace("#include <common>", "#include <common>\nvarying vec3 vLeaf;\n" + AIR_WORDS); Object.assign(s.uniforms, AIR);
     if (!material.vertexColors) s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vLeaf;").replace("#include <map_fragment>", "#include <map_fragment>\ndiffuseColor.rgb *= vLeaf;");
   };
   return material;
@@ -145,8 +168,7 @@ export function coloured(T, geometry, r, g, b) {
   geometry.setAttribute("color", new T.BufferAttribute(a, 3)); return geometry;
 }
 
-// Air between you and the houses. Haze is brighter and warmer when you look towards the sun, and blue-grey away from it.
-// This is the part of real atmospheric scattering that you can see in a street, and it costs almost nothing.
+// Air between you and the houses. Its colour comes from air.js.
 export function makeHaze(T, sun, simple) {
   const C = T.ShaderChunk, first = [C.fog_pars_vertex, C.fog_vertex, C.fog_pars_fragment, C.fog_fragment];
   if (!simple) {
@@ -154,8 +176,8 @@ export function makeHaze(T, sun, simple) {
     C.fog_vertex = "#ifdef USE_FOG\n vAir = transpose(mat3(viewMatrix)) * mvPosition.xyz;\n#endif";
     C.fog_pars_fragment = "#ifdef USE_FOG\n uniform vec3 fogColor; varying vec3 vAir; uniform float fogDensity;\n#endif";
     C.fog_fragment = `#ifdef USE_FOG
-      float way = length(vAir), glow = max(0., dot(vAir / way, vec3(${sun.toArray().map(v => v.toFixed(4)).join(", ")})));
-      gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor * mix(vec3(.93, .98, 1.06), vec3(1.16, 1.06, .9), glow * glow * glow), 1. - exp(-fogDensity * fogDensity * way * way));
+      float way = length(vAir);
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, 1. - exp(-fogDensity * fogDensity * way * way));
     #endif`;
   }
   return () => { [C.fog_pars_vertex, C.fog_vertex, C.fog_pars_fragment, C.fog_fragment] = first; };

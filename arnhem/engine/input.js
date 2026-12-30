@@ -1,7 +1,7 @@
 // input.js: keys and touch become the same pedals, so the car reacts the same everywhere.
 // Nothing jumps: a pedal goes down and comes up in a fraction of a second, and the steering starts and ends softly.
 const KEYS = { ArrowUp: "gas", ArrowDown: "brake", ArrowLeft: "left", ArrowRight: "right", ShiftLeft: "clutch", ShiftRight: "clutch", KeyC: "clutch", KeyA: "lookLeft", KeyD: "lookRight" };
-const TAPS = { KeyE: "gearUp", KeyQ: "gearDown", Enter: "engine", KeyZ: "signalLeft", KeyX: "signalRight", KeyP: "pause", Escape: "pause" };
+const TAPS = { KeyE: "gearUp", KeyQ: "gearDown", Enter: "engine", KeyZ: "signalLeft", KeyX: "signalRight", KeyV: "camera", KeyP: "pause", Escape: "pause" };
 const MARGIN = 26; // pixels around a button that still count, so that a thumb does not have to be exact
 const toward = (now, to, by) => now < to ? Math.min(to, now + by) : Math.max(to, now - by);
 

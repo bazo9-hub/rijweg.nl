@@ -2,6 +2,7 @@
 // Metres. x is left, y is up, z is forward; 0 is on the road under the middle of the car.
 // Everything that does not move is one object with a colour per corner, so the whole inside costs a few draw calls.
 import { coloured } from "./materials.js";
+import { AIR, AIR_WORDS } from "./air.js";
 
 export const EYE = [.36, 1.2, .35];
 const TOP = [.042, .043, .046], SOFT = [.06, .061, .065], DARK = [.016, .017, .019], SATIN = [.15, .155, .165], LINER = [.15, .147, .14], CLOTH = [.075, .078, .085];
@@ -60,7 +61,6 @@ export function makeCabin(T, { dress, paint, mirrorMap, rich, phone }) {
   add(skin(range(6, t => range(12, q => { const x = .61 - q * 1.22; return [x, 1.425 + .022 * (1 - (x / .61) ** 2) + .02 * Math.min(1, t * 3), .845 - t * 1.6]; }))), LINER);
   add(skin([[.845, 1.425], [.85, 1.418], [.84, 1.412], [.8, 1.42]].map(([z, y]) => range(12, q => { const x = .61 - q * 1.22; return [x, y + .022 * (1 - (x / .61) ** 2), z]; }))), DARK);
   add(new T.PlaneGeometry(1.6, 2.2).rotateX(-Math.PI / 2).translate(0, .24, .1), DARK); // floor
-  for (const x of [.05, -.5]) add(beam(V(x + .5, .972, 1.27), V(x, .985, 1.33), .012, .01), DARK); // wipers
   add(beam(V(.12, 1.44, .86), V(.12, 1.385, .825), .014, .014), DARK); // the foot of the mirror
 
   const inside = own(rich ? new T.MeshStandardMaterial({ vertexColors: true, roughness: .72, side: T.DoubleSide }) : new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
@@ -77,6 +77,27 @@ export function makeCabin(T, { dress, paint, mirrorMap, rich, phone }) {
   for (const a of [.12, Math.PI - .12, -Math.PI / 2]) { const c = Math.cos(a), s = Math.sin(a); add(beam(V(c * .05, s * .05, -.012), V(c * .178, s * .178, -.002), .036, .016), LEATHER, parts); add(beam(V(c * .075, s * .075, -.004), V(c * .165, s * .165, .004), .016, .012), SATIN, parts); }
   add(plate(.13, .1, .04, .045).rotateY(Math.PI).translate(0, -.004, .022), SOFT, parts);
   const rim = new T.Mesh(own(T.mergeGeometries(parts)), inside); rim.receiveShadow = true; rim.renderOrder = -2; wheel.add(rim); holder.add(wheel); group.add(holder);
+
+  /* ---------- Windscreen: drops of rain and the wipers that take them away ---------- */
+  const PIVOTS = [.64, .06], LONG = .56, screenAt = new T.Group(), sweep = { value: 0 }, fallen = { value: 0 }; screenAt.position.set(0, .972, 1.3); screenAt.rotation.x = -.785; group.add(screenAt);
+  const pane = own(new T.BufferGeometry()); pane.setAttribute("position", new T.Float32BufferAttribute([-.8, 0, 0, .8, 0, 0, .6, .67, 0, -.6, .67, 0], 3)); pane.setIndex([0, 1, 2, 0, 2, 3]);
+  const wetGlass = own(new T.MeshBasicMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, fog: false })); wetGlass.onBeforeCompile = s => {
+    Object.assign(s.uniforms, AIR, { uSweep: sweep, uFallen: fallen }); s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec2 vGlass;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvGlass = position.xy;");
+    s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
+      varying vec2 vGlass; uniform float uSweep, uFallen; ${AIR_WORDS}
+      vec3 h4(vec2 p) { vec3 q = vec3(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)), dot(p, vec2(419.2, 371.9))); return fract(sin(q) * 43758.5); }
+      float since(float pivot) { // how long ago did the wiper pass here? In turns of the wiper
+        vec2 d = vGlass - vec2(pivot, 0.); float r = length(d), a = atan(d.y, -d.x) / 1.75; if (r > ${LONG.toFixed(2)} || r < .07 || a < 0. || a > 1.) return 3.; float t = acos(1. - 2. * a) / 6.2831853; return min(fract(uSweep - t), fract(uSweep + t)); }`)
+      .replace("#include <opaque_fragment>", `float dry = min(since(${PIVOTS[0].toFixed(2)}), since(${PIVOTS[1].toFixed(2)})), a = 0., shine = 0.;
+        for (int i = 0; i < 2; i++) { float size = i == 0 ? .021 : .011; vec2 cell = floor(vGlass / size); vec3 h = h4(cell + float(i) * 37.); vec2 p = fract(vGlass / size) - .5 - (h.xy - .5) * .55; float r = .1 + .22 * h.z, here = step(fract(h.x * 7.3 + h.y * 3.1), min(.5, dry * .42)) , body1 = smoothstep(r, r * .72, length(p)); a = max(a, here * body1); shine = max(shine, here * body1 * smoothstep(-.1, .9, dot(normalize(p + 1e-4), vec2(-.4, -.9)))); }
+        outgoingLight = mix(uAbove * .34, uAbove * 1.35 + vec3(1., .7, .4) * uNight * .12, shine); diffuseColor.a = a * .55 * uFallen;
+        #include <opaque_fragment>`); };
+  const wetPane = new T.Mesh(pane, wetGlass); wetPane.renderOrder = 210; screenAt.add(wetPane);
+  const wipers = PIVOTS.map(x => { const list = [], o = new T.Group(); add(beam(V(0, 0, .02), V(-LONG, .012, .012), .013, .012), DARK, list); add(beam(V(-.06, .004, .012), V(-LONG, .004, .006), .007, .02), DARK, list); o.add(new T.Mesh(own(T.mergeGeometries(list)), inside)); o.position.set(x, .012, 0); screenAt.add(o); return o; });
+  function weather(dt, rain) {
+    fallen.value = Math.min(1, rain * 1.4); wetPane.visible = rain > .02; const working = rain > .08, before = sweep.value; if (working || before % 1 > .01) { sweep.value = before + dt / (rain > .6 ? 1.35 : 2.2); if (!working && Math.floor(sweep.value) > Math.floor(before)) sweep.value = 0; if (sweep.value > 1000) sweep.value -= 1000; }
+    const a = 1.75 * (.5 - .5 * Math.cos(sweep.value * Math.PI * 2)); for (const w of wipers) w.rotation.z = -a;
+  }
 
   const lever = new T.Group(), knob = []; add(new T.CylinderGeometry(.008, .012, .13, 10).translate(0, .065, 0), SATIN, knob); add(new T.SphereGeometry(.027, 16, 12).translate(0, .15, 0), LEATHER, knob);
   lever.add(new T.Mesh(own(T.mergeGeometries(knob)), inside)); lever.position.set(0, .58, .68); group.add(lever);
@@ -129,7 +150,7 @@ export function makeCabin(T, { dress, paint, mirrorMap, rich, phone }) {
   towards(mirror(.165, .102, .03, VIEWS.left), .985, 1.095, 1.04, .35); towards(mirror(.165, .102, .03, VIEWS.right), -.985, 1.095, 1.04, .7);
 
   return {
-    group, wheel, lever, drawDash, drawMap,
+    group, wheel, lever, drawDash, drawMap, weather,
     // On a narrow screen the mirror comes closer to the middle, so that it stays in view. half: what the eye sees to one side at 1 metre
     fit(half) { towards(inner, EYE[0] - Math.min(.24, .45 * half * .62), 1.36, .8, .3); },
     dispose() { for (const x of trash) x.dispose(); }

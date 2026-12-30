@@ -21,6 +21,7 @@ export const clutchGrip = pedal => { const x = clamp((1 - pedal - .28) / .5, 0, 
 export function createCar(place = { x: 0, y: 0, heading: 0 }) {
   const car = {
     ...place, v: 0, rpm: 0, gear: "N", on: false, steer: 0, slip: 0, load: 0, accel: 0, yaw: 0, distance: 0, easy: false,
+    grip: 1, rough: false, // grip: 1 on a dry road, less in the rain. rough: with the wheels on the pavement or on grass
     events: [], // "start", "stall", "grind", "shift", emptied by the reader
     get kmh() { return Math.abs(this.v) * 3.6; }
   };
@@ -79,7 +80,7 @@ export function createCar(place = { x: 0, y: 0, heading: 0 }) {
     const hill = -CAR.mass * G * slope;
     const push = pull + hill;
     // The brake gives way a little just before standing still, as a good driver does
-    const hold = pedals.brake * BRAKE_MAX * (.4 + .6 * Math.min(1, Math.abs(car.v) / 1.6)) + 150 + .45 * car.v * car.v;
+    const hold = pedals.brake * BRAKE_MAX * Math.min(1, car.grip * 1.02) * (.4 + .6 * Math.min(1, Math.abs(car.v) / 1.6)) + 150 + .45 * car.v * car.v + (car.rough ? 1100 : 0);
     const before = car.v;
     let v = car.v + push / CAR.mass * dt;
     const slow = hold / CAR.mass * dt;
@@ -91,7 +92,7 @@ export function createCar(place = { x: 0, y: 0, heading: 0 }) {
     // Steering: the wheels follow the hands, but never suddenly. The tyres hold at most .75 g.
     car.steer += clamp((clamp(pedals.steer, -1, 1) * mostSteer(v) - car.steer) * 14, -1.5, 1.5) * dt;
     let yaw = -v * Math.tan(car.steer) / CAR.base;
-    const cap = 7.4 / Math.max(1, Math.abs(v));
+    const cap = 7.4 * car.grip / Math.max(1, Math.abs(v));
     yaw = clamp(yaw, -cap, cap);
     car.yaw = yaw;
     // The point x, y is the middle of the car; the rear axle follows the track

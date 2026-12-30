@@ -9,8 +9,9 @@ export const TEXT = {
     teach: { title: "Zo rijd je", go: "Begrepen",
       easy: { touch: [["◀ ▶", "Ingedrukt houden om te sturen"], ["Gas · Rem", "Rechts, ingedrukt houden"], ["⬅ ➡", "Kleine pijlen: richting aangeven"]], keys: [["← →", "Sturen"], ["↑ ↓", "Gas en rem"], ["Z X", "Richting links en rechts"], ["Q E", "Achteruit en vooruit"]] },
       manual: { touch: [["◀ ▶", "Ingedrukt houden om te sturen"], ["Koppeling", "Ingedrukt houden en een versnelling kiezen"], ["Gas · Rem", "Rechts, ingedrukt houden"], ["⬅ ➡", "Kleine pijlen: richting aangeven"]], keys: [["Shift", "Koppeling, vasthouden"], ["Enter", "Motor starten"], ["E Q", "Versnelling omhoog en omlaag"], ["↑ ↓", "Gas en rem"], ["← →", "Sturen"], ["Z X", "Richting links en rechts"]] } },
-    keys: "Toetsen", keyList: { easy: [["↑", "Gas"], ["↓", "Rem"], ["← →", "Sturen"], ["E / Q", "Vooruit / achteruit"], ["Z / X", "Richting links / rechts"], ["A / D", "Naar links / rechts kijken"], ["P", "Pauze"]], manual: [["↑", "Gas"], ["↓", "Rem"], ["← →", "Sturen"], ["Shift / C", "Koppeling"], ["E / Q", "Versnelling omhoog / omlaag"], ["Enter", "Motor starten"], ["Z / X", "Richting links / rechts"], ["A / D", "Naar links / rechts kijken"], ["P", "Pauze"]] },
+    keys: "Toetsen", keyList: { easy: [["↑", "Gas"], ["↓", "Rem"], ["← →", "Sturen"], ["E / Q", "Vooruit / achteruit"], ["Z / X", "Richting links / rechts"], ["A / D", "Naar links / rechts kijken"], ["V", "Camera"], ["P", "Pauze"]], manual: [["↑", "Gas"], ["↓", "Rem"], ["← →", "Sturen"], ["Shift / C", "Koppeling"], ["E / Q", "Versnelling omhoog / omlaag"], ["Enter", "Motor starten"], ["Z / X", "Richting links / rechts"], ["A / D", "Naar links / rechts kijken"], ["V", "Camera"], ["P", "Pauze"]] },
     touch: "Op een telefoon speel je dwars, met de knoppen op het scherm.",
+    clock: "Tijd", cycle: "Loopt door", day: "Dag", evening: "Avond", night: "Nacht", weather: "Weer", change: "Wisselend", sun: "Zon", clouds: "Bewolkt", rain: "Regen", camera: "Camera: binnen of achter de auto",
     quality: "Beeld", auto: "Automatisch", low: "Laag", medium: "Gemiddeld", high: "Hoog", sound: "Geluid", on: "Aan", off: "Uit",
     gas: "Gas", brake: "Rem", clutch: "Koppeling", engine: "Start motor", gear: "Versnelling", speed: "Snelheid", rpm: "Toeren", left: "Richting links", right: "Richting rechts", steer: "Sturen", limit: "Maximaal",
     situation: "Situatie", of: "van", pause: "Pauze", resume: "Verder rijden", restart: "Opnieuw beginnen", exit: "Stoppen", good: "Goed gedaan", points: "punten",
@@ -19,7 +20,7 @@ export const TEXT = {
     tip: { go: "Kijk goed, geef richting aan en rijd weg", reverse: "Je rijdt achteruit", engine: "Koppeling in en start de motor", first: "Koppeling in en kies de eerste versnelling", bite: "Beetje gas, koppeling rustig laten opkomen", up: "Schakel op", down: "Schakel terug", clutch: "Trap eerst de koppeling in", stalled: "De motor is afgeslagen. Koppeling in en opnieuw starten" },
     mistake: {
       giveWay: "Je ging door terwijl een ander voorrang had.", light: "Je reed door rood.", signal: "Je gaf geen richting aan.", speed: max => `Je reed te hard. Hier mag je hooguit ${max} km/h.`,
-      gear: "Je versnelling paste niet bij je snelheid.", crash: "Je raakte iets of iemand.", road: "Je verliet de rijbaan of nam een andere weg.", stall: "De motor sloeg af."
+      gear: "Je versnelling paste niet bij je snelheid.", crash: v => `Je raakte iets of iemand${v ? ` met ${v} km/h` : ""}.`, road: "Je verliet de rijbaan of nam een andere weg.", stall: "De motor sloeg af."
     },
     // The rule after a mistake that can happen everywhere. The other rules are in situations.js.
     general: {
@@ -42,8 +43,9 @@ export const TEXT = {
     teach: { title: "طريقة القيادة", go: "فهمت",
       easy: { touch: [["◀ ▶", "اضغط باستمرار للتوجيه"], ["وقود · فرامل", "على اليمين، اضغط باستمرار"], ["⬅ ➡", "الأسهم الصغيرة: الغمّاز"]], keys: [["← →", "التوجيه"], ["↑ ↓", "الوقود والفرامل"], ["Z X", "غمّاز يسار ويمين"], ["Q E", "إلى الخلف وإلى الأمام"]] },
       manual: { touch: [["◀ ▶", "اضغط باستمرار للتوجيه"], ["قابض", "اضغط باستمرار واختر الغيار"], ["وقود · فرامل", "على اليمين، اضغط باستمرار"], ["⬅ ➡", "الأسهم الصغيرة: الغمّاز"]], keys: [["Shift", "القابض، اضغط باستمرار"], ["Enter", "تشغيل المحرك"], ["E Q", "غيار أعلى وأدنى"], ["↑ ↓", "الوقود والفرامل"], ["← →", "التوجيه"], ["Z X", "غمّاز يسار ويمين"]] } },
-    keys: "المفاتيح", keyList: { easy: [["↑", "الوقود"], ["↓", "الفرامل"], ["← →", "التوجيه"], ["E / Q", "إلى الأمام / إلى الخلف"], ["Z / X", "غمّاز يسار / يمين"], ["A / D", "النظر يساراً / يميناً"], ["P", "إيقاف مؤقت"]], manual: [["↑", "الوقود"], ["↓", "الفرامل"], ["← →", "التوجيه"], ["Shift / C", "القابض"], ["E / Q", "غيار أعلى / أدنى"], ["Enter", "تشغيل المحرك"], ["Z / X", "غمّاز يسار / يمين"], ["A / D", "النظر يساراً / يميناً"], ["P", "إيقاف مؤقت"]] },
+    keys: "المفاتيح", keyList: { easy: [["↑", "الوقود"], ["↓", "الفرامل"], ["← →", "التوجيه"], ["E / Q", "إلى الأمام / إلى الخلف"], ["Z / X", "غمّاز يسار / يمين"], ["A / D", "النظر يساراً / يميناً"], ["V", "الكاميرا"], ["P", "إيقاف مؤقت"]], manual: [["↑", "الوقود"], ["↓", "الفرامل"], ["← →", "التوجيه"], ["Shift / C", "القابض"], ["E / Q", "غيار أعلى / أدنى"], ["Enter", "تشغيل المحرك"], ["Z / X", "غمّاز يسار / يمين"], ["A / D", "النظر يساراً / يميناً"], ["V", "الكاميرا"], ["P", "إيقاف مؤقت"]] },
     touch: "على الهاتف تلعب والهاتف بالعرض، بالأزرار على الشاشة.",
+    clock: "الوقت", cycle: "يتغيّر", day: "نهار", evening: "غروب", night: "ليل", weather: "الطقس", change: "متقلّب", sun: "مشمس", clouds: "غائم", rain: "ممطر", camera: "الكاميرا: من الداخل أو من خلف السيارة",
     quality: "الصورة", auto: "تلقائي", low: "منخفضة", medium: "متوسطة", high: "عالية", sound: "الصوت", on: "مفعّل", off: "متوقف",
     gas: "وقود", brake: "فرامل", clutch: "قابض", engine: "شغّل المحرك", gear: "الغيار", speed: "السرعة", rpm: "دورات المحرك", left: "غمّاز يسار", right: "غمّاز يمين", steer: "التوجيه", limit: "الحد الأقصى",
     situation: "الموقف", of: "من", pause: "إيقاف مؤقت", resume: "أكمل القيادة", restart: "ابدأ من جديد", exit: "خروج", good: "أحسنت", points: "نقطة",
@@ -52,7 +54,7 @@ export const TEXT = {
     tip: { go: "تأكد أن الطريق خالٍ وشغّل الغمّاز ثم انطلق", reverse: "أنت ترجع إلى الخلف", engine: "اضغط القابض وشغّل المحرك", first: "اضغط القابض واختر الغيار الأول", bite: "قليل من الوقود واترك القابض ببطء", up: "انتقل إلى غيار أعلى", down: "انتقل إلى غيار أدنى", clutch: "اضغط القابض أولاً", stalled: "انطفأ المحرك. اضغط القابض وشغّله من جديد" },
     mistake: {
       giveWay: "أكملت السير بينما كانت الأولوية لغيرك.", light: "تجاوزت الإشارة الحمراء.", signal: "لم تستعمل الغمّاز.", speed: max => `كنت مسرعاً. الحد الأقصى هنا ${max} كم/س.`,
-      gear: "الغيار لا يناسب سرعتك.", crash: "اصطدمت بشيء أو بشخص.", road: "خرجت عن الطريق أو سلكت طريقاً آخر.", stall: "انطفأ المحرك."
+      gear: "الغيار لا يناسب سرعتك.", crash: v => `اصطدمت بشيء أو بشخص${v ? ` بسرعة ${v} كم/س` : ""}.`, road: "خرجت عن الطريق أو سلكت طريقاً آخر.", stall: "انطفأ المحرك."
     },
     general: {
       signal: { code: "RVV 1990, art. 17, 55", text: "استعمل الغمّاز قبل أن تنعطف أو تنطلق أو تغيّر المسار.", fix: "شغّل الغمّاز قبل المنعطف بوقت كافٍ." },

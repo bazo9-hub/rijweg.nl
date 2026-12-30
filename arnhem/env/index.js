@@ -7,6 +7,7 @@
 //   group             everything to draw. Metres, y is up, x is east and z is south
 //   surfaceAt(x, y)   what is there, x east and y north: "road", "park", "cycle", "path", "grass", "building" or "water"
 //   obstacles         [{ x, y, r }] things you can hit, such as trees and posts
+//   lamps             [[x, y]] street lamps, for the light in the dark. May be left out
 //   update(dt, x, y, heading)  called every frame with the place of the car, for moving water or for loading tiles
 //   setQuality(name)  "low", "medium" or "high"
 //   credits           [{ name, by, licence, url, note }], shown in the game

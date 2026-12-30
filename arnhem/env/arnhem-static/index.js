@@ -2,6 +2,7 @@
 // shapes around Weerdjesstraat and Rijnkade, dressed with materials, windows and trees. It does not load map data itself.
 // Everything of one kind is one object: drawing few objects is much faster than drawing many small ones.
 import { flatten, scatter } from "../../view/parts.js";
+import { AIR, AIR_WORDS } from "../../view/air.js";
 import { Surfaces, LAYERS, coloured, leafLight } from "../../view/materials.js";
 const HERE = new URL(".", import.meta.url), ASSETS = new URL("../../assets/", HERE);
 
@@ -133,13 +134,14 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
     const glass = own(new T.MeshStandardMaterial({ map: own(roomPicture(T)), roughness: .06, metalness: 0, envMapIntensity: 1.15 })), pane = own(new T.PlaneGeometry(1, 1).translate(0, .5, 0));
     glass.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\n{ float k = floor(instanceColor.r * 8. + .01); vMapUv = (uv * .98 + .01 + vec2(mod(k, 4.), floor(k / 4.))) * vec2(.25, .5); }"); 
       // Glass shows the sky, and lower down the houses on the other side. The flatter you look at it, the more it reflects.
-      s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "").replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+      Object.assign(s.uniforms, AIR); s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + AIR_WORDS).replace("#include <color_fragment>", "").replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
         { vec3 out1 = normalize((vec4(normal, 0.) * viewMatrix).xyz), eye1 = normalize((vec4(normalize(vViewPosition), 0.) * viewMatrix).xyz); vec2 which = floor(vMapUv * vec2(4., 2.));
           vec3 back = reflect(-eye1, out1); back.y += (fract(which.x * .37 + which.y * .61) - .5) * .06; float flat1 = 1. - clamp(dot(eye1, out1), 0., 1.);
-          vec3 seen = mix(vec3(.15, .115, .095), mix(vec3(.72, .78, .84), vec3(.4, .55, .78), clamp(back.y * 1.6, 0., 1.)), smoothstep(.16, .24, back.y + sin(atan(back.z, back.x) * 23.) * .035));
-          totalEmissiveRadiance += seen * (.13 + .75 * flat1 * flat1 * flat1); }`); };
-    const code = [...Array(8)].map((_, k) => col(k / 8 + .02, 0, 0));
-    copies([{ geometry: pane, material: glass, colour: true }], panes, { cell: 80, tint: i => code[looks[i]] });
+          vec3 seen = mix(uBelow * vec3(.45, .37, .33), uAbove * mix(vec3(1.2, 1.13, 1.05), vec3(.67, .8, .98), clamp(back.y * 1.6, 0., 1.) * (1. - uCloud)), smoothstep(.16, .24, back.y + sin(atan(back.z, back.x) * 23.) * .035));
+          totalEmissiveRadiance += seen * (.13 + .75 * flat1 * flat1 * flat1);
+          float lit = step(.52, vColor.g) * smoothstep(.25, .75, uNight + vColor.g * .35 - .3); totalEmissiveRadiance += (diffuseColor.rgb * 1.5 + .16) * vec3(1., .74, .42) * lit * .95; } // somebody is at home`); };
+    const code = looks.map((k, i) => col(k / 8 + .02, (i * 7919 % 101) / 101, 0));
+    copies([{ geometry: pane, material: glass, colour: true }], panes, { cell: 80, tint: i => code[i] });
   }
   progress(.7);
 
@@ -156,6 +158,9 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
   for (let i = 0; i < 46; i++) trees.push([-330 + i * 12, -78 - i * 7.4 - (i * 53 % 17), -1.6, i, .9 + (i % 5) * .11]);
   const [lampParts, benchParts] = await pieces;
   const one = (parts, colour) => own(T.mergeGeometries(parts.map(p => coloured(T, p.geometry, ...colour(p.material.name)))));
+  const lampGlow = own(new T.MeshBasicMaterial({ color: 0, toneMapped: false })), bulbs = lampParts.filter(p => /glass/.test(p.material.name)); // the glass of the lamps shines at night
+  if (bulbs.length) copies(bulbs.map(p => ({ geometry: p.geometry, material: lampGlow })), lamps, { cell: 90, far: 260 });
+  if (bulbs.length) for (let i = lampParts.length - 1; i >= 0; i--) if (bulbs.includes(lampParts[i])) lampParts.splice(i, 1);
   copies([{ geometry: one(lampParts, n => /glass/.test(n) ? [.5, .48, .42] : [.018, .022, .021]), material: M.plain }], lamps, { cell: 70, far: small ? 70 : 130, cast: true });
   copies([{ geometry: one(benchParts, n => /timber/.test(n) ? [.16, .1, .06] : [.05, .05, .052]), material: M.plain }], benches, { detail: true, cell: 90, far: 60 });
   copies([{ geometry: own(coloured(T, new T.CylinderGeometry(.07, .09, .9, 10).translate(0, .45, 0), .03, .045, .04)), material: M.plain }], posts, { cell: 90, far: 80 });
@@ -182,8 +187,8 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
   }
 
   return {
-    origin: world.origin, group, surfaceAt, obstacles, credits: CREDITS, attribution: () => "",
-    update(dt, x, y, heading) { for (const s of squares) s.update(x, y); wood(x, y, heading); },
+    origin: world.origin, group, surfaceAt, obstacles, lamps, credits: CREDITS, attribution: () => "",
+    update(dt, x, y, heading) { const n = AIR.uNight.value, on = Math.min(1, n * 1.6); lampGlow.color.setRGB(.42 + on * 1.4, .4 + on * .85, .36 + on * .28).multiplyScalar(on > .02 ? 1 : 1 - AIR.uCloud.value * .3); for (const s of squares) s.update(x, y); wood(x, y, heading); },
     setQuality() {},
     dispose() { for (const x of trash) x.dispose?.(); group.clear(); }
   };

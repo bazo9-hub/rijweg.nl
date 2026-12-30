@@ -1,9 +1,11 @@
 // street.js: lines on the road, signs, traffic lights and parked cars. Drawn by the game over any environment.
 import { flatten, scatter } from "./parts.js";
-import { coloured } from "./materials.js";
+import { coloured, skyLight } from "./materials.js";
+import { AIR } from "./air.js";
+import { makeTrack } from "../engine/track.js";
 const RAD = Math.PI / 180;
 
-export async function makeStreet(T, roads, assets, quality, plain) {
+export async function makeStreet(T, roads, assets, quality, plain, { surfaceAt, lamps: near = [], obstacles: taken = [] } = {}) {
   const group = new T.Group(), trash = [], own = x => (trash.push(x), x), obstacles = [];
   /* ---------- Paint ---------- */
   const paint = own(new T.MeshStandardMaterial({ color: 0xc9c7c0, roughness: .75, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, depthWrite: false }));
@@ -60,9 +62,9 @@ export async function makeStreet(T, roads, assets, quality, plain) {
     const image = new Image(); image.src = new URL("../../images/" + sign.file, import.meta.url).href;
     await image.decode();
     const c = document.createElement("canvas"), k = (image.naturalHeight || 1) / (image.naturalWidth || 1); c.width = 256; c.height = Math.round(256 * k); c.getContext("2d").drawImage(image, 0, 0, c.width, c.height);
-    const map = own(new T.CanvasTexture(c)); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8;
+    const map = own(new T.CanvasTexture(c)); map.colorSpace = T.SRGBColorSpace; map.anisotropy = 8; const lit = m => { m.onBeforeCompile = skyLight; return m; };
     const o = new T.Group(), y = sign.low ? 2 : 2.35, w = .66, plate = new T.PlaneGeometry(w, w * k);
-    const face = new T.Mesh(own(plate), own(new T.MeshStandardMaterial({ map, transparent: true, alphaTest: .4, roughness: .4 }))), back = new T.Mesh(plate, own(new T.MeshStandardMaterial({ map, alphaTest: .4, color: 0x555555, side: T.DoubleSide })));
+    const face = new T.Mesh(own(plate), own(lit(new T.MeshStandardMaterial({ map, transparent: true, alphaTest: .4, roughness: .4 })))), back = new T.Mesh(plate, own(new T.MeshStandardMaterial({ map, alphaTest: .4, color: 0x555555, side: T.DoubleSide })));
     face.position.set(0, y, .045); back.position.set(0, y, .04); face.castShadow = true; still.push(fixed(post(y + w * k / 2 + .05), sign.at, sign.look)); o.add(back, face); facing(o, sign.at, sign.look); obstacles.push({ x: sign.at[0], y: sign.at[1], r: .05 });
   }));
 
@@ -86,6 +88,20 @@ export async function makeStreet(T, roads, assets, quality, plain) {
     lights[name] = on;
   }
   const lamps = new T.Mesh(own(T.mergeGeometries(glow)), own(new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false }))); lamps.matrixAutoUpdate = false; group.add(lamps);
+
+  /* ---------- Street lamps where the map has none: on the pavement beside the road, the arm over the street ---------- */
+  const poles = [], bulbs = [];
+  if (surfaceAt) {
+    for (const name of ["block", "main", "mainLeft", "lang", "quay"]) { const way = roads.TRAFFIC.ways[name], t = makeTrack(way.line); let k = 0;
+      for (let s = 8; s < t.length - 4; s += 4) { const p = t.at(s); if ([...poles.map(q => q.head), ...near].some(q => Math.hypot(q[0] - p.x, q[1] - p.y) < 24)) continue;
+        for (const side of k % 2 ? [1, -1] : [-1, 1]) { let found = null; for (let d = 2.6; d < 12 && !found; d += .3) { const x = p.x + Math.sin(p.heading) * side * d, y = p.y - Math.cos(p.heading) * side * d, kind = surfaceAt(x, y); if (kind === "building" || kind === "water") break; if ((kind === "path" || kind === "grass") && surfaceAt(x + Math.sin(p.heading) * side * .5, y - Math.cos(p.heading) * side * .5) !== "road") found = [x + Math.sin(p.heading) * side * .35, y - Math.cos(p.heading) * side * .35]; }
+          if (!found || surfaceAt(...found) === "building" || taken.some(o => Math.hypot(o.x - found[0], o.y - found[1]) < o.r + 1) || roads.PARKED.some(q => Math.hypot(q[0] - found[0], q[1] - found[1]) < 3)) continue;
+          const a = p.heading + (side > 0 ? Math.PI / 2 : -Math.PI / 2); poles.push({ at: found, a, head: [found[0] + Math.cos(a) * 1.5, found[1] + Math.sin(a) * 1.5] }); obstacles.push({ x: found[0], y: found[1], r: .1 }); k++; break; } } }
+    for (const { at, a } of poles) { const place = g => g.rotateY(a).translate(at[0], 0, -at[1]), IRON = [.1, .11, .115];
+      still.push(coloured(T, place(new T.CylinderGeometry(.045, .085, 5.6, 8).translate(0, 2.8, 0)).toNonIndexed(), ...IRON), coloured(T, place(new T.CylinderGeometry(.03, .035, 1.4, 6).rotateZ(-Math.PI / 2).translate(.7, 5.58, 0)).toNonIndexed(), ...IRON), coloured(T, place(new T.BoxGeometry(.62, .07, .24).translate(1.5, 5.58, 0)).toNonIndexed(), ...IRON));
+      bulbs.push(place(new T.BoxGeometry(.52, .03, .19).translate(1.5, 5.535, 0)).toNonIndexed()); }
+  }
+  const shine = own(new T.MeshBasicMaterial({ color: 0x555555, toneMapped: false })); if (bulbs.length) { const m = new T.Mesh(own(T.mergeGeometries(bulbs)), shine); m.matrixAutoUpdate = false; group.add(m); }
   const posts = new T.Mesh(own(T.mergeGeometries(still.map(g => g.index ? g.toNonIndexed() : g))), plain); posts.castShadow = true; posts.receiveShadow = true; posts.matrixAutoUpdate = false; group.add(posts);
 
   /* ---------- Parked cars: one under a cover. The others are in fleet.js ---------- */
@@ -95,9 +111,9 @@ export async function makeStreet(T, roads, assets, quality, plain) {
 
   let clock = 0, shown = "";
   return {
-    group, obstacles,
+    group, obstacles, lamps: poles.map(p => p.head),
     update(dt, states, x, y) {
-      parked.update(x, y); clock += dt;
+      parked.update(x, y); clock += dt; const n = Math.min(1, AIR.uNight.value * 1.6); shine.color.setRGB(.35 + n * 1.5, .35 + n * .95, .35 + n * .4);
       const now = Object.entries(lights).flatMap(([name, on]) => { const s = states[name]; return Object.keys(on).map(k => s === k || s === "blink" && k === "yellow" && clock % 1.1 < .55 ? 1 : 0); }).join("");
       if (now === shown) return; shown = now;
       const c = lamps.geometry.attributes.color; let i = 0;
@@ -111,8 +127,8 @@ export async function makeStreet(T, roads, assets, quality, plain) {
 // 0 cracks, 1 repair, 2 tyre marks, 3 oil
 function wearPicture(T, kind) {
   const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); let s = 11 + kind; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-  if (kind === 0) { g.strokeStyle = "rgba(12,12,12,.8)"; for (let k = 0; k < 4; k++) { let x = 128, y = 128, a = r() * 6.3; g.lineWidth = 2.6; g.beginPath(); g.moveTo(x, y); for (let i = 0; i < 16; i++) { a += (r() - .5) * 1.2; x += Math.cos(a) * 8; y += Math.sin(a) * 8; g.lineTo(x, y); if (r() < .25) { g.lineTo(x + (r() - .5) * 34, y + (r() - .5) * 34); g.moveTo(x, y); } } g.stroke(); } }
-  if (kind === 1) { g.fillStyle = "rgba(28,28,30,.4)"; g.fillRect(8, 8, 240, 240); g.strokeStyle = "rgba(8,8,8,.6)"; g.lineWidth = 5; g.strokeRect(8, 8, 240, 240); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${90 + r() * 60 | 0},${90 + r() * 60 | 0},${90 + r() * 60 | 0},.25)`; g.fillRect(8 + r() * 238, 8 + r() * 238, 2, 2); } }
+  if (kind === 0) { g.strokeStyle = "rgba(12,12,12,.42)"; for (let k = 0; k < 3; k++) { let x = 128, y = 128, a = r() * 6.3; g.lineWidth = 1.7; g.beginPath(); g.moveTo(x, y); for (let i = 0; i < 16; i++) { a += (r() - .5) * 1.2; x += Math.cos(a) * 8; y += Math.sin(a) * 8; g.lineTo(x, y); if (r() < .25) { g.lineTo(x + (r() - .5) * 34, y + (r() - .5) * 34); g.moveTo(x, y); } } g.stroke(); } }
+  if (kind === 1) { g.fillStyle = "rgba(28,28,30,.2)"; g.fillRect(8, 8, 240, 240); g.strokeStyle = "rgba(8,8,8,.28)"; g.lineWidth = 4; g.strokeRect(8, 8, 240, 240); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${90 + r() * 60 | 0},${90 + r() * 60 | 0},${90 + r() * 60 | 0},.25)`; g.fillRect(8 + r() * 238, 8 + r() * 238, 2, 2); } }
   if (kind === 2) for (const y of [56, 200]) { const f = g.createLinearGradient(0, 0, 256, 0); f.addColorStop(0, "rgba(10,10,10,0)"); f.addColorStop(.3, "rgba(10,10,10,.42)"); f.addColorStop(1, "rgba(10,10,10,0)"); g.fillStyle = f; g.fillRect(0, y - 11, 256, 22); }
   if (kind === 3) { const f = g.createRadialGradient(128, 128, 4, 128, 128, 100); f.addColorStop(0, "rgba(8,8,10,.6)"); f.addColorStop(.5, "rgba(8,8,10,.25)"); f.addColorStop(1, "rgba(8,8,10,0)"); g.fillStyle = f; g.fillRect(0, 0, 256, 256); }
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t;

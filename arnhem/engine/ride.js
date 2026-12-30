@@ -25,7 +25,7 @@ export function createRide(roads, situations, surfaceAt, obstacles = []) {
 
   const ride = {
     track, place, list, lights: Object.fromEntries(Object.entries(roads.LIGHTS).map(([k, l]) => [k, l.always || "green"])),
-    actors: list.flatMap(s => s.actors), progress: 0, off: 0, finished: false, events: [], loose: 0,
+    actors: list.flatMap(s => s.actors), others: [], progress: 0, off: 0, finished: false, events: [], loose: 0,
     stats: { time: 0, stalls: 0, top: 0, hard: 0, mistakes: 0 },
     get current() { return list.find(s => s.state === "on") || null; },
     get done() { return list.filter(s => s.state === "done").length; },
@@ -68,10 +68,11 @@ export function createRide(roads, situations, surfaceAt, obstacles = []) {
         // They brake for a car that stands in the way, and for each other
         const p = a.track.at(a.s), look = HALF[a.kind] + 1.2 + a.v * .8;
         const blocked = (x, y, r) => { const dx = x - p.x, dy = y - p.y, ahead = dx * Math.cos(p.heading) + dy * Math.sin(p.heading), beside = Math.abs(dx * Math.sin(p.heading) - dy * Math.cos(p.heading)); return ahead > 0 && ahead < look + r && beside < (r === NOSE ? 1.35 : r); };
-        const stop = blocked(car.x, car.y, NOSE) || sit.actors.some(o => o !== a && o.active && !o.done && o.path === a.path && o.s > a.s && o.s - a.s < look + HALF[o.kind]);
+        const stop = blocked(car.x, car.y, NOSE) || ride.others.some(o => o.active && Math.cos(o.heading - p.heading) > .3 && blocked(o.x, o.y, HALF[o.kind])) || sit.actors.some(o => o !== a && o.active && !o.done && o.path === a.path && o.s > a.s && o.s - a.s < look + HALF[o.kind]);
         a.v += Math.max(-6 * dt, Math.min(2.2 * dt, (stop ? 0 : a.speed) - a.v));
         a.s += Math.max(0, a.v) * dt;
       }
+      a.halt = a.v < .3 && !(a.hold > 0) ? (a.halt || 0) + dt : 0; a.polite = a.halt > 1 ? 4 : Math.max(0, (a.polite || 0) - dt); // who waited for you just now does not count as passed over
       Object.assign(a, a.track.at(a.s));
       if (a.s >= a.track.length - .3) { a.done = true; a.active = false; }
     }
@@ -95,7 +96,7 @@ export function createRide(roads, situations, surfaceAt, obstacles = []) {
       if (!inside || !c.moving && Math.abs(car.v) < .15 && front < s - .6) return;
       for (const id of c.to) {
         const a = sit.actors.find(a => a.id === id), rest = a.cross - a.s;
-        if (a.active && !a.done && rest > -(HALF[a.kind] + .5) && rest / a.speed < c.gap) { for (const o of sit.actors) o.missed = true; return fault("giveWay", { sit }); } // one mistake, not also a crash
+        if (a.active && !a.done && !a.polite && rest > -(HALF[a.kind] + .5) && rest / Math.min(a.speed, Math.max(a.v, a.speed * .55)) < c.gap) { for (const o of sit.actors) o.missed = true; return fault("giveWay", { sit }); } // one mistake, not also a crash
       }
     },
     light(c, sit, car, dt, before) { const s = place[c.line]; if (before < s && front >= s && ride.lights[c.light] === "red") fault("light", { sit }); },
@@ -115,6 +116,9 @@ export function createRide(roads, situations, surfaceAt, obstacles = []) {
         for (const m of a.kind === "car" ? [-1.25, 0, 1.25] : [0]) if (Math.hypot(a.x + Math.cos(a.heading) * m - x, a.y + Math.sin(a.heading) * m - y) < (a.kind === "car" ? 1.5 : 1.15)) return { actor: a };
       }
     }
+    // Someone of the other traffic. Who stands still and is hit did nothing wrong.
+    for (const a of ride.others) if (a.active && Math.abs(car.v) > .7 && Math.hypot(a.x - car.x, a.y - car.y) < 6) for (const k of [-1.25, 0, 1.25]) for (const m of a.kind === "car" ? [-1.25, 0, 1.25] : [0])
+      if (Math.hypot(a.x + Math.cos(a.heading) * m - car.x - Math.cos(car.heading) * k, a.y + Math.sin(a.heading) * m - car.y - Math.sin(car.heading) * k) < (a.kind === "car" ? 1.6 : 1.15)) return { other: a };
     return null;
   }
 
@@ -139,12 +143,15 @@ export function createRide(roads, situations, surfaceAt, obstacles = []) {
     if (now) for (const c of now.data.checks) CHECK[c.do](c, now, car, dt, before, input);
 
     if (lasting("speed", car.kmh > ride.limit + 4, 1.2, dt)) { timers.speed = 0; fault("speed", { value: ride.limit, minor: !now?.data.checks.some(c => c.do === "speed") }); }
-    const kind = surfaceAt(car.x, car.y), wide = near.s < 14 ? 5 : 3.6;
+    const kind = surfaceAt(car.x, car.y); car.rough = [-1, 1].some(k => ["path", "grass"].includes(surfaceAt(car.x + Math.sin(car.heading) * k * .75, car.y - Math.cos(car.heading) * k * .75))); const wide = near.s < 14 ? 5 : 3.6;
     if (near.away > wide || lasting("road", !["road", "park", "cycle"].includes(kind) && near.away > 1.4, .5, dt)) { fault("road", { again: true }); ride.events.push({ type: "back" }); }
     const hit = touch(car);
-    if (hit) { if (hit.actor) hit.actor.done = true; fault("crash", { again: true }); ride.events.push({ type: "back" }); }
+    if (hit) { if (hit.actor) hit.actor.done = true; if (hit.other) hit.other.active = false; fault("crash", { again: true, value: Math.round(car.kmh) }); ride.events.push({ type: "back" }); }
     if (ride.progress >= place.finish) { ride.finished = true; for (const s of list) if (s.state !== "done") s.state = "done"; ride.events.push({ type: "finish" }); }
   };
+  // True while the situations need the traffic lights: from a while before a junction until you are over it
+  const need = [["teeth", -75, "merge", 10], ["mainLine", -95, "cycleCross", 12], ["walkLine", -85, "walkCross", 10], ["mainLine2", -125, "onComing", 12]].map(([a, m, b, n]) => [spot([a, m]), spot([b, n])]);
+  ride.lightsBusy = () => need.some(([a, b]) => ride.progress > a && ride.progress < b);
   ride.stalled = () => { ride.stats.stalls++; fault("stall", { minor: true }); };
   // A safe place on the road, a little before the spot where it went wrong
   ride.safePlace = () => {

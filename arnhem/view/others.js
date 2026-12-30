@@ -6,10 +6,10 @@ const PEOPLE = ["man1", "man2", "man3", "woman1", "woman2"];
 export async function makeOthers(T, { assets, ride, roads, makeTrack, quality, kit, materials }) {
   const group = new T.Group(), models = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
   const people = await Promise.all(PEOPLE.map(n => models.loadAsync(new URL(`mod/${n}.glb`, assets).href)));
-  const bike = bicycle(T, materials.plain), cars = ride.actors.filter(a => a.kind === "car");
+  const bike = bicycle(T, materials.plain), all = [...ride.actors, ...ride.others], cars = all.filter(a => a.kind === "car");
   const fleet = makeFleet(T, { kit, material: materials.cars, places: roads.PARKED.filter(p => p[3] !== 3).map(([x, y, a]) => [x, y, a * Math.PI / 180]), moving: cars.length, shadows: quality !== "low" }); group.add(fleet.group);
   let next = 0;
-  for (const p of people) p.scene.traverse(x => { if (x.isMesh) x.material.onBeforeCompile = skyLight; });
+  for (const p of people) p.scene.traverse(x => { if (x.isMesh) { x.geometry.deleteAttribute("color"); x.material.vertexColors = false; x.material.onBeforeCompile = skyLight; } }); // one of them has empty colours in the file
   // Someone who is out of view costs nothing, also not the sums for all the bones
   const show = (o, on) => { if (o.visible !== on) { o.visible = on; if (on) { delete o.updateMatrixWorld; o.updateMatrixWorld(true); } else o.updateMatrixWorld = () => {}; } };
   const person = () => {
@@ -43,19 +43,24 @@ export async function makeOthers(T, { assets, ride, roads, makeTrack, quality, k
     } };
   };
 
-  const shown = ride.actors.filter(a => a.kind !== "car").map(actor => { const m = actor.kind === "cyclist" ? cyclist() : walker(); group.add(m.o); m.o.updateMatrixWorld(true); show(m.o, false); return { actor, m }; });
+  const shown = all.filter(a => a.kind !== "car").map(actor => { const m = actor.kind === "cyclist" ? cyclist() : walker(); group.add(m.o); m.o.updateMatrixWorld(true); show(m.o, false); return { actor, m }; });
   // People on the pavement, back and forth. Not part of a situation.
   const life = Object.entries(roads.PATHS).filter(([n]) => n.startsWith("stroll")).flatMap(([, p], i) => (quality === "low" ? [0] : [0, 1]).map(k => { const m = walker(); group.add(m.o); const track = makeTrack(p); return { m, track, s: track.length * (.2 + .5 * k), way: k ? -1 : 1, v: 1.2 + .1 * ((i + k) % 3) }; }));
+  const FAR = quality === "low" ? 70 : quality === "medium" ? 95 : 140; let turnOf = 0;
   const put = (o, x, y, heading, lift = 0) => { o.position.set(x, lift, -y); o.rotation.y = heading + Math.PI / 2; };
   return {
     group,
-    update(dt, x, y) {
-      fleet.begin(); cars.forEach((a, i) => fleet.car(i, a.active ? a : null));
-      for (const { actor, m } of shown) { show(m.o, actor.active); if (!actor.active) continue; fleet.shade(actor.x, actor.y, actor.heading, actor.kind === "walker" ? .75 : .8, actor.kind === "walker" ? .75 : 2); put(m.o, actor.x, actor.y, actor.heading, actor.kind === "walker" ? 0.02 : m.lift || 0); m.move(dt, actor.hold > 0 ? 0 : actor.v); }
-      for (const l of life) {
+    // way: where the camera looks, or null when it can be anywhere. People outside the picture and the mirrors cost nothing,
+    // and people far away move their arms and legs every third picture
+    update(dt, x, y, way = null) {
+      turnOf++; const seen = (px, py) => { const dx = px - x, dy = py - y, d = Math.hypot(dx, dy); if (d < 9 || way === null) return d < FAR; const c = (dx * Math.cos(way) + dy * Math.sin(way)) / d; return d < FAR && (c > .45 || c < -.8 && d < 32); };
+      const move = (m, i, px, py, v) => { m.late = (m.late || 0) + dt; if (quality !== "high" && Math.hypot(px - x, py - y) > 28 && (turnOf + i) % 3) return; m.move(m.late, v); m.late = 0; };
+      fleet.begin(dt); cars.forEach((a, i) => fleet.car(i, a.active ? a : null));
+      for (const [i, { actor, m }] of shown.entries()) { show(m.o, actor.active && seen(actor.x, actor.y)); if (!m.o.visible) continue; fleet.shade(actor.x, actor.y, actor.heading, actor.kind === "walker" ? .75 : .8, actor.kind === "walker" ? .75 : 2); m.up = (m.up ?? .02) + ((actor.kind !== "walker" ? m.lift || 0 : actor.way && !actor.crossing ? .1 : .02) - (m.up ?? .02)) * Math.min(1, dt * 7); put(m.o, actor.x, actor.y, actor.heading, m.up); move(m, i, actor.x, actor.y, actor.hold > 0 ? 0 : actor.v); }
+      for (const [i, l] of life.entries()) {
         l.s += l.way * l.v * dt; if (l.s > l.track.length - .5 || l.s < .5) l.way = l.s < .5 ? 1 : -1;
-        const p = l.track.at(l.s); show(l.m.o, Math.hypot(p.x - x, p.y - y) < (quality === "low" ? 40 : 60)); if (!l.m.o.visible) continue;
-        put(l.m.o, p.x, p.y, p.heading + (l.way < 0 ? Math.PI : 0), l.m.lift); l.m.move(dt, l.v); fleet.shade(p.x, p.y, p.heading, .75, .75, .125);
+        const p = l.track.at(l.s); show(l.m.o, Math.hypot(p.x - x, p.y - y) < (quality === "low" ? 40 : 60) && seen(p.x, p.y)); if (!l.m.o.visible) continue;
+        put(l.m.o, p.x, p.y, p.heading + (l.way < 0 ? Math.PI : 0), l.m.lift); move(l.m, i, p.x, p.y, l.v); fleet.shade(p.x, p.y, p.heading, .75, .75, .125);
       }
       fleet.end();
     },

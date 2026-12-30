@@ -77,7 +77,8 @@ export const LIGHTS = {
   // name: where the posts stand, the way the light looks at (degrees from east), and who follows it
   square: { posts: [[-97.2, 77.4], [-104.6, 81.4]], look: 236 },
   main: { posts: [[-19.6, 8.4], [-9.6, 17.6]], look: 134 },
-  vossen: { posts: [[17.6, 9.2]], look: 46, always: "red" }
+  vossen: { posts: [[17.6, 9.2]], look: 46, always: "red" },
+  west: { posts: [[-116.2, 99.4]], look: 142 } // for the Weerdjesstraat before the square: red when the square is green
 };
 
 export const SIGNS = [
@@ -123,3 +124,28 @@ export const TURNS = [
   { at: [-166.6, -25], lap: 0, turn: "right" }, { at: [-94, 84.3], lap: 0, turn: "right" }, { at: [-8.2, 0], lap: 0, turn: "right" }, { at: [-86.6, -90.8], lap: 0, turn: "right" },
   { at: [-166.6, -25], lap: 1, turn: "right" }, { at: [-94, 84.3], lap: 1, turn: "right" }, { at: [0, 4], lap: 1, turn: "left" }, { at: [47, 58], lap: 1, turn: "finish" }
 ];
+
+// The other traffic, that is always there (engine/traffic.js). Every way has a highest speed, the lights it obeys and the
+// places where it gives way: { at: point, to: [ways or kinds that go first], gap: seconds }.
+const BLOCK = [...RIJNKADE_WEST, ...SQUARE, ...JOIN, ...RIGHT_LANE, ...TURN_RIGHT, ...VOSSEN_SOUTH, ...TO_QUAY];
+const WEST = PATHS.mainTraffic.slice(0, 8), OUT = [[2, -6.6], [74, -80], [104, -111]];
+const AT = { zebra: [-126.3, 41.4], merge: [-89, 83], walk: [-89.8, 83.9], cycle: [-8, 1], quay: [-86.4, -93], left: [5.6, 4.9], north: [-2.2, 10.6], lang: [37.3, 38.4], enter: [7.6, 5.4] };
+const SQUARE_STOPS = [{ light: "square", at: [-101.4, 77.8] }, { light: "main", at: [-16.8, 13.6] }];
+const SQUARE_GIVES = [{ at: AT.zebra, to: ["walker"], gap: 4 }, { at: AT.merge, stop: [-101.4, 77.8], to: ["main", "mainLeft", "mainTraffic"], gap: 6, light: "square" }, { at: AT.walk, to: ["walker"], gap: 3 }];
+export const TRAFFIC = {
+  ways: {
+    block: { kind: "car", line: [...BLOCK, BLOCK[0]], loop: true, stops: SQUARE_STOPS, gives: [...SQUARE_GIVES, { at: AT.cycle, to: ["cyclist"], gap: 3.2 }], turns: [[[-166.6, -25], 1], [[-94, 84.3], 1], [[-8.2, 0], 1], [[-86.6, -90.8], 1]] },
+    quay: { kind: "car", line: [[4, -165], ...PATHS.quayTraffic.slice(1, 4), ...RIJNKADE_WEST, ...SQUARE, ...JOIN, ...RIGHT_LANE, ...OUT], stops: SQUARE_STOPS, gives: [{ at: AT.quay, to: ["block", "cyclist"], gap: 3 }, ...SQUARE_GIVES], turns: [[[-166.6, -25], 1], [[-94, 84.3], 1]] },
+    main: { kind: "car", line: PATHS.mainTraffic, stops: [{ light: "west", at: [-112, 103.2] }, { light: "main", at: [-16.8, 13.6] }], gives: [], turns: [], change: { to: "mainLeft", from: [-76, 72.4], until: [-34, 32] } },
+    mainLeft: { kind: "car", line: [...WEST, [-68.6, 72.7], [-41.8, 44.7], [-12.7, 14.2], ...TURN_LEFT, ...VOSSEN_NORTH], stops: [{ light: "main", at: [-14.6, 16.1] }], gives: [{ at: AT.left, to: ["cyclist"], gap: 3 }, { at: AT.lang, stop: [32.4, 30.8], to: ["lang", "langstraatCar"], gap: 4 }], turns: [[[0, 4], -1]], spawn: false },
+    // quiet: no new cars from here while you are between these points, because a situation needs this street
+    lang: { kind: "car", quiet: ["walkLine", -120, "finish", 0], line: [...PATHS.langstraatCar.slice(0, 5), [16, 17.2], [10, 9.4], [5, 1.4], [4, -5], [8.4, -13.1], ...OUT.slice(1)], stops: [{ light: "vossen", at: [17.6, 19] }], gives: [{ at: AT.enter, to: ["cyclist"], gap: 3 }], turns: [[[8, 4], -1]] },
+    bikeSouth: { kind: "cyclist", line: PATHS.cycleSouth, stops: [{ light: "main", at: [-18.4, 11.5] }], gives: [], turns: [] },
+    bikeNorth: { kind: "cyclist", line: PATHS.cycleNorth, stops: [{ light: "main", at: [14.4, -4] }], gives: [], turns: [] },
+    bikeQuay: { kind: "cyclist", line: PATHS.quayCyclist, stops: [], gives: [], turns: [] },
+    // cross: where a walker looks first and only goes when it is safe. lights: goes with that light
+    walkZebra: { kind: "walker", line: PATHS.zebraWalk, cross: [[-122.6, 38.9], [-130.4, 44.2]], zebra: true },
+    walkSquare: { kind: "walker", line: PATHS.walkAlong, cross: [[-92.2, 80.8], [-86.4, 90]] }
+  },
+  fast: [{ from: [-109, 100.8], to: [-10, 5] }, { from: [2, -6.6], to: [104, -111] }] // 50 here, 30 elsewhere
+};
