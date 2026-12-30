@@ -21,6 +21,8 @@ export const clutchGrip = pedal => { const x = clamp((1 - pedal - .28) / .5, 0, 
 export function createCar(place = { x: 0, y: 0, heading: 0 }) {
   const car = {
     ...place, v: 0, rpm: 0, gear: "N", on: false, steer: 0, slip: 0, load: 0, accel: 0, yaw: 0, distance: 0, easy: false,
+    hand: 0, lock: false, creep: false, // the parking brake from 0 to 1. Automatic: locked in P, and creeping in D or R without gas
+    why: "", // why the last gear was refused: "clutch", "reverse", "forward" or "low"
     grip: 1, rough: false, // grip: 1 on a dry road, less in the rain. rough: with the wheels on the pavement or on grass
     events: [], // "start", "stall", "grind", "shift", emptied by the reader
     get kmh() { return Math.abs(this.v) * 3.6; }
@@ -34,10 +36,13 @@ export function createCar(place = { x: 0, y: 0, heading: 0 }) {
     car.on = true; car.rpm = 1100; car.events.push("start");
     return true;
   };
+  car.stop = () => { if (!car.on || Math.abs(car.v) > .3) return false; car.on = false; car.events.push("stop"); return true; };
   car.shift = (gear, pedals) => {
     if (gear === car.gear || !GEARS.includes(gear)) return false;
-    const blocked = gear !== "N" && pedals.clutch < .6 || gear === "R" && Math.abs(car.v) > 1;
-    if (blocked) { car.events.push("grind"); return false; }
+    // The synchro rings refuse a gear that would make the engine turn far too fast, and reverse only goes in when standing still
+    const wild = Number(gear) && car.v > 1 && car.v / CAR.wheel * RATIO[gear] * CAR.final * RPM > 4600 && Number(gear) < 2;
+    car.why = gear === "N" ? "" : pedals.clutch < .6 ? "clutch" : gear === "R" && Math.abs(car.v) > 1 ? "reverse" : gear !== "R" && car.v < -1 ? "forward" : wild ? "low" : "";
+    if (car.why) { car.events.push("grind"); return false; }
     car.gear = gear; car.events.push("shift");
     return true;
   };
@@ -65,7 +70,7 @@ export function createCar(place = { x: 0, y: 0, heading: 0 }) {
       car.slip = slip * RPM;
     } else car.slip = 0;
     if (car.easy) { // the gearbox does the work: the engine follows the wheels, and slips a little while pulling away
-      const want = Math.max(CAR.idle + pedals.gas * 1100, Math.abs(car.v / CAR.wheel * ratio) * RPM);
+      const want = !car.on ? 0 : Math.max(CAR.idle + pedals.gas * 1100, Math.abs(car.v / CAR.wheel * ratio) * RPM);
       w += (want / RPM - w) * Math.min(1, dt * 9);
     } else w = Math.max(0, w + (torque - drag - clutch) / ENGINE_INERTIA * dt);
     car.rpm = w * RPM;
@@ -74,13 +79,14 @@ export function createCar(place = { x: 0, y: 0, heading: 0 }) {
 
     // The forces on the car
     // Easy mode: the pedal asks for an acceleration, strong at first and less at speed. Without gas the engine slows the car down.
-    const ask = pedals.gas * (2.7 - 1.1 * Math.min(1, Math.abs(car.v) / 14)) * fade(car.v) - (pedals.gas < .05 ? .45 * Math.min(1, Math.abs(car.v)) : 0);
+    const inGear = car.on && ratio !== 0, roll = car.creep && inGear && pedals.gas < .05 ? clamp((1.6 - Math.abs(car.v)) * 1.1, 0, .8) : 0; // the torque converter pushes a little by itself
+    const ask = !inGear ? 0 : roll || pedals.gas * (2.7 - 1.1 * Math.min(1, Math.abs(car.v) / 14)) * fade(car.v) - (pedals.gas < .05 ? .45 * Math.min(1, Math.abs(car.v)) : 0);
     pushed += ((car.easy ? ask : 0) - pushed) * Math.min(1, dt * 7);
-    const pull = car.easy ? pushed * CAR.mass * (car.gear === "R" ? -.6 : 1) + Math.sign(ratio) * pedals.gas * 160 : clamp(clutch * ratio / CAR.wheel * .93, -CAR.mass * G * .55, CAR.mass * G * .55);
+    const pull = car.easy ? pushed * CAR.mass * (car.gear === "R" ? -.6 : 1) + (car.on ? Math.sign(ratio) * pedals.gas * 160 : 0) : clamp(clutch * ratio / CAR.wheel * .93, -CAR.mass * G * .55, CAR.mass * G * .55);
     const hill = -CAR.mass * G * slope;
     const push = pull + hill;
     // The brake gives way a little just before standing still, as a good driver does
-    const hold = pedals.brake * BRAKE_MAX * Math.min(1, car.grip * 1.02) * (.4 + .6 * Math.min(1, Math.abs(car.v) / 1.6)) + 150 + .45 * car.v * car.v + (car.rough ? 1100 : 0);
+    const hold = pedals.brake * BRAKE_MAX * Math.min(1, car.grip * 1.02) * (.4 + .6 * Math.min(1, Math.abs(car.v) / 1.6)) + 150 + .45 * car.v * car.v + (car.rough ? 1100 : 0) + car.hand * 5200 + (car.lock ? 14000 : 0);
     const before = car.v;
     let v = car.v + push / CAR.mass * dt;
     const slow = hold / CAR.mass * dt;

@@ -145,7 +145,7 @@ export async function createView({ canvas, quality, roads, environment: surround
   useLevel();
   return {
     T, scene, camera, renderer, environment, street, surfaceAt, obstacles: [...environment.obstacles.map(o => ({ ...o, x: o.x + move.x, y: o.y + move.y })), ...street.obstacles],
-    air, get outside() { return outside; }, set outside(on) { outside = on; swing = null; body.visible = !on; shell.visible = on; }, bump(power) { jolt = Math.min(1, power); },
+    air, get outside() { return outside; }, set outside(on) { outside = on; swing = null; body.visible = !on; shell.visible = on; }, seat(forward, up) { eye.position.set(EYE[0], EYE[1] + up * .028, EYE[2] + forward * .045); }, aim(name, x, y) { cabin.aim(name, x, y); }, bump(power) { jolt = Math.min(1, power); },
     get level() { return level; }, get ratio() { return ratio; }, setLevel, fewer, resize,
     async addOthers(ride) {
       others = await makeOthers(T, { assets: ASSETS, ride, roads, makeTrack, quality, kit, materials }); scene.add(others.group);
@@ -163,7 +163,7 @@ export async function createView({ canvas, quality, roads, environment: surround
       const shake = car.on && !car.v ? Math.sin(frame * 1.7) * .0004 * Math.max(0, 1.4 - car.rpm / 1400) : 0;
       body.position.set(car.x, shake + Math.sin(car.distance * 1.9) * .0016 * Math.min(1, car.v / 5) + (car.rough ? Math.sin(car.distance * 7) * .012 * Math.min(1, Math.abs(car.v) / 3) : 0) + Math.sin(jolt * 34) * jolt * .05, -car.y); body.rotation.set(0, car.heading + Math.PI / 2, 0); body.rotateX(-pitch); body.rotateZ(roll);
       cabin.wheel.rotation.z = -car.steer * 5.2;
-      const g = { R: [.5, -1], 1: [-1, 1], 2: [-1, -1], 3: [0, 1], 4: [0, -1], 5: [1, 1], N: [0, 0] }[car.gear]; cabin.lever.rotation.x += (g[1] * .2 - cabin.lever.rotation.x) * Math.min(1, dt * 14); cabin.lever.rotation.z += (g[0] * .17 - cabin.lever.rotation.z) * Math.min(1, dt * 14);
+      const g = { R: [1, -1], 1: [-1, 1], 2: [-1, -1], 3: [0, 1], 4: [0, -1], 5: [1, 1], N: [0, 0] }[car.gear]; cabin.lever.rotation.x += (g[1] * .2 - cabin.lever.rotation.x) * Math.min(1, dt * 14); cabin.lever.rotation.z += (g[0] * .17 - cabin.lever.rotation.z) * Math.min(1, dt * 14);
       look += ((input.look || 0) * 1.25 - look) * Math.min(1, dt * 8); camera.rotation.set(-.045, -look - car.steer * .18 * Math.min(1, car.v / 3), 0, "YXZ");
       clock += dt; cabin.drawDash(car, input.indicator, clock % .76 < .4); cabin.drawMap(ride.turn, ride.limit); cabin.weather(dt, air.rain);
       if (outside) { shell.position.copy(body.position); shell.rotation.copy(body.rotation); const on = clock % .76 < .4; mark.array.set([input.brake > .05 ? 1 : 0, on && input.indicator === "left" ? 1 : 0, on && input.indicator === "right" ? 1 : 0, air.lamps ? 1 : 0]); mark.needsUpdate = true; } 

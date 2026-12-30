@@ -9,8 +9,12 @@ import { createSound } from "./engine/audio.js";
 import { PLACES } from "./data/places.js";
 import { TEXT } from "./data/text.js";
 import { CREDITS } from "./data/credits.js";
+import { LES } from "./data/les-text.js";
+import { createWatch } from "./engine/lesson.js";
+import { createLever, leverHtml, pedalHtml } from "./view/controls.js";
+import { createCoach } from "./view/coach.js";
 
-const GEARS = ["1", "3", "5", "2", "4", "R"], IMAGES = new URL("../images/", import.meta.url).href;
+const IMAGES = new URL("../images/", import.meta.url).href;
 const lang = () => document.documentElement.lang === "nl" ? "nl" : "ar"; // the language of the site
 const txt = () => TEXT[lang()];
 // These functions belong to the site (progress.js, icons.js)
@@ -41,7 +45,7 @@ export function unmount() {
 function onLanguage() { renderIntro(); if (session) { labels(); session.panel?.(); } }
 
 const choice = (name, value, options) => `<div class="ar-choice" role="group" aria-label="${txt()[name]}"><span>${txt()[name]}</span>${options.map(o => `<button type="button" data-${name}="${o}" aria-pressed="${o === value}">${txt()[o]}</button>`).join("")}</div>`;
-const settings = () => choice("mode", mode(), ["easy", "manual"]) + `<p class="ar-note ar-mode">${txt().modeNote[mode()]}</p>` + choice("clock", read().clock || "cycle", ["cycle", "day", "evening", "night"]) + choice("weather", read().weather || "change", ["change", "sun", "clouds", "rain"]) + choice("quality", read().quality || "auto", ["auto", "low", "medium", "high"]) + choice("sound", read().sound === false ? "off" : "on", ["on", "off"]);
+const settings = () => (session?.lesson ? "" : choice("mode", mode(), ["easy", "manual"]) + `<p class="ar-note ar-mode">${txt().modeNote[mode()]}</p>`) + choice("clock", read().clock || "cycle", ["cycle", "day", "evening", "night"]) + choice("weather", read().weather || "change", ["change", "sun", "clouds", "rain"]) + choice("quality", read().quality || "auto", ["auto", "low", "medium", "high"]) + choice("sound", read().sound === false ? "off" : "on", ["on", "off"]);
 function listenSettings(el, again) {
   el.querySelectorAll("button[data-place]").forEach(b => b.addEventListener("click", () => { write({ place: b.dataset.place }); again(); }));
   el.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { write({ mode: b.dataset.mode }); session?.setMode(b.dataset.mode); again(); }));
@@ -75,7 +79,7 @@ const credits = () => `<details class="ar-credits"><summary>${txt().credits}</su
 /* ---------- The stage: picture, dashboard and buttons ---------- */
 
 function makeStage() {
-  const el = document.createElement("div");
+  const el = document.createElement("div"), feet = pedalHtml("brake", "feet") + pedalHtml("gas", "feet");
   el.className = `ar-stage${HANDS ? " ar-hands" : ""}`;
   el.innerHTML = `
     <canvas></canvas>
@@ -85,17 +89,16 @@ function makeStage() {
     <div class="ar-controls" dir="ltr">
       <div class="ar-side ar-left">
         <div class="ar-row"><button type="button" class="ar-round ar-signal" data-tap="signalLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7v-4h9V9h-9z"/></svg></button><button type="button" class="ar-round ar-signal" data-tap="signalRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 5 7 7-7 7v-4H4V9h9z"/></svg></button></div>
-        <div class="ar-row ar-touch"><div class="ar-steer" data-hold="left" data-group="steer" role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></div><div class="ar-steer" data-hold="right" data-group="steer" role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5"/></svg></div>
-          <div class="ar-pedal ar-manual" data-hold="clutch" data-group="clutch"><i></i><span data-t="clutch"></span></div></div>
+        <div class="ar-row"><div class="ar-steer ar-touch" data-hold="left" data-group="steer" role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></div><div class="ar-steer ar-touch" data-hold="right" data-group="steer" role="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5 16 12l-7.5 7.5"/></svg></div>${pedalHtml("clutch", "clutch")}${HANDS ? "" : feet}
+        </div>
       </div>
       <div class="ar-side ar-right">
-        <div class="ar-box ar-manual"><button type="button" class="ar-engine" data-tap="engine" data-t="engine"></button><div class="ar-gate ar-touch">${GEARS.map(g => `<button type="button" data-shift="${g}">${g}</button>`).join("")}<button type="button" data-shift="N" class="ar-n">N</button></div></div>
-        <button type="button" class="ar-round ar-back ar-easy" data-tap="reverse"><b>D</b></button>
-        <div class="ar-pedal ar-touch" data-hold="brake" data-group="feet"><i></i><span data-t="brake"></span></div>
-        <div class="ar-pedal ar-gas ar-touch" data-hold="gas" data-group="feet"><i></i><span data-t="gas"></span></div>
+        ${leverHtml()}
+        ${HANDS ? feet : ""}
       </div>
     </div>
     <div class="ar-osm" dir="ltr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · 3DBAG<span data-attribution></span></div>
+    <div class="ar-coach" hidden></div>
     <div class="ar-teach" hidden></div>
     <div class="ar-load"><p data-loading></p><div><i></i></div></div>
     <div class="ar-panel" hidden role="dialog" aria-modal="true"></div>
@@ -114,7 +117,8 @@ function labels() {
   const t = txt();
   stage.dir = lang() === "ar" ? "rtl" : "ltr";
   stage.querySelectorAll("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; e.lang = lang(); });
-  for (const [q, name] of [['[data-tap="pause"]', "pause"], ['[data-tap="camera"]', "camera"], ['[data-tap="signalLeft"]', "left"], ['[data-tap="signalRight"]', "right"], ['[data-hold="left"]', "steerLeft"], ['[data-hold="right"]', "steerRight"], ['[data-tap="reverse"]', "reverse"]]) $(q).setAttribute("aria-label", t[name]);
+  for (const [q, name] of [['[data-tap="pause"]', "pause"], ['[data-tap="camera"]', "camera"], ['[data-tap="signalLeft"]', "left"], ['[data-tap="signalRight"]', "right"], ['[data-hold="left"]', "steerLeft"], ['[data-hold="right"]', "steerRight"]]) $(q).setAttribute("aria-label", t[name]);
+  const l = LES[lang()]; $('[data-tap="hand"]').setAttribute("aria-label", l.hand); $('[data-lever="manual"]').setAttribute("aria-label", l.lever); $('[data-lever="auto"]').setAttribute("aria-label", l.selector);
   $("[data-loading]").textContent = t.loading;
 }
 
@@ -136,13 +140,13 @@ async function start() {
     const probe = document.createElement("canvas").getContext("webgl2");
     if (!probe) throw Object.assign(new Error("no WebGL"), { noGl: true });
     probe.getExtension("WEBGL_lose_context")?.loseContext();
-    const where = PLACES[place()], [{ createView, guessQuality }, { roads, situations }] = await Promise.all([import("./view/view.js"), where.load()]);
+    const where = PLACES[place()], [{ createView, guessQuality }, { roads, situations, createLesson }] = await Promise.all([import("./view/view.js"), where.load()]);
     if (mine !== loading) return;
     $(".ar-osm").hidden = !where.real; // the made-up district shows no map data
     const wish = read().quality || "auto";
     const view = await createView({ canvas, roads, environment: where.environment, quality: wish === "auto" ? guessQuality() : wish, time: read().clock, weather: read().weather, progress: s => { bar.style.width = s * 100 + "%"; } });
     if (mine !== loading) { view.dispose(); return; }
-    session = makeSession(view, sound, wish, { ...where, roads, situations });
+    session = makeSession(view, sound, wish, { ...where, roads, situations, createLesson });
     await session.begin();
     if (mine !== loading) return;
     $(".ar-load").hidden = true;
@@ -167,16 +171,29 @@ function stop() {
   renderIntro();
 }
 
-function makeSession(view, sound, wish, { roads, situations, best: record }) {
+function makeSession(view, sound, wish, { roads, situations, best: record, createLesson }) {
   const startPlace = () => ({ x: roads.ROUTE.start.at[0], y: roads.ROUTE.start.at[1], heading: roads.ROUTE.start.heading * Math.PI / 180 });
   const input = createInput(stage, tap), s = { step: physics, view, sound, input, car: null, ride: null, state: "load", panel: null, driver: null, fps: 0, modes: new Set(), setQuality, setMode };
-  let raf = 0, before = 0, tip = "", tipUntil = 0, turned = false, count = 0, since = 0, slow = 0, automatic = wish === "auto", passed = null, auto = null, easy = false, teaching = 0;
+  let raf = 0, before = 0, tip = "", tipUntil = 0, turned = false, count = 0, since = 0, slow = 0, automatic = wish === "auto", passed = null, auto = null, easy = false, teaching = 0, watch = null, setup = null;
+  const lever = createLever(stage, { manual: g => { const ok = s.state === "drive" && s.car.shift(g, input); return ok; }, auto: to => s.state === "drive" && auto.choose(to, input) });
+  const coach = createLesson ? createCoach($(".ar-coach"), { words: () => LES[lang()], lang, sound, keys: !HANDS, adjust, skip: () => { s.lesson.skip(); fitSeat(); } }) : null;
 
   s.begin = async () => { fresh(); await view.addOthers(s.ride); };
-  function fresh() { s.car = createCar(startPlace()); auto = createAuto(s.car); s.modes.clear(); useMode(); s.ride = createRide(roads, situations, view.surfaceAt, view.obstacles); input.indicator = null; input.reset(); passed = null; tipUntil = 0;
-    const many = { low: [5, 2, 1], medium: HANDS ? [7, 3, 2] : [9, 4, 3], high: [11, 5, 3] }[view.level]; s.traffic = createTraffic(roads.TRAFFIC, s.ride, { cars: many[0], cyclists: many[1], walkers: many[2], seed: 1 + Math.floor(Math.random() * 1e6) }); s.ride.others = s.traffic.list; }
+  function fresh() { s.car = createCar(startPlace()); auto = createAuto(s.car, !createLesson); watch = createWatch(s.car, input); s.modes.clear(); useMode(); s.ride = createRide(roads, situations, view.surfaceAt, view.obstacles); input.indicator = null; input.reset(); passed = null; tipUntil = 0;
+    stage.classList.toggle("ar-lesson", !!createLesson); input.strict = !!createLesson;
+    if (createLesson) { setup = { seat: [-4, -3], mirrors: { inner: [3, -3], left: [-3, 3], right: [2, -4] } }; s.car.hand = 1; s.lesson = createLesson({ manual: !easy, car: s.car, input, ride: s.ride, auto, setup }); s.setup = setup; fitSeat(); coach.start(s.lesson); }
+    const many = roads.CALM ? [roads.CALM.cars, roads.CALM.cyclists, roads.CALM.walkers] : { low: [5, 2, 1], medium: HANDS ? [7, 3, 2] : [9, 4, 3], high: [11, 5, 3] }[view.level]; s.traffic = createTraffic(roads.CALM ? { ...roads.TRAFFIC, ways: Object.fromEntries(roads.CALM.ways.map(n => [n, roads.TRAFFIC.ways[n]])) } : roads.TRAFFIC, s.ride, { cars: many[0], cyclists: many[1], walkers: many[2], seed: 1 + Math.floor(Math.random() * 1e6) }); s.ride.others = s.traffic.list; }
   s.redraw = () => { if (s.ride && s.state !== "load") view.draw(0, s.car, input, s.ride); };
   s.run = () => { drive(); raf = requestAnimationFrame(frame); };
+
+  // The seat and the mirrors of the lesson really move what you see
+  function fitSeat() { view.seat(...setup.seat); for (const [n, [x, y]] of Object.entries(setup.mirrors)) view.aim(n, x, y); }
+  function adjust(x, y) {
+    if (s.state !== "drive" || !s.lesson?.calm()) return; const at = s.lesson.step === "seat" ? setup.seat : setup.mirrors[s.lesson.mirror || "inner"], clamp = v => Math.max(-4, Math.min(4, v));
+    at[0] = clamp(at[0] + x); at[1] = clamp(at[1] + y); fitSeat();
+  }
+  const arrows = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.code]; if (!d || s.state !== "drive" || !s.lesson?.calm()) return; e.preventDefault(); e.stopPropagation(); adjust(...d); };
+  addEventListener("keydown", arrows, true);
 
   function setQuality(name) { automatic = name === "auto"; if (name !== "auto") view.setLevel(name); }
   // Easy or manual. The same car, rules and points: Easy mode only works the clutch and the gears.
@@ -188,7 +205,7 @@ function makeSession(view, sound, wish, { roads, situations, best: record }) {
 
   // Starts or goes on. The first time in a mode, the controls are shown for a few seconds.
   function drive() {
-    s.panel = null; $(".ar-panel").hidden = true; input.reset(); before = performance.now(); since = count = 0;
+    s.panel = null; $(".ar-panel").hidden = true; input.reset(); if (!easy && Math.abs(s.car.v) < 1) s.car.gear = "N"; /* your foot left the clutch */ before = performance.now(); since = count = 0;
     if (read().taught?.[mode()]) { s.state = "drive"; input.enabled = true; return; }
     const t = txt(), list = t.teach[mode()][HANDS ? "touch" : "keys"], el = $(".ar-teach");
     view.draw(0, s.car, input, s.ride); hud(before);
@@ -205,23 +222,28 @@ function makeSession(view, sound, wish, { roads, situations, best: record }) {
     if (name === "pause") return s.state === "drive" ? pause() : s.state === "pause" ? resume() : 0;
     if (s.state !== "drive") return;
     if (name === "camera") { view.outside = !view.outside; stage.classList.toggle("ar-outside", view.outside); write({ outside: view.outside }); return; }
-    if (name === "engine" && !easy) { sound.unlock(); if (!s.car.on && input.clutch < .7 && s.car.gear !== "N") say("clutch"); s.car.start(input); }
-    if (easy && ["gearUp", "gearDown", "reverse"].includes(name)) { auto.choose(name === "reverse" ? !auto.back : name === "gearDown"); return; }
+    if (name === "hand") { s.car.hand = s.car.hand > .5 ? 0 : 1; sound.play("hand"); return; }
+    if (name === "engine" && s.lesson && s.car.on) { s.car.stop(); return; }
+    if (name === "engine" && easy) { sound.unlock(); auto.start(input); return; }
+    if (name === "engine") { sound.unlock(); if (!s.car.on && input.clutch < .7 && s.car.gear !== "N") say("clutch"); s.car.start(input); }
+    if (easy) { const to = { gearUp: "D", gearDown: "R", gearR: "R", gearN: "N", gearP: "P", gear4: "D" }[name]; if (to) { auto.choose(to, input); return; } }
+    if (!easy && /^gear[1-5RN]$/.test(name)) { s.car.shift(name.slice(4), input); return; }
     if (name === "gearUp" || name === "gearDown") s.car.shiftBy(name === "gearUp" ? 1 : -1, input);
     if (name === "signalLeft" || name === "signalRight") { const side = name === "signalLeft" ? "left" : "right"; input.indicator = input.indicator === side ? null : side; turned = false; }
   }
   // On a phone a second finger gives no "click" while the first one holds the clutch, so the buttons react to pointerdown.
   // A click without a pointer comes from the keyboard or a screen reader.
-  const onTap = e => { const b = e.target.closest("[data-tap], [data-shift]"); if (!b || e.type === "click" && e.detail) return; if (b.dataset.tap) tap(b.dataset.tap); if (b.dataset.shift && s.state === "drive") s.car.shift(b.dataset.shift, input); if (b.dataset.tap || b.dataset.shift) b.blur(); };
+  const onTap = e => { const b = e.target.closest("[data-tap], [data-shift], [data-auto]"); if (!b || e.type === "click" && e.detail) return; if (b.dataset.tap) tap(b.dataset.tap); if (b.dataset.shift && s.state === "drive") s.car.shift(b.dataset.shift, input); if (b.dataset.auto && s.state === "drive") auto.choose(b.dataset.auto, input); if (!b.closest(".ar-panel")) b.blur(); };
   stage.addEventListener("click", onTap); stage.addEventListener("pointerdown", onTap);
   const noMenu = e => e.preventDefault(); stage.addEventListener("contextmenu", noMenu);
 
   function say(name, seconds = 2.5) { tip = name; tipUntil = performance.now() + seconds * 1000; }
   function advice() {
-    const { car } = s;
-    if (performance.now() < tipUntil) return tip === "good" ? `${txt().good}: ${passed.name[lang()]}` : txt().tip[tip];
+    const { car } = s; if (s.lesson) return ""; // the instructor talks
+    if (car.hand > .5 && (car.on || easy)) return LES[lang()].hints.handOff;
+    if (performance.now() < tipUntil) return tip.startsWith("stall") && tip !== "stalled" ? LES[lang()].errors_[tip][1].split(". ")[0].replace(/\.?$/, ".") : tip === "good" ? `${txt().good}: ${passed.name[lang()]}` : txt().tip[tip];
     if (!car.on) return s.ride.stats.stalls ? txt().tip.stalled : txt().tip.engine;
-    if (easy) return auto.back ? txt().tip.reverse : car.v < .3 && s.ride.progress < 4 ? txt().tip.go : "";
+    if (easy) return "PN".includes(auto.pos) ? LES[lang()].hints[auto.pos === "P" && input.brake < .25 ? "brakeDown" : "selD"] : auto.back ? txt().tip.reverse : car.v < .3 && s.ride.progress < 4 ? txt().tip.go : "";
     const g = Number(car.gear);
     if (!g && car.gear !== "R") return txt().tip.first;
     if (g === 1 && car.v < .4 && input.brake < .1) return txt().tip.bite;
@@ -234,9 +256,11 @@ function makeSession(view, sound, wish, { roads, situations, best: record }) {
     const { car, ride } = s;
     s.modes.add(easy ? "easy" : "manual"); if (easy) auto.update(dt);
     if (s.driver) s.driver(dt); else input.update(dt, car);
-    car.grip = 1 - .32 * view.air.wet; car.update(dt, input);
+    car.grip = 1 - .32 * view.air.wet; car.update(dt, input); watch.update(dt);
     for (const e of car.events.splice(0)) {
-      if (e === "stall") { ride.stalled(); say("stalled", 4); sound.play("stall"); }
+      s.lesson?.event(e);
+      if (e === "stall") { ride.stalled(); say(watch.stall(), 5); sound.play("stall"); }
+      else if (e === "locked") { sound.play("grind"); if (!s.lesson && auto.why === "moving") say("stopFirst"); }
       else if (e === "noStart") say("clutch");
       else if (e === "grind") { say("clutch"); sound.play("grind"); }
       else sound.play(e);
@@ -245,6 +269,7 @@ function makeSession(view, sound, wish, { roads, situations, best: record }) {
     if (input.indicator && !s.driver) { const side = input.indicator === "left" ? 1 : -1; if (car.yaw * side > .2) turned = true; else if (turned && Math.abs(car.yaw) < .06) { input.indicator = null; turned = false; } }
     ride.update(dt, car, input); s.traffic.update(dt, car);
     for (const e of s.traffic.events.splice(0)) sound.play(e.type);
+    if (s.lesson) return teach(dt);
     let back = false, wrong = null;
     for (const e of ride.events.splice(0)) {
       if (e.type === "mistake" && e.kind !== "stall") wrong ||= e;
@@ -252,8 +277,16 @@ function makeSession(view, sound, wish, { roads, situations, best: record }) {
       if (e.type === "passed" && e.clean) { passed = e.situation; say("good"); sound.play("good"); }
       if (e.type === "finish") return result();
     }
-    if (back) { const p = ride.safePlace(); if (wrong?.kind === "crash") view.bump(.4 + wrong.value / 40); car.put(p); s.traffic.clear(p); auto.back = false; input.indicator = null; }
+    if (back) { const p = ride.safePlace(); if (wrong?.kind === "crash") view.bump(.4 + wrong.value / 40); car.put(p); s.traffic.clear(p); auto.reset(); input.indicator = null; }
     if (wrong) mistake(wrong);
+  }
+  // In the lesson nothing stops for a panel: the instructor explains while you sit in the car
+  function teach(dt) {
+    const { car, ride, lesson } = s, place = p => { car.put(p); ride.move(ride.track.find(p.x, p.y).s); s.traffic.clear(p); input.indicator = null; };
+    for (const e of ride.events.splice(0)) { if (e.type === "mistake") lesson.mistake(e.kind); if (e.type === "back") { view.bump(.4); place(ride.safePlace()); } }
+    lesson.update(dt);
+    for (const e of lesson.events.splice(0)) { if (e.type === "put") place(e.at); if (e.type === "good") sound.play("good"); if (e.type === "error") sound.play("wrong"); if (e.type === "finish") { coach.stop(); return lessonDone(); } coach.event(e); }
+    coach.update(dt, easy);
   }
 
   function frame(now) {
@@ -276,26 +309,25 @@ function makeSession(view, sound, wish, { roads, situations, best: record }) {
 
   const old = {}, set = (q, value, how = (e, v) => { e.textContent = v; }) => { if (old[q] !== value) { old[q] = value; how($(q), value); } };
   function hud(now) {
-    s.car.shown = easy ? auto.back ? "R" : "D" : null; // what the dashboard of the car says
+    s.car.shown = easy ? auto.pos : null; // what the dashboard of the car says
     const { car, ride } = s, t = txt(), turn = ride.turn, sit = ride.current?.data;
-    set("[data-speed]", Math.round(car.kmh)); set("[data-gear]", easy ? auto.back ? "R" : "D" : car.gear);
+    set("[data-speed]", Math.round(car.kmh)); set("[data-gear]", easy ? auto.pos : car.gear); lever.show(car.gear, auto.pos);
     set("[data-rpm]", Math.round(Math.min(1, car.rpm / 6500) * 50) * 2, (e, v) => { e.style.setProperty("--rpm", v + "%"); });
     set("[data-limit]", ride.limit); $(".ar-limit").setAttribute("aria-label", `${t.limit} ${ride.limit} km/h`);
-    set("[data-turn]", turn && turn.metres < 90 ? `${t.turn[turn.turn]}${turn.exit ? ` (${t.exit[turn.exit]})` : ""} · ${Math.max(0, Math.round(turn.metres / 5) * 5)} ${t.metres}` : `${t.situation} ${Math.min(10, ride.done + 1)} ${t.of} 10`);
+    set("[data-turn]", s.lesson ? `${t.les} · ${t[mode()]}` : turn && turn.metres < 90 ? `${t.turn[turn.turn]}${turn.exit ? ` (${t.exit[turn.exit]})` : ""} · ${Math.max(0, Math.round(turn.metres / 5) * 5)} ${t.metres}` : `${t.situation} ${Math.min(10, ride.done + 1)} ${t.of} 10`);
     set("[data-situation]", sit ? sit.location[lang()] : "");
     set("[data-tip]", advice(), (e, v) => { e.textContent = v; e.classList.toggle("show", !!v); e.classList.toggle("good", tip === "good" && performance.now() < tipUntil); });
     set("[data-attribution]", view.environment.attribution());
-    set("[data-tap=engine]", car.on, (e, v) => { e.hidden = v; });
+    set("[data-tap=engine]", `${car.on}${lang()}`, e => { e.hidden = car.on && !s.lesson; e.textContent = car.on ? LES[lang()].stop : t.engine; e.classList.toggle("on", car.on); });
+    set("[data-tap=hand]", car.hand > .5, (e, v) => { e.classList.toggle("on", v); e.setAttribute("aria-pressed", String(v)); });
     const blink = !!input.indicator && now % 760 < 400; sound.tick(blink);
     for (const side of ["left", "right"]) set(`[data-tap=signal${side === "left" ? "Left" : "Right"}]`, `${blink && input.indicator === side}${input.indicator === side}`, (e, v) => { e.classList.toggle("on", v.startsWith("true")); e.setAttribute("aria-pressed", String(v.endsWith("true"))); });
-    for (const p of ["gas", "brake", "clutch"]) set(`[data-hold=${p}] i`, Math.round(input[p] * 20) / 20, (e, v) => { e.style.transform = `scaleY(${v})`; });
-    set("[data-tap=reverse] b", auto.back ? "R" : "D");
-    for (const g of [...GEARS, "N"]) set(`[data-shift="${g}"]`, car.gear === g, (e, v) => { e.classList.toggle("on", v); });
+    for (const p of ["gas", "brake", "clutch"]) set(`[data-hold=${p}]`, Math.round(input[p] * 40) / 40, (e, v) => { e.style.setProperty("--press", v); });
   }
 
   /* ---------- Panels ---------- */
   function open(state, html, actions) {
-    s.state = state; input.enabled = state === "pause"; input.reset(); sound.update(s.car, false);
+    coach?.quiet(); s.state = state; input.enabled = state === "pause"; input.reset(); sound.update(s.car, false);
     const p = $(".ar-panel");
     s.panel = () => { p.hidden = false; p.innerHTML = `<div class="ar-card">${html()}</div>`; for (const [name, f] of Object.entries(actions)) p.querySelector(`[data-${name}]`)?.addEventListener("click", f); listenSettings(p, () => s.panel()); };
     s.panel(); p.querySelector(".btn.accent")?.focus({ preventScroll: true }); p.scrollTop = 0;
@@ -332,10 +364,22 @@ function makeSession(view, sound, wish, { roads, situations, best: record }) {
     }, { replay: again, back: () => { stop(); location.hash = "games"; } });
   }
 
+  function lessonDone() {
+    const { lesson, ride } = s, which = mode(), all = lesson.results.every(r => r.done); if (all) write({ lesson: { ...read().lesson, [which]: 1 } });
+    sound.play("good");
+    open("result", () => {
+      const t = txt(), l = LES[lang()], name = x => (which === "easy" && l.easySteps[x] || l.steps[x])[0], say = r => !r.done ? l.skipped : r.errors.length ? [...new Set(r.errors)].map(e => l.errors_[e][0]).join(" ") : "";
+      return `<h2>${l.result} · ${t[which]}</h2><p class="ar-grade">${l.end[all ? "good" : "part"]}</p>
+        <dl class="ar-facts"><div><dt>${t.mistakes}</dt><dd>${lesson.results.reduce((n, r) => n + r.errors.length, 0)}</dd></div><div><dt>${t.stalls}</dt><dd>${ride.stats.stalls}</dd></div><div><dt>${t.time}</dt><dd dir="ltr">${Math.floor(ride.stats.time / 60)}:${String(Math.floor(ride.stats.time % 60)).padStart(2, "0")}</dd></div></dl>
+        <ol class="ar-list">${lesson.results.map((r, i) => `<li class="${say(r) ? "bad" : "ok"}"><span>${name(lesson.names[i])}${say(r) ? `<small>${say(r)}</small>` : ""}</span><b aria-hidden="true">${r.done ? "✓" : "–"}</b></li>`).join("")}</ol>
+        ${which === "easy" ? `<p class="ar-note">${l.hold}</p>` : ""}<div class="ar-actions">${button("replay", l.again, "accent")}${button("back", l.free)}</div>`;
+    }, { replay: again, back: stop });
+  }
+
   if (read().outside) { view.outside = true; stage.classList.add("ar-outside"); }
   const hide = () => { if (document.hidden && s.state === "drive") pause(); };
   document.addEventListener("visibilitychange", hide);
   observer = new ResizeObserver(() => { view.resize(); if (s.state !== "load" && s.car && !upright()) view.draw(0, s.car, input, s.ride); }); observer.observe(stage);
-  s.dispose = () => { cancelAnimationFrame(raf); observer.disconnect(); document.removeEventListener("visibilitychange", hide); input.dispose(); sound.dispose(); view.dispose(); };
+  s.dispose = () => { cancelAnimationFrame(raf); observer.disconnect(); document.removeEventListener("visibilitychange", hide); removeEventListener("keydown", arrows, true); coach?.stop(); lever.dispose(); input.dispose(); sound.dispose(); view.dispose(); };
   return s;
 }

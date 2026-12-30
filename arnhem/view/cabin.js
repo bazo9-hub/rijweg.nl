@@ -119,7 +119,7 @@ export function makeCabin(T, { dress, paint, mirrorMap, rich, phone }) {
     g.lineWidth = .17; g.stroke(); g.beginPath(); if (kind === "left" || kind === "right") { g.moveTo(.14, -.58); g.lineTo(.5, -.3); g.lineTo(.14, -.02); } else { g.moveTo(-.28, -.2); g.lineTo(0, -.56); g.lineTo(.28, -.2); } g.fill(); g.restore();
   };
   function drawDash(car, indicator, blink) {
-    const speed = Math.round(car.kmh), gear = car.shown || car.gear, turns = Math.round(car.rpm / 100), text = [speed, gear, turns, car.on, blink && indicator].join(); if (text === said) return; said = text;
+    const held = car.hand > .5 || car.lock, speed = Math.round(car.kmh), gear = car.shown || car.gear, turns = Math.round(car.rpm / 100), text = [speed, gear, turns, car.on, blink && indicator, held].join(); if (text === said) return; said = text;
     const g = dash.ink; g.fillStyle = "#05070b"; g.fillRect(0, 0, 1024, 290); g.textAlign = "center";
     g.lineCap = "butt"; g.lineWidth = 20; const from = Math.PI * .85, all = Math.PI * 1.3, at = v => from + all * Math.min(1, v / 65);
     g.strokeStyle = "#1c2533"; g.beginPath(); g.arc(190, 158, 112, from, from + all); g.stroke(); g.strokeStyle = "#7c1d1b"; g.beginPath(); g.arc(190, 158, 112, at(55), from + all); g.stroke();
@@ -128,6 +128,7 @@ export function makeCabin(T, { dress, paint, mirrorMap, rich, phone }) {
     g.fillStyle = "#ffffff"; g.font = "700 218px Arial"; g.fillText(speed, 540, 204); g.fillStyle = "#93a5bf"; g.font = "40px Arial"; g.fillText("km/h", 540, 264);
     g.fillStyle = "#ffa45c"; g.font = "700 170px Arial"; g.fillText(gear, 862, 214);
     for (const [side, x, k] of [["left", 380, -1], ["right", 704, 1]]) { g.fillStyle = blink && indicator === side ? "#3df08b" : "#17202c"; g.beginPath(); g.moveTo(x + k * 32, 46); g.lineTo(x, 14); g.lineTo(x, 32); g.lineTo(x - k * 30, 32); g.lineTo(x - k * 30, 60); g.lineTo(x, 60); g.lineTo(x, 78); g.fill(); }
+    if (held) { g.strokeStyle = g.fillStyle = "#ff3b30"; g.lineWidth = 7; g.beginPath(); g.arc(862, 252, 24, 0, 7); g.stroke(); g.font = "700 34px Arial"; g.fillText("P", 862, 264); } // the parking brake
     dash.map.needsUpdate = true;
   }
   // The screen in the middle works as navigation: the next turn, how far it is, and the speed limit
@@ -148,13 +149,14 @@ export function makeCabin(T, { dress, paint, mirrorMap, rich, phone }) {
   const glass = own(new T.MeshBasicMaterial({ map: mirrorMap, color: 0xe9eef0 }));
   const mirror = (w, h, r, [a, b, low, high]) => {
     const o = new T.Group(), g = own(new T.PlaneGeometry(w, h)), uv = g.attributes.uv, frame = []; for (let i = 0; i < uv.count; i++) uv.setXY(i, 1 - (a + (b - a) * uv.getX(i)), low + (high - low) * uv.getY(i));
-    add(plate(w + .014, h + .014, .02, r, -.022), DARK, frame); const back = new T.Mesh(own(T.mergeGeometries(frame)), inside), face = new T.Mesh(g, glass); back.renderOrder = face.renderOrder = -1; o.add(back, face); group.add(o); return o;
+    add(plate(w + .014, h + .014, .02, r, -.022), DARK, frame); const back = new T.Mesh(own(T.mergeGeometries(frame)), inside), face = new T.Mesh(g, glass), base = uv.array.slice(); o.userData.aim = (x, y) => { for (let i = 0; i < uv.count; i++) uv.setXY(i, base[i * 2] - x * .03, base[i * 2 + 1] + y * .035); uv.needsUpdate = true; }; back.renderOrder = face.renderOrder = -1; o.add(back, face); group.add(o); return o;
   };
   const inner = mirror(.2, .058, .018, VIEWS.middle);
-  towards(mirror(.165, .102, .03, VIEWS.left), .985, 1.095, 1.04, .35); towards(mirror(.165, .102, .03, VIEWS.right), -.985, 1.095, 1.04, .7);
+  const sides = { inner, left: mirror(.165, .102, .03, VIEWS.left), right: mirror(.165, .102, .03, VIEWS.right) };
+  towards(sides.left, .985, 1.095, 1.04, .35); towards(sides.right, -.985, 1.095, 1.04, .7);
 
   return {
-    group, wheel, lever, drawDash, drawMap, weather,
+    group, wheel, lever, aim(name, x, y) { sides[name].userData.aim(x, y); }, drawDash, drawMap, weather,
     // On a narrow screen the mirror comes closer to the middle, so that it stays in view. half: what the eye sees to one side at 1 metre
     fit(half) { towards(inner, EYE[0] - Math.min(.24, .45 * half * .62), 1.36, .8, .3); },
     dispose() { for (const x of trash) x.dispose(); }

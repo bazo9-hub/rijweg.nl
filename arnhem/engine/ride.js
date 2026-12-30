@@ -143,7 +143,7 @@ export function createRide(roads, situations, surfaceAt, obstacles = []) {
     if (now) for (const c of now.data.checks) CHECK[c.do](c, now, car, dt, before, input);
 
     if (lasting("speed", car.kmh > ride.limit + 4, 1.2, dt)) { timers.speed = 0; fault("speed", { value: ride.limit, minor: !now?.data.checks.some(c => c.do === "speed") }); }
-    const kind = surfaceAt(car.x, car.y); car.rough = [-1, 1].some(k => ["path", "grass"].includes(surfaceAt(car.x + Math.sin(car.heading) * k * .75, car.y - Math.cos(car.heading) * k * .75))); const wide = near.s < 14 ? 5 : 3.6;
+    const kind = surfaceAt(car.x, car.y); car.rough = [-1, 1].some(k => ["path", "grass"].includes(surfaceAt(car.x + Math.sin(car.heading) * k * .75, car.y - Math.cos(car.heading) * k * .75))); const wide = roads.ROUTE.wide || (near.s < 14 ? 5 : 3.6);
     if (near.away > wide || lasting("road", !["road", "park", "cycle"].includes(kind) && near.away > 1.4, .5, dt)) { fault("road", { again: true }); ride.events.push({ type: "back" }); }
     const hit = touch(car);
     if (hit) { if (hit.actor) hit.actor.done = true; if (hit.other) hit.other.active = false; fault("crash", { again: true, value: Math.round(car.kmh) }); ride.events.push({ type: "back" }); }
@@ -152,6 +152,7 @@ export function createRide(roads, situations, surfaceAt, obstacles = []) {
   // True while the situations need the traffic lights: from a while before a junction until you are over it
   const need = [["teeth", -75, "merge", 10], ["mainLine", -95, "cycleCross", 12], ["walkLine", -85, "walkCross", 10], ["mainLine2", -125, "onComing", 12]].filter(([a, , b]) => a in place && b in place).map(([a, m, b, n]) => [spot([a, m]), spot([b, n])]);
   ride.lightsBusy = () => need.some(([a, b]) => ride.progress > a && ride.progress < b);
+  ride.move = s => { ride.progress = s; front = null; }; // put somewhere else on the way
   ride.stalled = () => { ride.stats.stalls++; fault("stall", { minor: true }); };
   // A safe place on the road, a little before the spot where it went wrong
   ride.safePlace = () => {
