@@ -11,7 +11,7 @@ export const CREDITS = [
 ];
 
 // The real average colour of the material (part of the light that comes back) per style of wall
-const WALL = { red: ["brick", .205, .098, .068], brown: ["brick", .148, .094, .07], orange: ["brick", .27, .155, .095], dark: ["darkbrick", .062, .05, .046], plaster: ["plaster", .5, .485, .45], cream: ["plaster", .5, .44, .33], panel: ["plaster", .33, .34, .345], redband: ["brick", .19, .08, .055] };
+const WALL = { red: ["brick", .205, .098, .068], brown: ["brick", .148, .094, .07], orange: ["brick", .225, .145, .1], dark: ["darkbrick", .062, .05, .046], plaster: ["plaster", .5, .485, .45], cream: ["plaster", .5, .44, .33], panel: ["plaster", .33, .34, .345], redband: ["brick", .19, .08, .055] };
 // Metres per picture. One brick is 21 x 5 cm, as in a real Dutch wall.
 const METRES = { asphalt: 3, klinker: 1.35, stone: 1.9, tile: 4.4, brick: 1.18, oldbrick: 2.4, darkbrick: 1.4, roof: 2.6, plaster: 3.4, grass: 2.6 };
 // Ground: [layer, height, red, green, blue]
@@ -131,7 +131,13 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
   copies([{ geometry: strip, material: M.box, colour: true }], fine, { detail: true, cell: 45, far: small ? 22 : 60, tint: i => fineTints[i] });
   { // behind the glass: curtains, plants and dark rooms, and the shadow of the wall on the glass
     const glass = own(new T.MeshStandardMaterial({ map: own(roomPicture(T)), roughness: .06, metalness: 0, envMapIntensity: 1.15 })), pane = own(new T.PlaneGeometry(1, 1).translate(0, .5, 0));
-    glass.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\n{ float k = floor(instanceColor.r * 8. + .01); vMapUv = (uv * .98 + .01 + vec2(mod(k, 4.), floor(k / 4.))) * vec2(.25, .5); }"); s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", ""); };
+    glass.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace("#include <uv_vertex>", "#include <uv_vertex>\n{ float k = floor(instanceColor.r * 8. + .01); vMapUv = (uv * .98 + .01 + vec2(mod(k, 4.), floor(k / 4.))) * vec2(.25, .5); }"); 
+      // Glass shows the sky, and lower down the houses on the other side. The flatter you look at it, the more it reflects.
+      s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "").replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+        { vec3 out1 = normalize((vec4(normal, 0.) * viewMatrix).xyz), eye1 = normalize((vec4(normalize(vViewPosition), 0.) * viewMatrix).xyz); vec2 which = floor(vMapUv * vec2(4., 2.));
+          vec3 back = reflect(-eye1, out1); back.y += (fract(which.x * .37 + which.y * .61) - .5) * .06; float flat1 = 1. - clamp(dot(eye1, out1), 0., 1.);
+          vec3 seen = mix(vec3(.15, .115, .095), mix(vec3(.72, .78, .84), vec3(.4, .55, .78), clamp(back.y * 1.6, 0., 1.)), smoothstep(.16, .24, back.y + sin(atan(back.z, back.x) * 23.) * .035));
+          totalEmissiveRadiance += seen * (.13 + .75 * flat1 * flat1 * flat1); }`); };
     const code = [...Array(8)].map((_, k) => col(k / 8 + .02, 0, 0));
     copies([{ geometry: pane, material: glass, colour: true }], panes, { cell: 80, tint: i => code[looks[i]] });
   }

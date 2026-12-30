@@ -47,6 +47,7 @@ export async function makeMaterials(T, assets, quality, renderer, sun) {
       .replace("#include <map_fragment>", `
         vec3 spot = vec3(vPlace.xy, floor(vPlace.z + .5));
         vec3 pattern = texture(surfaceMap, spot).rgb * 4.;
+        if (abs(spot.z - 5.) < .5) pattern = mix(vec3(1.), pattern, .5); // old brick: the stones differ less than in the picture
         float wide = texture(surfaceMap, vec3(vSpot.xz * .041 + vSpot.y * .053, 8.)).g * 4.; // large soft stains, so that the pattern does not repeat in view
         diffuseColor.rgb *= pattern * mix(1., wide, .75);
         float wall = 1. - smoothstep(.3, .6, abs(vSide.y));
@@ -101,7 +102,7 @@ export function leafLight(material, sun) {
         float sunny = dot(normalize(crown), vec3(${sun.toArray().map(v => v.toFixed(4)).join(", ")}));
         vec3 light = mix(vec3(.33, .33, .29), vec3(.66, .74, .82), crown.y * .5 + .5) + vec3(.66, .64, .47) * max(0., sunny) + vec3(.16, .2, .05) * max(0., -sunny);
         #ifdef USE_COLOR
-        vColor.rgb = mix(vec3(dot(vColor.rgb, vec3(.3, .6, .1))), vColor.rgb, .8) * light;
+        vColor.rgb = mix(vec3(dot(vColor.rgb, vec3(.3, .6, .1))), vColor.rgb, .62) * light * .92; // leaves in the street are greyer than in a picture
         #else
         vLeaf = light;
         #endif

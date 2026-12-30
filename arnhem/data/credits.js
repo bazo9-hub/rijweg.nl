@@ -1,7 +1,5 @@
 // credits.js: everything in the game that others made, with its licence. All of it may be used on a site with advertisements.
 export const CREDITS = [
-  { name: "Car Concept", by: "Car Concept by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH", licence: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/",
-    note: { nl: "Het model is aangepast: logo's van Khronos en 3D Commerce verwijderd, vereenvoudigd en gecomprimeerd voor mobiel, kleuren veranderd, koppelingspedaal en versnellingspook toegevoegd.", ar: "تم تعديل النموذج: أزيلت شعارات Khronos و3D Commerce، وجرى تبسيطه وضغطه للهواتف، وتغيير ألوانه، وإضافة دواسة القابض وعصا الغيار." } },
   { name: "OpenStreetMap", by: "© OpenStreetMap contributors", licence: "ODbL 1.0", url: "https://www.openstreetmap.org/copyright", note: { nl: "Stratenplan en route.", ar: "مخطط الشوارع والطريق." } },
   { name: "3DBAG", by: "© 3DBAG by tudelft3d and 3DGI", licence: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", note: { nl: "Plaats, vorm en hoogte van de gebouwen en daken, aangepast. De gevels zijn vereenvoudigd: ramen, deuren en stenen zijn door ons bedacht en lijken niet precies op de echte gevels.", ar: "موقع المباني والأسطح وشكلها وارتفاعها، معدّلة. الواجهات مبسّطة: النوافذ والأبواب والطوب من تصميمنا ولا تطابق الواجهات الحقيقية تماماً." } },
   { name: "BGT", by: "Kadaster / PDOK", licence: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/", note: { nl: "Wegen, stoepen, bomen en palen.", ar: "الطرق والأرصفة والأشجار والأعمدة." } },

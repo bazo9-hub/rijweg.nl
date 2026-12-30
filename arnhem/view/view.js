@@ -2,6 +2,7 @@
 import * as T from "../three.js";
 import { loadEnvironment, offsetBetween } from "../env/index.js";
 import { flatten } from "./parts.js";
+import { makeCabin, EYE } from "./cabin.js";
 import { makeMaterials, makeHaze, skyLight } from "./materials.js";
 import { makeStreet } from "./street.js";
 import { makeOthers } from "./others.js";
@@ -27,12 +28,12 @@ export function guessQuality() {
 
 export async function createView({ canvas, quality, roads, progress }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, stencil: false, powerPreference: "high-performance" });
-  renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1; // natural colours: bright things become white, not neon
+  renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.18; // natural colours: bright things become white, not neon
   renderer.debug.checkShaderErrors = false; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(60, 1, .14, 1400), small = quality === "low", clearHaze = makeHaze(T, SUN, small);
 
   const models = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder), model = name => models.loadAsync(new URL(`mod/${name}.glb`, ASSETS).href);
-  const [sky, materials, kitFile, carFile] = await Promise.all([new T.TextureLoader().loadAsync(new URL(`tex/${small ? "low/" : ""}sky.webp`, ASSETS).href), makeMaterials(T, ASSETS, quality, renderer, SUN), model("kit"), model("car")]); progress(.3);
+  const [sky, materials, kitFile] = await Promise.all([new T.TextureLoader().loadAsync(new URL(`tex/${small ? "low/" : ""}sky.webp`, ASSETS).href), makeMaterials(T, ASSETS, quality, renderer, SUN), model("kit")]); progress(.3);
   const kit = {}; for (const o of [...kitFile.scene.children]) kit[o.name] = flatten(T, o)[0].geometry;
   const environment = await loadEnvironment({ T, renderer, materials, kit, sun: SUN, quality, progress: s => progress(.3 + s * .35) });
 
@@ -63,57 +64,28 @@ export async function createView({ canvas, quality, roads, progress }) {
   const street = await makeStreet(T, roads, ASSETS, quality, materials.plain); scene.add(street.group); progress(.8);
 
   /* ---------- The car around you ---------- */
-  const own = carFile.scene;
-  const body = new T.Group(), cabin = new T.Group(); body.add(own, cabin); scene.add(body);
-  const find = {};
-  const dash = document.createElement("canvas"); dash.width = 1024; dash.height = 256; const ink = dash.getContext("2d"), dashMap = new T.CanvasTexture(dash); dashMap.colorSpace = T.SRGBColorSpace; dashMap.flipY = false;
-  // The dark inside of the car fills a third of the screen. Without gloss it looks nearly the same and costs half.
-  const matted = new Map(), matte = m => { if (!matted.has(m)) { const n = new T.MeshLambertMaterial({ color: m.color, map: m.map, normalMap: m.normalMap, side: m.side }); if (m.normalMap) n.normalScale.copy(m.normalScale); n.name = m.name; matted.set(m, n); } return matted.get(m); };
+  const body = new T.Group(); scene.add(body);
   // Under the roof there is less light: the sun only comes in through the windscreen, on the top of the dashboard
-  const roofed = new Set(), roof = m => {
-    if (roofed.has(m)) return; roofed.add(m);
+  const dress = m => {
     m.onBeforeCompile = s => {
       skyLight(s);
-      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vInside;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvInside = (modelMatrix * vec4(position, 1.)).xyz - cameraPosition;");
-      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vInside;").replace("#include <aomap_fragment>", `#include <aomap_fragment>
-        { float open = smoothstep(-.42, -.2, vInside.y) * smoothstep(.45, .75, length(vInside.xz)); reflectedLight.directDiffuse *= .1 + .75 * open; reflectedLight.directSpecular *= .05 + .4 * open; reflectedLight.indirectDiffuse *= 1.25 + .2 * open; reflectedLight.indirectSpecular *= .55 + .35 * open; }`);
+      s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vInside; varying vec3 vPart;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvInside = (modelMatrix * vec4(position, 1.)).xyz - cameraPosition; vPart = position;");
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
+        varying vec3 vInside; varying vec3 vPart; float grain(vec3 p) { return fract(sin(dot(floor(p), vec3(12.98, 78.23, 37.72))) * 43758.5); }`)
+        .replace("#include <color_fragment>", `#include <color_fragment>
+        { float near = 1. - smoothstep(.0004, .0016, max(length(dFdx(vPart)), length(dFdy(vPart)))); diffuseColor.rgb *= 1. + (grain(vPart * 620.) - .5) * .16 * near; } // the fine grain of plastic, only where it does not flicker`)
+        .replace("#include <aomap_fragment>", `#include <aomap_fragment>
+        { float open = smoothstep(-.4, -.22, vInside.y) * (1. - smoothstep(-.1, .02, vInside.y)) * smoothstep(.45, .75, length(vInside.xz)), low = smoothstep(-.75, -.2, vInside.y); reflectedLight.directDiffuse *= .06 + .8 * open; reflectedLight.directSpecular *= .04 + .4 * open; reflectedLight.indirectDiffuse *= .4 + .7 * low + .25 * open; reflectedLight.indirectSpecular *= .3 + .4 * open; }`);
     };
   };
-  own.traverse(o => { if (o.isMesh && o.material.isMeshPhysicalMaterial) { const m = new T.MeshStandardMaterial(); T.MeshStandardMaterial.prototype.copy.call(m, o.material); o.material = m; } }); // no second layer of lacquer: too heavy
-  own.traverse(o => {
-    find[o.name] = o;
-    if (!o.isMesh) return;
-    o.receiveShadow = !small; o.castShadow = false;
-    if (o.material.name === "Dashboard") o.material = new T.MeshStandardMaterial({ name: "Dashboard", color: 0x050608, emissive: 0xffffff, emissiveMap: dashMap, emissiveIntensity: 1.1, roughness: 1, envMapIntensity: .1 });
-    if (/^Paint 1/.test(o.material.name)) { o.material.color?.setRGB(.012, .035, .11); o.material.roughness = Math.max(.42, o.material.roughness); }
-    else if (o.material.name !== "Dashboard") {
-      if (quality !== "high" && o.material.name !== "Mirror") o.material = matte(o.material);
-      roof(o.material);
-    }
-    if (/^Interior 3/.test(o.material.name)) { o.material.color?.setRGB(.052, .05, .048); }
-  });
-  const column = find.InteriorSteeringCylinder, columnAt = column?.quaternion.clone(), spin = new T.Quaternion(), axis = new T.Vector3(0, 1, 0);
-  // Added to the model: a gear lever, because this car has none
-  const dark = new T.MeshStandardMaterial({ color: 0x14161a, roughness: .5 }), silver = new T.MeshStandardMaterial({ color: 0xaab0b6, roughness: .3, metalness: .8 });
-  const lever = new T.Group(); lever.add(new T.Mesh(new T.CylinderGeometry(.009, .012, .2, 10).translate(0, .1, 0), silver), new T.Mesh(new T.SphereGeometry(.027, 18, 12).translate(0, .215, 0), dark)); lever.position.set(-.3, .42, .92); cabin.add(lever);
-
-  { // The parts that never move become one object per material
-    const moving = new Set([column]), still = [new T.Group(), new T.Group()], fixed = [];
-    own.updateMatrixWorld(true);
-    own.traverse(o => { if (!o.isMesh || o.material.name === "Dashboard") return; for (let up = o; up; up = up.parent) if (moving.has(up)) return; fixed.push(o); });
-    for (const o of fixed) { let seen = true; for (let up = o; up; up = up.parent) seen &&= up.visible; if (seen) still[o.castShadow ? 1 : 0].attach(o); else o.removeFromParent(); }
-    still.forEach((g, cast) => { for (const p of flatten(T, g)) { const m = new T.Mesh(p.geometry, p.material); m.receiveShadow = !small; m.renderOrder = -1; own.add(m); } });
-  }
 
   /* ---------- Mirror ---------- */
-  const seen = new T.WebGLRenderTarget(small ? 256 : 448, small ? 77 : 134, { colorSpace: T.SRGBColorSpace, samples: small ? 0 : 4 }), backward = new T.PerspectiveCamera(26, 640 / 192, .3, 1400);
-  seen.texture.repeat.x = -1; seen.texture.offset.x = 1; seen.texture.wrapS = T.RepeatWrapping;
-  const glassMap = new T.MeshBasicMaterial({ map: seen.texture });
-  const mirror = new T.Group(); mirror.add(new T.Mesh(new T.BoxGeometry(.226, .074, .012).translate(0, 0, .008), dark), new T.Mesh(new T.PlaneGeometry(.214, .064).rotateY(Math.PI), glassMap));
-  cabin.add(mirror);
-  const eye = new T.Object3D(); eye.position.set(0, 1.0, .42); body.add(eye); eye.rotation.y = Math.PI; eye.add(camera); camera.layers.enable(1); // layer 1: small things that the mirror does not need
+  const seen = new T.WebGLRenderTarget(small ? 448 : 768, small ? 130 : 224, { colorSpace: T.SRGBColorSpace, samples: small ? 0 : 4 }), backward = new T.PerspectiveCamera(26, 640 / 192, .3, 1400);
+  const cabin = makeCabin(T, { dress, mirrorMap: seen.texture, rich: quality === "high", phone: PHONE, paint: new T.MeshStandardMaterial({ color: new T.Color(.012, .045, .15), roughness: .32, metalness: .1, envMapIntensity: .5, side: T.DoubleSide }) });
+  body.add(cabin.group);
+  const eye = new T.Object3D(); eye.position.set(...EYE); body.add(eye); eye.rotation.y = Math.PI; eye.add(camera); camera.layers.enable(1); // layer 1: small things that the mirror does not need
 
-  let others = null, level = quality, frame = 0, pitch = 0, roll = 0, look = 0, dashText = "", ratio = 1, shadowX = 1e9, shadowY = 0;
+  let others = null, level = quality, frame = 0, pitch = 0, roll = 0, look = 0, clock = 0, ratio = 1, shadowX = 1e9, shadowY = 0;
   const most = () => Math.min(devicePixelRatio || 1, LOOK[level].ratio[PHONE ? 1 : 0]);
   function useLevel() { const { shadow } = LOOK[level]; renderer.shadowMap.enabled = sun.castShadow = shadow > 0; if (shadow && sun.shadow.mapSize.x !== shadow) { sun.shadow.mapSize.set(shadow, shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; } shadowX = 1e9; ratio = most(); renderer.setPixelRatio(ratio); resize(); }
   // Another quality by hand. New shaders are made side by side, so the picture does not freeze.
@@ -127,9 +99,7 @@ export async function createView({ canvas, quality, roads, progress }) {
     const w = canvas.clientWidth || 640, h = canvas.clientHeight || 360;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = w > h ? Math.min(60, 60 * Math.sqrt(1.95 / Math.max(1.95, w / h))) : 76; camera.updateProjectionMatrix();
-    // the mirror stays in view on narrow screens
-    const half = Math.tan(camera.fov * Math.PI / 360) * .52, side = Math.min(.2, half * camera.aspect * .5);
-    mirror.position.set(-side, 1.0 + half * (w > h ? .62 : .42), .94); mirror.rotation.y = -side * .8; mirror.scale.setScalar(w > h ? 1 : .8);
+    cabin.fit(Math.tan(camera.fov * Math.PI / 360) * camera.aspect);
   }
   function drawMirror() { body.visible = false; renderer.setRenderTarget(seen); renderer.render(scene, backward); renderer.setRenderTarget(null); body.visible = true; }
   // Houses, trees and parked cars do not move, so their shadows are drawn once every few metres and not for every picture
@@ -139,14 +109,6 @@ export async function createView({ canvas, quality, roads, progress }) {
     sun.target.position.set(Math.round(x / step) * step, 0, -Math.round(y / step) * step); sun.position.copy(sun.target.position).addScaledVector(SUN, 170); sun.target.updateMatrixWorld();
     if (renderer.shadowMap.enabled) renderer.shadowMap.needsUpdate = true;
   }
-  function drawDash(car, limit) {
-    const text = [Math.round(car.kmh), car.gear, Math.round(car.rpm / 60), car.on].join(); if (text === dashText) return; dashText = text;
-    ink.fillStyle = "#04060a"; ink.fillRect(0, 0, 1024, 256); ink.textAlign = "center"; ink.fillStyle = "#f4f7fb"; ink.font = "700 150px Arial"; ink.fillText(Math.round(car.kmh), 600, 170); ink.font = "30px Arial"; ink.fillStyle = "#9db4d6"; ink.fillText("km/h", 600, 218);
-    ink.fillStyle = "#ff9443"; ink.font = "700 120px Arial"; ink.fillText(car.gear, 850, 160);
-    for (let i = 0; i < 26; i++) { ink.fillStyle = i * 250 < car.rpm ? i > 21 ? "#ff3b30" : i > 11 ? "#ff9443" : "#7db1ff" : "#1b2636"; ink.fillRect(110 + i * 12, 170 - i * 3.6, 8, 40 + i * 3.6); }
-    ink.fillStyle = "#9db4d6"; ink.font = "26px Arial"; ink.fillText("rpm x 1000", 250, 246); dashMap.needsUpdate = true;
-  }
-
   // Draws everything once while loading, also what is out of view. Otherwise the picture stops when a new car or street appears.
   async function warm() {
     const hidden = [], culled = [];
@@ -174,10 +136,10 @@ export async function createView({ canvas, quality, roads, progress }) {
       pitch += (Math.max(-1, Math.min(1, -car.accel / 9)) * .022 - pitch) * Math.min(1, dt * 7); roll += (Math.max(-1, Math.min(1, car.yaw * car.v / 8)) * .025 - roll) * Math.min(1, dt * 6);
       const shake = car.on && !car.v ? Math.sin(frame * 1.7) * .0004 * Math.max(0, 1.4 - car.rpm / 1400) : 0;
       body.position.set(car.x, shake + Math.sin(car.distance * 1.9) * .0016 * Math.min(1, car.v / 5), -car.y); body.rotation.set(0, car.heading + Math.PI / 2, 0); body.rotateX(-pitch); body.rotateZ(roll);
-      if (column) column.quaternion.copy(columnAt).multiply(spin.setFromAxisAngle(axis, car.steer * 5.2));
-      const g = { R: [.5, -1], 1: [-1, 1], 2: [-1, -1], 3: [0, 1], 4: [0, -1], 5: [1, 1], N: [0, 0] }[car.gear]; lever.rotation.x += (g[1] * .24 - lever.rotation.x) * Math.min(1, dt * 14); lever.rotation.z += (g[0] * .2 - lever.rotation.z) * Math.min(1, dt * 14);
-      look += ((input.look || 0) * 1.25 - look) * Math.min(1, dt * 8); camera.rotation.set(.012, -look - car.steer * .18 * Math.min(1, car.v / 3), 0, "YXZ");
-      drawDash(car, ride.limit);
+      cabin.wheel.rotation.z = -car.steer * 5.2;
+      const g = { R: [.5, -1], 1: [-1, 1], 2: [-1, -1], 3: [0, 1], 4: [0, -1], 5: [1, 1], N: [0, 0] }[car.gear]; cabin.lever.rotation.x += (g[1] * .2 - cabin.lever.rotation.x) * Math.min(1, dt * 14); cabin.lever.rotation.z += (g[0] * .17 - cabin.lever.rotation.z) * Math.min(1, dt * 14);
+      look += ((input.look || 0) * 1.25 - look) * Math.min(1, dt * 8); camera.rotation.set(-.045, -look - car.steer * .18 * Math.min(1, car.v / 3), 0, "YXZ");
+      clock += dt; cabin.drawDash(car, input.indicator, clock % .76 < .4); cabin.drawMap(ride.turn, ride.limit);
       environment.update(dt, car.x - move.x, car.y - move.y, car.heading); street.update(dt, ride.lights, car.x, car.y); others?.update(dt, car.x, car.y);
       // All places are worked out once per picture. Streets and houses never move.
       scene.updateMatrixWorld(); moveShadow(car); camera.getWorldPosition(dome.position);
@@ -186,6 +148,6 @@ export async function createView({ canvas, quality, roads, progress }) {
       }
       renderer.render(scene, camera);
     },
-    dispose() { others?.dispose(); street.dispose(); environment.dispose(); materials.dispose(); clearHaze(); seen.dispose(); light.dispose(); sky.dispose(); dashMap.dispose(); own.traverse(o => { o.geometry?.dispose(); }); renderer.dispose(); renderer.forceContextLoss(); }
+    dispose() { others?.dispose(); street.dispose(); environment.dispose(); materials.dispose(); clearHaze(); seen.dispose(); light.dispose(); sky.dispose(); cabin.dispose(); renderer.dispose(); renderer.forceContextLoss(); }
   };
 }

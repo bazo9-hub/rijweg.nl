@@ -266,6 +266,7 @@ function makeSession(view, sound, wish) {
 
   const old = {}, set = (q, value, how = (e, v) => { e.textContent = v; }) => { if (old[q] !== value) { old[q] = value; how($(q), value); } };
   function hud(now) {
+    s.car.shown = easy ? auto.back ? "R" : "D" : null; // what the dashboard of the car says
     const { car, ride } = s, t = txt(), turn = ride.turn, sit = ride.current?.data;
     set("[data-speed]", Math.round(car.kmh)); set("[data-gear]", easy ? auto.back ? "R" : "D" : car.gear);
     set("[data-rpm]", Math.round(Math.min(1, car.rpm / 6500) * 50) * 2, (e, v) => { e.style.setProperty("--rpm", v + "%"); });
