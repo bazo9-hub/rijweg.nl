@@ -2,8 +2,8 @@
 // All words of the game, in the two languages of the site. Texts about a rule are in situations.js.
 export const TEXT = {
   nl: {
-    title: "Rijden in Arnhem", sub: "Stap in een auto met versnellingspook en rij twee rondes door het echte stratenplan van Arnhem. Het spel kijkt naar wat je doet.",
-    start: "Start de rit", loading: "Arnhem laden…", failed: "Het spel kon niet laden. Controleer je internet.", retry: "Probeer opnieuw", noGl: "Deze browser kan geen 3D-beeld tonen. Probeer een nieuwere browser.",
+    title: "Rijden in Arnhem", place: "Waar rijd je?", arnhem: "Arnhem", wijk: "Oefenwijk", sub: { arnhem: "Stap in een auto met versnellingspook en rij twee rondes door het echte stratenplan van Arnhem. Het spel kijkt naar wat je doet.", wijk: "Oefen in een wijk met een winkelstraat, een rotonde, een school en een wegversmalling. Deze wijk is bedacht om te oefenen en bestaat niet echt." },
+    start: "Start de rit", loading: "De straten laden…", failed: "Het spel kon niet laden. Controleer je internet.", retry: "Probeer opnieuw", noGl: "Deze browser kan geen 3D-beeld tonen. Probeer een nieuwere browser.",
     how: "Zo rijd je", howList: { easy: ["De auto schakelt zelf en slaat niet af.", "Zet je richting naar links aan en kijk of de weg vrij is.", "Geef rustig gas en stuur met de pijlen.", "Laat een pijl los en het stuur gaat vanzelf terug."], manual: ["Trap de koppeling in en start de motor.", "Zet de auto in de eerste versnelling.", "Geef een beetje gas en laat de koppeling rustig opkomen.", "Laat je de koppeling te snel los, dan slaat de motor af."] },
     mode: "Rijden", easy: "Makkelijk", manual: "Zelf schakelen", modeNote: { easy: "De koppeling en de versnellingen gaan vanzelf. De regels en de punten zijn hetzelfde.", manual: "Je bedient zelf de koppeling en de versnellingspook. De motor kan afslaan." }, rotate: "Draai je telefoon", reverse: "Vooruit of achteruit", steerLeft: "Naar links sturen", steerRight: "Naar rechts sturen",
     teach: { title: "Zo rijd je", go: "Begrepen",
@@ -16,7 +16,8 @@ export const TEXT = {
     gas: "Gas", brake: "Rem", clutch: "Koppeling", engine: "Start motor", gear: "Versnelling", speed: "Snelheid", rpm: "Toeren", left: "Richting links", right: "Richting rechts", steer: "Sturen", limit: "Maximaal",
     situation: "Situatie", of: "van", pause: "Pauze", resume: "Verder rijden", restart: "Opnieuw beginnen", exit: "Stoppen", good: "Goed gedaan", points: "punten",
     wrong: "Dat ging niet goed", happened: "Wat ging er mis", rule: "De regel", correct: "Zo doe je het goed", why: "Waarom", practice: "Oefenopstelling: dit is in de echte straat anders.",
-    turn: { right: "Rechtsaf", left: "Linksaf", finish: "Einde van de rit" }, metres: "m",
+    exit: ["", "1e afslag", "2e afslag", "3e afslag"],
+    turn: { round: "Rotonde", right: "Rechtsaf", left: "Linksaf", finish: "Einde van de rit" }, metres: "m",
     tip: { go: "Kijk goed, geef richting aan en rijd weg", reverse: "Je rijdt achteruit", engine: "Koppeling in en start de motor", first: "Koppeling in en kies de eerste versnelling", bite: "Beetje gas, koppeling rustig laten opkomen", up: "Schakel op", down: "Schakel terug", clutch: "Trap eerst de koppeling in", stalled: "De motor is afgeslagen. Koppeling in en opnieuw starten" },
     mistake: {
       giveWay: "Je ging door terwijl een ander voorrang had.", light: "Je reed door rood.", signal: "Je gaf geen richting aan.", speed: max => `Je reed te hard. Hier mag je hooguit ${max} km/h.`,
@@ -32,12 +33,12 @@ export const TEXT = {
     },
     result: "Je resultaat", score: "Totale score", mistakes: "Fouten", summary: "Zo reed je", time: "Rijtijd", stalls: "Afgeslagen", topSpeed: "Hoogste snelheid", hard: "Hard geremd", best: "Beste score", record: "Nieuw record", replay: "Opnieuw rijden", back: "Naar de spelletjes",
     grade: ["Nog even oefenen", "Goed op weg", "Heel goed gereden"], times: n => `${n} keer`,
-    credits: "Bronnen en licenties", about: "De plattegrond, de gebouwhoogtes en de dakvormen zijn echt. De gevels zijn nagemaakt en lijken daarom niet precies op de echte huizen. Dit spel helpt bij het oefenen en vervangt geen rijles.",
+    credits: "Bronnen en licenties", about: { arnhem: "De plattegrond, de gebouwhoogtes en de dakvormen zijn echt. De gevels zijn nagemaakt en lijken daarom niet precies op de echte huizen. Dit spel helpt bij het oefenen en vervangt geen rijles.", wijk: "De straten, huizen en winkels van de oefenwijk zijn bedacht. De verkeersregels zijn echt. Dit spel helpt bij het oefenen en vervangt geen rijles." },
     device: "Je score blijft nu alleen op dit apparaat."
   },
   ar: {
-    title: "القيادة في آرنهيم", sub: "اركب سيارة بناقل حركة يدوي وقُد جولتين في شوارع آرنهيم الحقيقية. اللعبة تراقب ما تفعله فعلاً.",
-    start: "ابدأ الرحلة", loading: "جارٍ تحميل آرنهيم…", failed: "تعذّر تحميل اللعبة. تحقق من الإنترنت.", retry: "حاول مرة أخرى", noGl: "هذا المتصفح لا يستطيع عرض صور ثلاثية الأبعاد. جرّب متصفحاً أحدث.",
+    title: "القيادة في آرنهيم", place: "أين تقود؟", arnhem: "آرنهيم", wijk: "حي التدريب", sub: { arnhem: "اركب سيارة بناقل حركة يدوي وقُد جولتين في شوارع آرنهيم الحقيقية. اللعبة تراقب ما تفعله فعلاً.", wijk: "تدرّب في حي فيه شارع محلات ودوّار ومدرسة وتضييق للطريق. هذا الحي مصنوع للتدريب وليس مكاناً حقيقياً." },
+    start: "ابدأ الرحلة", loading: "جارٍ تحميل الشوارع…", failed: "تعذّر تحميل اللعبة. تحقق من الإنترنت.", retry: "حاول مرة أخرى", noGl: "هذا المتصفح لا يستطيع عرض صور ثلاثية الأبعاد. جرّب متصفحاً أحدث.",
     how: "طريقة القيادة", howList: { easy: ["السيارة تبدّل الغيارات بنفسها ولا ينطفئ المحرك.", "شغّل الغمّاز الأيسر وتأكد أن الطريق خالٍ.", "أعطِ الوقود بهدوء ووجّه السيارة بالأسهم.", "اترك السهم فيعود المقود إلى الوسط وحده."], manual: ["اضغط القابض (الكلتش) وشغّل المحرك.", "ضع الغيار الأول.", "أعطِ القليل من الوقود واترك القابض يرتفع ببطء.", "إذا تركت القابض بسرعة ينطفئ المحرك."] },
     mode: "القيادة", easy: "سهلة", manual: "غيار يدوي", modeNote: { easy: "القابض والغيارات تعمل وحدها. القواعد والنقاط هي نفسها.", manual: "تتحكم بنفسك بالقابض والغيارات. يمكن أن ينطفئ المحرك." }, rotate: "أدِر هاتفك", reverse: "إلى الأمام أو إلى الخلف", steerLeft: "التوجيه يساراً", steerRight: "التوجيه يميناً",
     teach: { title: "طريقة القيادة", go: "فهمت",
@@ -50,7 +51,8 @@ export const TEXT = {
     gas: "وقود", brake: "فرامل", clutch: "قابض", engine: "شغّل المحرك", gear: "الغيار", speed: "السرعة", rpm: "دورات المحرك", left: "غمّاز يسار", right: "غمّاز يمين", steer: "التوجيه", limit: "الحد الأقصى",
     situation: "الموقف", of: "من", pause: "إيقاف مؤقت", resume: "أكمل القيادة", restart: "ابدأ من جديد", exit: "خروج", good: "أحسنت", points: "نقطة",
     wrong: "لم يكن ذلك صحيحاً", happened: "ما الخطأ", rule: "القاعدة", correct: "التصرف الصحيح", why: "السبب", practice: "وضع تدريبي: الشارع الحقيقي مختلف هنا.",
-    turn: { right: "انعطف يميناً", left: "انعطف يساراً", finish: "نهاية الرحلة" }, metres: "م",
+    exit: ["", "المخرج 1", "المخرج 2", "المخرج 3"],
+    turn: { round: "الدوّار", right: "انعطف يميناً", left: "انعطف يساراً", finish: "نهاية الرحلة" }, metres: "م",
     tip: { go: "تأكد أن الطريق خالٍ وشغّل الغمّاز ثم انطلق", reverse: "أنت ترجع إلى الخلف", engine: "اضغط القابض وشغّل المحرك", first: "اضغط القابض واختر الغيار الأول", bite: "قليل من الوقود واترك القابض ببطء", up: "انتقل إلى غيار أعلى", down: "انتقل إلى غيار أدنى", clutch: "اضغط القابض أولاً", stalled: "انطفأ المحرك. اضغط القابض وشغّله من جديد" },
     mistake: {
       giveWay: "أكملت السير بينما كانت الأولوية لغيرك.", light: "تجاوزت الإشارة الحمراء.", signal: "لم تستعمل الغمّاز.", speed: max => `كنت مسرعاً. الحد الأقصى هنا ${max} كم/س.`,
@@ -65,7 +67,7 @@ export const TEXT = {
     },
     result: "نتيجتك", score: "المجموع", mistakes: "الأخطاء", summary: "ملخص قيادتك", time: "مدة القيادة", stalls: "انطفاء المحرك", topSpeed: "أعلى سرعة", hard: "فرملة قوية", best: "أفضل نتيجة", record: "رقم قياسي جديد", replay: "قُد مرة أخرى", back: "إلى الألعاب",
     grade: ["تحتاج إلى مزيد من التدريب", "أنت على الطريق الصحيح", "قيادة ممتازة"], times: n => `العدد: ${n}`,
-    credits: "المصادر والتراخيص", about: "خريطة الشوارع وارتفاعات المباني وأشكال الأسطح حقيقية. الواجهات مصنوعة للعبة، لذلك لا تشبه البيوت الحقيقية تماماً. هذه اللعبة للتدريب ولا تغني عن دروس القيادة.",
+    credits: "المصادر والتراخيص", about: { arnhem: "خريطة الشوارع وارتفاعات المباني وأشكال الأسطح حقيقية. الواجهات مصنوعة للعبة، لذلك لا تشبه البيوت الحقيقية تماماً. هذه اللعبة للتدريب ولا تغني عن دروس القيادة.", wijk: "شوارع حي التدريب وبيوته ومحلاته من تصميم اللعبة. قواعد المرور حقيقية. هذه اللعبة للتدريب ولا تغني عن دروس القيادة." },
     device: "تُحفظ نتيجتك الآن على هذا الجهاز فقط."
   }
 };

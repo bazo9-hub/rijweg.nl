@@ -18,21 +18,25 @@ const METRES = { asphalt: 3, klinker: 1.35, stone: 1.9, tile: 4.4, brick: 1.18, 
 // Ground: [layer, height, red, green, blue]
 const GROUND = {
   roadAsphalt: ["asphalt", 0, .088, .087, .085], roadBrick: ["klinker", 0, .155, .092, .07], roadStone: ["stone", 0, .15, .135, .118], parkBrick: ["klinker", 0, .125, .105, .09],
-  cycle: ["klinker", .012, .165, .07, .052], pathBrick: ["klinker", .1, .175, .135, .108], pathTile: ["tile", .1, .235, .23, .218], grass: ["grass", .09, .088, .108, .042], yard: ["stone", .095, .18, .165, .145]
+  cycle: ["klinker", .012, .165, .07, .052], pathBrick: ["klinker", .1, .175, .135, .108], pathTile: ["tile", .1, .235, .23, .218], grass: ["grass", .09, .088, .108, .042], lawn: ["grass", .115, .088, .108, .042], streetBrick: ["klinker", .007, .15, .1, .078], yard: ["stone", .095, .18, .165, .145]
 };
-const KIND = { roadAsphalt: "road", roadBrick: "road", roadStone: "road", parkBrick: "park", cycle: "cycle", pathBrick: "path", pathTile: "path", grass: "grass", yard: "path" };
+const KIND = { roadAsphalt: "road", roadBrick: "road", roadStone: "road", parkBrick: "park", cycle: "cycle", pathBrick: "path", pathTile: "path", grass: "grass", lawn: "grass", streetBrick: "road", yard: "path" };
 const NAMES = ["path", "road", "park", "cycle", "grass", "building", "water"];
 // The edge of the quay. North-east of it is land.
 const QUAY = [[-420, 190], [-232, -8], [-168, -59], [-92, -122], [-12, -186.4], [30, -214], [90, -262], [420, -520]];
 // On the aerial photo the junction itself is paved with red brick
 const RED_JUNCTION = [[-12.9, -.3], [-4.2, 8.4], [2, 11.6], [10.8, 11], [12.4, 5.6], [10.6, -2.2], [-3.4, -11.4], [-9.6, -10.4], [-13.4, -6]];
 
-export async function load({ T, renderer, materials: M, kit, sun, quality, progress = () => {} }) {
+// Another place with the same kind of world file can use everything below: see env/oefenwijk
+const ARNHEM = { world: async () => (await fetch(new URL("world.json", HERE))).json(), quay: QUAY, red: RED_JUNCTION, credits: CREDITS };
+export const load = options => dress(options, ARNHEM);
+
+export async function dress({ T, renderer, materials: M, kit, sun, quality, progress = () => {} }, { world: read, quay: QUAY = [], red: RED = null, credits: CREDITS = [] }) {
   const small = quality === "low", group = new T.Group(), trash = [], own = x => (trash.push(x), x);
   const models = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder);
   const fan = list => { const t = []; for (let i = 1; i < list.length - 1; i++) { const a = [list[0], list[i], list[i + 1]]; if ((a[1][0] - a[0][0]) * (a[2][1] - a[0][1]) - (a[1][1] - a[0][1]) * (a[2][0] - a[0][0]) < 0) a.reverse(); a.forEach(p => t.push(p[0] * 100, p[1] * 100)); } return t; };
   const pieces = Promise.all(["lamp", "bench"].map(async n => flatten(T, (await models.loadAsync(new URL(`mod/${n}.glb`, ASSETS).href)).scene)));
-  const world = await (await fetch(new URL("world.json", HERE))).json();
+  const world = await read();
   progress(.4);
 
   /* ---------- What is where: a grid of a third of a metre ---------- */
@@ -51,7 +55,7 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
   const river = []; for (let i = 1; i < QUAY.length; i++) { const [a, b] = [QUAY[i - 1], QUAY[i]]; river.push(...fan([a, b, [b[0] - 500, b[1] - 500], [a[0] - 500, a[1] - 500]])); }
   paint(river, 6);
   for (const [k, t] of Object.entries(world.ground)) paint(t, NAMES.indexOf(KIND[k]));
-  paint(fan(RED_JUNCTION), 1);
+  if (RED) paint(fan(RED), 1);
   for (const b of world.buildings) for (let i = 0; i < b.f.length || i < b.r.length; i += 15) for (const s of [b.f, b.r]) if (i < s.length) paint([s[i], s[i + 1], s[i + 5], s[i + 6], s[i + 10], s[i + 11]], 5);
   const surfaceAt = (x, y) => { const c = Math.floor((x - X0) * CELL), r = Math.floor((y - Y0) * CELL); return c < 0 || r < 0 || c >= W || r >= H ? "building" : NAMES[grid[r * W + c]]; };
 
@@ -65,8 +69,8 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
   };
   for (const [k, t] of Object.entries(world.ground)) if (t.length) { const [layer, z, ...c] = GROUND[k]; flat(t, z, [layer, ...c]); }
   const land = []; for (let i = 1; i < QUAY.length; i++) { const [a, b] = [QUAY[i - 1], QUAY[i]]; land.push(...fan([a, b, [b[0] + 700, b[1] + 700], [a[0] + 700, a[1] + 700]])); }
-  flat(land, -.14, ["stone", .15, .135, .12]);
-  flat(fan(RED_JUNCTION), .022, ["klinker", .155, .088, .067]);
+  if (QUAY.length) flat(land, -.14, ["stone", .15, .135, .12]); else flat(fan([[-900, -900], [900, -900], [900, 900], [-900, 900]]), -.14, ["grass", .088, .108, .042]);
+  if (RED) flat(fan(RED), .022, ["klinker", .155, .088, .067]);
   { // kerbs: a side and a top of concrete
     const c = world.curb, grey = [.3, .295, .28];
     for (let i = 0; i < c.length; i += 4) {
@@ -75,7 +79,7 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
       const q = [[ax - nx, ay - ny], [bx - nx, by - ny], [bx + nx, by + ny], [ax + nx, ay + ny]].map(p => [p[0], p[1]]); for (const k of [0, 1, 2, 0, 2, 3]) ground.corner(q[k][0], .108, q[k][1], 0, 1, 0, q[k][0] / 3.4, q[k][1] / 3.4, 8, grey);
     }
   }
-  { // quay wall and the other side of the river
+  if (QUAY.length) { // quay wall and the other side of the river
     for (let i = 1; i < QUAY.length; i++) { const [a, b] = [QUAY[i - 1], QUAY[i]], A = [a[0], 0, -a[1]], B = [b[0], 0, -b[1]]; face(high, "oldbrick", [.13, .11, .1], A, [B[0], -4, B[2]], B); face(high, "oldbrick", [.13, .11, .1], A, [A[0], -4, A[2]], [B[0], -4, B[2]]); }
     const bank = QUAY.map(([x, y]) => [x - 88, y - 100]), t = []; for (let i = 1; i < bank.length; i++) { const [a, b] = [bank[i - 1], bank[i]]; t.push(...fan([a, b, [b[0] - 300, b[1] - 330], [a[0] - 300, a[1] - 330]])); }
     flat(t, -1.5, ["grass", .085, .1, .042]);
@@ -96,7 +100,7 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
     add(b.w, layer, c); add(b.r, "roof", ROOF[k % 4], true); add(b.f, "stone", [.12, .118, .112], true);
   });
   for (const [s, cast] of [[ground, false], [high, true]]) for (const g of s.geometries(T)) { const m = new T.Mesh(own(g), M.surface); m.castShadow = cast; m.receiveShadow = true; m.matrixAutoUpdate = false; group.add(m); }
-  const water = own(new T.MeshStandardMaterial({ color: 0x3a4038, roughness: .22 })), stream = new T.Mesh(own(new T.PlaneGeometry(1600, 1600).rotateX(-Math.PI / 2)), water); stream.position.y = -3.4; group.add(stream);
+  const water = own(new T.MeshStandardMaterial({ color: 0x3a4038, roughness: .22 })), stream = new T.Mesh(own(new T.PlaneGeometry(1600, 1600).rotateX(-Math.PI / 2)), water); stream.position.y = -3.4; if (QUAY.length) group.add(stream);
   progress(.55);
 
   /* ---------- Windows, doors, roof edges and drainpipes ---------- */
@@ -155,7 +159,7 @@ export async function load({ T, renderer, materials: M, kit, sun, quality, progr
   each(P.bollard, (x, y) => { posts.push([x, y, .05, 0, 1]); obstacles.push({ x, y, r: .1 }); }); each(P.quay, (x, y) => posts.push([x, y, .05, 0, 1]));
   each(P.manhole, (x, y, i) => { if (["road", "park", "cycle"].includes(surfaceAt(x, y))) covers.push([x, y, .036, i, 1]); });
   // the far bank, so the river does not end in nothing
-  for (let i = 0; i < 46; i++) trees.push([-330 + i * 12, -78 - i * 7.4 - (i * 53 % 17), -1.6, i, .9 + (i % 5) * .11]);
+  if (QUAY.length) for (let i = 0; i < 46; i++) trees.push([-330 + i * 12, -78 - i * 7.4 - (i * 53 % 17), -1.6, i, .9 + (i % 5) * .11]);
   const [lampParts, benchParts] = await pieces;
   const one = (parts, colour) => own(T.mergeGeometries(parts.map(p => coloured(T, p.geometry, ...colour(p.material.name)))));
   const lampGlow = own(new T.MeshBasicMaterial({ color: 0, toneMapped: false })), bulbs = lampParts.filter(p => /glass/.test(p.material.name)); // the glass of the lamps shines at night

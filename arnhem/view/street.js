@@ -10,6 +10,7 @@ export async function makeStreet(T, roads, assets, quality, plain, { surfaceAt, 
   /* ---------- Paint ---------- */
   const paint = own(new T.MeshStandardMaterial({ color: 0xc9c7c0, roughness: .75, transparent: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, depthWrite: false }));
   paint.onBeforeCompile = s => { // worn by tyres
+    skyLight(s); // white in the light of the lamps and of your car
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vSpot;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvSpot = position;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
       varying vec3 vSpot; float h2(vec2 p) { return fract(sin(dot(p, vec2(12.98, 78.23))) * 43758.5); }
@@ -42,9 +43,10 @@ export async function makeStreet(T, roads, assets, quality, plain, { surfaceAt, 
   /* ---------- Cracks, repairs and tyre marks along the way ---------- */
   if (quality !== "low") {
     const kinds = [0, 1, 2, 3].map(k => own(new T.MeshStandardMaterial({ map: own(wearPicture(T, k)), transparent: true, depthWrite: false, roughness: k === 1 ? .8 : .95, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })));
-    const plane = own(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), ways = [roads.PATHS.mainTraffic.slice(7), roads.ROUTE.laps[1].slice(-12, -3)];
+    for (const m of kinds) m.onBeforeCompile = skyLight;
+    const plane = own(new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), ways = roads.WEAR ? [] : [roads.PATHS.mainTraffic.slice(7), roads.ROUTE.laps[1].slice(-12, -3)];
     let seed = 5; const worn = [[], [], [], []]; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    for (const way of [[[-86, 81], [-15, 12]], [[2, -7], [100, -108]], [[-82, 86], [-14, 16]], [[-14, -14], [-78, -83]], ...ways.map(w => [w[0], w.at(-1)])]) for (let i = 0; i < 16; i++) {
+    for (const way of [...(roads.WEAR || [[[-86, 81], [-15, 12]], [[2, -7], [100, -108]], [[-82, 86], [-14, 16]], [[-14, -14], [-78, -83]]]), ...ways.map(w => [w[0], w.at(-1)])]) for (let i = 0; i < 16; i++) {
       const s = rnd(), k = [0, 0, 1, 2, 3][rnd() * 5 | 0], a = Math.atan2(way[1][1] - way[0][1], way[1][0] - way[0][0]);
       worn[k].push([way[0][0] + (way[1][0] - way[0][0]) * s + (rnd() - .5) * 2.4, way[0][1] + (way[1][1] - way[0][1]) * s + (rnd() - .5) * 2.4, .032,
         a + (k === 2 ? (rnd() - .5) * .12 : k === 1 ? 0 : rnd() * 6), k === 2 ? [7, 1, 2] : k === 1 ? [1.4 + rnd() * 2, 1, 1 + rnd()] : [2.4, 1, 2.4]]);
@@ -87,12 +89,12 @@ export async function makeStreet(T, roads, assets, quality, plain, { surfaceAt, 
     }
     lights[name] = on;
   }
-  const lamps = new T.Mesh(own(T.mergeGeometries(glow)), own(new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false }))); lamps.matrixAutoUpdate = false; group.add(lamps);
+  const lamps = glow.length ? new T.Mesh(own(T.mergeGeometries(glow)), own(new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false }))) : null; if (lamps) { lamps.matrixAutoUpdate = false; group.add(lamps); }
 
   /* ---------- Street lamps where the map has none: on the pavement beside the road, the arm over the street ---------- */
   const poles = [], bulbs = [];
   if (surfaceAt) {
-    for (const name of ["block", "main", "mainLeft", "lang", "quay"]) { const way = roads.TRAFFIC.ways[name], t = makeTrack(way.line); let k = 0;
+    for (const name of roads.LAMPS || ["block", "main", "mainLeft", "lang", "quay"]) { const way = roads.TRAFFIC.ways[name], t = makeTrack(way.line); let k = 0;
       for (let s = 8; s < t.length - 4; s += 4) { const p = t.at(s); if ([...poles.map(q => q.head), ...near].some(q => Math.hypot(q[0] - p.x, q[1] - p.y) < 24)) continue;
         for (const side of k % 2 ? [1, -1] : [-1, 1]) { let found = null; for (let d = 2.6; d < 12 && !found; d += .3) { const x = p.x + Math.sin(p.heading) * side * d, y = p.y - Math.cos(p.heading) * side * d, kind = surfaceAt(x, y); if (kind === "building" || kind === "water") break; if ((kind === "path" || kind === "grass") && surfaceAt(x + Math.sin(p.heading) * side * .5, y - Math.cos(p.heading) * side * .5) !== "road") found = [x + Math.sin(p.heading) * side * .35, y - Math.cos(p.heading) * side * .35]; }
           if (!found || surfaceAt(...found) === "building" || taken.some(o => Math.hypot(o.x - found[0], o.y - found[1]) < o.r + 1) || roads.PARKED.some(q => Math.hypot(q[0] - found[0], q[1] - found[1]) < 3)) continue;
@@ -115,7 +117,7 @@ export async function makeStreet(T, roads, assets, quality, plain, { surfaceAt, 
     update(dt, states, x, y) {
       parked.update(x, y); clock += dt; const n = Math.min(1, AIR.uNight.value * 1.6); shine.color.setRGB(.35 + n * 1.5, .35 + n * .95, .35 + n * .4);
       const now = Object.entries(lights).flatMap(([name, on]) => { const s = states[name]; return Object.keys(on).map(k => s === k || s === "blink" && k === "yellow" && clock % 1.1 < .55 ? 1 : 0); }).join("");
-      if (now === shown) return; shown = now;
+      if (now === shown || !lamps) return; shown = now;
       const c = lamps.geometry.attributes.color; let i = 0;
       for (const on of Object.values(lights)) for (const [k, places] of Object.entries(on)) { const v = now[i++] === "1" ? ON[k] : OFF; for (const [from, count] of places) for (let n = from; n < from + count; n++) c.setXYZ(n, ...v); }
       c.needsUpdate = true;

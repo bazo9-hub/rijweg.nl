@@ -33,6 +33,7 @@ export function createTraffic(data, ride, { cars = 8, cyclists = 3, walkers = 2,
   const named = kind => Object.values(ways).filter(w => w.kind === kind && w.spawn !== false);
   const others = () => [...list, ...ride.actors];
   const here = o => o.active && !o.done && !(o.hold > 0);
+  const full = w => w.most && list.filter(o => o.active && o.way === w).length >= w.most; // a short street: a longer queue would block the junction
   const free = (x, y, room, me, car) => Math.hypot(car.x - x, car.y - y) > room + 3 && !others().some(o => o !== me && here(o) && Math.hypot(o.x - x, o.y - y) < room);
   const put = (a, way, s) => { Object.assign(a, way.track.at(s), { active: true, way, s, stuck: 0, slide: 0, looked: 0, lane: 0, back: way.kind === "walker" && random() < .5 }); if (a.back) { a.s = way.track.length - s; } a.v = a.speed * .7; };
 
@@ -40,12 +41,12 @@ export function createTraffic(data, ride, { cars = 8, cyclists = 3, walkers = 2,
   function fill(car) {
     for (const a of list) {
       const options = named(a.kind);
-      for (let n = 0; n < 40 && !a.active; n++) { const way = options[random() * options.length | 0], s = a.kind === "walker" ? 0 : random() * way.track.length * .9, p = way.track.at(s); if (Math.hypot(p.x - car.x, p.y - car.y) > 35 && free(p.x, p.y, 14, a, car) && !way.gives.some(g => Math.abs(g.s - s) < 8)) put(a, way, s); }
+      for (let n = 0; n < 40 && !a.active; n++) { const way = options[random() * options.length | 0], s = a.kind === "walker" ? 0 : random() * way.track.length * .9, p = way.track.at(s); if (Math.hypot(p.x - car.x, p.y - car.y) > 35 && free(p.x, p.y, 14, a, car) && !full(way) && !way.stops.some(l => l.s - s > -3 && l.s - s < 16) && !way.gives.some(g => Math.abs(g.s - s) < 8)) put(a, way, s); }
     }
   }
   function enter(a, car) {
     const options = named(a.kind).filter(w => !w.loop && !(w.quiet && ride.progress > ride.place[w.quiet[0]] + w.quiet[1] && ride.progress < ride.place[w.quiet[2]] + w.quiet[3])), way = options[random() * options.length | 0], p = way.track.at(0), far = a.kind === "walker" ? 16 : 45;
-    if (Math.hypot(p.x - car.x, p.y - car.y) < far || !free(p.x, p.y, a.kind === "car" ? 13 : 5, a, car)) { a.rest = 1 + random() * 2; return; }
+    if (full(way) || Math.hypot(p.x - car.x, p.y - car.y) < far || !free(p.x, p.y, a.kind === "car" ? 13 : 5, a, car)) { a.rest = 1 + random() * 2; return; }
     put(a, way, 0);
   }
 
@@ -104,11 +105,12 @@ export function createTraffic(data, ride, { cars = 8, cyclists = 3, walkers = 2,
     for (const g of w.gives) {
       const room = g.stop - a.s - a.half; if (room < -1.4 || room > look) continue;
       if (g.light && ride.lights[g.light] === "green") continue;
-      const wait = crowd.some(o => o !== a && o !== car && here(o) && !(a.pass === o.id && a.passFor > 0) && (g.to.includes(o.kind) || g.to.includes(o.way?.name) || g.to.includes(o.path)) && o.way !== w && (o.crossing !== false) && arrival(o, ...g.at) < g.gap + (a.v < 1 ? 0 : .6)) || (a.kind === "car" && yours(car, ...g.at) < 2.4 && Math.hypot(car.x - a.x, car.y - a.y) > 6 && !sameWay(car, a));
+      const wait = crowd.some(o => o !== a && o !== car && here(o) && !(a.pass === o.id && a.passFor > 0) && (g.to.includes(o.kind) || g.to.includes(o.way?.name) || g.to.includes(o.path)) && o.way !== w && (o.crossing !== false) && arrival(o, ...g.at) < g.gap + (a.v < 1 ? 0 : .6)) || (a.kind === "car" && yours(car, ...g.at) < 2.4 && Math.hypot(car.x - a.x, car.y - a.y) > 6 && !sameWay(car, a) && !after(car, a));
       if (wait) { if (a.v > 1) traffic.stats.waits++; stopAt(g.stop, "giveWay"); }
     }
     a.why = why; return Math.max(-HARD, push);
   }
+  const after = (car, a) => Math.cos(car.heading - a.heading) > .7 && (car.x - a.x) * Math.cos(a.heading) + (car.y - a.y) * Math.sin(a.heading) < 0 && Math.abs((car.x - a.x) * Math.sin(a.heading) - (car.y - a.y) * Math.cos(a.heading)) < 2.5; // you wait behind this driver
   const sameWay = (car, a) => { const f = a.way.track.find(car.x, car.y, a.s, a.s + 40); return f.away < 1.8 && Math.cos(car.heading - a.heading) > .5; };
 
   // To the other lane: first the indicator, then a gap, then calmly aside. Someone in a queue behind a slow car also looks for a gap.

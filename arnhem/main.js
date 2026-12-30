@@ -6,8 +6,7 @@ import { createTraffic } from "./engine/traffic.js";
 import { createInput } from "./engine/input.js";
 import { createAuto } from "./engine/auto.js";
 import { createSound } from "./engine/audio.js";
-import * as roads from "./data/roads.js";
-import { SITUATIONS } from "./data/situations.js";
+import { PLACES } from "./data/places.js";
 import { TEXT } from "./data/text.js";
 import { CREDITS } from "./data/credits.js";
 
@@ -21,6 +20,7 @@ const icon = name => `<span aria-hidden="true">${{ pause: '<svg class="icon" vie
 // A phone or tablet: big buttons on the glass, and only in landscape
 const HANDS = matchMedia("(pointer: coarse)").matches;
 const mode = () => read().mode || (HANDS ? "easy" : "manual");
+const place = () => PLACES[read().place] ? read().place : "arnhem";
 let box = null, stage = null, session = null, loading = 0, observer = null;
 const asleep = [];
 export const current = () => session; // for tests
@@ -43,6 +43,7 @@ function onLanguage() { renderIntro(); if (session) { labels(); session.panel?.(
 const choice = (name, value, options) => `<div class="ar-choice" role="group" aria-label="${txt()[name]}"><span>${txt()[name]}</span>${options.map(o => `<button type="button" data-${name}="${o}" aria-pressed="${o === value}">${txt()[o]}</button>`).join("")}</div>`;
 const settings = () => choice("mode", mode(), ["easy", "manual"]) + `<p class="ar-note ar-mode">${txt().modeNote[mode()]}</p>` + choice("clock", read().clock || "cycle", ["cycle", "day", "evening", "night"]) + choice("weather", read().weather || "change", ["change", "sun", "clouds", "rain"]) + choice("quality", read().quality || "auto", ["auto", "low", "medium", "high"]) + choice("sound", read().sound === false ? "off" : "on", ["on", "off"]);
 function listenSettings(el, again) {
+  el.querySelectorAll("button[data-place]").forEach(b => b.addEventListener("click", () => { write({ place: b.dataset.place }); again(); }));
   el.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { write({ mode: b.dataset.mode }); session?.setMode(b.dataset.mode); again(); }));
   el.querySelectorAll("[data-quality]").forEach(b => b.addEventListener("click", () => { write({ quality: b.dataset.quality }); if (session) session.setQuality(b.dataset.quality); again(); }));
   for (const name of ["clock", "weather"]) el.querySelectorAll(`button[data-${name}]`).forEach(b => b.addEventListener("click", () => { write({ [name]: b.dataset[name] }); session?.view.air.set({ [name === "clock" ? "time" : name]: b.dataset[name] }); session?.redraw(); again(); }));
@@ -51,10 +52,11 @@ function listenSettings(el, again) {
 
 function renderIntro() {
   if (!box) return;
-  const t = txt(), best = read().best;
+  const t = txt(), best = read()[PLACES[place()].best];
   box.innerHTML = `
     <div class="ar-intro">
-      <h1>${t.title}</h1><p class="ar-sub">${t.sub}</p>
+      <h1>${t.title}</h1><p class="ar-sub">${t.sub[place()]}</p>
+      ${choice("place", place(), Object.keys(PLACES))}
       <button class="btn accent ar-start" type="button" data-start>${t.start}</button>
       ${best ? `<p class="ar-best">${t.best}: <strong dir="ltr">${best} / 1000</strong></p>` : ""}
       ${settings()}
@@ -62,7 +64,7 @@ function renderIntro() {
         <div><h2>${t.how}</h2><ol>${t.howList[mode()].map(x => `<li>${x}</li>`).join("")}</ol><p>${t.touch}</p></div>
         <div><h2>${t.keys}</h2><dl class="ar-keys">${t.keyList[mode()].map(([k, v]) => `<div><dt dir="ltr">${k}</dt><dd>${v}</dd></div>`).join("")}</dl></div>
       </div>
-      <p class="ar-note">${t.about}</p><p class="ar-note">${t.device}</p>
+      <p class="ar-note">${t.about[place()]}</p><p class="ar-note">${t.device}</p>
       ${credits()}
     </div>`;
   box.querySelector("[data-start]").addEventListener("click", start);
@@ -134,11 +136,13 @@ async function start() {
     const probe = document.createElement("canvas").getContext("webgl2");
     if (!probe) throw Object.assign(new Error("no WebGL"), { noGl: true });
     probe.getExtension("WEBGL_lose_context")?.loseContext();
-    const { createView, guessQuality } = await import("./view/view.js");
+    const where = PLACES[place()], [{ createView, guessQuality }, { roads, situations }] = await Promise.all([import("./view/view.js"), where.load()]);
+    if (mine !== loading) return;
+    $(".ar-osm").hidden = !where.real; // the made-up district shows no map data
     const wish = read().quality || "auto";
-    const view = await createView({ canvas, roads, quality: wish === "auto" ? guessQuality() : wish, time: read().clock, weather: read().weather, progress: s => { bar.style.width = s * 100 + "%"; } });
+    const view = await createView({ canvas, roads, environment: where.environment, quality: wish === "auto" ? guessQuality() : wish, time: read().clock, weather: read().weather, progress: s => { bar.style.width = s * 100 + "%"; } });
     if (mine !== loading) { view.dispose(); return; }
-    session = makeSession(view, sound, wish);
+    session = makeSession(view, sound, wish, { ...where, roads, situations });
     await session.begin();
     if (mine !== loading) return;
     $(".ar-load").hidden = true;
@@ -163,13 +167,13 @@ function stop() {
   renderIntro();
 }
 
-function makeSession(view, sound, wish) {
+function makeSession(view, sound, wish, { roads, situations, best: record }) {
   const startPlace = () => ({ x: roads.ROUTE.start.at[0], y: roads.ROUTE.start.at[1], heading: roads.ROUTE.start.heading * Math.PI / 180 });
   const input = createInput(stage, tap), s = { step: physics, view, sound, input, car: null, ride: null, state: "load", panel: null, driver: null, fps: 0, modes: new Set(), setQuality, setMode };
   let raf = 0, before = 0, tip = "", tipUntil = 0, turned = false, count = 0, since = 0, slow = 0, automatic = wish === "auto", passed = null, auto = null, easy = false, teaching = 0;
 
   s.begin = async () => { fresh(); await view.addOthers(s.ride); };
-  function fresh() { s.car = createCar(startPlace()); auto = createAuto(s.car); s.modes.clear(); useMode(); s.ride = createRide(roads, SITUATIONS, view.surfaceAt, view.obstacles); input.indicator = null; input.reset(); passed = null;
+  function fresh() { s.car = createCar(startPlace()); auto = createAuto(s.car); s.modes.clear(); useMode(); s.ride = createRide(roads, situations, view.surfaceAt, view.obstacles); input.indicator = null; input.reset(); passed = null; tipUntil = 0;
     const many = { low: [5, 2, 1], medium: HANDS ? [7, 3, 2] : [9, 4, 3], high: [11, 5, 3] }[view.level]; s.traffic = createTraffic(roads.TRAFFIC, s.ride, { cars: many[0], cyclists: many[1], walkers: many[2], seed: 1 + Math.floor(Math.random() * 1e6) }); s.ride.others = s.traffic.list; }
   s.redraw = () => { if (s.ride && s.state !== "load") view.draw(0, s.car, input, s.ride); };
   s.run = () => { drive(); raf = requestAnimationFrame(frame); };
@@ -277,7 +281,7 @@ function makeSession(view, sound, wish) {
     set("[data-speed]", Math.round(car.kmh)); set("[data-gear]", easy ? auto.back ? "R" : "D" : car.gear);
     set("[data-rpm]", Math.round(Math.min(1, car.rpm / 6500) * 50) * 2, (e, v) => { e.style.setProperty("--rpm", v + "%"); });
     set("[data-limit]", ride.limit); $(".ar-limit").setAttribute("aria-label", `${t.limit} ${ride.limit} km/h`);
-    set("[data-turn]", turn && turn.metres < 90 ? `${t.turn[turn.turn]} · ${Math.max(0, Math.round(turn.metres / 5) * 5)} ${t.metres}` : `${t.situation} ${Math.min(10, ride.done + 1)} ${t.of} 10`);
+    set("[data-turn]", turn && turn.metres < 90 ? `${t.turn[turn.turn]}${turn.exit ? ` (${t.exit[turn.exit]})` : ""} · ${Math.max(0, Math.round(turn.metres / 5) * 5)} ${t.metres}` : `${t.situation} ${Math.min(10, ride.done + 1)} ${t.of} 10`);
     set("[data-situation]", sit ? sit.location[lang()] : "");
     set("[data-tip]", advice(), (e, v) => { e.textContent = v; e.classList.toggle("show", !!v); e.classList.toggle("good", tip === "good" && performance.now() < tipUntil); });
     set("[data-attribution]", view.environment.attribution());
@@ -315,12 +319,12 @@ function makeSession(view, sound, wish) {
   }
 
   function result() {
-    const { ride } = s, score = ride.score, best = read().best || 0, record = score > best, st = ride.stats;
-    if (record) write({ best: score }); // only on this device, see start.js
+    const { ride } = s, score = ride.score, best = read()[record] || 0, better = score > best, st = ride.stats;
+    if (better) write({ [record]: score }); // only on this device, see start.js
     window.renderGames?.();
     open("result", () => {
       const t = txt(), l = lang(), time = `${Math.floor(st.time / 60)}:${String(Math.floor(st.time % 60)).padStart(2, "0")}`;
-      return `<h2>${t.result}</h2><p class="ar-score"><b dir="ltr">${score}</b> / 1000 ${t.points}</p><p class="ar-grade">${t.grade[score >= 850 ? 2 : score >= 550 ? 1 : 0]}${record ? ` · ${t.record}` : ""}</p>
+      return `<h2>${t.result}</h2><p class="ar-score"><b dir="ltr">${score}</b> / 1000 ${t.points}</p><p class="ar-grade">${t.grade[score >= 850 ? 2 : score >= 550 ? 1 : 0]}${better ? ` · ${t.record}` : ""}</p>
         <p class="ar-used">${t.mode}: <strong>${[...s.modes].map(m => t[m]).join(" + ")}</strong></p>
         <dl class="ar-facts"><div><dt>${t.mistakes}</dt><dd>${st.mistakes}</dd></div><div><dt>${t.time}</dt><dd dir="ltr">${time}</dd></div><div><dt>${t.stalls}</dt><dd>${st.stalls}</dd></div><div><dt>${t.topSpeed}</dt><dd dir="ltr">${Math.round(st.top)} km/h</dd></div><div><dt>${t.hard}</dt><dd>${st.hard}</dd></div><div><dt>${t.best}</dt><dd>${Math.max(best, score)}</dd></div></dl>
         <h3>${t.summary}</h3><ol class="ar-list">${ride.list.map(x => `<li class="${x.faults.length ? "bad" : "ok"}"><span>${x.data.name[l]}${x.faults.length ? `<small>${x.faults.map(f => typeof t.mistake[f.kind] === "function" ? t.mistake[f.kind](f.value) : t.mistake[f.kind]).join(" ")}</small>` : ""}</span><b>${Math.max(0, x.score)}</b></li>`).join("")}</ol>

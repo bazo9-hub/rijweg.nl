@@ -132,9 +132,13 @@ export function makeCabin(T, { dress, paint, mirrorMap, rich, phone }) {
   }
   // The screen in the middle works as navigation: the next turn, how far it is, and the speed limit
   function drawMap(turn, limit) {
-    const metres = turn ? Math.max(0, Math.round(turn.metres / 10) * 10) : 0, text = [turn?.turn, metres, limit].join(); if (text === shown) return; shown = text;
+    const metres = turn ? Math.max(0, Math.round(turn.metres / 10) * 10) : 0, text = [turn?.turn, turn?.exit, metres, limit].join(); if (text === shown) return; shown = text;
     const g = map.ink, back = g.createLinearGradient(0, 0, 0, 272); back.addColorStop(0, "#14233c"); back.addColorStop(1, "#0b1526"); g.fillStyle = back; g.fillRect(0, 0, 512, 272);
-    g.strokeStyle = g.fillStyle = "#ffffff"; if (turn?.turn === "finish") { for (let i = 0; i < 25; i++) { g.fillStyle = i % 2 ? "#ffffff" : "#10192a"; g.fillRect(66 + i % 5 * 24, 74 + (i / 5 | 0) * 24, 24, 24); } } else if (turn) arrow(g, 126, 138, 150, turn.turn);
+    g.strokeStyle = g.fillStyle = "#ffffff"; if (turn?.turn === "finish") { for (let i = 0; i < 25; i++) { g.fillStyle = i % 2 ? "#ffffff" : "#10192a"; g.fillRect(66 + i % 5 * 24, 74 + (i / 5 | 0) * 24, 24, 24); } }
+    else if (turn?.turn === "round") { // the roundabout from above, with the exit to take
+      const out = -Math.PI / 2 + (turn.exit - 2) * -Math.PI / 2, x = 126, y = 132, r = 40; g.lineWidth = 20; g.lineCap = "butt"; g.strokeStyle = "#4c5d7a"; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.strokeStyle = "#ffffff"; g.beginPath(); g.moveTo(x, y + 104); g.lineTo(x, y + r); g.stroke(); g.beginPath(); g.arc(x, y, r, Math.PI / 2, out, true); g.stroke();
+      const c = Math.cos(out), s = Math.sin(out), p = (f, k) => [x + c * f - s * k, y + s * f + c * k]; g.beginPath(); g.moveTo(...p(r - 8, 0)); g.lineTo(...p(74, 0)); g.stroke(); g.beginPath(); g.moveTo(...p(70, -25)); g.lineTo(...p(70, 25)); g.lineTo(...p(104, 0)); g.fill();
+    } else if (turn) arrow(g, 126, 138, 150, turn.turn);
     g.fillStyle = "#ffffff"; g.textAlign = "center"; g.font = "700 84px Arial"; if (turn) g.fillText(metres + " m", 356, 116);
     g.beginPath(); g.arc(356, 196, 48, 0, 7); g.fill(); g.lineWidth = 11; g.strokeStyle = "#d2232a"; g.beginPath(); g.arc(356, 196, 43, 0, 7); g.stroke(); g.fillStyle = "#111"; g.font = "700 46px Arial"; g.fillText(limit, 356, 213);
     map.map.needsUpdate = true;

@@ -28,7 +28,7 @@ export function guessQuality() {
   return few || /intel.*(hd|uhd)/i.test(card) ? "medium" : "high";
 }
 
-export async function createView({ canvas, quality, roads, progress, time, weather }) {
+export async function createView({ canvas, quality, roads, environment: surroundings, progress, time, weather }) {
   const air = createAir({ time, weather });
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, stencil: false, powerPreference: "high-performance" });
   renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.18; // natural colours: bright things become white, not neon
@@ -38,7 +38,7 @@ export async function createView({ canvas, quality, roads, progress, time, weath
   const models = new T.GLTFLoader().setMeshoptDecoder(T.MeshoptDecoder), model = name => models.loadAsync(new URL(`mod/${name}.glb`, ASSETS).href);
   const [sky, materials, kitFile] = await Promise.all([new T.TextureLoader().loadAsync(new URL(`tex/${small ? "low/" : ""}sky.webp`, ASSETS).href), makeMaterials(T, ASSETS, quality, renderer, SUN), model("kit")]); progress(.3);
   const kit = {}; for (const o of [...kitFile.scene.children]) kit[o.name] = flatten(T, o)[0].geometry; kit.pickup.rotateY(Math.PI); // this model looks the other way
-  const environment = await loadEnvironment({ T, renderer, materials, kit, sun: SUN, quality, progress: s => progress(.3 + s * .35) });
+  const environment = await loadEnvironment({ T, renderer, materials, kit, sun: SUN, quality, progress: s => progress(.3 + s * .35) }, surroundings);
 
   sky.mapping = T.EquirectangularReflectionMapping; sky.colorSpace = T.SRGBColorSpace; sky.generateMipmaps = false; sky.minFilter = T.LinearFilter;
   const maker = new T.PMREMGenerator(renderer), light = maker.fromEquirectangular(sky); maker.dispose();

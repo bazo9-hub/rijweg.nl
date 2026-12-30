@@ -16,10 +16,11 @@
 //
 // options: { T: the 3D library, renderer, materials (view/materials.js), kit (trees by name), sun (direction), quality, progress(share) }
 // The lines on the road, traffic lights, signs and road users are not part of it: the game draws them over any environment.
-// To add one: make the folder, add a line below and change CURRENT.
+// To add one: make the folder, add a line below and name it in data/places.js.
 
 const LIST = {
-  "arnhem-static": () => import("./arnhem-static/index.js")
+  "arnhem-static": () => import("./arnhem-static/index.js"), // the real street plan
+  "oefenwijk": () => import("./oefenwijk/index.js") // made up for practice, with shops and a roundabout
 };
 export const CURRENT = "arnhem-static";
 

@@ -139,7 +139,7 @@ export const TRAFFIC = {
     main: { kind: "car", line: PATHS.mainTraffic, stops: [{ light: "west", at: [-112, 103.2] }, { light: "main", at: [-16.8, 13.6] }], gives: [], turns: [], change: { to: "mainLeft", from: [-76, 72.4], until: [-34, 32] } },
     mainLeft: { kind: "car", line: [...WEST, [-68.6, 72.7], [-41.8, 44.7], [-12.7, 14.2], ...TURN_LEFT, ...VOSSEN_NORTH], stops: [{ light: "main", at: [-14.6, 16.1] }], gives: [{ at: AT.left, to: ["cyclist"], gap: 3 }, { at: AT.lang, stop: [32.4, 30.8], to: ["lang", "langstraatCar"], gap: 4 }], turns: [[[0, 4], -1]], spawn: false },
     // quiet: no new cars from here while you are between these points, because a situation needs this street
-    lang: { kind: "car", quiet: ["walkLine", -120, "finish", 0], line: [...PATHS.langstraatCar.slice(0, 5), [16, 17.2], [10, 9.4], [5, 1.4], [4, -5], [8.4, -13.1], ...OUT.slice(1)], stops: [{ light: "vossen", at: [17.6, 19] }], gives: [{ at: AT.enter, to: ["cyclist"], gap: 3 }], turns: [[[8, 4], -1]] },
+    lang: { kind: "car", most: 2, quiet: ["walkLine", -120, "finish", 0], line: [...PATHS.langstraatCar.slice(0, 5), [16, 17.2], [10, 9.4], [5, 1.4], [4, -5], [8.4, -13.1], ...OUT.slice(1)], stops: [{ light: "vossen", at: [17.6, 19] }], gives: [{ at: AT.enter, to: ["cyclist"], gap: 3 }], turns: [[[8, 4], -1]] },
     bikeSouth: { kind: "cyclist", line: PATHS.cycleSouth, stops: [{ light: "main", at: [-18.4, 11.5] }], gives: [], turns: [] },
     bikeNorth: { kind: "cyclist", line: PATHS.cycleNorth, stops: [{ light: "main", at: [14.4, -4] }], gives: [], turns: [] },
     bikeQuay: { kind: "cyclist", line: PATHS.quayCyclist, stops: [], gives: [], turns: [] },
