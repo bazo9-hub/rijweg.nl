@@ -66,6 +66,7 @@ const explainScene = (s, lang) => s.why.length ? s.why.map(p => WHY[lang][p.why]
 
 // For screen readers and for REVIEW-scenarios.md.
 function describeScene(s, lang) {
+  if (LANG_TEXTS[lang]) return LANG_TEXTS[lang].scene(s); // English, Ukrainian and Kurdish: lang/
   const nl = lang === "nl", minor = s.major && [...SHAPES[s.shape]].filter(x => !s.major.includes(x)), L = nl ? DUTCH : ARABIC;
   const place = s.kind === "round" ? (nl ? "Rotonde met haaientanden bij elke toegang." : "دوّار عند كل مدخل له أسنان القرش.")
     : (s.shape === "cross" ? (nl ? "Kruispunt" : "تقاطع") : (nl ? "T-kruising" : "تقاطع على شكل T")) + (s.lights || s.major ? "." : nl ? " zonder borden en lichten." : " بدون علامات وبدون إشارات ضوئية.");

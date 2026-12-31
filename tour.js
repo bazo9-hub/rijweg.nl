@@ -4,10 +4,10 @@
 
 const TOUR_TEXT = {
   ar: { label: "جولة قصيرة", skip: "تخطي", next: "التالي", back: "السابق", done: "ابدأ", step: (a, b) => `${a} من ${b}`, menu: "تجد كل هذا في القائمة.",
-    tips: [["الدروس", "ابدأ من هنا. الدروس تشرح قواعد السير بالعربية والهولندية."], ["الامتحانات", "تدرّب على امتحانات فيها أسئلة مثل أسئلة النظري، مع شرح لكل سؤال."],
+    tips: [["الدروس", "ابدأ من هنا. الدروس تشرح قواعد السير بالهولندية والعربية والإنجليزية والأوكرانية والكردية (السورانية)."], ["الامتحانات", "تدرّب على امتحانات فيها أسئلة مثل أسئلة النظري، مع شرح لكل سؤال."],
       ["حسابي", "الحساب اختياري ومجاني. يحفظ تقدمك لتكمل على جهاز آخر."], ["النقاط", "تكسب نقاطاً من الدروس والامتحانات والألعاب. ترى نقاطك ومستواك في صفحة «حسابي»."]] },
   nl: { label: "Korte uitleg", skip: "Overslaan", next: "Volgende", back: "Terug", done: "Beginnen", step: (a, b) => `${a} van ${b}`, menu: "Je vindt dit in het menu.",
-    tips: [["Lessen", "Begin hier. De lessen leggen de verkeersregels uit in het Nederlands en Arabisch."], ["Examens", "Oefen met examenvragen. Bij elke vraag krijg je uitleg."],
+    tips: [["Lessen", "Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani)."], ["Examens", "Oefen met examenvragen. Bij elke vraag krijg je uitleg."],
       ["Account", "Een account is gratis en hoeft niet. Het bewaart je voortgang, zodat je op een ander apparaat verder kunt."], ["Punten", "Je krijgt punten voor lessen, examens en spelletjes. Je punten en niveau staan op de pagina Account."]] }
 };
 // The part of the menu that belongs to each tip.

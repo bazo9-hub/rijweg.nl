@@ -103,8 +103,8 @@ const IMPORTANT = [
 ];
 
 function renderImportant() {
-  const lang = currentLang() === "ar" ? "ar" : "nl";
-  const title = lang === "ar" ? "الأسئلة المهمة" : "Belangrijke vragen";
+  const lang = currentLang();
+  const title = lang === "ar" ? "الأسئلة المهمة" : translated("Belangrijke vragen", lang);
   document.getElementById("v-important").innerHTML = `
     <h1>${title}</h1>
     ${IMPORTANT.map((i, n) => `

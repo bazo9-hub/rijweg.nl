@@ -198,9 +198,9 @@ const flame = lit => `<span class="flame ${lit ? "lit" : ""}">${icon("flame")}</
 
 // The streak with the last seven days, on the start page, the result and the home page.
 function streakBlock() {
-  const txt = dailyText(), today = dutchDay(), locale = currentLang() === "ar" ? "ar-u-nu-latn" : "nl";
+  const txt = dailyText(), today = dutchDay();
   const week = [6, 5, 4, 3, 2, 1, 0].map(n => dayBefore(today, n)).map(day => {
-    const date = new Date(day + "T12:00:00Z"), name = style => new Intl.DateTimeFormat(locale, { weekday: style, timeZone: "UTC" }).format(date), ok = dayDone(day);
+    const date = new Date(day + "T12:00:00Z"), name = style => dateText(date, { weekday: style }), ok = dayDone(day);
     return `<li class="${ok ? "ok" : ""} ${day === today ? "today" : ""}" aria-label="${name("long")}: ${ok ? txt.dayDone : txt.dayOpen}"><span aria-hidden="true">${currentLang() === "ar" ? name("narrow") : name("short")}</span><i>${ok ? icon("check") : ""}</i></li>`;
   }).join("");
   return `<div class="d-streak">${flame(dayDone(today))}<p><strong>${streakNow()}</strong> <span>${txt.streak}</span></p><p class="d-longest">${icon("cup")} ${txt.longest}: <strong>${activeStreak().longest}</strong></p></div>

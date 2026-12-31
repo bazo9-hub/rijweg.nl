@@ -456,7 +456,7 @@ const SEND = {
     await auth.signInWithEmailAndPassword(auth.login, get("aEmail").trim(), get("aPassword"));
   },
   async reset(auth, get) {
-    auth.login.languageCode = currentLang();
+    auth.login.languageCode = currentLang() === "ckb" ? "en" : currentLang(); // the email service does not know Kurdish
     try {
       await auth.sendPasswordResetEmail(auth.login, get("aEmail").trim());
     } catch (e) {

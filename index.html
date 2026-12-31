@@ -23,6 +23,9 @@
   <meta property="og:image:alt" content="RijWeg NL" />
   <meta property="og:locale" content="nl_NL" />
   <meta property="og:locale:alternate" content="ar_AR" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="uk_UA" />
+  <meta property="og:locale:alternate" content="ckb_IQ" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="RijWeg NL | Nederlandse rijtheorie | نظرية القيادة الهولندية" />
   <meta name="twitter:description" content="Nederlandse rijtheorie: gratis lessen en oefenexamens in het Arabisch en Nederlands voor rijbewijs B. دروس وامتحانات تدريب مجانية بالعربية والهولندية للرخصة B." />
@@ -35,9 +38,10 @@
   <meta name="theme-color" content="#0b2a5b" />
   <meta name="apple-mobile-web-app-title" content="RijWeg NL" />
   <script>
-    // Dutch is the default. Someone who chose Arabic before gets it at once, before anything is drawn.
+    // Dutch is the default. Someone who chose another language before gets it at once, before anything is drawn.
     try {
-      if (localStorage.getItem("lang") === "ar") Object.assign(document.documentElement, { lang: "ar", dir: "rtl" });
+      const lang = localStorage.getItem("lang");
+      if (/^(ar|en|uk|ckb)$/.test(lang)) Object.assign(document.documentElement, { lang, dir: /^(ar|ckb)$/.test(lang) ? "rtl" : "ltr" });
     } catch {}
     // Set day or night mode before the page is drawn: the saved choice, otherwise the setting of the device.
     let savedTheme = null;
@@ -128,6 +132,9 @@
         <select id="langPicker" aria-label="Taal / اللغة">
           <option value="nl">Nederlands</option>
           <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="uk">Українська</option>
+          <option value="ckb">کوردی (سۆرانی)</option>
         </select>
         <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="tabs" data-icon="menu"></button>
       </div>
@@ -298,6 +305,7 @@
     </div>
   </footer>
 
+  <script src="lang/texts.js"></script>
   <script src="i18n.js"></script>
   <script src="icons.js"></script>
   <script src="progress.js"></script>

@@ -28,7 +28,7 @@ function certDay() {
 
 function drawCertificate(nickname) {
   const lang = currentLang(), txt = CERT_TEXT[lang];
-  const day = new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "nl", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(certDay() + "T12:00:00Z"));
+  const day = dateText(new Date(certDay() + "T12:00:00Z"), { day: "numeric", month: "long", year: "numeric" });
   return drawPicture(1600, 1130, (ctx, write) => {
     ctx.fillStyle = "#1a4f9e"; ctx.fillRect(0, 0, 1600, 1130);
     ctx.fillStyle = "#fff"; roundBox(ctx, 40, 40, 1520, 1050, 40); ctx.fill();

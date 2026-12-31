@@ -1420,8 +1420,10 @@ const LESSON_TEXT = {
   }
 };
 
+// The language of the site. While the file of a language is still loading, or when it cannot load, it is Dutch.
 function currentLang() {
-  return document.documentElement.lang === "nl" ? "nl" : "ar";
+  const { lang } = document.documentElement;
+  return lang in I18N ? lang : "nl";
 }
 
 // Number of the open lesson, or null when the list is shown.

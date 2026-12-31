@@ -24,11 +24,12 @@ const SITE_ADDRESS = new URL("./", location.href).href; // where the site is ope
 // Gives a canvas with ready fonts and the direction of the language. draw(ctx, write) makes the picture.
 // write(text, x, y, size, options): one line that becomes smaller when it is wider than `max`.
 async function drawPicture(width, height, draw) {
-  try { await Promise.all([400, 700].map(w => document.fonts.load(`${w} 40px "Readex Pro"`, "aع"))); } catch {}
+  const { font, dir: siteDir } = LANGUAGES[currentLang()], fonts = `${font ? `"${font}", ` : ""}"Readex Pro"`;
+  try { await Promise.all([400, 700].map(w => document.fonts.load(`${w} 40px ${fonts}`, "aعжڕ"))); } catch {}
   const canvas = Object.assign(document.createElement("canvas"), { width, height }), ctx = canvas.getContext("2d");
-  const write = (text, x, y, size, { color = "#fff", weight = 700, align = "center", max = width - 220, dir = currentLang() === "ar" ? "rtl" : "ltr" } = {}) => {
+  const write = (text, x, y, size, { color = "#fff", weight = 700, align = "center", max = width - 220, dir = siteDir } = {}) => {
     Object.assign(ctx, { fillStyle: color, textAlign: align, textBaseline: "alphabetic", direction: dir });
-    do ctx.font = `${weight} ${size}px "Readex Pro", system-ui, sans-serif`; while (ctx.measureText(text).width > max && (size -= 2) > 16);
+    do ctx.font = `${weight} ${size}px ${fonts}, system-ui, sans-serif`; while (ctx.measureText(text).width > max && (size -= 2) > 16);
     ctx.fillText(text, x, y);
   };
   draw(ctx, write);

@@ -120,7 +120,7 @@ function wireCardButtons() {
 function nextReview() {
   const today = dutchDay(), days = Object.values(cardData.value).map(c => c.d).filter(d => d > today).sort();
   if (!days.length) return "";
-  const date = new Intl.DateTimeFormat(currentLang() === "ar" ? "ar-u-nu-latn" : "nl", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(days[0] + "T12:00:00Z"));
+  const date = dateText(new Date(days[0] + "T12:00:00Z"), { day: "numeric", month: "long" });
   return `<p>${cardText().next}: <strong>${dayBefore(days[0]) === today ? cardText().tomorrow : date}</strong></p>`;
 }
 
@@ -152,7 +152,7 @@ function renderCard() {
     <div class="k-stage">
       <div class="k-card${cards.flipped ? " flipped" : ""}" id="kCard">
         <div class="k-side k-front"><p class="small">${txt.think}</p><p class="k-word" lang="nl" dir="ltr">${word.nl}</p>${listenButton([word.nl])}</div>
-        <div class="k-side k-back" id="kBack" aria-live="polite"${cards.flipped ? "" : ' aria-hidden="true"'}><p class="k-word" lang="ar" dir="rtl">${word.ar}</p><p class="k-dutch" lang="nl" dir="ltr">${word.nl}</p></div>
+        <div class="k-side k-back" id="kBack" aria-live="polite"${cards.flipped ? "" : ' aria-hidden="true"'}><p class="k-word" ${langAttr(wordLang())}>${word[wordLang()]}</p><p class="k-dutch" lang="nl" dir="ltr">${word.nl}</p></div>
       </div>
     </div>
     <div class="exam-actions">

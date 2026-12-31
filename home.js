@@ -130,7 +130,7 @@ function renderHome() {
   document.getElementById("asks").innerHTML = IMPORTANT.slice(0, 4).map(i =>
     `<details class="card"><summary>${i.q[lang]}</summary><p>${i.a[lang]}</p></details>`).join("");
   document.getElementById("pairs").innerHTML = WORDS.slice(0, 6).map(w =>
-    `<li><span lang="nl" dir="ltr">${w.nl}${listenButton([w.nl], true)}</span><span lang="ar" dir="rtl">${w.ar}</span></li>`).join("");
+    `<li><span lang="nl" dir="ltr">${w.nl}${listenButton([w.nl], true)}</span><span ${langAttr(wordLang())}>${w[wordLang()]}</span></li>`).join("");
 }
 
 document.getElementById("startBtn").addEventListener("click", () => { openLesson(0); goTo("lessons"); });

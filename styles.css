@@ -8,6 +8,16 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-200B, U+200F-206F, U+20AC, U+2122, U+2212;
 }
 
+/* The letters that Readex Pro does not have. Only loaded when Ukrainian or Kurdish (Sorani) is chosen. */
+@font-face {
+  font-family: "Noto Sans"; font-weight: 300 700; font-display: swap; src: url("fonts/noto-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Noto Sans Arabic"; font-weight: 300 700; font-display: swap; src: url("fonts/noto-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
 :root {
   --blue-900: #0b2a5b;
   --blue-600: #1d5fd0;
@@ -71,6 +81,8 @@ body {
   font-family: "Readex Pro", system-ui, sans-serif; font-weight: 350;
   line-height: 1.7;
 }
+body:lang(uk) { font-family: "Readex Pro", "Noto Sans", system-ui, sans-serif; }
+body:lang(ckb) { font-family: "Noto Sans Arabic", "Readex Pro", system-ui, sans-serif; }
 
 /* Calm background: from cool blue to warm sand. It stands still, so it costs nothing while scrolling. */
 body::before {
@@ -189,6 +201,7 @@ a { color: var(--link); }
 .word-table th, .word-table td { padding: 10px 0; border-block-end: 1px solid var(--line); text-align: left; }
 .word-table tr > :last-child, [dir="rtl"] .word-table tr > :first-child { text-align: right; }
 [dir="rtl"] .word-table tr > :last-child { text-align: left; }
+.word-table:lang(uk) td { overflow-wrap: anywhere; } /* long Ukrainian words on a phone */
 .word-table td:first-child { color: var(--heading); font-weight: 600; }
 
 /* Lessons */

@@ -1,5 +1,5 @@
 // wordtap.js
-// Dutch words of the word list (words.js) in lessons and questions: a tap shows the Arabic meaning in a small bubble.
+// Dutch words of the word list (words.js) in lessons and questions: a tap shows the meaning in a small bubble.
 // The texts themselves are not changed. When a page is drawn, the words in it are marked afterwards.
 
 const TAP_TEXT = { ar: { show: "المعنى", close: "إغلاق" }, nl: { show: "betekenis", close: "Sluiten" } };
@@ -85,7 +85,7 @@ let tapFrom = null; // the word in the text
 function openWord(mark) {
   const word = WORDS.find(w => w.nl === mark.dataset.word);
   tapFrom = mark;
-  wordPop.innerHTML = `<p lang="ar" dir="rtl">${word.ar}</p><p class="w-nl" lang="nl" dir="ltr">${word.nl}${listenButton([word.nl], true)}</p>`;
+  wordPop.innerHTML = `<p ${langAttr(wordLang())}>${word[wordLang()]}</p><p class="w-nl" lang="nl" dir="ltr">${word.nl}${listenButton([word.nl], true)}</p>`;
   wordPop.hidden = false;
   // Above the word, or below it when there is no room. Always inside the screen.
   const at = mark.getClientRects()[0], box = wordPop.getBoundingClientRect(), wide = document.documentElement.clientWidth, middle = at.left + at.width / 2;

@@ -304,9 +304,9 @@ const WORDS = [
 ];
 
 function renderWords() {
-  const lang = currentLang() === "ar" ? "ar" : "nl";
-  const title = lang === "ar" ? "الكلمات المهمة" : "Belangrijke woorden";
-  const head = lang === "ar" ? ["هولندي", "عربي"] : ["Nederlands", "Arabisch"];
+  const lang = currentLang(), other = wordLang();
+  const title = lang === "ar" ? "الكلمات المهمة" : translated("Belangrijke woorden", lang);
+  const head = lang === "ar" ? ["هولندي", "عربي"] : [translated("Nederlands", lang), lang === "nl" ? "Arabisch" : LANGUAGES[lang].name];
   document.getElementById("v-words").innerHTML = `
     <h1>${title}</h1>
     <div class="card">
@@ -315,7 +315,7 @@ function renderWords() {
         ${WORDS.map(w => `
           <tr>
             <td dir="ltr">${w.nl}${listenButton([w.nl], true)}</td>
-            <td dir="rtl">${w.ar}</td>
+            <td dir="${LANGUAGES[other].dir}">${w[other]}</td>
           </tr>`).join("")}
       </table>
     </div>`;

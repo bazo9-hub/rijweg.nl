@@ -21,7 +21,8 @@ const APP_TEXT = {
 const siteFiles = () => [
   ...[...document.scripts].map(s => s.getAttribute("src")), ...[...document.querySelectorAll('link[rel~="stylesheet"], link[rel="preload"], link[rel="manifest"], link[rel~="icon"], link[rel="apple-touch-icon"]')].map(l => l.getAttribute("href")),
   ...[...Object.keys(SIGNS), ...Object.keys(MORE_SIGNS)].map(id => `images/${id}.svg`), ...Object.keys(PHOTOS).map(name => `images/photos/${name}.jpg`),
-  "images/icon-192.png", "images/icon-512.png", "images/icon-maskable.png", ...CAR_FILES
+  "images/icon-192.png", "images/icon-512.png", "images/icon-maskable.png", ...CAR_FILES,
+  { uk: "fonts/noto-cyrillic.woff2", ckb: "fonts/noto-arabic.woff2" }[currentLang()] // the texts of the language are in document.scripts
 ].filter((file, k, all) => file && all.indexOf(file) === k);
 const pageVersion = Date.parse(document.lastModified); // the time of the deploy, in seconds
 
@@ -37,6 +38,8 @@ const canWork = "serviceWorker" in navigator && isSecureContext && location.prot
 if (canWork) {
   if (document.readyState === "complete") startWorker();
   else window.addEventListener("load", startWorker);
+  // Another language has its own file: save that one too.
+  document.addEventListener("langchange", () => { if (document.readyState === "complete") startWorker(); });
 }
 
 /* ---------- Messages under the top bar ---------- */

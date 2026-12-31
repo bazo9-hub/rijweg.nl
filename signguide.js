@@ -8,8 +8,8 @@ const GUIDE_TEXT = {
   nl: { title: "Bordenwijzer", sub: "Alle borden van deze site met hun betekenis. Tik op een bord om het groot te zien.", search: "Zoek een bord", all: "Alle",
     count: "Borden", none: "Geen bord gevonden met deze naam.", clear: "Zoekveld leegmaken", prev: "Vorig bord", next: "Volgend bord", close: "Sluiten" }
 };
-const guideName = (id, lang) => SIGNS[id] ? meaning(id, lang) : MORE_SIGNS[id][lang === "nl" ? 0 : 1];
-const guideInfo = (id, lang) => SIGNS[id] ? SIGNS[id].e[lang] : MORE_SIGNS[id][lang === "nl" ? 2 : 3];
+const guideName = (id, lang) => SIGNS[id] ? meaning(id, lang) : lang === "ar" ? MORE_SIGNS[id][1] : translated(MORE_SIGNS[id][0], lang);
+const guideInfo = (id, lang) => SIGNS[id] ? SIGNS[id].e[lang] : lang === "ar" ? MORE_SIGNS[id][3] : translated(MORE_SIGNS[id][2], lang);
 const guideLooks = (id, lang) => SIGNS[id] ? looks(id, lang) : guideName(id, lang);
 // The places where a long Dutch word may be split in a narrow card (soft hyphens).
 const breakable = name => name.replace(/(voorrangs|gehandicapten|tegen|motor|snel)(?=[a-z]{7})/gi, "$1&shy;");
@@ -30,10 +30,12 @@ const guideBox = document.getElementById("v-bordenwijzer");
 
 // Searching ignores capitals, accents, Arabic vowel signs and the different forms of alif, ya and ta marbuta.
 const plain = text => text.toLowerCase().normalize("NFKD").replace(/\p{M}|ـ/gu, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").trim();
-const guideWords = Object.fromEntries([...Object.keys(SIGNS), ...Object.keys(MORE_SIGNS)].map(id => [id, plain(id + ["nl", "ar"].map(l =>
+const wordsOfSigns = langs => Object.fromEntries([...Object.keys(SIGNS), ...Object.keys(MORE_SIGNS)].map(id => [id, plain(id + langs.map(l =>
   ` ${guideName(id, l)} ${SIGNS[id] ? SIGNS[id].q[l] : guideInfo(id, l)} ${GUIDE_TYPES.find(g => g.signs.includes(id))?.name[l]}`).join(" "))]));
+const guideIndex = {}; // language: the words of every sign in Dutch, Arabic and that language
 
 function guideSigns() {
+  const guideWords = guideIndex[currentLang()] ||= wordsOfSigns([...new Set(["nl", "ar", currentLang()])]);
   const words = plain(guide.find).split(/\s+/).filter(Boolean);
   return (guide.type === null ? GUIDE_TYPES : [GUIDE_TYPES[guide.type]]).flatMap(g => g.signs)
     .filter(id => guideWords[id] && words.every(w => guideWords[id].includes(w)));
@@ -64,12 +66,12 @@ function renderGuide() {
 
 // Only the list is drawn again while typing, so the search box keeps its place.
 function showGuideSigns() {
-  const lang = currentLang(), other = lang === "ar" ? "nl" : "ar", txt = GUIDE_TEXT[lang], list = guideSigns();
+  const lang = currentLang(), other = lang === "nl" ? "ar" : "nl", txt = GUIDE_TEXT[lang], list = guideSigns();
   document.getElementById("sCount").textContent = `${txt.count}: ${list.length}`;
   document.getElementById("sGrid").innerHTML = list.map(id => `
       <li><button class="card s-sign" data-guide="${id}">
         <img src="images/${id}.svg" alt="" width="84" height="84" loading="lazy">
-        <strong>${breakable(guideName(id, lang))}</strong><span class="small" lang="${other}" dir="${other === "ar" ? "rtl" : "ltr"}">${breakable(guideName(id, other))}</span>
+        <strong>${breakable(guideName(id, lang))}</strong><span class="small" ${langAttr(other)}>${breakable(guideName(id, other))}</span>
       </button></li>`).join("") || `<li class="s-none"><p>${txt.none}</p><button class="btn ghost" id="sClear">${txt.clear}</button></li>`;
   document.querySelectorAll("[data-guide]").forEach(b => b.addEventListener("click", () => openSign(b.dataset.guide)));
   document.getElementById("sClear")?.addEventListener("click", () => {
@@ -91,8 +93,8 @@ function openSign(id) {
     <button class="s-close" id="sClose" aria-label="${txt.close}">${icon("close")}</button>
     <p class="s-kind">${type.name[lang]}</p>
     <div class="s-large"><img src="images/${id}.svg" alt="${guideLooks(id, lang)}"></div>
-    ${["nl", "ar"].sort(l => l === lang ? -1 : 1).map((l, k) => `
-    <div class="s-text" lang="${l}" dir="${l === "ar" ? "rtl" : "ltr"}"><h2 ${k ? "" : 'id="sName"'}>${guideName(id, l)}</h2><p>${guideInfo(id, l)}</p></div>`).join("")}
+    ${[lang, lang === "nl" ? "ar" : "nl"].map((l, k) => `
+    <div class="s-text" ${langAttr(l)}><h2 ${k ? "" : 'id="sName"'}>${guideName(id, l)}</h2><p>${guideInfo(id, l)}</p></div>`).join("")}
     ${list.length > 1 ? `<div class="s-steps"><button class="btn ghost" id="sPrev" aria-label="${txt.prev}">${icon("arrow")}</button><span dir="ltr">${at + 1} / ${list.length}</span><button class="btn ghost" id="sNext" aria-label="${txt.next}">${icon("arrow")}</button></div>` : ""}`;
   if (!guideWindow.open) guideWindow.showModal ? guideWindow.showModal() : guideWindow.setAttribute("open", "");
   guideWindow.scrollTop = 0;

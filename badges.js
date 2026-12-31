@@ -53,7 +53,7 @@ function renderBadges() {
   const box = document.getElementById("badges");
   if (!box) return;
   const lang = currentLang(), txt = BADGE_TEXT[lang], own = badgeData.value;
-  const day = d => new Intl.DateTimeFormat(lang === "ar" ? "ar-u-nu-latn" : "nl", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T12:00:00Z"));
+  const day = d => dateText(new Date(d + "T12:00:00Z"), { day: "numeric", month: "short", year: "numeric" });
   box.innerHTML = `
     <h2 id="badgeTitle" tabindex="-1">${txt.title} <span dir="ltr">${BADGES.filter(b => own[b.id]).length} / ${BADGES.length}</span></h2><p>${txt.line}</p>
     <ul>${BADGES.map(b => {
@@ -72,7 +72,7 @@ function showBadges(list) {
   const paper = [...Array(18).keys()].map(k => `<i style="--a:${k * 20 + (k % 3) * 6}deg;--d:${70 + (k * 37) % 60}px;--c:${["var(--orange)", "#2f7de1", "#ffc53d", "#2fae66"][k % 4]}"></i>`).join("");
   badgeBox.innerHTML = `
     <div class="b-medals">${list.slice(0, 4).map(b => medal(b, true)).join("")}<span class="b-paper" aria-hidden="true">${paper}</span></div>
-    <div class="b-words"><strong>${list.length > 1 ? txt.many : txt.earned}</strong><p>${list.map(b => b[lang][0]).join(lang === "ar" ? "، " : ", ")}</p>
+    <div class="b-words"><strong>${list.length > 1 ? txt.many : txt.earned}</strong><p>${list.map(b => b[lang][0]).join(LANGUAGES[lang].dir === "rtl" ? "، " : ", ")}</p>
       <button class="link" id="badgeAll">${txt.all}</button></div>
     <button class="p-close" id="badgeClose" aria-label="${txt.close}">${icon("close")}</button>`;
   badgeBox.classList.remove("show");

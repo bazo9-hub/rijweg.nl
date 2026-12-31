@@ -12,7 +12,7 @@
     if (!open) return game?.unmount();
     if (!document.getElementById("arnhemStyle")) document.head.append(Object.assign(document.createElement("link"), { id: "arnhemStyle", rel: "stylesheet", href: new URL("arnhem.css", base).href }));
     try { game ||= await import(new URL("main.js", base).href); }
-    catch { open = false; page.textContent = currentLang() === "nl" ? "Het spel kon niet laden. Controleer je internet." : "تعذّر تحميل اللعبة. تحقق من الإنترنت."; return; }
+    catch { open = false; page.textContent = currentLang() === "ar" ? "تعذّر تحميل اللعبة. تحقق من الإنترنت." : translated("Het spel kon niet laden. Controleer je internet.", currentLang()); return; }
     if (open) game.mount(page);
   }
   new MutationObserver(check).observe(page, { attributes: true, attributeFilter: ["hidden"] });

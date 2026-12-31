@@ -15,7 +15,9 @@ import { createLever, leverHtml, pedalHtml } from "./view/controls.js";
 import { createCoach } from "./view/coach.js";
 
 const IMAGES = new URL("../images/", import.meta.url).href;
-const lang = () => document.documentElement.lang === "nl" ? "nl" : "ar"; // the language of the site
+const lang = () => currentLang(); // the language of the site
+// English, Ukrainian and Kurdish: put the translations next to the Dutch and Arabic texts of the game (lang/texts.js)
+const translate = (texts = { TEXT, LES, CREDITS }) => { if (LANG_TEXTS[lang()]) for (const [name, data] of Object.entries(texts)) addTexts(data, name, lang()); };
 const txt = () => TEXT[lang()];
 // These functions belong to the site (progress.js, icons.js)
 const read = () => window.readStore?.("arnhem") || {}, write = part => window.writeStore?.("arnhem", { ...read(), ...part });
@@ -56,6 +58,7 @@ function listenSettings(el, again) {
 
 function renderIntro() {
   if (!box) return;
+  translate();
   const t = txt(), best = read()[PLACES[place()].best];
   box.innerHTML = `
     <div class="ar-intro">
@@ -102,7 +105,7 @@ function makeStage() {
     <div class="ar-teach" hidden></div>
     <div class="ar-load"><p data-loading></p><div><i></i></div></div>
     <div class="ar-panel" hidden role="dialog" aria-modal="true"></div>
-    <div class="ar-rotate" role="alert"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="21" y="8" width="22" height="40" rx="4" class="ar-upright"/><rect x="12" y="24" width="40" height="22" rx="4"/><path d="M50 8a18 18 0 0 1 8 12m0-7v7h-7"/></svg><p lang="nl" dir="ltr">${TEXT.nl.rotate}</p><p lang="ar" dir="rtl">${TEXT.ar.rotate}</p></div>`;
+    <div class="ar-rotate" role="alert"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="21" y="8" width="22" height="40" rx="4" class="ar-upright"/><rect x="12" y="24" width="40" height="22" rx="4"/><path d="M50 8a18 18 0 0 1 8 12m0-7v7h-7"/></svg><p lang="nl" dir="ltr">${TEXT.nl.rotate}</p><p ${langAttr(wordLang())}>${TEXT[wordLang()].rotate}</p></div>`;
   // No scrolling and no zooming while driving
   const still = e => { if (!e.target.closest?.(".ar-panel")) e.preventDefault(); };
   for (const n of ["touchmove", "gesturestart", "dblclick"]) el.addEventListener(n, still, { passive: false });
@@ -115,7 +118,7 @@ function makeStage() {
 const $ = q => stage.querySelector(q);
 function labels() {
   const t = txt();
-  stage.dir = lang() === "ar" ? "rtl" : "ltr";
+  stage.dir = LANGUAGES[lang()].dir;
   stage.querySelectorAll("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; e.lang = lang(); });
   for (const [q, name] of [['[data-tap="pause"]', "pause"], ['[data-tap="camera"]', "camera"], ['[data-tap="signalLeft"]', "left"], ['[data-tap="signalRight"]', "right"], ['[data-hold="left"]', "steerLeft"], ['[data-hold="right"]', "steerRight"]]) $(q).setAttribute("aria-label", t[name]);
   const l = LES[lang()]; $('[data-tap="hand"]').setAttribute("aria-label", l.hand); $('[data-lever="manual"]').setAttribute("aria-label", l.lever); $('[data-lever="auto"]').setAttribute("aria-label", l.selector);
@@ -142,6 +145,7 @@ async function start() {
     probe.getExtension("WEBGL_lose_context")?.loseContext();
     const where = PLACES[place()], [{ createView, guessQuality }, { roads, situations, createLesson }] = await Promise.all([import("./view/view.js"), where.load()]);
     if (mine !== loading) return;
+    translate({ situations });
     $(".ar-osm").hidden = !where.real; // the made-up district shows no map data
     const wish = read().quality || "auto";
     const view = await createView({ canvas, roads, environment: where.environment, quality: wish === "auto" ? guessQuality() : wish, time: read().clock, weather: read().weather, progress: s => { bar.style.width = s * 100 + "%"; } });

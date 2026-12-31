@@ -77,9 +77,9 @@ const LEGAL = {
 // Every sign of signs-more.js with its maker and its page on Wikimedia Commons.
 const signCredits = lang => `
       <details class="card">
-        <summary>${lang === "ar" ? "أصحاب صور العلامات" : "Makers van de verkeersborden"}</summary>
+        <summary>${lang === "ar" ? "أصحاب صور العلامات" : translated("Makers van de verkeersborden", lang)}</summary>
         <ul class="credits">${Object.entries(SIGN_CREDITS).map(([id, [file, maker]]) =>
-          `<li><bdi dir="ltr">${id}</bdi> ${MORE_SIGNS[id][lang === "nl" ? 0 : 1]}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener"><bdi>${maker} / Wikimedia Commons</bdi></a> (${lang === "ar" ? "ملكية عامة" : "publiek domein"})</li>`).join("")}</ul>
+          `<li><bdi dir="ltr">${id}</bdi> ${guideName(id, lang)}: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}" target="_blank" rel="noopener"><bdi>${maker} / Wikimedia Commons</bdi></a> (${lang === "ar" ? "ملكية عامة" : translated("publiek domein", lang)})</li>`).join("")}</ul>
       </details>`;
 
 function renderLegal() {
@@ -91,7 +91,7 @@ function renderLegal() {
       <details class="card">
         <summary>${credits}</summary>
         <ul class="credits">${Object.entries(PHOTOS).map(([photo, p]) =>
-          `<li>${lang === "ar" ? p[2] : p[3]}: ${photoCredit(photo)}</li>`).join("")}</ul>
+          `<li>${lang === "ar" ? p[2] : translated(p[3], lang)}: ${photoCredit(photo)}</li>`).join("")}</ul>
       </details>` : "";
     document.getElementById("v-" + name).innerHTML = `
       <h1>${title}</h1>

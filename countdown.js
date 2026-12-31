@@ -108,7 +108,7 @@ function countdownBlock(place) {
   if (editing === place) return `<div class="e-ask"><h3>${txt.ask}</h3>${countdownForm(place)}</div>`;
   const { days, open, done, goal } = goalToday();
   if (days < 0) return `<div class="e-ask"><h3>${txt.past}</h3>${countdownForm(place)}<button type="button" class="link" data-do="remove">${txt.remove}</button></div>`;
-  const when = new Intl.DateTimeFormat(currentLang() === "ar" ? "ar-u-nu-latn" : "nl", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(date + "T12:00:00Z"));
+  const when = dateText(new Date(date + "T12:00:00Z"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   return `
     <div class="e-sign"><p>${icon("calendar")} ${txt.exam}</p>
       ${days ? `<p class="e-days"><strong>${days}</strong> <span>${txt.days(days)}</span></p>` : `<p class="e-now">${txt.today}</p>`}

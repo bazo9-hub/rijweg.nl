@@ -39,7 +39,7 @@ function renderRating() {
       <div class="r-stars">${txt.stars.map((name, k) => `<label title="${name}"><input type="radio" name="siteStars" value="${k + 1}"${stars === k + 1 ? " checked" : ""}><span class="sr-only">${name}</span>${starShape}</label>`).join("")}</div>
     </fieldset>
     <p class="small r-note" role="status">${txt[ratingNote] || ""}</p>
-    <button class="btn accent" id="ratingSend"${ratingBusy ? " disabled" : ""}>${currentLang() === "ar" ? "حفظ" : "Bewaren"}</button>`;
+    <button class="btn accent" id="ratingSend"${ratingBusy ? " disabled" : ""}>${currentLang() === "ar" ? "حفظ" : translated("Bewaren", currentLang())}</button>`;
   if (focus) box.querySelector(`input[value="${focus}"]`)?.focus({ preventScroll: true });
   // The arrow keys move through the stars, so they are only sent with the button.
   box.querySelector("#ratingSend").addEventListener("click", () => {
@@ -102,7 +102,7 @@ function renderSiteRating() {
   const box = document.getElementById("siteRating"), lang = currentLang();
   box.hidden = !siteRating;
   if (!siteRating) return;
-  const text = new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : "nl", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(siteRating.average);
+  const text = new Intl.NumberFormat(LANGUAGES[lang].locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(siteRating.average);
   box.innerHTML = `<span class="r-row" aria-hidden="true"><span class="r-full" style="width:${siteRating.average * 20}%">${starShape.repeat(5)}</span>${starShape.repeat(5)}</span> <span>${RATING_TEXT[lang].average(`<bdi>${text}</bdi>`, siteRating.count)}</span>`;
 }
 
