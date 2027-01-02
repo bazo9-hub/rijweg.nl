@@ -143,6 +143,7 @@ async function start() {
     const probe = document.createElement("canvas").getContext("webgl2");
     if (!probe) throw Object.assign(new Error("no WebGL"), { noGl: true });
     probe.getExtension("WEBGL_lose_context")?.loseContext();
+    delete window.__THREE__; // the 3D car of the home page has its own three.js inside. They do not touch each other, so no warning is needed.
     const where = PLACES[place()], [{ createView, guessQuality }, { roads, situations, createLesson }] = await Promise.all([import("./view/view.js"), where.load()]);
     if (mine !== loading) return;
     translate({ situations });

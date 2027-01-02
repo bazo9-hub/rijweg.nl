@@ -13,6 +13,7 @@ function watchCar() {
   const near = new IntersectionObserver(list => {
     if (!list.at(-1).isIntersecting) return;
     near.disconnect();
+    delete window.__THREE__; // see arnhem/main.js
     import("./" + CAR_FILES[0]).catch(() => {}); // the picture stays
   }, { rootMargin: "300px 0px" });
   near.observe(document.getElementById("car"));

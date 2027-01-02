@@ -16,7 +16,7 @@ const contactIcons = () => CONTACT_LINKS.map(([name, label, link]) =>
   `<li><a href="${link()}" aria-label="${label}"${name === "contact" ? "" : ` target="_blank" rel="noopener noreferrer"`}>${icon(name)}</a></li>`).join("");
 
 document.getElementById("footContact").innerHTML = contactIcons();
-document.getElementById("footYear").textContent = `© ${new Date().getFullYear()} RijWeg NL`; // always this year
+document.getElementById("footYear").textContent = `© ${new Date().getFullYear()} RijWegTheorie.nl`; // always this year
 
 function renderContact() {
   document.getElementById("v-contact").innerHTML = `

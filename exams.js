@@ -16,7 +16,7 @@ const EXAM_TEXT = {
     pass: "نجحت! 🎉", fail: need => `لم تنجح. المطلوب ${need} إجابة صحيحة.`,
     review: "الشرح لكل سؤال", reviewHint: "اضغط على سؤال أجبت عنه بشكل صحيح لترى شرحه أيضاً.",
     inOther: { nl: "اعرض هذا السؤال بالهولندية", ar: "اعرض هذا السؤال بالعربية", en: "اعرض هذا السؤال بالإنجليزية", uk: "اعرض هذا السؤال بالأوكرانية", ckb: "اعرض هذا السؤال بالكردية", fa: "اعرض هذا السؤال بالفارسية" }, time: "الوقت", flag: "ضع علامة للمراجعة", flagged: "عليه علامة", overview: "نظرة عامة", overviewText: "راجع أسئلتك قبل الإنهاء. اضغط على رقم لتعود إلى السؤال.", numbers: "أسئلة الامتحان",
-    answered: "أجبت عنها", unanswered: "بدون إجابة", toQuestions: "رجوع إلى الأسئلة", practice: "هذا امتحان تدريبي من RijWeg NL، وليس الامتحان الرسمي. لا يوجد حد للوقت.",
+    answered: "أجبت عنها", unanswered: "بدون إجابة", toQuestions: "رجوع إلى الأسئلة", practice: "هذا امتحان تدريبي من RijWegTheorie.nl، وليس الامتحان الرسمي. لا يوجد حد للوقت.",
     yourAnswer: "إجابتك", none: "لم تُجب", rightAnswer: "الإجابة الصحيحة", why: "الشرح"
   },
   nl: {
@@ -28,7 +28,7 @@ const EXAM_TEXT = {
     pass: "Geslaagd! 🎉", fail: need => `Niet geslaagd. Je had ${need} goed nodig.`,
     review: "Uitleg per vraag", reviewHint: "Tik op een vraag die je goed had om ook daarvan de uitleg te zien.",
     inOther: { nl: "Toon deze vraag in het Nederlands", ar: "Toon deze vraag in het Arabisch", en: "Toon deze vraag in het Engels", uk: "Toon deze vraag in het Oekraïens", ckb: "Toon deze vraag in het Koerdisch", fa: "Toon deze vraag in het Perzisch" }, time: "Tijd", flag: "Markeer om terug te kijken", flagged: "Gemarkeerd", overview: "Overzicht", overviewText: "Kijk je vragen na voordat je klaar bent. Tik op een nummer om terug te gaan naar die vraag.", numbers: "Vragen van dit examen",
-    answered: "Beantwoord", unanswered: "Niet beantwoord", toQuestions: "Terug naar de vragen", practice: "Dit is een oefenexamen van RijWeg NL, niet het officiële examen. Er is geen tijdslimiet.",
+    answered: "Beantwoord", unanswered: "Niet beantwoord", toQuestions: "Terug naar de vragen", practice: "Dit is een oefenexamen van RijWegTheorie.nl, niet het officiële examen. Er is geen tijdslimiet.",
     yourAnswer: "Jouw antwoord", none: "Niet beantwoord", rightAnswer: "Goede antwoord", why: "Uitleg"
   }
 };

@@ -1,7 +1,7 @@
 {
-  "name": "RijWeg NL",
-  "short_name": "RijWeg NL",
-  "description": "Nederlandse rijtheorie: gratis lessen en oefenexamens in het Arabisch en Nederlands voor rijbewijs B.",
+  "name": "RijWegTheorie.nl",
+  "short_name": "RijWegTheorie.nl",
+  "description": "Nederlandse rijtheorie: gratis lessen en oefenexamens voor rijbewijs B in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch.",
   "lang": "nl",
   "id": "./",
   "start_url": "./",

@@ -16,7 +16,7 @@ const TOUR_AT = ['#tabs [data-view="lessons"]', '#tabs [data-view="exams"]', "#a
 // Checked at once, before this visit saves anything itself.
 const wasHere = (() => {
   try {
-    return !!navigator.serviceWorker?.controller || ["tour", "lang", "theme", "progress", "game", "account", "mistakes", "streak", ...Object.keys(OWN)].some(key => localStorage.getItem(key) !== null);
+    return !!navigator.serviceWorker?.controller || ["tour", "lang", "langHint", "theme", "progress", "game", "account", "mistakes", "streak", ...Object.keys(OWN)].some(key => localStorage.getItem(key) !== null);
   } catch { return true; } // nothing can be saved here, so it would come back at every visit
 })();
 
@@ -30,7 +30,7 @@ function startTour() {
   tourBox.setAttribute("aria-labelledby", "tourTitle");
   tourBox.setAttribute("aria-describedby", "tourText");
   document.body.append(tourBox);
-  tourBox.addEventListener("close", () => { tourBox.remove(); window.removeEventListener("resize", placeTour); }); // also with Escape
+  tourBox.addEventListener("close", () => { tourBox.remove(); window.removeEventListener("resize", placeTour); document.dispatchEvent(new Event("tourend")); }); // also with Escape
   tourBox.addEventListener("click", e => { if (e.target === tourBox) tourBox.close(); }); // next to the tip
   window.addEventListener("resize", placeTour);
   renderTour();

@@ -182,7 +182,7 @@ const LORRY = `${art("sg-lorry", 'viewBox="0 -62 290 262"')}
   <g class="sg-flags">${ink("M130,48Q180,76 232,40", "none", 'stroke="#fff" stroke-width="1.6"')}${[[142, 54], [160, 60], [178, 62], [196, 59], [213, 52]].map(([x, y], i) => ink(`M${x - 6},${y}h12l-6,13Z`, ["#e5484d", "#fff", "#1d5fd0"][i % 3])).join("")}</g>
   ${ink("M52,132h36v-14q0,-6 -6,-6H58q-6,0 -6,6Z", "#2a3347")}
   ${ink("M20,130H150V156H20Z", "#ff7a1a")}${ink("M20,146H150V156H20Z", "#fff")}${[24, 48, 72, 96, 120].map(x => ink(`M${x},156l10,-10h11l-10,10Z`, "#d9362b")).join("")}
-  <text x="85" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0a2146">RijWeg NL</text>
+  <text x="85" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0a2146">RijWegTheorie.nl</text>
   ${ink("M154,168V98q0,-9 9,-9h42q8,0 12,8l14,32q9,3 9,12v27Z", "#ff7a1a")}${ink("M154,150h86v7h-86Z", "#fff")}${ink("M165,99h37q4,0 6,4l11,25h-54Z", "#22314a")}${ink("M165,99h16l-16,24Z", "#fff", 'opacity=".2"')}
   ${spot(191, 116, 8, "#e9b893")}${ink("M182,113q1,-10 9,-10t10,10Z", "#ffd23f")}${ink("M179,128q2,-7 12,-7t13,7Z", "#c6e04a")}
   <rect x="232" y="140" width="8" height="9" rx="2" fill="#fff3c4"/><rect x="172" y="81" width="18" height="9" rx="4" class="sg-beacon"/>

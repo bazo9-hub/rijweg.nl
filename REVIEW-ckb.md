@@ -24,8 +24,11 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | I18N.navCards | Woordkaarten | کارتی وشەکان |
 | I18N.navDuel | Daag een vriend uit | تەحەدای هاوڕێیەک بکە |
 | I18N.navSaved | Bewaard | پاشەکەوتکراوەکان |
-| I18N.navScenes | Wie gaat eerst? | کێ یەکەم جار دەڕوات؟ |
+| I18N.navScenes | Wie gaat eerst? | کێ پێش هەمووان دەڕوات؟ |
 | I18N.navArnhem | Rijden in Arnhem | شۆفێری لە ئارنهێم |
+| I18N.navMenu | Menu | لیستە |
+| I18N.navLang | Taal | زمان |
+| I18N.langHint | Deze site is er in 6 talen. Kies hier je taal. | ئەم ماڵپەڕە بە 6 زمان بەردەستە. لێرە زمانەکەت هەڵبژێرە. |
 | I18N.countdownTitle | Op weg naar je examen | بەرەو تاقیکردنەوەکەت |
 | I18N.countdownLine | Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet. | هەموو ڕۆژێک ئامانجێکی بچووک، بۆ ئەوەی پێش تاقیکردنەوەکەت هەموو پرسیارەکان بزانیت. |
 | I18N.dailyLine | Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij? | هەموو ڕۆژێک 10 پرسیار، بۆ هەمووان وەک یەک. چەند ڕۆژ لەسەر یەک دەتوانیت؟ |
@@ -100,7 +103,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAM_TEXT.answered | Beantwoord | وەڵامدراوە |
 | EXAM_TEXT.unanswered | Niet beantwoord | وەڵام نەدراوە |
 | EXAM_TEXT.toQuestions | Terug naar de vragen | گەڕانەوە بۆ پرسیارەکان |
-| EXAM_TEXT.practice | Dit is een oefenexamen van RijWeg NL, niet het officiële examen. Er is geen tijdslimiet. | ئەمە تاقیکردنەوەی ڕاهێنانی RijWeg NLـە، نەک تاقیکردنەوەی فەرمی. سنووری کات نییە. |
+| EXAM_TEXT.practice | Dit is een oefenexamen van RijWegTheorie.nl, niet het officiële examen. Er is geen tijdslimiet. | ئەمە تاقیکردنەوەی ڕاهێنانی RijWegTheorie.nlـە، نەک تاقیکردنەوەی فەرمی. سنووری کات نییە. |
 | EXAM_TEXT.yourAnswer | Jouw antwoord | وەڵامی تۆ |
 | EXAM_TEXT.rightAnswer | Goede antwoord | وەڵامی ڕاست |
 | EXAM_TEXT.why | Uitleg | ڕوونکردنەوە |
@@ -167,11 +170,12 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 
 | Place | Dutch | Kurdish Sorani |
 | --- | --- | --- |
-| GAMES_TEXT.sub | Leer de rijtheorie terwijl je speelt. In elk spel verdien je punten. | لەکاتی یاریکردندا تیۆری شۆفێری فێر ببە. لە هەموو یارییەکدا خاڵ کۆ دەکەیتەوە. |
+| GAMES_TEXT.sub | Leer de rijtheorie terwijl je speelt. In de meeste spellen verdien je punten. | لەکاتی یاریکردندا تیۆری شۆفێری فێر ببە. لە زۆربەی یارییەکاندا خاڵ کۆ دەکەیتەوە. |
 | GAMES_TEXT.play | Speel | یاری بکە |
 | GAMES_TEXT.none | Nog niet gespeeld | هێشتا یاری نەکراوە |
 | GAMES_TEXT.levels | levels | ئاست |
 | GAMES_TEXT.signs | Je zit in de wegploeg. Lees de klus en hang het goede bord aan de paal. | تۆ لە تیمی ڕێگایت. کارەکە بخوێنەوە و تابلۆ ڕاستەکە بە ستوونەکەوە هەڵبواسە. |
+| GAMES_TEXT.arnhem | Rijd zelf door Arnhem of een oefenwijk, met koppeling en versnellingspook. Dit spel geeft geen punten. | خۆت لە ئارنهێم یان لە گەڕەکی ڕاهێنان شۆفێری بکە، بە کلەچ و گێڕ. ئەم یارییە خاڵ نادات. |
 
 ## SIGN_TEXT
 
@@ -230,7 +234,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | SCENE_TEXT.all | Alle onderwerpen door elkaar | هەموو بابەتەکان بە تێکەڵی |
 | SCENE_TEXT.known | Goed gehad | ڕاست وەڵامدراوە |
 | SCENE_TEXT.free | Deze situaties geven geen punten. | ئەم بارودۆخانە خاڵیان نییە. |
-| SCENE_TEXT.ask | Wie mag eerst? | کێ دەتوانێت یەکەم جار بڕوات؟ |
+| SCENE_TEXT.ask | Wie mag eerst? | کێ دەتوانێت پێش هەمووان بڕوات؟ |
 | SCENE_TEXT.check | Controleer | بپشکنە |
 | SCENE_TEXT.choose | Kies eerst een antwoord. | سەرەتا وەڵامێک هەڵبژێرە. |
 | SCENE_TEXT.bad | Niet goed. | ڕاست نییە. |
@@ -462,9 +466,9 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 1 van 10 bij X | وێنەی ئەنجام: 1 لە 10 لە X |
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 3 van 10 bij X | وێنەی ئەنجام: 3 لە 10 لە X |
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 25 van 40 bij X | وێنەی ئەنجام: 25 لە 40 لە X |
-| SHARE_TEXT.line | Ik had 1 van de 10 goed bij het oefenexamen ‘X’ op RijWeg NL. | 1 لە 10م ڕاست بوو لە تاقیکردنەوەی ڕاهێنانی «X» لە RijWeg NL. |
-| SHARE_TEXT.line | Ik had 3 van de 10 goed bij het oefenexamen ‘X’ op RijWeg NL. | 3 لە 10م ڕاست بوو لە تاقیکردنەوەی ڕاهێنانی «X» لە RijWeg NL. |
-| SHARE_TEXT.line | Ik had 25 van de 40 goed bij het oefenexamen ‘X’ op RijWeg NL. | 25 لە 40م ڕاست بوو لە تاقیکردنەوەی ڕاهێنانی «X» لە RijWeg NL. |
+| SHARE_TEXT.line | Ik had 1 van de 10 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | 1 لە 10م ڕاست بوو لە تاقیکردنەوەی ڕاهێنانی «X» لە RijWegTheorie.nl. |
+| SHARE_TEXT.line | Ik had 3 van de 10 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | 3 لە 10م ڕاست بوو لە تاقیکردنەوەی ڕاهێنانی «X» لە RijWegTheorie.nl. |
+| SHARE_TEXT.line | Ik had 25 van de 40 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | 25 لە 40م ڕاست بوو لە تاقیکردنەوەی ڕاهێنانی «X» لە RijWegTheorie.nl. |
 | SHARE_TEXT.foot | Oefen gratis voor je theorie-examen | بێبەرامبەر بۆ تاقیکردنەوەی تیۆری ڕاهێنان بکە |
 | SHARE_TEXT.file | rijweg-resultaat | rijweg-encam |
 
@@ -536,7 +540,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | CERT_TEXT.title | Oefencertificaat | بڕوانامەی ڕاهێنان |
 | CERT_TEXT.text | Je hebt alle lessen gelezen en bent geslaagd voor alle examens. Maak je oefencertificaat als afbeelding om te downloaden. | هەموو وانەکانت خوێندووەتەوە و لە هەموو تاقیکردنەوەکان دەرچوویت. بڕوانامەی ڕاهێنانەکەت وەک وێنە دروست بکە بۆ دابەزاندن. |
 | CERT_TEXT.todo | Lees alle lessen en slaag voor alle examens. Dan kun je een oefencertificaat downloaden. | هەموو وانەکان بخوێنەوە و لە هەموو تاقیکردنەوەکان دەربچۆ. ئەوکات دەتوانیت بڕوانامەیەکی ڕاهێنان دابەزێنیت. |
-| CERT_TEXT.notOfficial | Dit is een oefencertificaat van RijWeg NL, geen officieel document. | ئەمە بڕوانامەی ڕاهێنانی RijWeg NLـە، نەک بەڵگەنامەی فەرمی. |
+| CERT_TEXT.notOfficial | Dit is een oefencertificaat van RijWegTheorie.nl, geen officieel document. | ئەمە بڕوانامەی ڕاهێنانی RijWegTheorie.nlـە، نەک بەڵگەنامەی فەرمی. |
 | CERT_TEXT.make | Maak het certificaat | بڕوانامەکە دروست بکە |
 | CERT_TEXT.name | Zet mijn bijnaam (1) op het certificaat | نازناوەکەم (1) لەسەر بڕوانامەکە دابنێ |
 | CERT_TEXT.name | Zet mijn bijnaam (3) op het certificaat | نازناوەکەم (3) لەسەر بڕوانامەکە دابنێ |
@@ -545,9 +549,9 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | CERT_TEXT.to | voor | بۆ |
 | CERT_TEXT.done | Alle lessen gelezen en geslaagd voor alle oefenexamens | هەموو وانەکانی خوێندووەتەوە و لە هەموو تاقیکردنەوەکانی ڕاهێنان دەرچووە |
 | CERT_TEXT.on | Datum | بەروار |
-| CERT_TEXT.foot.0 | Dit is een oefencertificaat van RijWeg NL. | ئەمە بڕوانامەی ڕاهێنانی RijWeg NLـە. |
+| CERT_TEXT.foot.0 | Dit is een oefencertificaat van RijWegTheorie.nl. | ئەمە بڕوانامەی ڕاهێنانی RijWegTheorie.nlـە. |
 | CERT_TEXT.foot.1 | Het is geen officieel document en geen bewijs dat je bent geslaagd voor het theorie-examen. | بەڵگەنامەیەکی فەرمی نییە و ناسەلمێنێت کە لە تاقیکردنەوەی تیۆری دەرچوویت. |
-| CERT_TEXT.line | Ik heb alle lessen en oefenexamens van RijWeg NL afgerond. | هەموو وانە و تاقیکردنەوەکانی ڕاهێنانی RijWeg NLـم تەواو کرد. |
+| CERT_TEXT.line | Ik heb alle lessen en oefenexamens van RijWegTheorie.nl afgerond. | هەموو وانە و تاقیکردنەوەکانی ڕاهێنانی RijWegTheorie.nlـم تەواو کرد. |
 | CERT_TEXT.file | rijweg-oefencertificaat | rijweg-brwaname |
 | CERT_TEXT.failed | Het certificaat maken is niet gelukt. Probeer het opnieuw. | دروستکردنی بڕوانامەکە سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە. |
 
@@ -680,7 +684,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | APP_TEXT.offline | Je bent offline. Lessen en examens werken gewoon, maar je account en de ranglijst hebben internet nodig. | تۆ بەبێ ئینتەرنێتیت. وانە و تاقیکردنەوەکان کار دەکەن، بەڵام هەژمار و ڕیزبەندی پێویستیان بە ئینتەرنێتە. |
 | APP_TEXT.update | Er is een nieuwe versie van de site. | وەشانێکی نوێی ماڵپەڕەکە هەیە. |
 | APP_TEXT.reload | Vernieuwen | نوێکردنەوە |
-| APP_TEXT.title | Zet RijWeg NL op je beginscherm | RijWeg NL بخە سەر شاشەی سەرەکیت |
+| APP_TEXT.title | Zet RijWegTheorie.nl op je beginscherm | RijWegTheorie.nl بخە سەر شاشەی سەرەکیت |
 | APP_TEXT.text | Open de site als een app en leer ook zonder internet. | ماڵپەڕەکە وەک ئەپ بکەرەوە و بەبێ ئینتەرنێتیش فێر ببە. |
 | APP_TEXT.install | Zet op beginscherm | بیخە سەر شاشەی سەرەکی |
 | APP_TEXT.ios | Tik in je browser op Deel 1 en kies ‘Zet op beginscherm’. | لە وێبگەڕەکەتدا دەست لە هاوبەشکردن 1 بدە و «زیادکردن بۆ شاشەی سەرەکی» هەڵبژێرە. |
@@ -699,7 +703,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | --- | --- | --- |
 | LEGAL.privacy.text.0 | Je kunt de hele website zonder account gebruiken. Er zijn geen advertenties en geen cookies. | دەتوانیت هەموو ماڵپەڕەکە بەبێ هەژمار بەکار بهێنیت. ڕیکلام و کوکی (cookies) نییە. |
 | LEGAL.privacy.text.1 | We gebruiken Umami, een privacyvriendelijk statistiekprogramma zonder cookies, om anonieme bezoeken te tellen (pagina, land, soort apparaat). In de statistieken staan geen persoonsgegevens en geen IP-adressen. | ئێمە Umami بەکار دەهێنین، بەرنامەیەکی ئاماری کە ڕێزی تایبەتمەندی دەگرێت و کوکی بەکار ناهێنێت، بۆ ژماردنی سەردانی نەناسراو (پەڕە، وڵات، جۆری ئامێر). ئامارەکان زانیاری کەسی و ناونیشانی IPـیان تێدا نییە. |
-| LEGAL.privacy.text.2 | Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto. | لەسەر ئامێرەکەت ئەمانە هەڵدەگرین: هەڵبژاردنی زمان، ئەوەی کە گەشتە کورتەکەت بینیوە، دۆخی ڕۆژ یان شەو، هەڵبژاردنی دەنگ، و خاڵ و پێشکەوتنەکانت (بەشە خوێندراوەکانی وانە، باشترین ئەنجامەکانت لە تاقیکردنەوە و یاری، و ئەستێرەکانت). بەبێ هەژمار خاڵەکانت تەنها لەسەر ئامێرەکەت دەمێننەوە. وەڵامەکانی تاقیکردنەوەت هەڵناگرین؛ کاتێک پەڕەکە دادەخەیت نامێنن. تەنها ئەو پرسیارانە هەڵدەگرین کە هەڵەت تێدا کردووە: لەسەر ئامێرەکەت و، ئەگەر چوویتە ژوورەوە، لە هەژمارە تایبەتەکەتدا. بۆ یاری «تیمی تابلۆکان» پەرتووکی تابلۆکانت (کام تابلۆ دەناسیت) و ئەوەی کە ئایا بە هێمنی یاری دەکەیتیش لەسەر ئامێرەکەت هەڵدەگرین. پێشکەوتنت لە تەحەدای ڕۆژانە لەسەر ئامێرەکەت و، ئەگەر چوویتە ژوورەوە، لە هەژمارە تایبەتەکەتدا هەڵدەگرین. هەمان شت بۆ پێشکەوتنت لە کارتی وشەکان، بەرواری تاقیکردنەوەکەت، ئەو پرسیارانەی ڕاست وەڵامت داونەتەوە، مەدالیاکانت، ئەو پرسیار و بەشە وانانەی بە ئەستێرە پاشەکەوتیان دەکەیت، ئەو بارودۆخانەی لە «کێ یەکەم جار دەڕوات؟» ڕاستت کردوون، و مۆدێل و ڕەنگی ئۆتۆمبێلەکەت. |
+| LEGAL.privacy.text.2 | Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg en de taaltip hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto. | لەسەر ئامێرەکەت ئەمانە هەڵدەگرین: هەڵبژاردنی زمان، ئەوەی کە گەشتە کورتەکە و ئاماژەی زمانت بینیوە، دۆخی ڕۆژ یان شەو، هەڵبژاردنی دەنگ، و خاڵ و پێشکەوتنەکانت (بەشە خوێندراوەکانی وانە، باشترین ئەنجامەکانت لە تاقیکردنەوە و یاری، و ئەستێرەکانت). بەبێ هەژمار خاڵەکانت تەنها لەسەر ئامێرەکەت دەمێننەوە. وەڵامەکانی تاقیکردنەوەت هەڵناگرین؛ کاتێک پەڕەکە دادەخەیت نامێنن. تەنها ئەو پرسیارانە هەڵدەگرین کە هەڵەت تێدا کردووە: لەسەر ئامێرەکەت و، ئەگەر چوویتە ژوورەوە، لە هەژمارە تایبەتەکەتدا. بۆ یاری «تیمی تابلۆکان» پەرتووکی تابلۆکانت (کام تابلۆ دەناسیت) و ئەوەی کە ئایا بە هێمنی یاری دەکەیتیش لەسەر ئامێرەکەت هەڵدەگرین. پێشکەوتنت لە تەحەدای ڕۆژانە لەسەر ئامێرەکەت و، ئەگەر چوویتە ژوورەوە، لە هەژمارە تایبەتەکەتدا هەڵدەگرین. هەمان شت بۆ پێشکەوتنت لە کارتی وشەکان، بەرواری تاقیکردنەوەکەت، ئەو پرسیارانەی ڕاست وەڵامت داونەتەوە، مەدالیاکانت، ئەو پرسیار و بەشە وانانەی بە ئەستێرە پاشەکەوتیان دەکەیت، ئەو بارودۆخانەی لە «کێ یەکەم جار دەڕوات؟» ڕاستت کردوون، و مۆدێل و ڕەنگی ئۆتۆمبێلەکەت. |
 | LEGAL.privacy.text.3 | Maak je een account, dan bewaren we ook: je e-mailadres om in te loggen, je bijnaam, je punten, je voortgang en, als je die geeft, je sterren voor de website. Je wachtwoord wordt verwerkt door Google; wij kunnen het niet zien. Meld je een fout, dan bewaren we je melding met je gebruikers-ID. | ئەگەر هەژمار دروست بکەیت، ئەمانەش هەڵدەگرین: ناونیشانی ئیمەیڵ بۆ چوونەژوورەوە، نازناو، خاڵ، پێشکەوتن و، ئەگەر بیدەیت، هەڵسەنگاندنی ئەستێرەت بۆ ماڵپەڕەکە. وشەی نهێنیت لەلایەن Googleـەوە چارەسەر دەکرێت؛ ئێمە ناتوانین بیبینین. ئەگەر هەڵەیەک ڕابگەیەنیت، ڕاپۆرتەکەت لەگەڵ ناسنامەی بەکارهێنەرەکەت هەڵدەگرین. |
 | LEGAL.privacy.text.4 | Je bijnaam en punten zijn openbaar: elke bezoeker ziet ze op de ranglijst. Je beoordeling (alleen het aantal sterren) bewaren we met je gebruikers-ID. De website toont alleen het gemiddelde, maar iemand met technische kennis kan losse beoordelingen lezen. Je e-mailadres en je voortgang zijn niet zichtbaar voor andere bezoekers. | نازناو و خاڵەکانت گشتین: هەموو سەردانکەرێک لە ڕیزبەندییەکەدا دەیانبینێت. هەڵسەنگاندنەکەت (تەنها ژمارەی ئەستێرەکان) لەگەڵ ناسنامەی بەکارهێنەرەکەت هەڵدەگرین. ماڵپەڕەکە تەنها تێکڕا پیشان دەدات، بەڵام کەسێک کە زانیاری تەکنیکی هەبێت دەتوانێت هەڵسەنگاندنی تاکەکان بخوێنێتەوە. ئیمەیڵ و پێشکەوتنەکەت بۆ سەردانکەرانی تر دیار نین. |
 | LEGAL.privacy.text.5 | De accountgegevens staan bij Google Firebase. De inloggegevens (e-mailadres en wachtwoord) worden verwerkt in de Verenigde Staten. Je bijnaam, punten en voortgang staan in een Cloud Firestore-database op servers van Google in Europa (regio eur3). Als de ranglijst of de accountpagina laadt, maakt je browser verbinding met Google en krijgt Google je IP-adres. Meer uitleg: &lt;a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy bij Firebase&lt;/a>. | زانیارییەکانی هەژمار لای Google Firebaseـن. زانیاری چوونەژوورەوە (ئیمەیڵ و وشەی نهێنی) لە ویلایەتە یەکگرتووەکان چارەسەر دەکرێن. نازناو و خاڵ و پێشکەوتنەکانت لە بنکەدراوەی Cloud Firestoreـدان لەسەر ڕاژەکانی Google لە ئەوروپا (ناوچەی eur3). کاتێک ڕیزبەندی یان پەڕەی هەژمار بار دەبێت، وێبگەڕەکەت پەیوەندی بە Googleـەوە دەکات و Google ناونیشانی IPـت وەردەگرێت. زانیاری زیاتر: &lt;a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">تایبەتمەندی لە Firebase&lt;/a>. |
@@ -707,10 +711,10 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | LEGAL.privacy.text.7 | De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen. | ماڵپەڕەکە لەسەر GitHub Pagesـە. GitHub ناونیشانی IPـت چارەسەر دەکات بۆ پیشاندان و پاراستنی ماڵپەڕەکە. |
 | LEGAL.privacy.text.8 | Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens. | بەپێی یاسای پاراستنی زانیاری (GDPR، بە هۆڵەندی AVG) مافت هەیە و دەتوانیت سکاڵا لای دەسەڵاتی پاراستنی زانیاری هۆڵەندا (Autoriteit Persoonsgegevens) تۆمار بکەیت. |
 | LEGAL.privacy.text.9 | Heb je een vraag over je privacy of je gegevens? Mail naar {email}. | پرسیارت دەربارەی تایبەتمەندی یان زانیارییەکانت هەیە؟ ئیمەیل بنێرە بۆ {email}. |
-| LEGAL.terms.text.0 | RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWeg NL ماڵپەڕێکی بێبەرامبەرە بۆ ڕاهێنانی خۆت. ئێمە سەر بە CBR نین و پرسیارەکانمان پرسیاری ڕاستەقینەی تاقیکردنەوە نین. |
+| LEGAL.terms.text.0 | RijWegTheorie.nl is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWegTheorie.nl ماڵپەڕێکی بێبەرامبەرە بۆ ڕاهێنانی خۆت. ئێمە سەر بە CBR نین و پرسیارەکانمان پرسیاری ڕاستەقینەی تاقیکردنەوە نین. |
 | LEGAL.terms.text.1 | We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor. | ناوەڕۆکەکە بە وریاییەوە ئامادە دەکەین، بەڵام لەوانەیە هەڵەی تێدا بێت. یاسا و تابلۆکانی سەر ڕێگا هەمیشە پێش دەکەون. |
 | LEGAL.terms.text.2 | Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing. | خۆت بەرپرسیاریت لە شێوازی لێخوڕینت. تا ئەو شوێنەی یاسا ڕێگە بدات، ئێمە بەرپرسیار نین لە زیانی بەکارهێنانی ماڵپەڕەکە. یاسای هۆڵەندا جێبەجێ دەکرێت. |
-| LEGAL.copyright.text.0 | © 2026 RijWeg NL. Neem de lessen, vragen en uitleg niet over zonder toestemming. | © 2026 RijWeg NL. وانە و پرسیار و ڕوونکردنەوەکان بەبێ مۆڵەت کۆپی مەکە. |
+| LEGAL.copyright.text.0 | © {year} RijWegTheorie.nl. Neem de lessen, vragen en uitleg niet over zonder toestemming. | © {year} RijWegTheorie.nl. وانە و پرسیار و ڕوونکردنەوەکان بەبێ مۆڵەت کۆپی مەکە. |
 | LEGAL.copyright.text.1 | De verkeersborden komen van Wikimedia Commons en zijn publiek domein. De rechten op de foto's liggen bij de makers. We gebruiken ze volgens de &lt;a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels-licentie&lt;/a> of de licentie die bij de foto staat. We hebben ze alleen verkleind. | تابلۆکانی هاتوچۆ لە Wikimedia Commonsـەوە هاتوون و موڵکی گشتین. مافی وێنەکان هی خاوەنەکانیانە. بەپێی &lt;a href="https://www.pexels.com/license/" target="_blank" rel="noopener">مۆڵەتی Pexels&lt;/a> یان ئەو مۆڵەتەی لەگەڵ وێنەکە نووسراوە بەکاریان دەهێنین. تەنها بچووکمان کردوونەتەوە. |
 | LEGAL.copyright.text.2 | Het lettertype is Readex Pro van The Readex Pro Project Authors, gratis onder de &lt;a href="fonts/OFL.txt">SIL Open Font License&lt;/a>. | فۆنتەکان: Readex Pro (The Readex Pro Project Authors) و Noto Sans Arabic (The Noto Project Authors)، بێبەرامبەر بەپێی &lt;a href="fonts/OFL.txt">SIL Open Font License&lt;/a>. |
 | LEGAL.copyright.credits | Makers van de foto's | خاوەنەکانی وێنەکان |
@@ -826,7 +830,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 
 | Place | Dutch | Kurdish Sorani |
 | --- | --- | --- |
-| LESSONS.0.intro | Wie mag eerst? Kijk altijd eerst of er een agent, een verkeerslicht of een bord is. Is er niets, dan gelden de algemene regels. | کێ دەتوانێت یەکەم جار بڕوات؟ هەمیشە سەرەتا سەیر بکە ئایا پۆلیس، ترافیکلایت یان تابلۆ هەیە. ئەگەر هیچ نەبوو، یاسا گشتییەکان کار دەکەن. |
+| LESSONS.0.intro | Wie mag eerst? Kijk altijd eerst of er een agent, een verkeerslicht of een bord is. Is er niets, dan gelden de algemene regels. | کێ دەتوانێت پێش هەمووان بڕوات؟ هەمیشە سەرەتا سەیر بکە ئایا پۆلیس، ترافیکلایت یان تابلۆ هەیە. ئەگەر هیچ نەبوو، یاسا گشتییەکان کار دەکەن. |
 | LESSONS.0.parts.0.title | Rechts gaat voor | لای ڕاست پێشینەی هەیە |
 | LESSONS.0.parts.0.points.0 | Op een kruispunt zonder borden of lichten verleen je voorrang aan bestuurders van rechts. | لە چوارڕیانێکی بێ تابلۆ و ترافیکلایت، پێشینە دەدەیت (voorrang verlenen) بەو شۆفێرانەی لە لای ڕاستەوە دێن. |
 | LESSONS.0.parts.0.points.1 | Een fietser is ook een bestuurder, dus de regel geldt ook voor hem. | پاسکیلسواریش شۆفێر (bestuurder) دادەنرێت، بۆیە یاساکە ئەویش دەگرێتەوە. |
@@ -1128,7 +1132,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | LESSONS.4.parts.5.title | Licht en weer | ڕووناکی و کەشوهەوا |
 | LESSONS.4.parts.5.points.0 | Laagstaande zon voor je: minder vaart, gebruik de zonneklep en houd meer afstand. | خۆری نزم لەبەردەمت: خاوی بکەرەوە، سێبەری جام بەکار بهێنە و مەودای زیاتر بپارێزە. |
 | LESSONS.4.parts.5.points.1 | Schakel 's nachts over op dimlicht als er een tegenligger komt. | بە شەو بگۆڕە بۆ لایتی نزم (dimlicht) کاتێک کەسێک لە بەرامبەرەوە دێت. |
-| LESSONS.4.parts.5.points.2 | Rond het vriespunt wordt het op bruggen het eerst glad. | لە نزیک پلەی بەستندا پردەکان یەکەم جار دەخلیسکێن. |
+| LESSONS.4.parts.5.points.2 | Rond het vriespunt wordt het op bruggen het eerst glad. | لە نزیک پلەی بەستندا پردەکان پێش شوێنەکانی تر خلیسک دەبن. |
 | LESSONS.4.parts.6.title | Telefoon en navigatie | تەلەفۆن و ڕێنوێن |
 | LESSONS.4.parts.6.points.0 | Houd je telefoon niet vast tijdens het rijden. Twee seconden kijken bij 50 km/u is 28 meter blind rijden. | لەکاتی لێخوڕیندا تەلەفۆن بە دەستەوە مەگرە. دوو چرکە سەیرکردن لە 50 کم/س واتە 28 مەتر لێخوڕینی کوێرانە. |
 | LESSONS.4.parts.6.points.1 | Ook handsfree bellen leidt je af. | پەیوەندیکردنی بێ دەستیش سەرنجت دەبات. |
@@ -1444,7 +1448,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | LESSONS.9.parts.3.points.2 | Ga niet dicht achter een ander rijden om zijn lichten te volgen. | زۆر نزیک لە پشت کەسێکەوە مەڕۆ بۆ ئەوەی بەدوای لایتەکانیدا بڕۆیت. |
 | LESSONS.9.parts.4.title | Sneeuw en ijs | بەفر و سەهۆڵ |
 | LESSONS.9.parts.4.points.0 | Je hebt heel weinig grip en je remafstand is veel langer. | چەسپانت زۆر کەمە و مەودای بریکت زۆر درێژترە. |
-| LESSONS.9.parts.4.points.1 | Rond het vriespunt wordt het op bruggen en viaducten het eerst glad. | لە نزیک پلەی بەستندا پرد و پردە بەرزەکان یەکەم جار دەخلیسکێن. |
+| LESSONS.9.parts.4.points.1 | Rond het vriespunt wordt het op bruggen en viaducten het eerst glad. | لە نزیک پلەی بەستندا پرد و پردە بەرزەکان پێش شوێنەکانی تر خلیسک دەبن. |
 | LESSONS.9.parts.4.points.2 | Begint je auto te glijden, laat dan het gas los, kijk waar je heen wilt en stuur rustig. | ئەگەر ئۆتۆمبێلەکەت دەستی بە خلیسکان کرد، پێ لە گاز هەڵبگرە، سەیری ئەو شوێنە بکە کە دەتەوێت بۆی بچیت و بە هێمنی سوکان بگرە. |
 | LESSONS.9.parts.5.title | Natte bladeren | گەڵای تەڕ |
 | LESSONS.9.parts.5.points.0 | Natte bladeren in de herfst zijn erg glad. | گەڵای تەڕ لە پایزدا زۆر خلیسکە. |
@@ -1488,7 +1492,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | --- | --- | --- |
 | EXAMS.0.title | Examen Voorrang | تاقیکردنەوەی مافی پێشینە (voorrang) |
 | EXAMS.0.questions.0.q | Kruispunt zonder borden of lichten. Er komt een auto van rechts. Wat doe je? | چوارڕیانێکی بێ تابلۆ و ترافیکلایت. ئۆتۆمبێلێک لە ڕاستەوە دێت. چی دەکەیت؟ |
-| EXAMS.0.questions.0.o.0 | Eerst doorrijden | یەکەم جار دەڕۆم |
+| EXAMS.0.questions.0.o.0 | Eerst doorrijden | پێش ئەوانی تر دەڕۆم |
 | EXAMS.0.questions.0.o.1 | Voorrang verlenen | پێشینەدان |
 | EXAMS.0.questions.0.o.2 | Toeteren | هۆڕن لێدان |
 | EXAMS.0.questions.0.e | Op een kruispunt zonder borden geldt: bestuurders van rechts hebben voorrang. | لە چوارڕیانێکی بێ تابلۆدا: شۆفێرانی لای ڕاست پێشینەیان (voorrang) هەیە. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
@@ -1509,7 +1513,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.3.e | Het gele ruitvormige bord staat langs een voorrangsweg. Verkeer van de zijwegen moet jou voor laten gaan. | تابلۆی لۆزینەی زەرد لە تەنیشت ڕێگای پێشینە (voorrangsweg) دانراوە. هاتوچۆی ڕێگا لاوەکییەکان دەبێت ڕێگا بە تۆ بدات. |
 | EXAMS.0.questions.4.q | Gelijkwaardig kruispunt, een fietser komt van rechts. Wie heeft voorrang? | چوارڕیانی یەکسان (gelijkwaardig kruispunt)، پاسکیلسوارێک لە ڕاستەوە دێت. کێ پێشینەی هەیە؟ |
 | EXAMS.0.questions.4.o.0 | Ik | من |
-| EXAMS.0.questions.4.o.2 | Wie het eerst aankomt | ئەوەی یەکەم جار دەگات |
+| EXAMS.0.questions.4.o.2 | Wie het eerst aankomt | ئەوەی پێش هەمووان دەگات |
 | EXAMS.0.questions.4.e | Een fietser is ook een bestuurder. Voorrang van rechts geldt dus ook voor hem. | پاسکیلسواریش شۆفێرە. کەواتە پێشینەی لای ڕاست ئەویش دەگرێتەوە. |
 | EXAMS.0.questions.5.q | Een tram komt van links op een kruispunt zonder borden. Wie heeft voorrang? | ترامێک لە چەپەوە دێت لە چوارڕیانێکی بێ تابلۆدا. کێ پێشینەی هەیە؟ |
 | EXAMS.0.questions.5.o.2 | Niemand | کەس |
@@ -1545,7 +1549,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.12.e | Wie afslaat, laat tegemoetkomend verkeer op dezelfde weg dat rechtdoor gaat voorgaan. | ئەوەی پێچ دەکاتەوە ڕێگا دەدات بە هاتوچۆی بەرامبەر کە لە هەمان ڕێگادا ڕاستەوخۆ دەڕوات. |
 | EXAMS.0.questions.13.q | Je slaat rechtsaf en een tegenligger slaat linksaf. Wie heeft voorrang? | تۆ بۆ ڕاست پێچ دەکەیتەوە و ئەوەی بەرامبەر بۆ چەپ. کێ پێشینەی هەیە؟ |
 | EXAMS.0.questions.13.o.0 | Hij | ئەو |
-| EXAMS.0.questions.13.o.2 | Wie het eerst knippert | ئەوەی یەکەم جار سیگناڵ لێ دەدات |
+| EXAMS.0.questions.13.o.2 | Wie het eerst knippert | ئەوەی پێش هەمووان سیگناڵ لێ دەدات |
 | EXAMS.0.questions.13.e | Slaan jullie allebei af naar dezelfde weg, dan gaat degene die rechtsaf slaat voor. Wie linksaf slaat, wacht. | ئەگەر هەردووکتان بۆ هەمان ڕێگا پێچ بکەنەوە، ئەوەی بۆ ڕاست پێچ دەکاتەوە پێشینەی هەیە. ئەوەی بۆ چەپ دەچێت چاوەڕێ دەکات. |
 | EXAMS.0.questions.14.q | Een bus wil de halte verlaten binnen de bebouwde kom en geeft richting aan. Wat doe je? | پاسێک دەیەوێت لەناو شاردا (bebouwde kom) لە وێستگەکە بڕوات و سیگناڵ لێ دەدات. چی دەکەیت؟ |
 | EXAMS.0.questions.14.o.0 | De bus laten voorgaan | ڕێگا بە پاسەکە دەدەم |
@@ -1644,7 +1648,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.38.e | Knipperen met de lichten is geen officieel teken en je kunt het verkeerd begrijpen. Controleer dus eerst of de weg vrij is. | فلاشی لایت ئاماژەیەکی فەرمی نییە و لەوانەیە بە هەڵە لێی تێبگەیت. بۆیە سەرەتا دڵنیا بە کە ڕێگاکە چۆڵە. |
 | EXAMS.0.questions.39.q | Een smalle brug met een bord dat tegenliggers voorrang geeft. Wat doe je? | پردێکی تەسک بە تابلۆیەک کە پێشینە دەدات بە هاتوچۆی بەرامبەر. چی دەکەیت؟ |
 | EXAMS.0.questions.39.o.0 | Wachten en de tegenligger laten voorgaan | چاوەڕێ دەکەم و ڕێگا بەوەی بەرامبەر دەدەم |
-| EXAMS.0.questions.39.o.1 | Eerst oversteken | یەکەم جار دەپەڕمەوە |
+| EXAMS.0.questions.39.o.1 | Eerst oversteken | پێش ئەوانی تر دەپەڕمەوە |
 | EXAMS.0.questions.39.e | Volgens het bord gaat de tegenligger voor. Pas als de brug vrij is, mag jij rijden. | بەپێی تابلۆکە ئەوەی بەرامبەر پێشینەی هەیە. تەنها کاتێک پردەکە چۆڵ بوو دەتوانیت بڕۆیت. |
 | EXAMS.0.questions.40.q | Hoe ga je op een erf met voetgangers om? | لە ناوچەی نیشتەجێبووندا (erf) چۆن مامەڵە لەگەڵ پیادە دەکەیت؟ |
 | EXAMS.0.questions.40.o.0 | Stapvoets rijden en rekening houden met voetgangers op de weg | بە خێرایی ڕێکردن دەڕۆم و ڕەچاوی پیادەی سەر ڕێگا دەکەم |
@@ -2385,7 +2389,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.4.questions.16.o.1 | Overschakelen op dimlicht | دەگۆڕم بۆ لایتی نزم |
 | EXAMS.4.questions.16.o.2 | Alle lichten uitdoen | هەموو لایتەکان دەکوژێنمەوە |
 | EXAMS.4.questions.16.e | Grootlicht verblindt de tegenligger, zodat hij de weg niet ziet. Gebruik dimlicht tot hij voorbij is. | لایتی بەرز (grootlicht) چاوی شۆفێری بەرامبەر کز دەکات و ڕێگاکە نابینێت. لایتی نزم بەکار بهێنە تا تێدەپەڕێت. بە هۆڵەندی: لایتی نزم = dimlicht. |
-| EXAMS.4.questions.17.q | Het is rond het vriespunt en de weg lijkt nat. Waar kan het het eerst glad zijn? | پلەی گەرما نزیکی سفرە و ڕێگاکە تەڕ دیارە. لە کوێ لەوانەیە یەکەم جار خلیسک بێت؟ |
+| EXAMS.4.questions.17.q | Het is rond het vriespunt en de weg lijkt nat. Waar kan het het eerst glad zijn? | پلەی گەرما نزیکی سفرە و ڕێگاکە تەڕ دیارە. لە کوێ لەوانەیە پێش شوێنەکانی تر خلیسک بێت؟ |
 | EXAMS.4.questions.17.o.0 | Op bruggen en viaducten | لەسەر پرد و پردی سەر ڕێگا |
 | EXAMS.4.questions.17.o.1 | In tunnels | لە تونێلدا |
 | EXAMS.4.questions.17.o.2 | Bij tankstations | لە وێستگەی بەنزین |
@@ -2562,7 +2566,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.5.questions.3.o.2 | De regel van rechts | یاسای لای ڕاست |
 | EXAMS.5.questions.3.e | Verkeerslichten gaan boven borden die de voorrang regelen. Het bord geldt als het verkeerslicht niet werkt. | ترافیکلایت پێش تابلۆکانی پێشینە دەکەوێت. تابلۆکە کاتێک کار دەکات کە ترافیکلایتەکە کار نەکات. |
 | EXAMS.5.questions.4.q | Het verkeerslicht werkt niet en er staan voorrangsborden bij het kruispunt. Wat doe je? | ترافیکلایتەکە کار ناکات و تابلۆی پێشینە لە چوارڕیانەکە هەیە. چی دەکەیت؟ |
-| EXAMS.5.questions.4.o.0 | Altijd eerst rijden | هەمیشە یەکەم جار دەڕۆم |
+| EXAMS.5.questions.4.o.0 | Altijd eerst rijden | هەمیشە پێش ئەوانی تر دەڕۆم |
 | EXAMS.5.questions.4.o.1 | Wachten tot het licht weer werkt | چاوەڕێ دەکەم تا گڵۆپەکە دووبارە کار دەکات |
 | EXAMS.5.questions.4.o.2 | De voorrangsborden volgen | پەیڕەوی تابلۆکانی پێشینە دەکەم |
 | EXAMS.5.questions.4.e | Zonder werkend verkeerslicht gelden de borden. Nader rustig, want anderen kunnen twijfelen. | بەبێ ترافیکلایتی کارا تابلۆکان کار دەکەن. بە هێمنی نزیک ببەرەوە، چونکە ئەوانی تر لەوانەیە دوودڵ بن. |

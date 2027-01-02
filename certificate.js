@@ -6,15 +6,15 @@
 const CERT_TEXT = {
   ar: {
     title: "شهادة التدريب", text: "قرأت كل الدروس ونجحت في كل الامتحانات. اصنع شهادة تدريب كصورة لتنزيلها.", todo: "اقرأ كل الدروس وانجح في كل الامتحانات، وستتمكن من تنزيل شهادة تدريب.", lessons: "الدروس", exams: "الامتحانات",
-    notOfficial: "هذه شهادة تدريب من RijWeg NL، وليست وثيقة رسمية.", make: "اصنع الشهادة", name: n => `أظهر اسمي المستعار (${n}) على الشهادة`, guest: "تريد اسمك المستعار على الشهادة؟ سجّل الدخول أولاً.",
-    head: "شهادة تدريب", to: "تُمنح إلى", done: "قرأ كل الدروس ونجح في كل الامتحانات التدريبية", doneName: "بعد قراءة كل الدروس والنجاح في كل الامتحانات التدريبية", on: "التاريخ", foot: ["هذه شهادة تدريب من RijWeg NL.", "ليست وثيقة رسمية ولا تُثبت النجاح في امتحان النظري."],
-    line: "أكملت كل الدروس والامتحانات التدريبية على RijWeg NL.", file: "rijweg-shahada", failed: "تعذّر صنع الشهادة. حاول مرة أخرى."
+    notOfficial: "هذه شهادة تدريب من RijWegTheorie.nl، وليست وثيقة رسمية.", make: "اصنع الشهادة", name: n => `أظهر اسمي المستعار (${n}) على الشهادة`, guest: "تريد اسمك المستعار على الشهادة؟ سجّل الدخول أولاً.",
+    head: "شهادة تدريب", to: "تُمنح إلى", done: "قرأ كل الدروس ونجح في كل الامتحانات التدريبية", doneName: "بعد قراءة كل الدروس والنجاح في كل الامتحانات التدريبية", on: "التاريخ", foot: ["هذه شهادة تدريب من RijWegTheorie.nl.", "ليست وثيقة رسمية ولا تُثبت النجاح في امتحان النظري."],
+    line: "أكملت كل الدروس والامتحانات التدريبية على RijWegTheorie.nl.", file: "rijweg-shahada", failed: "تعذّر صنع الشهادة. حاول مرة أخرى."
   },
   nl: {
     title: "Oefencertificaat", text: "Je hebt alle lessen gelezen en bent geslaagd voor alle examens. Maak je oefencertificaat als afbeelding om te downloaden.", todo: "Lees alle lessen en slaag voor alle examens. Dan kun je een oefencertificaat downloaden.", lessons: "Lessen", exams: "Examens",
-    notOfficial: "Dit is een oefencertificaat van RijWeg NL, geen officieel document.", make: "Maak het certificaat", name: n => `Zet mijn bijnaam (${n}) op het certificaat`, guest: "Wil je je bijnaam erop? Log dan eerst in.",
-    head: "Oefencertificaat", to: "voor", done: "Alle lessen gelezen en geslaagd voor alle oefenexamens", doneName: "Alle lessen gelezen en geslaagd voor alle oefenexamens", on: "Datum", foot: ["Dit is een oefencertificaat van RijWeg NL.", "Het is geen officieel document en geen bewijs dat je bent geslaagd voor het theorie-examen."],
-    line: "Ik heb alle lessen en oefenexamens van RijWeg NL afgerond.", file: "rijweg-oefencertificaat", failed: "Het certificaat maken is niet gelukt. Probeer het opnieuw."
+    notOfficial: "Dit is een oefencertificaat van RijWegTheorie.nl, geen officieel document.", make: "Maak het certificaat", name: n => `Zet mijn bijnaam (${n}) op het certificaat`, guest: "Wil je je bijnaam erop? Log dan eerst in.",
+    head: "Oefencertificaat", to: "voor", done: "Alle lessen gelezen en geslaagd voor alle oefenexamens", doneName: "Alle lessen gelezen en geslaagd voor alle oefenexamens", on: "Datum", foot: ["Dit is een oefencertificaat van RijWegTheorie.nl.", "Het is geen officieel document en geen bewijs dat je bent geslaagd voor het theorie-examen."],
+    line: "Ik heb alle lessen en oefenexamens van RijWegTheorie.nl afgerond.", file: "rijweg-oefencertificaat", failed: "Het certificaat maken is niet gelukt. Probeer het opnieuw."
   }
 };
 CERT_TEXT.ar.done = CERT_TEXT.ar.doneName;
@@ -33,9 +33,9 @@ function drawCertificate(nickname) {
     ctx.fillStyle = "#1a4f9e"; ctx.fillRect(0, 0, 1600, 1130);
     ctx.fillStyle = "#fff"; roundBox(ctx, 40, 40, 1520, 1050, 40); ctx.fill();
     ctx.strokeStyle = "#ff7a1a"; ctx.lineWidth = 8; roundBox(ctx, 66, 66, 1468, 998, 26); ctx.stroke();
-    ctx.fillStyle = "#1a4f9e"; roundBox(ctx, 560, 112, 480, 116, 26); ctx.fill();
-    drawLogo(ctx, 640, 170, 36);
-    write("RijWeg NL", 700, 188, 50, { align: "left", dir: "ltr", max: 320 });
+    ctx.fillStyle = "#1a4f9e"; roundBox(ctx, 480, 112, 640, 116, 26); ctx.fill();
+    drawLogo(ctx, 566, 170, 36);
+    write("RijWegTheorie.nl", 626, 188, 50, { align: "left", dir: "ltr", max: 450 });
     const blue = { color: "#0b2a5b", max: 1340 }, grey = { color: "#3d4a63", weight: 400, max: 1340 };
     write(txt.head, 800, 380, 104, blue);
     if (nickname) {

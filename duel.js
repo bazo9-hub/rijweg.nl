@@ -128,7 +128,7 @@ function shareBlock(seed, score) {
 function wireShare(box, seed, score) {
   const txt = duelText(), url = duelLink(seed, score), field = box.querySelector(".u-link");
   box.querySelector('[data-share="send"]')?.addEventListener("click", () => {
-    navigator.share({ title: "RijWeg NL", text: txt.message(score), url }).catch(() => {}); // closed without sharing
+    navigator.share({ title: "RijWegTheorie.nl", text: txt.message(score), url }).catch(() => {}); // closed without sharing
   });
   field.addEventListener("focus", () => field.select());
   box.querySelector('[data-share="copy"]').addEventListener("click", async e => {

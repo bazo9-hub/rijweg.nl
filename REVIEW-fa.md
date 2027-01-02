@@ -26,6 +26,9 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 | I18N.navSaved | Bewaard | ذخیره‌شده‌ها |
 | I18N.navScenes | Wie gaat eerst? | چه کسی اول می‌رود؟ |
 | I18N.navArnhem | Rijden in Arnhem | رانندگی در آرنهم |
+| I18N.navMenu | Menu | منو |
+| I18N.navLang | Taal | زبان |
+| I18N.langHint | Deze site is er in 6 talen. Kies hier je taal. | این سایت به 6 زبان در دسترس است. زبان خود را این‌جا انتخاب کنید. |
 | I18N.countdownTitle | Op weg naar je examen | در راه آزمون |
 | I18N.countdownLine | Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet. | هر روز یک هدف کوچک، تا پیش از آزمون همه سؤال‌ها را بلد باشید. |
 | I18N.dailyLine | Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij? | هر روز 10 سؤال، برای همه یکسان. چند روز پشت سر هم می‌توانید ادامه دهید؟ |
@@ -100,7 +103,7 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 | EXAM_TEXT.answered | Beantwoord | پاسخ داده شده |
 | EXAM_TEXT.unanswered | Niet beantwoord | بدون پاسخ |
 | EXAM_TEXT.toQuestions | Terug naar de vragen | بازگشت به سؤال‌ها |
-| EXAM_TEXT.practice | Dit is een oefenexamen van RijWeg NL, niet het officiële examen. Er is geen tijdslimiet. | این یک آزمون تمرینی RijWeg NL است، نه آزمون رسمی. محدودیت زمانی ندارد. |
+| EXAM_TEXT.practice | Dit is een oefenexamen van RijWegTheorie.nl, niet het officiële examen. Er is geen tijdslimiet. | این یک آزمون تمرینی RijWegTheorie.nl است، نه آزمون رسمی. محدودیت زمانی ندارد. |
 | EXAM_TEXT.yourAnswer | Jouw antwoord | پاسخ شما |
 | EXAM_TEXT.rightAnswer | Goede antwoord | پاسخ درست |
 | EXAM_TEXT.why | Uitleg | توضیح |
@@ -167,11 +170,12 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 
 | Place | Dutch | Persian |
 | --- | --- | --- |
-| GAMES_TEXT.sub | Leer de rijtheorie terwijl je speelt. In elk spel verdien je punten. | تئوری رانندگی را با بازی یاد بگیرید. در هر بازی امتیاز می‌گیرید. |
+| GAMES_TEXT.sub | Leer de rijtheorie terwijl je speelt. In de meeste spellen verdien je punten. | تئوری رانندگی را با بازی یاد بگیرید. در بیشتر بازی‌ها امتیاز می‌گیرید. |
 | GAMES_TEXT.play | Speel | بازی |
 | GAMES_TEXT.none | Nog niet gespeeld | هنوز بازی نشده |
 | GAMES_TEXT.levels | levels | مرحله |
 | GAMES_TEXT.signs | Je zit in de wegploeg. Lees de klus en hang het goede bord aan de paal. | شما عضو گروه راه‌سازی هستید. کار را بخوانید و تابلوی درست را به تیر نصب کنید. |
+| GAMES_TEXT.arnhem | Rijd zelf door Arnhem of een oefenwijk, met koppeling en versnellingspook. Dit spel geeft geen punten. | خودتان در آرنهم یا محله تمرین برانید، با کلاچ و دسته دنده. این بازی امتیاز ندارد. |
 
 ## SIGN_TEXT
 
@@ -462,9 +466,9 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 1 van 10 bij X | تصویر نتیجه: 1 از 10 برای X |
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 3 van 10 bij X | تصویر نتیجه: 3 از 10 برای X |
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 25 van 40 bij X | تصویر نتیجه: 25 از 40 برای X |
-| SHARE_TEXT.line | Ik had 1 van de 10 goed bij het oefenexamen ‘X’ op RijWeg NL. | در آزمون تمرینی «X» در RijWeg NL به 1 سؤال از 10 درست پاسخ دادم. |
-| SHARE_TEXT.line | Ik had 3 van de 10 goed bij het oefenexamen ‘X’ op RijWeg NL. | در آزمون تمرینی «X» در RijWeg NL به 3 سؤال از 10 درست پاسخ دادم. |
-| SHARE_TEXT.line | Ik had 25 van de 40 goed bij het oefenexamen ‘X’ op RijWeg NL. | در آزمون تمرینی «X» در RijWeg NL به 25 سؤال از 40 درست پاسخ دادم. |
+| SHARE_TEXT.line | Ik had 1 van de 10 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | در آزمون تمرینی «X» در RijWegTheorie.nl به 1 سؤال از 10 درست پاسخ دادم. |
+| SHARE_TEXT.line | Ik had 3 van de 10 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | در آزمون تمرینی «X» در RijWegTheorie.nl به 3 سؤال از 10 درست پاسخ دادم. |
+| SHARE_TEXT.line | Ik had 25 van de 40 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | در آزمون تمرینی «X» در RijWegTheorie.nl به 25 سؤال از 40 درست پاسخ دادم. |
 | SHARE_TEXT.foot | Oefen gratis voor je theorie-examen | رایگان برای آزمون تئوری تمرین کنید |
 | SHARE_TEXT.file | rijweg-resultaat | rijweg-natije |
 
@@ -536,7 +540,7 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 | CERT_TEXT.title | Oefencertificaat | گواهی تمرین |
 | CERT_TEXT.text | Je hebt alle lessen gelezen en bent geslaagd voor alle examens. Maak je oefencertificaat als afbeelding om te downloaden. | همه درس‌ها را خوانده‌اید و در همه آزمون‌ها قبول شده‌اید. گواهی تمرین خود را به‌صورت تصویر بسازید و دانلود کنید. |
 | CERT_TEXT.todo | Lees alle lessen en slaag voor alle examens. Dan kun je een oefencertificaat downloaden. | همه درس‌ها را بخوانید و در همه آزمون‌ها قبول شوید. سپس می‌توانید گواهی تمرین را دانلود کنید. |
-| CERT_TEXT.notOfficial | Dit is een oefencertificaat van RijWeg NL, geen officieel document. | این گواهی تمرین RijWeg NL است، نه سند رسمی. |
+| CERT_TEXT.notOfficial | Dit is een oefencertificaat van RijWegTheorie.nl, geen officieel document. | این گواهی تمرین RijWegTheorie.nl است، نه سند رسمی. |
 | CERT_TEXT.make | Maak het certificaat | ساخت گواهی |
 | CERT_TEXT.name | Zet mijn bijnaam (1) op het certificaat | نام مستعار من (1) را روی گواهی بگذار |
 | CERT_TEXT.name | Zet mijn bijnaam (3) op het certificaat | نام مستعار من (3) را روی گواهی بگذار |
@@ -545,9 +549,9 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 | CERT_TEXT.to | voor | برای |
 | CERT_TEXT.done | Alle lessen gelezen en geslaagd voor alle oefenexamens | همه درس‌ها خوانده شده و قبولی در همه آزمون‌های تمرینی |
 | CERT_TEXT.on | Datum | تاریخ |
-| CERT_TEXT.foot.0 | Dit is een oefencertificaat van RijWeg NL. | این گواهی تمرین RijWeg NL است. |
+| CERT_TEXT.foot.0 | Dit is een oefencertificaat van RijWegTheorie.nl. | این گواهی تمرین RijWegTheorie.nl است. |
 | CERT_TEXT.foot.1 | Het is geen officieel document en geen bewijs dat je bent geslaagd voor het theorie-examen. | این سند رسمی نیست و مدرک قبولی در آزمون تئوری نیست. |
-| CERT_TEXT.line | Ik heb alle lessen en oefenexamens van RijWeg NL afgerond. | همه درس‌ها و آزمون‌های تمرینی RijWeg NL را تمام کردم. |
+| CERT_TEXT.line | Ik heb alle lessen en oefenexamens van RijWegTheorie.nl afgerond. | همه درس‌ها و آزمون‌های تمرینی RijWegTheorie.nl را تمام کردم. |
 | CERT_TEXT.file | rijweg-oefencertificaat | rijweg-govahi |
 | CERT_TEXT.failed | Het certificaat maken is niet gelukt. Probeer het opnieuw. | ساخت گواهی ممکن نشد. دوباره امتحان کنید. |
 
@@ -680,7 +684,7 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 | APP_TEXT.offline | Je bent offline. Lessen en examens werken gewoon, maar je account en de ranglijst hebben internet nodig. | اینترنت ندارید. درس‌ها و آزمون‌ها کار می‌کنند، اما حساب و جدول برترین‌ها به اینترنت نیاز دارند. |
 | APP_TEXT.update | Er is een nieuwe versie van de site. | نسخه جدیدی از سایت وجود دارد. |
 | APP_TEXT.reload | Vernieuwen | به‌روزرسانی |
-| APP_TEXT.title | Zet RijWeg NL op je beginscherm | RijWeg NL را به صفحه اصلی گوشی اضافه کنید |
+| APP_TEXT.title | Zet RijWegTheorie.nl op je beginscherm | RijWegTheorie.nl را به صفحه اصلی گوشی اضافه کنید |
 | APP_TEXT.text | Open de site als een app en leer ook zonder internet. | سایت را مانند یک برنامه باز کنید و بدون اینترنت هم یاد بگیرید. |
 | APP_TEXT.install | Zet op beginscherm | افزودن به صفحه اصلی |
 | APP_TEXT.ios | Tik in je browser op Deel 1 en kies ‘Zet op beginscherm’. | در مرورگر روی هم‌رسانی 1 بزنید و «افزودن به صفحه اصلی» را انتخاب کنید. |
@@ -699,7 +703,7 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 | --- | --- | --- |
 | LEGAL.privacy.text.0 | Je kunt de hele website zonder account gebruiken. Er zijn geen advertenties en geen cookies. | می‌توانید از همه وب‌سایت بدون حساب استفاده کنید. تبلیغات و کوکی (cookies) وجود ندارد. |
 | LEGAL.privacy.text.1 | We gebruiken Umami, een privacyvriendelijk statistiekprogramma zonder cookies, om anonieme bezoeken te tellen (pagina, land, soort apparaat). In de statistieken staan geen persoonsgegevens en geen IP-adressen. | ما از Umami استفاده می‌کنیم، یک برنامه آمار بدون کوکی که به حریم خصوصی احترام می‌گذارد، تا بازدیدها را به‌صورت ناشناس بشماریم (صفحه، کشور، نوع دستگاه). در آمار هیچ داده شخصی و هیچ نشانی IP وجود ندارد. |
-| LEGAL.privacy.text.2 | Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto. | روی دستگاه شما این‌ها را نگه می‌داریم: زبان انتخابی، این‌که راهنمای کوتاه را دیده‌اید، حالت روز یا شب، انتخاب صدا، و امتیازها و پیشرفت شما (بخش‌های خوانده‌شده درس‌ها، بهترین نتیجه‌های آزمون و بازی، و ستاره‌ها). بدون حساب، امتیازها فقط روی دستگاه شما می‌ماند. پاسخ‌های آزمون را نگه نمی‌داریم؛ با بستن صفحه از بین می‌روند. فقط سؤال‌هایی را که اشتباه جواب داده‌اید نگه می‌داریم: روی دستگاه شما و اگر وارد شده باشید، در حساب خصوصی خودتان. از بازی «گروه تابلوها» دفتر تابلوهای شما (تابلوهایی که بلدید) و انتخاب بازی آرام را هم روی دستگاه نگه می‌داریم. پیشرفت شما در چالش روزانه روی دستگاه و اگر وارد شده باشید، در حساب خصوصی خودتان ذخیره می‌شود. این درباره پیشرفت شما با کارت‌های واژه، تاریخ آزمون، سؤال‌هایی که درست جواب داده‌اید، نشان‌ها، سؤال‌ها و بخش‌های درسی ستاره‌دار، موقعیت‌هایی که در «چه کسی اول می‌رود؟» درست جواب داده‌اید و مدل و رنگ خودروی شما هم صدق می‌کند. |
+| LEGAL.privacy.text.2 | Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg en de taaltip hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto. | روی دستگاه شما این‌ها را نگه می‌داریم: زبان انتخابی، این‌که راهنمای کوتاه و راهنمای زبان را دیده‌اید، حالت روز یا شب، انتخاب صدا، و امتیازها و پیشرفت شما (بخش‌های خوانده‌شده درس‌ها، بهترین نتیجه‌های آزمون و بازی، و ستاره‌ها). بدون حساب، امتیازها فقط روی دستگاه شما می‌ماند. پاسخ‌های آزمون را نگه نمی‌داریم؛ با بستن صفحه از بین می‌روند. فقط سؤال‌هایی را که اشتباه جواب داده‌اید نگه می‌داریم: روی دستگاه شما و اگر وارد شده باشید، در حساب خصوصی خودتان. از بازی «گروه تابلوها» دفتر تابلوهای شما (تابلوهایی که بلدید) و انتخاب بازی آرام را هم روی دستگاه نگه می‌داریم. پیشرفت شما در چالش روزانه روی دستگاه و اگر وارد شده باشید، در حساب خصوصی خودتان ذخیره می‌شود. این درباره پیشرفت شما با کارت‌های واژه، تاریخ آزمون، سؤال‌هایی که درست جواب داده‌اید، نشان‌ها، سؤال‌ها و بخش‌های درسی ستاره‌دار، موقعیت‌هایی که در «چه کسی اول می‌رود؟» درست جواب داده‌اید و مدل و رنگ خودروی شما هم صدق می‌کند. |
 | LEGAL.privacy.text.3 | Maak je een account, dan bewaren we ook: je e-mailadres om in te loggen, je bijnaam, je punten, je voortgang en, als je die geeft, je sterren voor de website. Je wachtwoord wordt verwerkt door Google; wij kunnen het niet zien. Meld je een fout, dan bewaren we je melding met je gebruikers-ID. | اگر حساب بسازید، این‌ها را هم نگه می‌داریم: نشانی ایمیل برای ورود، نام مستعار، امتیازها، پیشرفت و اگر داده باشید، ستاره‌هایتان برای وب‌سایت. رمز عبور شما را Google پردازش می‌کند؛ ما نمی‌توانیم آن را ببینیم. اگر خطایی گزارش کنید، گزارش را همراه با شناسه کاربری شما نگه می‌داریم. |
 | LEGAL.privacy.text.4 | Je bijnaam en punten zijn openbaar: elke bezoeker ziet ze op de ranglijst. Je beoordeling (alleen het aantal sterren) bewaren we met je gebruikers-ID. De website toont alleen het gemiddelde, maar iemand met technische kennis kan losse beoordelingen lezen. Je e-mailadres en je voortgang zijn niet zichtbaar voor andere bezoekers. | نام مستعار و امتیازهای شما عمومی است: هر بازدیدکننده‌ای آن‌ها را در جدول برترین‌ها می‌بیند. امتیازی را که به سایت داده‌اید (فقط تعداد ستاره‌ها) همراه با شناسه کاربری شما نگه می‌داریم. وب‌سایت فقط میانگین را نشان می‌دهد، اما کسی که دانش فنی دارد می‌تواند امتیازهای جداگانه را بخواند. نشانی ایمیل و پیشرفت شما برای بازدیدکنندگان دیگر دیده نمی‌شود. |
 | LEGAL.privacy.text.5 | De accountgegevens staan bij Google Firebase. De inloggegevens (e-mailadres en wachtwoord) worden verwerkt in de Verenigde Staten. Je bijnaam, punten en voortgang staan in een Cloud Firestore-database op servers van Google in Europa (regio eur3). Als de ranglijst of de accountpagina laadt, maakt je browser verbinding met Google en krijgt Google je IP-adres. Meer uitleg: &lt;a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy bij Firebase&lt;/a>. | داده‌های حساب نزد Google Firebase است. داده‌های ورود (نشانی ایمیل و رمز عبور) در ایالات متحده پردازش می‌شود. نام مستعار، امتیازها و پیشرفت شما در پایگاه داده Cloud Firestore روی سرورهای Google در اروپا (منطقه eur3) است. هنگام بارگذاری جدول برترین‌ها یا صفحه حساب، مرورگر شما به Google وصل می‌شود و Google نشانی IP شما را دریافت می‌کند. توضیح بیشتر: &lt;a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">حریم خصوصی در Firebase&lt;/a>. |
@@ -707,10 +711,10 @@ Every text of the site in Dutch and in Persian. The translations are made by a m
 | LEGAL.privacy.text.7 | De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen. | وب‌سایت روی GitHub Pages قرار دارد. GitHub نشانی IP شما را برای نمایش و امنیت وب‌سایت پردازش می‌کند. |
 | LEGAL.privacy.text.8 | Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens. | طبق قانون حریم خصوصی (GDPR، به هلندی AVG) حقوقی دارید و می‌توانید به سازمان حفاظت از داده‌های هلند (Autoriteit Persoonsgegevens) شکایت کنید. |
 | LEGAL.privacy.text.9 | Heb je een vraag over je privacy of je gegevens? Mail naar {email}. | درباره حریم خصوصی یا داده‌هایتان سؤالی دارید؟ به {email} ایمیل بزنید. |
-| LEGAL.terms.text.0 | RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWeg NL وب‌سایتی رایگان برای تمرین شخصی است. ما به CBR وابسته نیستیم و سؤال‌های ما سؤال‌های واقعی آزمون نیست. |
+| LEGAL.terms.text.0 | RijWegTheorie.nl is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWegTheorie.nl وب‌سایتی رایگان برای تمرین شخصی است. ما به CBR وابسته نیستیم و سؤال‌های ما سؤال‌های واقعی آزمون نیست. |
 | LEGAL.terms.text.1 | We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor. | محتوا را با دقت می‌سازیم، اما ممکن است اشتباه داشته باشد. قانون و تابلوهای جاده همیشه مقدم هستند. |
 | LEGAL.terms.text.2 | Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing. | شما خودتان مسئول رانندگی‌تان هستید. تا جایی که قانون اجازه می‌دهد، ما مسئول خسارت ناشی از استفاده از وب‌سایت نیستیم. قانون هلند حاکم است. |
-| LEGAL.copyright.text.0 | © 2026 RijWeg NL. Neem de lessen, vragen en uitleg niet over zonder toestemming. | © 2026 RijWeg NL. درس‌ها، سؤال‌ها و توضیح‌ها را بدون اجازه کپی نکنید. |
+| LEGAL.copyright.text.0 | © {year} RijWegTheorie.nl. Neem de lessen, vragen en uitleg niet over zonder toestemming. | © {year} RijWegTheorie.nl. درس‌ها، سؤال‌ها و توضیح‌ها را بدون اجازه کپی نکنید. |
 | LEGAL.copyright.text.1 | De verkeersborden komen van Wikimedia Commons en zijn publiek domein. De rechten op de foto's liggen bij de makers. We gebruiken ze volgens de &lt;a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels-licentie&lt;/a> of de licentie die bij de foto staat. We hebben ze alleen verkleind. | تابلوهای راهنمایی از Wikimedia Commons و در مالکیت عمومی هستند. حقوق عکس‌ها متعلق به سازندگان آن‌هاست. ما آن‌ها را طبق &lt;a href="https://www.pexels.com/license/" target="_blank" rel="noopener">مجوز Pexels&lt;/a> یا مجوز نوشته‌شده کنار عکس استفاده می‌کنیم. فقط آن‌ها را کوچک کرده‌ایم. |
 | LEGAL.copyright.text.2 | Het lettertype is Readex Pro van The Readex Pro Project Authors, gratis onder de &lt;a href="fonts/OFL.txt">SIL Open Font License&lt;/a>. | قلم‌ها: Readex Pro (The Readex Pro Project Authors) و Noto Sans Arabic (The Noto Project Authors)، رایگان طبق &lt;a href="fonts/OFL.txt">SIL Open Font License&lt;/a>. |
 | LEGAL.copyright.credits | Makers van de foto's | سازندگان عکس‌ها |

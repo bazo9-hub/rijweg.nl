@@ -5,12 +5,12 @@
 const APP_TEXT = {
   ar: {
     offline: "أنت بدون إنترنت. الدروس والامتحانات تعمل، لكن الحساب ولوحة المتصدرين يحتاجان إلى الإنترنت.", update: "توجد نسخة جديدة من الموقع.", reload: "تحديث", close: "إغلاق",
-    title: "ضع RijWeg NL على شاشتك الرئيسية", text: "افتحه مثل أي تطبيق، وتعلّم حتى بدون إنترنت.", install: "إضافة إلى الشاشة الرئيسية",
+    title: "ضع RijWegTheorie.nl على شاشتك الرئيسية", text: "افتحه مثل أي تطبيق، وتعلّم حتى بدون إنترنت.", install: "إضافة إلى الشاشة الرئيسية",
     ios: share => `اضغط على زر المشاركة ${share} في المتصفح، ثم اختر «إضافة إلى الشاشة الرئيسية».`
   },
   nl: {
     offline: "Je bent offline. Lessen en examens werken gewoon, maar je account en de ranglijst hebben internet nodig.", update: "Er is een nieuwe versie van de site.", reload: "Vernieuwen", close: "Sluiten",
-    title: "Zet RijWeg NL op je beginscherm", text: "Open de site als een app en leer ook zonder internet.", install: "Zet op beginscherm",
+    title: "Zet RijWegTheorie.nl op je beginscherm", text: "Open de site als een app en leer ook zonder internet.", install: "Zet op beginscherm",
     ios: share => `Tik in je browser op Deel ${share} en kies ‘Zet op beginscherm’.`
   }
 };
@@ -21,7 +21,7 @@ const APP_TEXT = {
 const siteFiles = () => [
   ...[...document.scripts].map(s => s.getAttribute("src")), ...[...document.querySelectorAll('link[rel~="stylesheet"], link[rel="preload"], link[rel="manifest"], link[rel~="icon"], link[rel="apple-touch-icon"]')].map(l => l.getAttribute("href")),
   ...[...Object.keys(SIGNS), ...Object.keys(MORE_SIGNS)].map(id => `images/${id}.svg`), ...Object.keys(PHOTOS).map(name => `images/photos/${name}.jpg`),
-  "images/icon-192.png", "images/icon-512.png", "images/icon-maskable.png", ...CAR_FILES,
+  "images/icon-192.png", "images/icon-512.png", "images/icon-maskable.png", ...Object.keys(LANGUAGES).map(id => `images/flags/${id}.svg`), "fonts/readex-arabic.woff2", ...CAR_FILES,
   { uk: "fonts/noto-cyrillic.woff2", ckb: "fonts/noto-arabic.woff2", fa: "fonts/noto-arabic.woff2" }[currentLang()] // the texts of the language are in document.scripts
 ].filter((file, k, all) => file && all.indexOf(file) === k);
 const pageVersion = Date.parse(document.lastModified); // the time of the deploy, in seconds

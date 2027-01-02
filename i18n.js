@@ -1,6 +1,6 @@
 // i18n.js
 
-// The languages of the site. visible: false hides a language from the menu, for example until a native speaker has checked it.
+// The languages of the site, in the order of the menu (langmenu.js). visible: false hides a language from the menu, for example until a native speaker has checked it.
 // Its translations stay, and somebody who chose it before gets Dutch.
 // locale: how dates and numbers are written (the Kurdish names of days and months are in lang/ckb.js).
 // font: the letters that the normal font does not have. Only loaded for that language (styles.css).
@@ -24,10 +24,6 @@ function dateText(date, options) {
   return `${day ? `${day}، ` : ""}${date.getUTCDate()}ی ${own.months[date.getUTCMonth()]}${options.year ? `ی ${date.getUTCFullYear()}` : ""}`;
 }
 
-// A hidden language is taken out of the menu.
-const hideLanguages = () => [...document.getElementById("langPicker").options].forEach(option => { if (!LANGUAGES[option.value].visible) option.remove(); });
-hideLanguages();
-
 // English, Ukrainian, Kurdish and Persian have their own file (lang/texts.js). The chosen one is read here, before the rest of the site.
 if (/^(en|uk|ckb|fa)$/.test(document.documentElement.lang) && LANGUAGES[document.documentElement.lang].visible)
   document.write(`<script src="lang/${document.documentElement.lang}.js"><\/script>`);
@@ -38,7 +34,7 @@ const loadLanguage = lang => new Promise(done => {
 
 const I18N = {
   ar: {
-    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navGames: "الألعاب", navAccount: "حسابي", navMistakes: "مراجعة أخطائي", navDaily: "التحدي اليومي", navGuide: "موسوعة العلامات", navMore: "المزيد", navCards: "بطاقات الكلمات", navDuel: "تحدَّ صديقاً", navSaved: "المحفوظات", navScenes: "من يمر أولاً؟", navArnhem: "القيادة في آرنهيم", countdownTitle: "كم بقي على امتحانك؟", countdownLine: "هدف صغير كل يوم، حتى تجيب عن كل الأسئلة قبل امتحانك.", dailyLine: "10 أسئلة كل يوم، وهي نفسها للجميع. كم يوماً متتالياً تستطيع؟",
+    navHome: "الرئيسية", navLessons: "الدروس", navExams: "الامتحانات", navGame: "اللعبة", navGames: "الألعاب", navAccount: "حسابي", navMistakes: "مراجعة أخطائي", navDaily: "التحدي اليومي", navGuide: "موسوعة العلامات", navMore: "المزيد", navCards: "بطاقات الكلمات", navDuel: "تحدَّ صديقاً", navSaved: "المحفوظات", navScenes: "من يمر أولاً؟", navArnhem: "القيادة في آرنهيم", navMenu: "القائمة", navLang: "اللغة", langHint: "هذا الموقع متاح بـ 6 لغات. اختر لغتك من هنا.", countdownTitle: "كم بقي على امتحانك؟", countdownLine: "هدف صغير كل يوم، حتى تجيب عن كل الأسئلة قبل امتحانك.", dailyLine: "10 أسئلة كل يوم، وهي نفسها للجميع. كم يوماً متتالياً تستطيع؟",
     navImportant: "الأسئلة المهمة", navWords: "الكلمات المهمة", navContact: "تواصل معنا",
     dayMode: "الوضع النهاري", nightMode: "الوضع الليلي",
     navPrivacy: "سياسة الخصوصية", navTerms: "شروط الاستخدام", navCopyright: "حقوق النشر",
@@ -55,7 +51,7 @@ const I18N = {
     contactText: "هل لديك سؤال؟ تواصل معنا."
   },
   nl: {
-    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navGames: "Spelletjes", navAccount: "Account", navMistakes: "Mijn fouten oefenen", navDaily: "Dagelijkse uitdaging", navGuide: "Bordenwijzer", navMore: "Meer", navCards: "Woordkaarten", navDuel: "Daag een vriend uit", navSaved: "Bewaard", navScenes: "Wie gaat eerst?", navArnhem: "Rijden in Arnhem", countdownTitle: "Op weg naar je examen", countdownLine: "Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet.", dailyLine: "Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij?",
+    navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navGames: "Spelletjes", navAccount: "Account", navMistakes: "Mijn fouten oefenen", navDaily: "Dagelijkse uitdaging", navGuide: "Bordenwijzer", navMore: "Meer", navCards: "Woordkaarten", navDuel: "Daag een vriend uit", navSaved: "Bewaard", navScenes: "Wie gaat eerst?", navArnhem: "Rijden in Arnhem", navMenu: "Menu", navLang: "Taal", langHint: "Deze site is er in 6 talen. Kies hier je taal.", countdownTitle: "Op weg naar je examen", countdownLine: "Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet.", dailyLine: "Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij?",
     navImportant: "Belangrijke vragen", navWords: "Belangrijke woorden", navContact: "Contact",
     dayMode: "Dagmodus", nightMode: "Nachtmodus",
     navPrivacy: "Privacybeleid", navTerms: "Gebruiksvoorwaarden", navCopyright: "Auteursrecht",
@@ -91,7 +87,6 @@ function setLanguage(lang) {
   if (!(lang in I18N)) for (const [name, data] of Object.entries(textData())) addTexts(data, name, lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = LANGUAGES[lang].dir;
-  document.getElementById("langPicker").value = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => {
     el.textContent = t(el.dataset.i18n);
   });

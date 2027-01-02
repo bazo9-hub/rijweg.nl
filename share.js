@@ -8,13 +8,13 @@ const SHARE_TEXT = {
     title: "شارك نتيجتك", text: "نصنع لك صورة فيها نتيجتك واسم الامتحان واسم الموقع.", make: "اصنع الصورة", name: n => `أظهر اسمي المستعار (${n}) في الصورة`,
     send: "مشاركة", save: "تنزيل الصورة", hint: "لإرسال الصورة في واتساب من هذا المتصفح: نزّلها أولاً ثم أرفقها. زر واتساب يرسل نصاً ورابطاً فقط.",
     failed: "تعذّر صنع الصورة. حاول مرة أخرى.", exam: "امتحان تدريبي", pass: "نجحت!", fail: "سأحاول مرة أخرى", by: "الاسم المستعار",
-    alt: (s, n, e) => `صورة النتيجة: ${s} من ${n} في امتحان ${e}`, line: (s, n, e) => `حصلت على ${s} من ${n} في امتحان «${e}» التدريبي على RijWeg NL.`, foot: "تدرّب مجاناً على نظرية القيادة الهولندية", file: "rijweg-natija"
+    alt: (s, n, e) => `صورة النتيجة: ${s} من ${n} في امتحان ${e}`, line: (s, n, e) => `حصلت على ${s} من ${n} في امتحان «${e}» التدريبي على RijWegTheorie.nl.`, foot: "تدرّب مجاناً على نظرية القيادة الهولندية", file: "rijweg-natija"
   },
   nl: {
     title: "Deel je resultaat", text: "We maken een afbeelding met je resultaat, de naam van het examen en de naam van de site.", make: "Maak de afbeelding", name: n => `Zet mijn bijnaam (${n}) op de afbeelding`,
     send: "Delen", save: "Afbeelding downloaden", hint: "De afbeelding via WhatsApp sturen vanuit deze browser? Download hem eerst en voeg hem dan toe. De WhatsApp-knop stuurt alleen tekst en een link.",
     failed: "De afbeelding maken is niet gelukt. Probeer het opnieuw.", exam: "Oefenexamen", pass: "Geslaagd!", fail: "Ik probeer het opnieuw", by: "Bijnaam",
-    alt: (s, n, e) => `Afbeelding van het resultaat: ${s} van ${n} bij ${e}`, line: (s, n, e) => `Ik had ${s} van de ${n} goed bij het oefenexamen ‘${e}’ op RijWeg NL.`, foot: "Oefen gratis voor je theorie-examen", file: "rijweg-resultaat"
+    alt: (s, n, e) => `Afbeelding van het resultaat: ${s} van ${n} bij ${e}`, line: (s, n, e) => `Ik had ${s} van de ${n} goed bij het oefenexamen ‘${e}’ op RijWegTheorie.nl.`, foot: "Oefen gratis voor je theorie-examen", file: "rijweg-resultaat"
   }
 };
 const SITE_ADDRESS = new URL("./", location.href).href; // where the site is open now, without ?… and #…
@@ -94,8 +94,8 @@ function drawResult({ title, score, total, need, nickname }) {
     ctx.fillStyle = "#0b2a5b"; ctx.fillRect(0, 0, 1080, 1080);
     ctx.fillStyle = "#1a4f9e"; roundBox(ctx, 36, 36, 1008, 1008, 64); ctx.fill();
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 8; roundBox(ctx, 58, 58, 964, 964, 46); ctx.stroke();
-    drawLogo(ctx, 394, 154, 36);
-    write("RijWeg NL", 446, 172, 52, { align: "left", dir: "ltr" });
+    drawLogo(ctx, 298, 154, 36);
+    write("RijWegTheorie.nl", 352, 172, 52, { align: "left", dir: "ltr", max: 480 });
     write(txt.exam, 540, 282, 36, { weight: 400, color: "#cfe0ff" });
     write(title, 540, 356, 60);
     write(`${score} / ${total}`, 540, 582, 190, { dir: "ltr" });

@@ -33,8 +33,19 @@
 .game-star { width: 1.4em; vertical-align: -.35em; fill: #ffb02e; stroke: #e08a00; }
 .game-body .btn { align-self: flex-start; margin: 0; padding: 13px 28px; }
 
+.game-art-arnhem { background: linear-gradient(#8fc3f2, #e3f1fc 74%); }
+:root[data-theme="dark"] .game-art-arnhem { background: linear-gradient(#0a1733, #2b4a7a 74%); }
+
 @media (min-width: 800px) {
   .games-list { grid-template-columns: 1fr 1fr; }
+  /* The third card fills the row: picture next to the text */
+  .game-card:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .game-card:last-child:nth-child(odd) > * { flex: 1 1 50%; }
+}
+@media (min-width: 1100px) {
+  .games-list { grid-template-columns: repeat(3, 1fr); }
+  .game-card:last-child:nth-child(odd) { grid-column: auto; flex-direction: column; }
+  .game-card:last-child:nth-child(odd) > .game-art { flex: none; }
 }
 @media (max-width: 600px) {
   .games-sign { padding: 20px 24px 22px; }

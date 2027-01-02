@@ -125,7 +125,9 @@ const SIGN = {
   light: green => `<rect x="-9" y="-22" width="18" height="44" rx="6" fill="#161c28"/><circle cy="-13" r="5.500" fill="${green ? "#4a2a2a" : "#ff3b30"}"/><circle r="5.500" fill="#4a4024"/><circle cy="13" r="5.500" fill="${green ? "#2fd36b" : "#21402c"}"/>`
 };
 
+let drawnScenes = 0; // every drawing needs its own names for the arrow heads
 function drawScene(scene) {
+  const tip = `nTip${++drawnScenes}`;
   const { kind, shape, major, stop, lights, users } = scene, sides = [...SHAPES[shape]], round = kind === "round", y = round ? 298 : 250, tram = users.some(u => u.what === "tram");
   const side = s => `<g transform="rotate(${ANGLE[s]} 200 200)">
       <path class="n-road" d="M154 ${round ? 270 : 244}V420H246V${round ? 270 : 244}z"/><path class="n-line" d="M200 ${y + 14}V420"/>
@@ -135,13 +137,13 @@ function drawScene(scene) {
   const signs = sides.map(s => (lights ? put(s, 266, 274, SIGN.light(lights.includes(s))) : "")
     + (major ? put(s, 268, lights ? 322 : 270, SIGN[major.includes(s) ? "major" : stop ? "stop" : "minor"]) : "") + (round ? put(s, 268, 312, SIGN.minor) : "")).join("");
   return `<svg class="n-scene" viewBox="0 0 400 400" role="img" aria-label="${describeScene(scene, currentLang())}">
-    <defs><marker id="nTip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#fff"/></marker><marker id="nTipMe" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ffb26b"/></marker></defs>
+    <defs><marker id="${tip}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#fff"/></marker><marker id="${tip}Me" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ffb26b"/></marker></defs>
     <rect class="n-grass" width="400" height="400"/>
     <rect class="n-road" x="154" y="154" width="92" height="92"/>${sides.map(side).join("")}
     ${round ? '<circle class="n-road" cx="200" cy="200" r="98"/><circle class="n-grass n-island" cx="200" cy="200" r="29"/>' : ""}
     ${tram ? '<path d="M0 170H400M0 184H400M0 216H400M0 230H400" stroke="#aeb8c8" stroke-width="2"/>' : ""}
     ${signs}
-    ${users.map(u => `<path class="n-arrow${u.what === "me" ? " me" : ""}" d="${wayOf(scene, u)}" marker-end="url(#nTip${u.what === "me" ? "Me" : ""})"/>`).join("")}
+    ${users.map(u => `<path class="n-arrow${u.what === "me" ? " me" : ""}" d="${wayOf(scene, u)}" marker-end="url(#${tip}${u.what === "me" ? "Me" : ""})"/>`).join("")}
     ${users.map(u => `<path class="n-way" id="n-way-${u.id}" d="${wayOf(scene, u, true)}"/>`).join("")}
     ${users.map(u => `<g id="n-${u.id}"><g class="n-body">${SHAPE[u.what]}</g><g class="n-number" hidden><circle r="12"/><text y="5" text-anchor="middle"></text></g></g>`).join("")}
   </svg>`;

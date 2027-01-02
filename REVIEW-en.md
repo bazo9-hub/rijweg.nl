@@ -26,6 +26,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | I18N.navSaved | Bewaard | Saved |
 | I18N.navScenes | Wie gaat eerst? | Who goes first? |
 | I18N.navArnhem | Rijden in Arnhem | Driving in Arnhem |
+| I18N.navMenu | Menu | Menu |
+| I18N.navLang | Taal | Language |
+| I18N.langHint | Deze site is er in 6 talen. Kies hier je taal. | This site is available in 6 languages. Choose yours here. |
 | I18N.countdownTitle | Op weg naar je examen | On the way to your exam |
 | I18N.countdownLine | Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet. | A small goal every day, so you know all the questions before you take your exam. |
 | I18N.dailyLine | Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij? | 10 questions every day, the same for everyone. How many days in a row can you manage? |
@@ -100,7 +103,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAM_TEXT.answered | Beantwoord | Answered |
 | EXAM_TEXT.unanswered | Niet beantwoord | Not answered |
 | EXAM_TEXT.toQuestions | Terug naar de vragen | Back to the questions |
-| EXAM_TEXT.practice | Dit is een oefenexamen van RijWeg NL, niet het officiële examen. Er is geen tijdslimiet. | This is a practice exam by RijWeg NL, not the official exam. There is no time limit. |
+| EXAM_TEXT.practice | Dit is een oefenexamen van RijWegTheorie.nl, niet het officiële examen. Er is geen tijdslimiet. | This is a practice exam by RijWegTheorie.nl, not the official exam. There is no time limit. |
 | EXAM_TEXT.yourAnswer | Jouw antwoord | Your answer |
 | EXAM_TEXT.rightAnswer | Goede antwoord | Correct answer |
 | EXAM_TEXT.why | Uitleg | Explanation |
@@ -167,11 +170,12 @@ Every text of the site in Dutch and in English. The translations are made by a m
 
 | Place | Dutch | English |
 | --- | --- | --- |
-| GAMES_TEXT.sub | Leer de rijtheorie terwijl je speelt. In elk spel verdien je punten. | Learn driving theory while you play. You earn points in every game. |
+| GAMES_TEXT.sub | Leer de rijtheorie terwijl je speelt. In de meeste spellen verdien je punten. | Learn driving theory while you play. You earn points in most games. |
 | GAMES_TEXT.play | Speel | Play |
 | GAMES_TEXT.none | Nog niet gespeeld | Not played yet |
 | GAMES_TEXT.levels | levels | levels |
 | GAMES_TEXT.signs | Je zit in de wegploeg. Lees de klus en hang het goede bord aan de paal. | You are in the road crew. Read the job and hang the right sign on the post. |
+| GAMES_TEXT.arnhem | Rijd zelf door Arnhem of een oefenwijk, met koppeling en versnellingspook. Dit spel geeft geen punten. | Drive through Arnhem or a practice district yourself, with a clutch and gear stick. This game gives no points. |
 
 ## SIGN_TEXT
 
@@ -462,9 +466,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 1 van 10 bij X | Picture of the result: 1 of 10 for X |
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 3 van 10 bij X | Picture of the result: 3 of 10 for X |
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 25 van 40 bij X | Picture of the result: 25 of 40 for X |
-| SHARE_TEXT.line | Ik had 1 van de 10 goed bij het oefenexamen ‘X’ op RijWeg NL. | I got 1 of 10 right in the practice exam ‘X’ on RijWeg NL. |
-| SHARE_TEXT.line | Ik had 3 van de 10 goed bij het oefenexamen ‘X’ op RijWeg NL. | I got 3 of 10 right in the practice exam ‘X’ on RijWeg NL. |
-| SHARE_TEXT.line | Ik had 25 van de 40 goed bij het oefenexamen ‘X’ op RijWeg NL. | I got 25 of 40 right in the practice exam ‘X’ on RijWeg NL. |
+| SHARE_TEXT.line | Ik had 1 van de 10 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | I got 1 of 10 right in the practice exam ‘X’ on RijWegTheorie.nl. |
+| SHARE_TEXT.line | Ik had 3 van de 10 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | I got 3 of 10 right in the practice exam ‘X’ on RijWegTheorie.nl. |
+| SHARE_TEXT.line | Ik had 25 van de 40 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | I got 25 of 40 right in the practice exam ‘X’ on RijWegTheorie.nl. |
 | SHARE_TEXT.foot | Oefen gratis voor je theorie-examen | Practise free for your theory exam |
 | SHARE_TEXT.file | rijweg-resultaat | rijweg-result |
 
@@ -536,7 +540,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | CERT_TEXT.title | Oefencertificaat | Practice certificate |
 | CERT_TEXT.text | Je hebt alle lessen gelezen en bent geslaagd voor alle examens. Maak je oefencertificaat als afbeelding om te downloaden. | You have read all the lessons and passed all the exams. Make your practice certificate as a picture to download. |
 | CERT_TEXT.todo | Lees alle lessen en slaag voor alle examens. Dan kun je een oefencertificaat downloaden. | Read all the lessons and pass all the exams. Then you can download a practice certificate. |
-| CERT_TEXT.notOfficial | Dit is een oefencertificaat van RijWeg NL, geen officieel document. | This is a practice certificate from RijWeg NL, not an official document. |
+| CERT_TEXT.notOfficial | Dit is een oefencertificaat van RijWegTheorie.nl, geen officieel document. | This is a practice certificate from RijWegTheorie.nl, not an official document. |
 | CERT_TEXT.make | Maak het certificaat | Make the certificate |
 | CERT_TEXT.name | Zet mijn bijnaam (1) op het certificaat | Put my nickname (1) on the certificate |
 | CERT_TEXT.name | Zet mijn bijnaam (3) op het certificaat | Put my nickname (3) on the certificate |
@@ -545,9 +549,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | CERT_TEXT.to | voor | for |
 | CERT_TEXT.done | Alle lessen gelezen en geslaagd voor alle oefenexamens | Read all the lessons and passed all the practice exams |
 | CERT_TEXT.on | Datum | Date |
-| CERT_TEXT.foot.0 | Dit is een oefencertificaat van RijWeg NL. | This is a practice certificate from RijWeg NL. |
+| CERT_TEXT.foot.0 | Dit is een oefencertificaat van RijWegTheorie.nl. | This is a practice certificate from RijWegTheorie.nl. |
 | CERT_TEXT.foot.1 | Het is geen officieel document en geen bewijs dat je bent geslaagd voor het theorie-examen. | It is not an official document and does not prove that you have passed the theory exam. |
-| CERT_TEXT.line | Ik heb alle lessen en oefenexamens van RijWeg NL afgerond. | I have finished all the lessons and practice exams on RijWeg NL. |
+| CERT_TEXT.line | Ik heb alle lessen en oefenexamens van RijWegTheorie.nl afgerond. | I have finished all the lessons and practice exams on RijWegTheorie.nl. |
 | CERT_TEXT.file | rijweg-oefencertificaat | rijweg-certificate |
 | CERT_TEXT.failed | Het certificaat maken is niet gelukt. Probeer het opnieuw. | Making the certificate did not work. Try again. |
 
@@ -680,7 +684,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | APP_TEXT.offline | Je bent offline. Lessen en examens werken gewoon, maar je account en de ranglijst hebben internet nodig. | You are offline. Lessons and exams still work, but your account and the leaderboard need internet. |
 | APP_TEXT.update | Er is een nieuwe versie van de site. | There is a new version of the site. |
 | APP_TEXT.reload | Vernieuwen | Refresh |
-| APP_TEXT.title | Zet RijWeg NL op je beginscherm | Put RijWeg NL on your home screen |
+| APP_TEXT.title | Zet RijWegTheorie.nl op je beginscherm | Put RijWegTheorie.nl on your home screen |
 | APP_TEXT.text | Open de site als een app en leer ook zonder internet. | Open the site like an app and learn without internet too. |
 | APP_TEXT.install | Zet op beginscherm | Add to home screen |
 | APP_TEXT.ios | Tik in je browser op Deel 1 en kies ‘Zet op beginscherm’. | Tap Share 1 in your browser and choose ‘Add to Home Screen’. |
@@ -699,7 +703,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | --- | --- | --- |
 | LEGAL.privacy.text.0 | Je kunt de hele website zonder account gebruiken. Er zijn geen advertenties en geen cookies. | You can use the whole website without an account. There are no advertisements and no cookies. |
 | LEGAL.privacy.text.1 | We gebruiken Umami, een privacyvriendelijk statistiekprogramma zonder cookies, om anonieme bezoeken te tellen (pagina, land, soort apparaat). In de statistieken staan geen persoonsgegevens en geen IP-adressen. | We use Umami, a privacy-friendly statistics program without cookies, to count anonymous visits (page, country, type of device). The statistics contain no personal data and no IP addresses. |
-| LEGAL.privacy.text.2 | Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto. | On your device we store: your language choice, that you have seen the short tour, day or night mode, your sound choice, and your points and progress (lesson parts you have read, your best exam and game results, and your stars). Without an account your points stay on your device only. We do not store your exam answers; they disappear when you close the page. We do store the questions you got wrong: on your device and, if you are signed in, in your own private account. For the game Sign crew we also store your sign book (which signs you know) and whether you play calmly, on your device. We store your progress in the daily challenge on your device and, if you are signed in, in your own private account. The same goes for your progress with the word cards, your exam date, which questions you got right, your badges, the questions and lesson parts you save with the star, the situations you got right in ‘Who goes first?’ and the model and colour of your car. |
+| LEGAL.privacy.text.2 | Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg en de taaltip hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto. | On your device we store: your language choice, that you have seen the short tour and the language tip, day or night mode, your sound choice, and your points and progress (lesson parts you have read, your best exam and game results, and your stars). Without an account your points stay on your device only. We do not store your exam answers; they disappear when you close the page. We do store the questions you got wrong: on your device and, if you are signed in, in your own private account. For the game Sign crew we also store your sign book (which signs you know) and whether you play calmly, on your device. We store your progress in the daily challenge on your device and, if you are signed in, in your own private account. The same goes for your progress with the word cards, your exam date, which questions you got right, your badges, the questions and lesson parts you save with the star, the situations you got right in ‘Who goes first?’ and the model and colour of your car. |
 | LEGAL.privacy.text.3 | Maak je een account, dan bewaren we ook: je e-mailadres om in te loggen, je bijnaam, je punten, je voortgang en, als je die geeft, je sterren voor de website. Je wachtwoord wordt verwerkt door Google; wij kunnen het niet zien. Meld je een fout, dan bewaren we je melding met je gebruikers-ID. | If you create an account, we also store: your email address for signing in, your nickname, your points, your progress and, if you give it, your star rating of the website. Your password is processed by Google; we cannot see it. If you report a mistake, we store your report with your user ID. |
 | LEGAL.privacy.text.4 | Je bijnaam en punten zijn openbaar: elke bezoeker ziet ze op de ranglijst. Je beoordeling (alleen het aantal sterren) bewaren we met je gebruikers-ID. De website toont alleen het gemiddelde, maar iemand met technische kennis kan losse beoordelingen lezen. Je e-mailadres en je voortgang zijn niet zichtbaar voor andere bezoekers. | Your nickname and points are public: every visitor sees them on the leaderboard. We store your rating (only the number of stars) with your user ID. The website shows only the average, but someone with technical knowledge can read individual ratings. Your email address and your progress are not visible to other visitors. |
 | LEGAL.privacy.text.5 | De accountgegevens staan bij Google Firebase. De inloggegevens (e-mailadres en wachtwoord) worden verwerkt in de Verenigde Staten. Je bijnaam, punten en voortgang staan in een Cloud Firestore-database op servers van Google in Europa (regio eur3). Als de ranglijst of de accountpagina laadt, maakt je browser verbinding met Google en krijgt Google je IP-adres. Meer uitleg: &lt;a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy bij Firebase&lt;/a>. | The account data is held at Google Firebase. The sign-in data (email address and password) is processed in the United States. Your nickname, points and progress are in a Cloud Firestore database on Google servers in Europe (region eur3). When the leaderboard or the account page loads, your browser connects to Google and Google receives your IP address. More information: &lt;a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy at Firebase&lt;/a>. |
@@ -707,10 +711,10 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | LEGAL.privacy.text.7 | De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen. | The website is hosted on GitHub Pages. GitHub processes your IP address to show and secure the website. |
 | LEGAL.privacy.text.8 | Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens. | You have rights under the privacy law (GDPR, in Dutch AVG) and can make a complaint to the Dutch data protection authority (Autoriteit Persoonsgegevens). |
 | LEGAL.privacy.text.9 | Heb je een vraag over je privacy of je gegevens? Mail naar {email}. | Do you have a question about your privacy or your data? Email {email}. |
-| LEGAL.terms.text.0 | RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWeg NL is a free website for practising on your own. We are not part of the CBR and our questions are not real exam questions. |
+| LEGAL.terms.text.0 | RijWegTheorie.nl is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWegTheorie.nl is a free website for practising on your own. We are not part of the CBR and our questions are not real exam questions. |
 | LEGAL.terms.text.1 | We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor. | We make the content with care, but it may contain mistakes. The law and the signs on the road always come first. |
 | LEGAL.terms.text.2 | Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing. | You are responsible for how you drive. As far as the law allows, we are not liable for damage caused by using the website. Dutch law applies. |
-| LEGAL.copyright.text.0 | © 2026 RijWeg NL. Neem de lessen, vragen en uitleg niet over zonder toestemming. | © 2026 RijWeg NL. Do not copy the lessons, questions and explanations without permission. |
+| LEGAL.copyright.text.0 | © {year} RijWegTheorie.nl. Neem de lessen, vragen en uitleg niet over zonder toestemming. | © {year} RijWegTheorie.nl. Do not copy the lessons, questions and explanations without permission. |
 | LEGAL.copyright.text.1 | De verkeersborden komen van Wikimedia Commons en zijn publiek domein. De rechten op de foto's liggen bij de makers. We gebruiken ze volgens de &lt;a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels-licentie&lt;/a> of de licentie die bij de foto staat. We hebben ze alleen verkleind. | The traffic signs come from Wikimedia Commons and are in the public domain. The rights to the photos belong to their makers. We use them under the &lt;a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels licence&lt;/a> or the licence given with the photo. We have only made them smaller. |
 | LEGAL.copyright.text.2 | Het lettertype is Readex Pro van The Readex Pro Project Authors, gratis onder de &lt;a href="fonts/OFL.txt">SIL Open Font License&lt;/a>. | The typeface is Readex Pro by The Readex Pro Project Authors, free under the &lt;a href="fonts/OFL.txt">SIL Open Font License&lt;/a>. |
 | LEGAL.copyright.credits | Makers van de foto's | Makers of the photos |

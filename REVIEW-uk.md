@@ -26,6 +26,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | I18N.navSaved | Bewaard | Збережене |
 | I18N.navScenes | Wie gaat eerst? | Хто їде першим? |
 | I18N.navArnhem | Rijden in Arnhem | Їзда в Арнемі |
+| I18N.navMenu | Menu | Меню |
+| I18N.navLang | Taal | Мова |
+| I18N.langHint | Deze site is er in 6 talen. Kies hier je taal. | Сайт доступний 6 мовами. Обери свою тут. |
 | I18N.countdownTitle | Op weg naar je examen | На шляху до іспиту |
 | I18N.countdownLine | Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet. | Щодня маленька ціль, щоб до іспиту ти знав усі запитання. |
 | I18N.dailyLine | Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij? | Щодня 10 запитань, однакових для всіх. Скільки днів поспіль ти протримаєшся? |
@@ -100,7 +103,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAM_TEXT.answered | Beantwoord | З відповіддю |
 | EXAM_TEXT.unanswered | Niet beantwoord | Без відповіді |
 | EXAM_TEXT.toQuestions | Terug naar de vragen | Назад до запитань |
-| EXAM_TEXT.practice | Dit is een oefenexamen van RijWeg NL, niet het officiële examen. Er is geen tijdslimiet. | Це пробний іспит RijWeg NL, а не офіційний. Обмеження часу немає. |
+| EXAM_TEXT.practice | Dit is een oefenexamen van RijWegTheorie.nl, niet het officiële examen. Er is geen tijdslimiet. | Це пробний іспит RijWegTheorie.nl, а не офіційний. Обмеження часу немає. |
 | EXAM_TEXT.yourAnswer | Jouw antwoord | Твоя відповідь |
 | EXAM_TEXT.rightAnswer | Goede antwoord | Правильна відповідь |
 | EXAM_TEXT.why | Uitleg | Пояснення |
@@ -167,11 +170,12 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 
 | Place | Dutch | Ukrainian |
 | --- | --- | --- |
-| GAMES_TEXT.sub | Leer de rijtheorie terwijl je speelt. In elk spel verdien je punten. | Вивчай теорію водіння граючи. У кожній грі ти заробляєш бали. |
+| GAMES_TEXT.sub | Leer de rijtheorie terwijl je speelt. In de meeste spellen verdien je punten. | Вивчай теорію водіння граючи. У більшості ігор ти заробляєш бали. |
 | GAMES_TEXT.play | Speel | Грати |
 | GAMES_TEXT.none | Nog niet gespeeld | Ще не грали |
 | GAMES_TEXT.levels | levels | рівнів |
 | GAMES_TEXT.signs | Je zit in de wegploeg. Lees de klus en hang het goede bord aan de paal. | Ти в бригаді дорожників. Прочитай завдання й повісь правильний знак на стовп. |
+| GAMES_TEXT.arnhem | Rijd zelf door Arnhem of een oefenwijk, met koppeling en versnellingspook. Dit spel geeft geen punten. | Проїдься Арнемом або навчальним районом, зі зчепленням і важелем передач. За цю гру балів не дають. |
 
 ## SIGN_TEXT
 
@@ -462,9 +466,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 1 van 10 bij X | Зображення з результатом: 1 з 10, X |
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 3 van 10 bij X | Зображення з результатом: 3 з 10, X |
 | SHARE_TEXT.alt | Afbeelding van het resultaat: 25 van 40 bij X | Зображення з результатом: 25 з 40, X |
-| SHARE_TEXT.line | Ik had 1 van de 10 goed bij het oefenexamen ‘X’ op RijWeg NL. | Мій результат: 1 з 10 у тренувальному іспиті «X» на RijWeg NL. |
-| SHARE_TEXT.line | Ik had 3 van de 10 goed bij het oefenexamen ‘X’ op RijWeg NL. | Мій результат: 3 з 10 у тренувальному іспиті «X» на RijWeg NL. |
-| SHARE_TEXT.line | Ik had 25 van de 40 goed bij het oefenexamen ‘X’ op RijWeg NL. | Мій результат: 25 з 40 у тренувальному іспиті «X» на RijWeg NL. |
+| SHARE_TEXT.line | Ik had 1 van de 10 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | Мій результат: 1 з 10 у тренувальному іспиті «X» на RijWegTheorie.nl. |
+| SHARE_TEXT.line | Ik had 3 van de 10 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | Мій результат: 3 з 10 у тренувальному іспиті «X» на RijWegTheorie.nl. |
+| SHARE_TEXT.line | Ik had 25 van de 40 goed bij het oefenexamen ‘X’ op RijWegTheorie.nl. | Мій результат: 25 з 40 у тренувальному іспиті «X» на RijWegTheorie.nl. |
 | SHARE_TEXT.foot | Oefen gratis voor je theorie-examen | Готуйся до теоретичного іспиту безкоштовно |
 | SHARE_TEXT.file | rijweg-resultaat | rijweg-rezultat |
 
@@ -536,7 +540,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | CERT_TEXT.title | Oefencertificaat | Тренувальний сертифікат |
 | CERT_TEXT.text | Je hebt alle lessen gelezen en bent geslaagd voor alle examens. Maak je oefencertificaat als afbeelding om te downloaden. | Ти прочитав усі уроки та склав усі іспити. Створи тренувальний сертифікат як зображення для завантаження. |
 | CERT_TEXT.todo | Lees alle lessen en slaag voor alle examens. Dan kun je een oefencertificaat downloaden. | Прочитай усі уроки та склади всі іспити. Тоді зможеш завантажити тренувальний сертифікат. |
-| CERT_TEXT.notOfficial | Dit is een oefencertificaat van RijWeg NL, geen officieel document. | Це тренувальний сертифікат RijWeg NL, а не офіційний документ. |
+| CERT_TEXT.notOfficial | Dit is een oefencertificaat van RijWegTheorie.nl, geen officieel document. | Це тренувальний сертифікат RijWegTheorie.nl, а не офіційний документ. |
 | CERT_TEXT.make | Maak het certificaat | Створити сертифікат |
 | CERT_TEXT.name | Zet mijn bijnaam (1) op het certificaat | Додати мій псевдонім (1) на сертифікат |
 | CERT_TEXT.name | Zet mijn bijnaam (3) op het certificaat | Додати мій псевдонім (3) на сертифікат |
@@ -545,9 +549,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | CERT_TEXT.to | voor | для |
 | CERT_TEXT.done | Alle lessen gelezen en geslaagd voor alle oefenexamens | Прочитано всі уроки та складено всі пробні іспити |
 | CERT_TEXT.on | Datum | Дата |
-| CERT_TEXT.foot.0 | Dit is een oefencertificaat van RijWeg NL. | Це тренувальний сертифікат RijWeg NL. |
+| CERT_TEXT.foot.0 | Dit is een oefencertificaat van RijWegTheorie.nl. | Це тренувальний сертифікат RijWegTheorie.nl. |
 | CERT_TEXT.foot.1 | Het is geen officieel document en geen bewijs dat je bent geslaagd voor het theorie-examen. | Це не офіційний документ і не підтвердження складання теоретичного іспиту. |
-| CERT_TEXT.line | Ik heb alle lessen en oefenexamens van RijWeg NL afgerond. | Я пройшов усі уроки та пробні іспити на RijWeg NL. |
+| CERT_TEXT.line | Ik heb alle lessen en oefenexamens van RijWegTheorie.nl afgerond. | Я пройшов усі уроки та пробні іспити на RijWegTheorie.nl. |
 | CERT_TEXT.file | rijweg-oefencertificaat | rijweg-sertyfikat |
 | CERT_TEXT.failed | Het certificaat maken is niet gelukt. Probeer het opnieuw. | Не вдалося створити сертифікат. Спробуй ще раз. |
 
@@ -680,7 +684,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | APP_TEXT.offline | Je bent offline. Lessen en examens werken gewoon, maar je account en de ranglijst hebben internet nodig. | Ти офлайн. Уроки та іспити працюють, але акаунт і таблиця лідерів потребують інтернету. |
 | APP_TEXT.update | Er is een nieuwe versie van de site. | Є нова версія сайту. |
 | APP_TEXT.reload | Vernieuwen | Оновити |
-| APP_TEXT.title | Zet RijWeg NL op je beginscherm | Додай RijWeg NL на головний екран |
+| APP_TEXT.title | Zet RijWegTheorie.nl op je beginscherm | Додай RijWegTheorie.nl на головний екран |
 | APP_TEXT.text | Open de site als een app en leer ook zonder internet. | Відкривай сайт як застосунок і навчайся навіть без інтернету. |
 | APP_TEXT.install | Zet op beginscherm | Додати на головний екран |
 | APP_TEXT.ios | Tik in je browser op Deel 1 en kies ‘Zet op beginscherm’. | Натисни у браузері «Поділитися» 1 і обери «На початковий екран». |
@@ -699,7 +703,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | --- | --- | --- |
 | LEGAL.privacy.text.0 | Je kunt de hele website zonder account gebruiken. Er zijn geen advertenties en geen cookies. | Усім сайтом можна користуватися без акаунта. Тут немає реклами та файлів cookie. |
 | LEGAL.privacy.text.1 | We gebruiken Umami, een privacyvriendelijk statistiekprogramma zonder cookies, om anonieme bezoeken te tellen (pagina, land, soort apparaat). In de statistieken staan geen persoonsgegevens en geen IP-adressen. | Ми використовуємо Umami — програму статистики без cookie, що поважає приватність, — для підрахунку анонімних відвідувань (сторінка, країна, тип пристрою). Статистика не містить персональних даних та IP-адрес. |
-| LEGAL.privacy.text.2 | Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto. | На твоєму пристрої ми зберігаємо: вибір мови, те, що ти бачив короткий огляд, денний або нічний режим, вибір звуку, а також бали й прогрес (прочитані частини уроків, найкращі результати іспитів та гри і зірки). Без акаунта бали залишаються лише на твоєму пристрої. Відповіді на іспитах ми не зберігаємо: вони зникають, коли ти закриваєш сторінку. Зберігаємо лише запитання, у яких ти помилився: на пристрої, а якщо ти увійшов — і у твоєму приватному акаунті. Для гри «Бригада знаків» ми також зберігаємо на пристрої книгу знаків (які знаки ти знаєш) і чи граєш ти у спокійному режимі. Прогрес у щоденному виклику зберігаємо на пристрої, а якщо ти увійшов — і у твоєму приватному акаунті. Те саме стосується прогресу з картками слів, дати іспиту, запитань із правильною відповіддю, відзнак, запитань і частин уроків, збережених зірочкою, ситуацій із правильною відповіддю в розділі «Хто їде першим?», а також моделі й кольору твого авто. |
+| LEGAL.privacy.text.2 | Op je apparaat bewaren we: je taalkeuze, dat je de korte uitleg en de taaltip hebt gezien, dag- of nachtmodus, je geluidskeuze, en je punten en voortgang (gelezen delen van lessen, je beste resultaten van examens en spel, en je sterren). Zonder account blijven je punten alleen op je apparaat. Je examenantwoorden bewaren we niet; ze verdwijnen als je de pagina sluit. Alleen de vragen die je fout had, bewaren we wel: op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Van het spel Bordenploeg bewaren we op je apparaat ook je bordenboek (welke borden je kent) en of je rustig speelt. Je voortgang in de dagelijkse uitdaging bewaren we op je apparaat en, als je bent ingelogd, in je eigen privéaccount. Dat geldt ook voor je voortgang met de woordkaarten, je examendatum, welke vragen je goed had, je badges, de vragen en lesonderdelen die je met de ster bewaart, de situaties die je goed had bij ‘Wie gaat eerst?’ en het model en de kleur van je auto. | На твоєму пристрої ми зберігаємо: вибір мови, те, що ти бачив короткий огляд і підказку про мову, денний або нічний режим, вибір звуку, а також бали й прогрес (прочитані частини уроків, найкращі результати іспитів та гри і зірки). Без акаунта бали залишаються лише на твоєму пристрої. Відповіді на іспитах ми не зберігаємо: вони зникають, коли ти закриваєш сторінку. Зберігаємо лише запитання, у яких ти помилився: на пристрої, а якщо ти увійшов — і у твоєму приватному акаунті. Для гри «Бригада знаків» ми також зберігаємо на пристрої книгу знаків (які знаки ти знаєш) і чи граєш ти у спокійному режимі. Прогрес у щоденному виклику зберігаємо на пристрої, а якщо ти увійшов — і у твоєму приватному акаунті. Те саме стосується прогресу з картками слів, дати іспиту, запитань із правильною відповіддю, відзнак, запитань і частин уроків, збережених зірочкою, ситуацій із правильною відповіддю в розділі «Хто їде першим?», а також моделі й кольору твого авто. |
 | LEGAL.privacy.text.3 | Maak je een account, dan bewaren we ook: je e-mailadres om in te loggen, je bijnaam, je punten, je voortgang en, als je die geeft, je sterren voor de website. Je wachtwoord wordt verwerkt door Google; wij kunnen het niet zien. Meld je een fout, dan bewaren we je melding met je gebruikers-ID. | Якщо ти створюєш акаунт, ми також зберігаємо: електронну адресу для входу, нікнейм, бали, прогрес і, якщо ти її поставиш, оцінку сайту. Пароль обробляє Google; ми його не бачимо. Якщо ти повідомляєш про помилку, ми зберігаємо повідомлення з твоїм ідентифікатором користувача. |
 | LEGAL.privacy.text.4 | Je bijnaam en punten zijn openbaar: elke bezoeker ziet ze op de ranglijst. Je beoordeling (alleen het aantal sterren) bewaren we met je gebruikers-ID. De website toont alleen het gemiddelde, maar iemand met technische kennis kan losse beoordelingen lezen. Je e-mailadres en je voortgang zijn niet zichtbaar voor andere bezoekers. | Твій нікнейм і бали публічні: кожен відвідувач бачить їх у таблиці лідерів. Оцінку (лише кількість зірок) ми зберігаємо з твоїм ідентифікатором користувача. Сайт показує лише середнє значення, але людина з технічними знаннями може прочитати окремі оцінки. Електронну адресу та прогрес інші відвідувачі не бачать. |
 | LEGAL.privacy.text.5 | De accountgegevens staan bij Google Firebase. De inloggegevens (e-mailadres en wachtwoord) worden verwerkt in de Verenigde Staten. Je bijnaam, punten en voortgang staan in een Cloud Firestore-database op servers van Google in Europa (regio eur3). Als de ranglijst of de accountpagina laadt, maakt je browser verbinding met Google en krijgt Google je IP-adres. Meer uitleg: &lt;a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacy bij Firebase&lt;/a>. | Дані акаунта зберігаються в Google Firebase. Дані для входу (електронна адреса та пароль) обробляються у Сполучених Штатах. Нікнейм, бали та прогрес містяться в базі даних Cloud Firestore на серверах Google у Європі (регіон eur3). Коли завантажується таблиця лідерів або сторінка акаунта, твій браузер з’єднується з Google, і Google отримує твою IP-адресу. Докладніше: &lt;a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">приватність у Firebase&lt;/a>. |
@@ -707,10 +711,10 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | LEGAL.privacy.text.7 | De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen. | Сайт розміщено на GitHub Pages. GitHub обробляє твою IP-адресу, щоб показувати й захищати сайт. |
 | LEGAL.privacy.text.8 | Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens. | Ти маєш права за законом про захист даних (GDPR, нідерландською AVG) і можеш подати скаргу до нідерландського органу із захисту даних (Autoriteit Persoonsgegevens). |
 | LEGAL.privacy.text.9 | Heb je een vraag over je privacy of je gegevens? Mail naar {email}. | Маєш запитання про приватність або свої дані? Напиши на {email}. |
-| LEGAL.terms.text.0 | RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWeg NL — безкоштовний сайт для самостійної підготовки. Ми не пов’язані з CBR, і наші запитання не є справжніми екзаменаційними. |
+| LEGAL.terms.text.0 | RijWegTheorie.nl is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWegTheorie.nl — безкоштовний сайт для самостійної підготовки. Ми не пов’язані з CBR, і наші запитання не є справжніми екзаменаційними. |
 | LEGAL.terms.text.1 | We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor. | Ми ретельно готуємо матеріали, але в них можуть бути помилки. Закон і знаки на дорозі завжди важливіші. |
 | LEGAL.terms.text.2 | Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing. | Ти сам відповідаєш за те, як їздиш. Наскільки це дозволяє закон, ми не несемо відповідальності за шкоду від користування сайтом. Застосовується нідерландське право. |
-| LEGAL.copyright.text.0 | © 2026 RijWeg NL. Neem de lessen, vragen en uitleg niet over zonder toestemming. | © 2026 RijWeg NL. Не копіюй уроки, запитання та пояснення без дозволу. |
+| LEGAL.copyright.text.0 | © {year} RijWegTheorie.nl. Neem de lessen, vragen en uitleg niet over zonder toestemming. | © {year} RijWegTheorie.nl. Не копіюй уроки, запитання та пояснення без дозволу. |
 | LEGAL.copyright.text.1 | De verkeersborden komen van Wikimedia Commons en zijn publiek domein. De rechten op de foto's liggen bij de makers. We gebruiken ze volgens de &lt;a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels-licentie&lt;/a> of de licentie die bij de foto staat. We hebben ze alleen verkleind. | Дорожні знаки взято з Wikimedia Commons, вони є суспільним надбанням. Права на фотографії належать їхнім авторам. Ми використовуємо їх за &lt;a href="https://www.pexels.com/license/" target="_blank" rel="noopener">ліцензією Pexels&lt;/a> або за ліцензією, указаною біля фото. Ми їх лише зменшили. |
 | LEGAL.copyright.text.2 | Het lettertype is Readex Pro van The Readex Pro Project Authors, gratis onder de &lt;a href="fonts/OFL.txt">SIL Open Font License&lt;/a>. | Шрифти: Readex Pro (The Readex Pro Project Authors) та Noto Sans (The Noto Project Authors), безкоштовні за &lt;a href="fonts/OFL.txt">SIL Open Font License&lt;/a>. |
 | LEGAL.copyright.credits | Makers van de foto's | Автори фотографій |
