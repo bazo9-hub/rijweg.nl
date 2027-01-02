@@ -94,6 +94,17 @@ footer { background: var(--blue-900); color: #cfe0ff; }
 footer .wrap { padding-block: var(--s5) var(--s4); }
 .foot-about strong { color: #fff; font-size: var(--t3); }
 .foot-about p { margin: 4px 0 0; }
+/* The contact icons, in the footer and on the contact page (contact.js) */
+.contact-icons { display: flex; flex-wrap: wrap; gap: 12px; margin: var(--s3) 0 0; padding: 0; list-style: none; }
+.contact-icons a {
+  display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 50%;
+  background: var(--surface); color: var(--link); transition: background .2s, border-color .2s;
+}
+.contact-icons a:hover { border-color: var(--orange); background: var(--blue-100); }
+.contact-icons .icon { width: 26px; height: 26px; vertical-align: 0; }
+.contact-icons .icon-youtube .detail { fill: var(--orange); }
+footer .contact-icons a { border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .06); color: #fff; }
+footer .contact-icons a:hover { border-color: var(--orange); background: rgba(255, 255, 255, .14); }
 .foot-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 16px; margin: var(--s4) 0; padding: 0; list-style: none; }
 .foot-links button {
   display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 10px; border: 0; border-radius: 10px;

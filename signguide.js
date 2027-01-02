@@ -28,8 +28,8 @@ const GUIDE_TYPES = [
 const guide = { type: null, find: "" }; // the chosen filter (null: all) and the text in the search box
 const guideBox = document.getElementById("v-bordenwijzer");
 
-// Searching ignores capitals, accents, Arabic vowel signs and the different forms of alif, ya and ta marbuta.
-const plain = text => text.toLowerCase().normalize("NFKD").replace(/\p{M}|ـ/gu, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").trim();
+// Searching ignores capitals, accents, Arabic vowel signs, the different forms of alif, ya, kaf and ta marbuta, and the half space of Persian.
+const plain = text => text.toLowerCase().normalize("NFKD").replace(/\p{M}|ـ/gu, "").replace(/[أإآٱ]/g, "ا").replace(/[ىی]/g, "ي").replace(/ک/g, "ك").replace(/\u200c/g, "").replace(/ة/g, "ه").trim();
 const wordsOfSigns = langs => Object.fromEntries([...Object.keys(SIGNS), ...Object.keys(MORE_SIGNS)].map(id => [id, plain(id + langs.map(l =>
   ` ${guideName(id, l)} ${SIGNS[id] ? SIGNS[id].q[l] : guideInfo(id, l)} ${GUIDE_TYPES.find(g => g.signs.includes(id))?.name[l]}`).join(" "))]));
 const guideIndex = {}; // language: the words of every sign in Dutch, Arabic and that language

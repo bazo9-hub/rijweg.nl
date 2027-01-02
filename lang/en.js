@@ -43,14 +43,14 @@ LANG_TEXTS.en = { texts: {
   "Korte vraag, kort antwoord": "Short question, short answer",
   "Tik op een vraag voor het antwoord.": "Tap a question to see the answer.",
   "Alle belangrijke vragen": "All important questions",
-  "Verkeerswoorden in vijf talen": "Traffic words in five languages",
+  "Verkeerswoorden in zes talen": "Traffic words in six languages",
   "Het Nederlandse woord, met de Arabische betekenis ernaast.": "The Dutch word, with the English meaning next to it.",
   "Alle woorden": "All words",
   "Ranglijst": "Leaderboard",
   "Verdien punten met lessen, examens en het spel. Iedereen ziet alleen je bijnaam en je punten.": "Earn points with lessons, exams and the game. Everyone sees only your nickname and your points.",
   "Een gratis website om te oefenen voor de Nederlandse rijtheorie.": "A free website to practise for the Dutch driving theory exam.",
-  "Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani) voor je theorie-examen B.": "Lessons, exams and important words in Dutch, Arabic, English, Ukrainian and Kurdish (Sorani) for your category B theory exam.",
-  "Binnenkort vind je hier hoe je contact met ons kunt opnemen.": "You will soon find out here how to contact us.",
+  "Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch voor je theorie-examen B.": "Lessons, exams and important words in Dutch, Arabic, English, Ukrainian, Kurdish (Sorani) and Persian for your category B theory exam.",
+  "Heb je een vraag? Neem contact met ons op.": "Do you have a question? Get in touch with us.",
   // EXAM_TEXT
   "vragen": "questions",
   "Start": "Start",
@@ -500,7 +500,7 @@ LANG_TEXTS.en = { texts: {
   "Korte uitleg": "Short tour",
   "Overslaan": "Skip",
   "Je vindt dit in het menu.": "You will find this in the menu.",
-  "Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani).": "Start here. The lessons explain the traffic rules in Dutch, Arabic, English, Ukrainian and Kurdish (Sorani).",
+  "Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch.": "Start here. The lessons explain the traffic rules in Dutch, Arabic, English, Ukrainian, Kurdish (Sorani) and Persian.",
   "Oefen met examenvragen. Bij elke vraag krijg je uitleg.": "Practise with exam questions. You get an explanation with every question.",
   "Een account is gratis en hoeft niet. Het bewaart je voortgang, zodat je op een ander apparaat verder kunt.": "An account is free and optional. It saves your progress so you can continue on another device.",
   "Je krijgt punten voor lessen, examens en spelletjes. Je punten en niveau staan op de pagina Account.": "You get points for lessons, exams and games. Your points and level are on the Account page.",
@@ -512,7 +512,7 @@ LANG_TEXTS.en = { texts: {
   "Open de site als een app en leer ook zonder internet.": "Open the site like an app and learn without internet too.",
   "Zet op beginscherm": "Add to home screen",
   // LEGAL_DATE
-  "Laatst bijgewerkt: 27 december 2026": "Last updated: 27 December 2026",
+  "Laatst bijgewerkt: 2 januari 2027": "Last updated: 2 January 2027",
   // LEGAL
   "Je kunt de hele website zonder account gebruiken. Er zijn geen advertenties en geen cookies.": "You can use the whole website without an account. There are no advertisements and no cookies.",
   "We gebruiken Umami, een privacyvriendelijk statistiekprogramma zonder cookies, om anonieme bezoeken te tellen (pagina, land, soort apparaat). In de statistieken staan geen persoonsgegevens en geen IP-adressen.": "We use Umami, a privacy-friendly statistics program without cookies, to count anonymous visits (page, country, type of device). The statistics contain no personal data and no IP addresses.",
@@ -523,6 +523,7 @@ LANG_TEXTS.en = { texts: {
   "Je account verwijderen: open Account, kies Verwijder mijn account en vul je wachtwoord in. We verwijderen dan meteen je bijnaam, punten, voortgang, beoordeling en je account met je e-mailadres. Reservekopieën van inloggegevens kunnen bij Google nog tot 180 dagen blijven bestaan. We bewaren je gegevens tot je je account verwijdert.": "Deleting your account: open Account, choose Delete my account and enter your password. We then immediately delete your nickname, points, progress, rating and your account with your email address. Backup copies of sign-in data can remain at Google for up to 180 days. We keep your data until you delete your account.",
   "De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen.": "The website is hosted on GitHub Pages. GitHub processes your IP address to show and secure the website.",
   "Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens.": "You have rights under the privacy law (GDPR, in Dutch AVG) and can make a complaint to the Dutch data protection authority (Autoriteit Persoonsgegevens).",
+  "Heb je een vraag over je privacy of je gegevens? Mail naar {email}.": "Do you have a question about your privacy or your data? Email {email}.",
   "RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen.": "RijWeg NL is a free website for practising on your own. We are not part of the CBR and our questions are not real exam questions.",
   "We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor.": "We make the content with care, but it may contain mistakes. The law and the signs on the road always come first.",
   "Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing.": "You are responsible for how you drive. As far as the law allows, we are not liable for damage caused by using the website. Dutch law applies.",
@@ -3402,6 +3403,7 @@ LANG_TEXTS.en = { texts: {
   "Toon deze vraag in het Engels": "Show this question in English",
   "Toon deze vraag in het Oekraïens": "Show this question in Ukrainian",
   "Toon deze vraag in het Koerdisch": "Show this question in Kurdish",
+  "Toon deze vraag in het Perzisch": "Show this question in Persian",
 }, answers: { "Inhalen": "Overtaking", "Zebrapad": "Zebra crossing", "Rotonde": "Roundabout" } };
 
 // Texts with a number or a name in them, and the situations of "Who goes first?" in words.

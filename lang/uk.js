@@ -43,14 +43,14 @@ LANG_TEXTS.uk = { texts: {
   "Korte vraag, kort antwoord": "Коротке запитання, коротка відповідь",
   "Tik op een vraag voor het antwoord.": "Торкнися запитання, щоб побачити відповідь.",
   "Alle belangrijke vragen": "Усі важливі запитання",
-  "Verkeerswoorden in vijf talen": "Дорожні слова п’ятьма мовами",
+  "Verkeerswoorden in zes talen": "Дорожні слова шістьма мовами",
   "Het Nederlandse woord, met de Arabische betekenis ernaast.": "Нідерландське слово, а поруч його значення українською.",
   "Alle woorden": "Усі слова",
   "Ranglijst": "Таблиця лідерів",
   "Verdien punten met lessen, examens en het spel. Iedereen ziet alleen je bijnaam en je punten.": "Заробляй бали за уроки, іспити та гру. Усі бачать лише твій нікнейм і бали.",
   "Een gratis website om te oefenen voor de Nederlandse rijtheorie.": "Безкоштовний сайт для підготовки до нідерландського іспиту з теорії водіння.",
-  "Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani) voor je theorie-examen B.": "Уроки, іспити та важливі слова нідерландською, арабською, англійською, українською та курдською (сорані) для теоретичного іспиту категорії B.",
-  "Binnenkort vind je hier hoe je contact met ons kunt opnemen.": "Незабаром тут з’явиться інформація, як з нами зв’язатися.",
+  "Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch voor je theorie-examen B.": "Уроки, іспити та важливі слова нідерландською, арабською, англійською, українською, курдською (сорані) та перською для теоретичного іспиту категорії B.",
+  "Heb je een vraag? Neem contact met ons op.": "Маєш запитання? Зв’яжися з нами.",
   // EXAM_TEXT
   "vragen": "запитань",
   "Start": "Почати",
@@ -500,7 +500,7 @@ LANG_TEXTS.uk = { texts: {
   "Korte uitleg": "Короткий огляд",
   "Overslaan": "Пропустити",
   "Je vindt dit in het menu.": "Це є в меню.",
-  "Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani).": "Почни звідси. Уроки пояснюють правила дорожнього руху нідерландською, арабською, англійською, українською та курдською (сорані).",
+  "Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch.": "Почни звідси. Уроки пояснюють правила дорожнього руху нідерландською, арабською, англійською, українською, курдською (сорані) та перською.",
   "Oefen met examenvragen. Bij elke vraag krijg je uitleg.": "Тренуйся на екзаменаційних запитаннях. До кожного є пояснення.",
   "Een account is gratis en hoeft niet. Het bewaart je voortgang, zodat je op een ander apparaat verder kunt.": "Акаунт безкоштовний і необов’язковий. Він зберігає твій прогрес, щоб продовжити на іншому пристрої.",
   "Je krijgt punten voor lessen, examens en spelletjes. Je punten en niveau staan op de pagina Account.": "Ти отримуєш бали за уроки, іспити та ігри. Бали й рівень показано на сторінці «Акаунт».",
@@ -512,7 +512,7 @@ LANG_TEXTS.uk = { texts: {
   "Open de site als een app en leer ook zonder internet.": "Відкривай сайт як застосунок і навчайся навіть без інтернету.",
   "Zet op beginscherm": "Додати на головний екран",
   // LEGAL_DATE
-  "Laatst bijgewerkt: 27 december 2026": "Останнє оновлення: 27 грудня 2026",
+  "Laatst bijgewerkt: 2 januari 2027": "Останнє оновлення: 2 січня 2027",
   // LEGAL
   "Je kunt de hele website zonder account gebruiken. Er zijn geen advertenties en geen cookies.": "Усім сайтом можна користуватися без акаунта. Тут немає реклами та файлів cookie.",
   "We gebruiken Umami, een privacyvriendelijk statistiekprogramma zonder cookies, om anonieme bezoeken te tellen (pagina, land, soort apparaat). In de statistieken staan geen persoonsgegevens en geen IP-adressen.": "Ми використовуємо Umami — програму статистики без cookie, що поважає приватність, — для підрахунку анонімних відвідувань (сторінка, країна, тип пристрою). Статистика не містить персональних даних та IP-адрес.",
@@ -523,6 +523,7 @@ LANG_TEXTS.uk = { texts: {
   "Je account verwijderen: open Account, kies Verwijder mijn account en vul je wachtwoord in. We verwijderen dan meteen je bijnaam, punten, voortgang, beoordeling en je account met je e-mailadres. Reservekopieën van inloggegevens kunnen bij Google nog tot 180 dagen blijven bestaan. We bewaren je gegevens tot je je account verwijdert.": "Видалення акаунта: відкрий «Акаунт», обери «Видалити мій акаунт» і введи пароль. Ми одразу видалимо нікнейм, бали, прогрес, оцінку та акаунт з електронною адресою. Резервні копії даних для входу можуть зберігатися в Google ще до 180 днів. Ми зберігаємо твої дані, доки ти не видалиш акаунт.",
   "De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen.": "Сайт розміщено на GitHub Pages. GitHub обробляє твою IP-адресу, щоб показувати й захищати сайт.",
   "Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens.": "Ти маєш права за законом про захист даних (GDPR, нідерландською AVG) і можеш подати скаргу до нідерландського органу із захисту даних (Autoriteit Persoonsgegevens).",
+  "Heb je een vraag over je privacy of je gegevens? Mail naar {email}.": "Маєш запитання про приватність або свої дані? Напиши на {email}.",
   "RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen.": "RijWeg NL — безкоштовний сайт для самостійної підготовки. Ми не пов’язані з CBR, і наші запитання не є справжніми екзаменаційними.",
   "We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor.": "Ми ретельно готуємо матеріали, але в них можуть бути помилки. Закон і знаки на дорозі завжди важливіші.",
   "Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing.": "Ти сам відповідаєш за те, як їздиш. Наскільки це дозволяє закон, ми не несемо відповідальності за шкоду від користування сайтом. Застосовується нідерландське право.",
@@ -3402,6 +3403,7 @@ LANG_TEXTS.uk = { texts: {
   "Toon deze vraag in het Engels": "Показати це запитання англійською",
   "Toon deze vraag in het Oekraïens": "Показати це запитання українською",
   "Toon deze vraag in het Koerdisch": "Показати це запитання курдською",
+  "Toon deze vraag in het Perzisch": "Показати це запитання перською",
 }, answers: { "Inhalen": "Обгін", "Zebrapad": "Зебра", "Rotonde": "Кільце" } };
 
 // Texts with a number or a name in them, and the situations of "Who goes first?" in words.

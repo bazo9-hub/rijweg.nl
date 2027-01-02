@@ -9,7 +9,8 @@ const LANGUAGES = {
   ar: { visible: true, name: "العربية", dir: "rtl", locale: "ar-u-nu-latn" },
   en: { visible: true, name: "English", dir: "ltr", locale: "en-GB" },
   uk: { visible: true, name: "Українська", dir: "ltr", locale: "uk", font: "Noto Sans" },
-  ckb: { visible: true, name: "کوردی (سۆرانی)", dir: "rtl", locale: "en-GB", font: "Noto Sans Arabic" }
+  ckb: { visible: true, name: "کوردی (سۆرانی)", dir: "rtl", locale: "en-GB", font: "Noto Sans Arabic" },
+  fa: { visible: true, name: "فارسی", dir: "rtl", locale: "fa-IR-u-ca-gregory-nu-latn", font: "Noto Sans Arabic" }
 };
 // The language that stands next to Dutch in the word list, on the word cards and in the sign guide.
 const wordLang = () => currentLang() === "nl" ? "ar" : currentLang();
@@ -27,8 +28,8 @@ function dateText(date, options) {
 const hideLanguages = () => [...document.getElementById("langPicker").options].forEach(option => { if (!LANGUAGES[option.value].visible) option.remove(); });
 hideLanguages();
 
-// English, Ukrainian and Kurdish have their own file (lang/texts.js). The chosen one is read here, before the rest of the site.
-if (/^(en|uk|ckb)$/.test(document.documentElement.lang) && LANGUAGES[document.documentElement.lang].visible)
+// English, Ukrainian, Kurdish and Persian have their own file (lang/texts.js). The chosen one is read here, before the rest of the site.
+if (/^(en|uk|ckb|fa)$/.test(document.documentElement.lang) && LANGUAGES[document.documentElement.lang].visible)
   document.write(`<script src="lang/${document.documentElement.lang}.js"><\/script>`);
 const loadLanguage = lang => new Promise(done => {
   const script = Object.assign(document.createElement("script"), { src: `lang/${lang}.js`, onload: () => done(true), onerror: () => { script.remove(); done(false); } });
@@ -46,12 +47,12 @@ const I18N = {
     examsTitle: "تدرّب على الأسئلة", examsLine: "اختر جواباً واقرأ السبب فوراً. بعدها ابدأ امتحاناً تدريبياً كاملاً.", examsBtn: "إلى الامتحانات",
     lessonsTitle: "اتبع اللوحات", lessonsLine: "اختر موضوعاً. كل لوحة تفتح درساً.", lessonsBtn: "كل الدروس",
     importantTitle: "سؤال قصير وجواب قصير", importantLine: "اضغط على السؤال لترى الجواب.", importantBtn: "كل الأسئلة المهمة",
-    wordsTitle: "كلمات الطريق بخمس لغات", wordsLine: "الكلمة الهولندية، ومعناها بالعربية بجانبها.", wordsBtn: "كل الكلمات",
+    wordsTitle: "كلمات الطريق بست لغات", wordsLine: "الكلمة الهولندية، ومعناها بالعربية بجانبها.", wordsBtn: "كل الكلمات",
     boardTitle: "لوحة المتصدرين", boardLine: "اجمع النقاط من الدروس والامتحانات واللعبة. الكل يرى الاسم المستعار والنقاط فقط.",
     footLine: "موقع مجاني للتدرّب على نظرية القيادة الهولندية.",
-    heroSub: "دروس وامتحانات وكلمات مهمة بالهولندية والعربية والإنجليزية والأوكرانية والكردية (السورانية)، للتحضير لامتحان الرخصة B.",
+    heroSub: "دروس وامتحانات وكلمات مهمة بالهولندية والعربية والإنجليزية والأوكرانية والكردية (السورانية) والفارسية، للتحضير لامتحان الرخصة B.",
     contactTitle: "تواصل معنا",
-    contactText: "ستتوفر طريقة التواصل معنا هنا قريباً."
+    contactText: "هل لديك سؤال؟ تواصل معنا."
   },
   nl: {
     navHome: "Home", navLessons: "Lessen", navExams: "Examens", navGame: "Spel", navGames: "Spelletjes", navAccount: "Account", navMistakes: "Mijn fouten oefenen", navDaily: "Dagelijkse uitdaging", navGuide: "Bordenwijzer", navMore: "Meer", navCards: "Woordkaarten", navDuel: "Daag een vriend uit", navSaved: "Bewaard", navScenes: "Wie gaat eerst?", navArnhem: "Rijden in Arnhem", countdownTitle: "Op weg naar je examen", countdownLine: "Elke dag een klein doel, zodat je alle vragen kent voordat je examen doet.", dailyLine: "Elke dag 10 vragen, voor iedereen dezelfde. Hoeveel dagen op rij haal jij?",
@@ -63,12 +64,12 @@ const I18N = {
     examsTitle: "Oefen met vragen", examsLine: "Kies een antwoord en lees meteen waarom. Begin daarna een heel oefenexamen.", examsBtn: "Naar de examens",
     lessonsTitle: "Volg de borden", lessonsLine: "Kies een onderwerp. Elk bord opent een les.", lessonsBtn: "Alle lessen",
     importantTitle: "Korte vraag, kort antwoord", importantLine: "Tik op een vraag voor het antwoord.", importantBtn: "Alle belangrijke vragen",
-    wordsTitle: "Verkeerswoorden in vijf talen", wordsLine: "Het Nederlandse woord, met de Arabische betekenis ernaast.", wordsBtn: "Alle woorden",
+    wordsTitle: "Verkeerswoorden in zes talen", wordsLine: "Het Nederlandse woord, met de Arabische betekenis ernaast.", wordsBtn: "Alle woorden",
     boardTitle: "Ranglijst", boardLine: "Verdien punten met lessen, examens en het spel. Iedereen ziet alleen je bijnaam en je punten.",
     footLine: "Een gratis website om te oefenen voor de Nederlandse rijtheorie.",
-    heroSub: "Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani) voor je theorie-examen B.",
+    heroSub: "Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch voor je theorie-examen B.",
     contactTitle: "Contact",
-    contactText: "Binnenkort vind je hier hoe je contact met ons kunt opnemen."
+    contactText: "Heb je een vraag? Neem contact met ons op."
   }
 };
 

@@ -51,14 +51,14 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | I18N.importantTitle | Korte vraag, kort antwoord | پرسیاری کورت، وەڵامی کورت |
 | I18N.importantLine | Tik op een vraag voor het antwoord. | دەست لە پرسیارێک بدە بۆ بینینی وەڵامەکەی. |
 | I18N.importantBtn | Alle belangrijke vragen | هەموو پرسیارە گرنگەکان |
-| I18N.wordsTitle | Verkeerswoorden in vijf talen | وشەکانی هاتوچۆ بە پێنج زمان |
+| I18N.wordsTitle | Verkeerswoorden in zes talen | وشەکانی هاتوچۆ بە شەش زمان |
 | I18N.wordsLine | Het Nederlandse woord, met de Arabische betekenis ernaast. | وشە هۆڵەندییەکە، و واتاکەی بە کوردی لە تەنیشتی. |
 | I18N.wordsBtn | Alle woorden | هەموو وشەکان |
 | I18N.boardTitle | Ranglijst | ڕیزبەندی یاریزانان |
 | I18N.boardLine | Verdien punten met lessen, examens en het spel. Iedereen ziet alleen je bijnaam en je punten. | بە وانە و تاقیکردنەوە و یاری خاڵ کۆ بکەرەوە. خەڵک تەنها نازناو و خاڵەکانت دەبینن. |
 | I18N.footLine | Een gratis website om te oefenen voor de Nederlandse rijtheorie. | ماڵپەڕێکی بێبەرامبەر بۆ ڕاهێنان بۆ تیۆری شۆفێری هۆڵەندا. |
-| I18N.heroSub | Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani) voor je theorie-examen B. | وانە و تاقیکردنەوە و وشەی گرنگ بە هۆڵەندی، عەرەبی، ئینگلیزی، ئۆکراینی و کوردی (سۆرانی) بۆ تاقیکردنەوەی تیۆری مۆڵەتی B. |
-| I18N.contactText | Binnenkort vind je hier hoe je contact met ons kunt opnemen. | بەم زووانە لێرە دەبینیت چۆن پەیوەندیمان پێوە بکەیت. |
+| I18N.heroSub | Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch voor je theorie-examen B. | وانە و تاقیکردنەوە و وشەی گرنگ بە هۆڵەندی، عەرەبی، ئینگلیزی، ئۆکراینی، کوردی (سۆرانی) و فارسی بۆ تاقیکردنەوەی تیۆری مۆڵەتی B. |
+| I18N.contactText | Heb je een vraag? Neem contact met ons op. | پرسیارت هەیە؟ پەیوەندیمان پێوە بکە. |
 
 ## EXAM_TEXT
 
@@ -90,6 +90,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAM_TEXT.inOther.en | Toon deze vraag in het Engels | ئەم پرسیارە بە ئینگلیزی پیشان بدە |
 | EXAM_TEXT.inOther.uk | Toon deze vraag in het Oekraïens | ئەم پرسیارە بە ئۆکراینی پیشان بدە |
 | EXAM_TEXT.inOther.ckb | Toon deze vraag in het Koerdisch | ئەم پرسیارە بە کوردی پیشان بدە |
+| EXAM_TEXT.inOther.fa | Toon deze vraag in het Perzisch | ئەم پرسیارە بە فارسی پیشان بدە |
 | EXAM_TEXT.time | Tijd | کات |
 | EXAM_TEXT.flag | Markeer om terug te kijken | نیشانەی بکە بۆ پێداچوونەوە |
 | EXAM_TEXT.flagged | Gemarkeerd | نیشانەکراوە |
@@ -667,7 +668,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | TOUR_TEXT.step | 3 van 10 | 3 لە 10 |
 | TOUR_TEXT.step | 25 van 40 | 25 لە 40 |
 | TOUR_TEXT.menu | Je vindt dit in het menu. | ئەمە لە لیستەکەدا دەدۆزیتەوە. |
-| TOUR_TEXT.tips.0.1 | Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani). | لێرەوە دەست پێ بکە. وانەکان یاساکانی هاتوچۆ بە هۆڵەندی، عەرەبی، ئینگلیزی، ئۆکراینی و کوردی (سۆرانی) ڕوون دەکەنەوە. |
+| TOUR_TEXT.tips.0.1 | Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch. | لێرەوە دەست پێ بکە. وانەکان یاساکانی هاتوچۆ بە هۆڵەندی، عەرەبی، ئینگلیزی، ئۆکراینی، کوردی (سۆرانی) و فارسی ڕوون دەکەنەوە. |
 | TOUR_TEXT.tips.1.1 | Oefen met examenvragen. Bij elke vraag krijg je uitleg. | بە پرسیارەکانی تاقیکردنەوە ڕاهێنان بکە. لەگەڵ هەر پرسیارێک ڕوونکردنەوە هەیە. |
 | TOUR_TEXT.tips.2.1 | Een account is gratis en hoeft niet. Het bewaart je voortgang, zodat je op een ander apparaat verder kunt. | هەژمار بێبەرامبەرە و پێویست نییە. پێشکەوتنەکەت هەڵدەگرێت بۆ ئەوەی لەسەر ئامێرێکی تر بەردەوام بیت. |
 | TOUR_TEXT.tips.3.1 | Je krijgt punten voor lessen, examens en spelletjes. Je punten en niveau staan op de pagina Account. | بۆ وانە و تاقیکردنەوە و یارییەکان خاڵ وەردەگریت. خاڵ و ئاستەکەت لە پەڕەی «هەژمار»ـە. |
@@ -690,7 +691,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 
 | Place | Dutch | Kurdish Sorani |
 | --- | --- | --- |
-| LEGAL_DATE | Laatst bijgewerkt: 27 december 2026 | دوایین نوێکردنەوە: 27ی کانوونی یەکەمی 2026 |
+| LEGAL_DATE | Laatst bijgewerkt: 2 januari 2027 | دوایین نوێکردنەوە: 2ی کانوونی دووەمی 2027 |
 
 ## LEGAL
 
@@ -705,6 +706,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | LEGAL.privacy.text.6 | Je account verwijderen: open Account, kies Verwijder mijn account en vul je wachtwoord in. We verwijderen dan meteen je bijnaam, punten, voortgang, beoordeling en je account met je e-mailadres. Reservekopieën van inloggegevens kunnen bij Google nog tot 180 dagen blijven bestaan. We bewaren je gegevens tot je je account verwijdert. | سڕینەوەی هەژمارەکەت: «هەژمار» بکەرەوە، «هەژمارەکەم بسڕەوە» هەڵبژێرە و وشەی نهێنیت بنووسە. ئەوکات یەکسەر نازناو، خاڵ، پێشکەوتن، هەڵسەنگاندن و هەژمارەکەت لەگەڵ ئیمەیڵەکەت دەسڕینەوە. کۆپی یەدەگی زانیاری چوونەژوورەوە لەوانەیە تا 180 ڕۆژ لای Google بمێنێتەوە. زانیارییەکانت هەڵدەگرین تا هەژمارەکەت دەسڕیتەوە. |
 | LEGAL.privacy.text.7 | De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen. | ماڵپەڕەکە لەسەر GitHub Pagesـە. GitHub ناونیشانی IPـت چارەسەر دەکات بۆ پیشاندان و پاراستنی ماڵپەڕەکە. |
 | LEGAL.privacy.text.8 | Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens. | بەپێی یاسای پاراستنی زانیاری (GDPR، بە هۆڵەندی AVG) مافت هەیە و دەتوانیت سکاڵا لای دەسەڵاتی پاراستنی زانیاری هۆڵەندا (Autoriteit Persoonsgegevens) تۆمار بکەیت. |
+| LEGAL.privacy.text.9 | Heb je een vraag over je privacy of je gegevens? Mail naar {email}. | پرسیارت دەربارەی تایبەتمەندی یان زانیارییەکانت هەیە؟ ئیمەیل بنێرە بۆ {email}. |
 | LEGAL.terms.text.0 | RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWeg NL ماڵپەڕێکی بێبەرامبەرە بۆ ڕاهێنانی خۆت. ئێمە سەر بە CBR نین و پرسیارەکانمان پرسیاری ڕاستەقینەی تاقیکردنەوە نین. |
 | LEGAL.terms.text.1 | We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor. | ناوەڕۆکەکە بە وریاییەوە ئامادە دەکەین، بەڵام لەوانەیە هەڵەی تێدا بێت. یاسا و تابلۆکانی سەر ڕێگا هەمیشە پێش دەکەون. |
 | LEGAL.terms.text.2 | Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing. | خۆت بەرپرسیاریت لە شێوازی لێخوڕینت. تا ئەو شوێنەی یاسا ڕێگە بدات، ئێمە بەرپرسیار نین لە زیانی بەکارهێنانی ماڵپەڕەکە. یاسای هۆڵەندا جێبەجێ دەکرێت. |

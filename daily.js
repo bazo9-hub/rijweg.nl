@@ -201,7 +201,7 @@ function streakBlock() {
   const txt = dailyText(), today = dutchDay();
   const week = [6, 5, 4, 3, 2, 1, 0].map(n => dayBefore(today, n)).map(day => {
     const date = new Date(day + "T12:00:00Z"), name = style => dateText(date, { weekday: style }), ok = dayDone(day);
-    return `<li class="${ok ? "ok" : ""} ${day === today ? "today" : ""}" aria-label="${name("long")}: ${ok ? txt.dayDone : txt.dayOpen}"><span aria-hidden="true">${currentLang() === "ar" ? name("narrow") : name("short")}</span><i>${ok ? icon("check") : ""}</i></li>`;
+    return `<li class="${ok ? "ok" : ""} ${day === today ? "today" : ""}" aria-label="${name("long")}: ${ok ? txt.dayDone : txt.dayOpen}"><span aria-hidden="true">${/^(ar|fa)$/.test(currentLang()) ? name("narrow") : name("short")}</span><i>${ok ? icon("check") : ""}</i></li>`;
   }).join("");
   return `<div class="d-streak">${flame(dayDone(today))}<p><strong>${streakNow()}</strong> <span>${txt.streak}</span></p><p class="d-longest">${icon("cup")} ${txt.longest}: <strong>${activeStreak().longest}</strong></p></div>
     <ul class="d-week">${week}</ul>`;

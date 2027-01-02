@@ -1,5 +1,5 @@
-// texts.js: runs in the page (run.ps1). Checks that every text of the site exists in all five languages and makes the REVIEW files.
-// Gives back { count, problems: [], reviews: { en, uk, ckb } }.
+// texts.js: runs in the page (run.ps1). Checks that every text of the site exists in all six languages and makes the REVIEW files.
+// Gives back { count, problems: [], reviews: { en, uk, ckb, fa } }.
 (async () => {
   const problems = [], reviews = {}, data = textData();
   for (const [name, file, key] of [["TEXT", "text", "TEXT"], ["LES", "les-text", "LES"], ["Situations in Arnhem", "situations", "SITUATIONS"], ["Situations in the practice district", "wijk-situations", "SITUATIONS"], ["CREDITS", "credits", "CREDITS"]])
@@ -32,11 +32,11 @@
   const cell = text => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\|/g, "\\|").replace(/\n/g, " ");
   const digits = text => (text.replace(/<[^>]*>/g, "").match(/\d+/g) || []).sort().join(" "), tags = text => (text.match(/<[^>]*>/g) || []).sort().join("");
   const people = Object.keys(SCENE_TEXT.nl.who).map(what => ({ what }));
-  const script = { en: /[a-z]/i, uk: /[а-яіїєґ]/i, ckb: /[\u0600-\u06ff]/ };
-  const strange = { en: /[\u0400-\u06ff]/, uk: /[ыэъё\u0600-\u06ff]/i, ckb: /[\u0400-\u04ffيكةىًٌٍّ]/ }; // Russian letters, and Arabic letters that Sorani writes in another way
-  const english = { en: "English", uk: "Ukrainian", ckb: "Kurdish Sorani" };
+  const script = { en: /[a-z]/i, uk: /[а-яіїєґ]/i, ckb: /[\u0600-\u06ff]/, fa: /[\u0600-\u06ff]/ };
+  const strange = { en: /[\u0400-\u06ff]/, uk: /[ыэъё\u0600-\u06ff]/i, ckb: /[\u0400-\u04ffيكةىًٌٍّ]/, fa: /[\u0400-\u04ffيكةىەڕڵێۆ٠-٩۰-۹]/ }; // Russian letters, and letters that Sorani or Persian writes in another way
+  const english = { en: "English", uk: "Ukrainian", ckb: "Kurdish Sorani", fa: "Persian" };
 
-  for (const lang of ["en", "uk", "ckb"]) {
+  for (const lang of ["en", "uk", "ckb", "fa"]) {
     if (!LANG_TEXTS[lang]) await loadLanguage(lang);
     const { texts, answers, functions, scene } = LANG_TEXTS[lang], used = new Set(), done = new Set(), out = [];
     const bad = (what, at, text) => problems.push(`${lang}: ${what} ${at}: ${String(text).slice(0, 160)}`);
@@ -65,6 +65,7 @@
         done.add(nl); used.add(nl);
         if (!own) { bad("missing", place, nl); continue; }
         if (tags(nl) !== tags(own)) bad("other HTML", place, own);
+        if (String(nl.match(/\{\w+\}/g)) !== String(own.match(/\{\w+\}/g))) bad("other {name}", place, own);
         // A word of the word list may explain itself with a speed. "Zone 30" stands in brackets behind its translation.
         if (!place.startsWith("WORDS.") && new Set(digits(nl).split(" ")).size !== new Set((digits(nl) + " " + digits(own)).trim().split(" ")).size || digits(nl).split(" ").some(n => n && !digits(own).split(" ").includes(n))) bad("other numbers", place, `${nl} => ${own}`);
         if (strange[lang].test(own.replace(/<[^>]*>/g, ""))) bad("strange letters", place, own);

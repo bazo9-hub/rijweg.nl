@@ -51,14 +51,14 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | I18N.importantTitle | Korte vraag, kort antwoord | Short question, short answer |
 | I18N.importantLine | Tik op een vraag voor het antwoord. | Tap a question to see the answer. |
 | I18N.importantBtn | Alle belangrijke vragen | All important questions |
-| I18N.wordsTitle | Verkeerswoorden in vijf talen | Traffic words in five languages |
+| I18N.wordsTitle | Verkeerswoorden in zes talen | Traffic words in six languages |
 | I18N.wordsLine | Het Nederlandse woord, met de Arabische betekenis ernaast. | The Dutch word, with the English meaning next to it. |
 | I18N.wordsBtn | Alle woorden | All words |
 | I18N.boardTitle | Ranglijst | Leaderboard |
 | I18N.boardLine | Verdien punten met lessen, examens en het spel. Iedereen ziet alleen je bijnaam en je punten. | Earn points with lessons, exams and the game. Everyone sees only your nickname and your points. |
 | I18N.footLine | Een gratis website om te oefenen voor de Nederlandse rijtheorie. | A free website to practise for the Dutch driving theory exam. |
-| I18N.heroSub | Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani) voor je theorie-examen B. | Lessons, exams and important words in Dutch, Arabic, English, Ukrainian and Kurdish (Sorani) for your category B theory exam. |
-| I18N.contactText | Binnenkort vind je hier hoe je contact met ons kunt opnemen. | You will soon find out here how to contact us. |
+| I18N.heroSub | Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch voor je theorie-examen B. | Lessons, exams and important words in Dutch, Arabic, English, Ukrainian, Kurdish (Sorani) and Persian for your category B theory exam. |
+| I18N.contactText | Heb je een vraag? Neem contact met ons op. | Do you have a question? Get in touch with us. |
 
 ## EXAM_TEXT
 
@@ -90,6 +90,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAM_TEXT.inOther.en | Toon deze vraag in het Engels | Show this question in English |
 | EXAM_TEXT.inOther.uk | Toon deze vraag in het Oekraïens | Show this question in Ukrainian |
 | EXAM_TEXT.inOther.ckb | Toon deze vraag in het Koerdisch | Show this question in Kurdish |
+| EXAM_TEXT.inOther.fa | Toon deze vraag in het Perzisch | Show this question in Persian |
 | EXAM_TEXT.time | Tijd | Time |
 | EXAM_TEXT.flag | Markeer om terug te kijken | Mark to review later |
 | EXAM_TEXT.flagged | Gemarkeerd | Marked |
@@ -667,7 +668,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | TOUR_TEXT.step | 3 van 10 | 3 of 10 |
 | TOUR_TEXT.step | 25 van 40 | 25 of 40 |
 | TOUR_TEXT.menu | Je vindt dit in het menu. | You will find this in the menu. |
-| TOUR_TEXT.tips.0.1 | Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani). | Start here. The lessons explain the traffic rules in Dutch, Arabic, English, Ukrainian and Kurdish (Sorani). |
+| TOUR_TEXT.tips.0.1 | Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch. | Start here. The lessons explain the traffic rules in Dutch, Arabic, English, Ukrainian, Kurdish (Sorani) and Persian. |
 | TOUR_TEXT.tips.1.1 | Oefen met examenvragen. Bij elke vraag krijg je uitleg. | Practise with exam questions. You get an explanation with every question. |
 | TOUR_TEXT.tips.2.1 | Een account is gratis en hoeft niet. Het bewaart je voortgang, zodat je op een ander apparaat verder kunt. | An account is free and optional. It saves your progress so you can continue on another device. |
 | TOUR_TEXT.tips.3.1 | Je krijgt punten voor lessen, examens en spelletjes. Je punten en niveau staan op de pagina Account. | You get points for lessons, exams and games. Your points and level are on the Account page. |
@@ -690,7 +691,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 
 | Place | Dutch | English |
 | --- | --- | --- |
-| LEGAL_DATE | Laatst bijgewerkt: 27 december 2026 | Last updated: 27 December 2026 |
+| LEGAL_DATE | Laatst bijgewerkt: 2 januari 2027 | Last updated: 2 January 2027 |
 
 ## LEGAL
 
@@ -705,6 +706,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | LEGAL.privacy.text.6 | Je account verwijderen: open Account, kies Verwijder mijn account en vul je wachtwoord in. We verwijderen dan meteen je bijnaam, punten, voortgang, beoordeling en je account met je e-mailadres. Reservekopieën van inloggegevens kunnen bij Google nog tot 180 dagen blijven bestaan. We bewaren je gegevens tot je je account verwijdert. | Deleting your account: open Account, choose Delete my account and enter your password. We then immediately delete your nickname, points, progress, rating and your account with your email address. Backup copies of sign-in data can remain at Google for up to 180 days. We keep your data until you delete your account. |
 | LEGAL.privacy.text.7 | De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen. | The website is hosted on GitHub Pages. GitHub processes your IP address to show and secure the website. |
 | LEGAL.privacy.text.8 | Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens. | You have rights under the privacy law (GDPR, in Dutch AVG) and can make a complaint to the Dutch data protection authority (Autoriteit Persoonsgegevens). |
+| LEGAL.privacy.text.9 | Heb je een vraag over je privacy of je gegevens? Mail naar {email}. | Do you have a question about your privacy or your data? Email {email}. |
 | LEGAL.terms.text.0 | RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWeg NL is a free website for practising on your own. We are not part of the CBR and our questions are not real exam questions. |
 | LEGAL.terms.text.1 | We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor. | We make the content with care, but it may contain mistakes. The law and the signs on the road always come first. |
 | LEGAL.terms.text.2 | Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing. | You are responsible for how you drive. As far as the law allows, we are not liable for damage caused by using the website. Dutch law applies. |

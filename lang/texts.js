@@ -1,6 +1,6 @@
 // texts.js
-// The other languages. Dutch and Arabic stand next to each other in the files of the site. English, Ukrainian and Kurdish
-// Sorani are in lang/en.js, lang/uk.js and lang/ckb.js, and only the file of the chosen language is loaded (i18n.js).
+// The other languages. Dutch and Arabic stand next to each other in the files of the site. English, Ukrainian, Kurdish
+// Sorani and Persian are in lang/en.js, lang/uk.js, lang/ckb.js and lang/fa.js, and only the file of the chosen language is loaded (i18n.js).
 //
 // A file in this folder fills LANG_TEXTS.<language> with:
 //   texts      { Dutch text: translation }. The Dutch text is the key: change a Dutch text and the old translation is no longer

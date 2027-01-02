@@ -51,14 +51,14 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | I18N.importantTitle | Korte vraag, kort antwoord | Коротке запитання, коротка відповідь |
 | I18N.importantLine | Tik op een vraag voor het antwoord. | Торкнися запитання, щоб побачити відповідь. |
 | I18N.importantBtn | Alle belangrijke vragen | Усі важливі запитання |
-| I18N.wordsTitle | Verkeerswoorden in vijf talen | Дорожні слова п’ятьма мовами |
+| I18N.wordsTitle | Verkeerswoorden in zes talen | Дорожні слова шістьма мовами |
 | I18N.wordsLine | Het Nederlandse woord, met de Arabische betekenis ernaast. | Нідерландське слово, а поруч його значення українською. |
 | I18N.wordsBtn | Alle woorden | Усі слова |
 | I18N.boardTitle | Ranglijst | Таблиця лідерів |
 | I18N.boardLine | Verdien punten met lessen, examens en het spel. Iedereen ziet alleen je bijnaam en je punten. | Заробляй бали за уроки, іспити та гру. Усі бачать лише твій нікнейм і бали. |
 | I18N.footLine | Een gratis website om te oefenen voor de Nederlandse rijtheorie. | Безкоштовний сайт для підготовки до нідерландського іспиту з теорії водіння. |
-| I18N.heroSub | Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani) voor je theorie-examen B. | Уроки, іспити та важливі слова нідерландською, арабською, англійською, українською та курдською (сорані) для теоретичного іспиту категорії B. |
-| I18N.contactText | Binnenkort vind je hier hoe je contact met ons kunt opnemen. | Незабаром тут з’явиться інформація, як з нами зв’язатися. |
+| I18N.heroSub | Lessen, examens en belangrijke woorden in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch voor je theorie-examen B. | Уроки, іспити та важливі слова нідерландською, арабською, англійською, українською, курдською (сорані) та перською для теоретичного іспиту категорії B. |
+| I18N.contactText | Heb je een vraag? Neem contact met ons op. | Маєш запитання? Зв’яжися з нами. |
 
 ## EXAM_TEXT
 
@@ -90,6 +90,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAM_TEXT.inOther.en | Toon deze vraag in het Engels | Показати це запитання англійською |
 | EXAM_TEXT.inOther.uk | Toon deze vraag in het Oekraïens | Показати це запитання українською |
 | EXAM_TEXT.inOther.ckb | Toon deze vraag in het Koerdisch | Показати це запитання курдською |
+| EXAM_TEXT.inOther.fa | Toon deze vraag in het Perzisch | Показати це запитання перською |
 | EXAM_TEXT.time | Tijd | Час |
 | EXAM_TEXT.flag | Markeer om terug te kijken | Позначити, щоб переглянути пізніше |
 | EXAM_TEXT.flagged | Gemarkeerd | Позначено |
@@ -667,7 +668,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | TOUR_TEXT.step | 3 van 10 | 3 з 10 |
 | TOUR_TEXT.step | 25 van 40 | 25 з 40 |
 | TOUR_TEXT.menu | Je vindt dit in het menu. | Це є в меню. |
-| TOUR_TEXT.tips.0.1 | Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens en Koerdisch (Sorani). | Почни звідси. Уроки пояснюють правила дорожнього руху нідерландською, арабською, англійською, українською та курдською (сорані). |
+| TOUR_TEXT.tips.0.1 | Begin hier. De lessen leggen de verkeersregels uit in het Nederlands, Arabisch, Engels, Oekraïens, Koerdisch (Sorani) en Perzisch. | Почни звідси. Уроки пояснюють правила дорожнього руху нідерландською, арабською, англійською, українською, курдською (сорані) та перською. |
 | TOUR_TEXT.tips.1.1 | Oefen met examenvragen. Bij elke vraag krijg je uitleg. | Тренуйся на екзаменаційних запитаннях. До кожного є пояснення. |
 | TOUR_TEXT.tips.2.1 | Een account is gratis en hoeft niet. Het bewaart je voortgang, zodat je op een ander apparaat verder kunt. | Акаунт безкоштовний і необов’язковий. Він зберігає твій прогрес, щоб продовжити на іншому пристрої. |
 | TOUR_TEXT.tips.3.1 | Je krijgt punten voor lessen, examens en spelletjes. Je punten en niveau staan op de pagina Account. | Ти отримуєш бали за уроки, іспити та ігри. Бали й рівень показано на сторінці «Акаунт». |
@@ -690,7 +691,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 
 | Place | Dutch | Ukrainian |
 | --- | --- | --- |
-| LEGAL_DATE | Laatst bijgewerkt: 27 december 2026 | Останнє оновлення: 27 грудня 2026 |
+| LEGAL_DATE | Laatst bijgewerkt: 2 januari 2027 | Останнє оновлення: 2 січня 2027 |
 
 ## LEGAL
 
@@ -705,6 +706,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | LEGAL.privacy.text.6 | Je account verwijderen: open Account, kies Verwijder mijn account en vul je wachtwoord in. We verwijderen dan meteen je bijnaam, punten, voortgang, beoordeling en je account met je e-mailadres. Reservekopieën van inloggegevens kunnen bij Google nog tot 180 dagen blijven bestaan. We bewaren je gegevens tot je je account verwijdert. | Видалення акаунта: відкрий «Акаунт», обери «Видалити мій акаунт» і введи пароль. Ми одразу видалимо нікнейм, бали, прогрес, оцінку та акаунт з електронною адресою. Резервні копії даних для входу можуть зберігатися в Google ще до 180 днів. Ми зберігаємо твої дані, доки ти не видалиш акаунт. |
 | LEGAL.privacy.text.7 | De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen. | Сайт розміщено на GitHub Pages. GitHub обробляє твою IP-адресу, щоб показувати й захищати сайт. |
 | LEGAL.privacy.text.8 | Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens. | Ти маєш права за законом про захист даних (GDPR, нідерландською AVG) і можеш подати скаргу до нідерландського органу із захисту даних (Autoriteit Persoonsgegevens). |
+| LEGAL.privacy.text.9 | Heb je een vraag over je privacy of je gegevens? Mail naar {email}. | Маєш запитання про приватність або свої дані? Напиши на {email}. |
 | LEGAL.terms.text.0 | RijWeg NL is een gratis website om zelf te oefenen. We horen niet bij het CBR en onze vragen zijn geen echte examenvragen. | RijWeg NL — безкоштовний сайт для самостійної підготовки. Ми не пов’язані з CBR, і наші запитання не є справжніми екзаменаційними. |
 | LEGAL.terms.text.1 | We maken de inhoud met zorg, maar er kunnen fouten in staan. De wet en de borden op de weg gaan altijd voor. | Ми ретельно готуємо матеріали, але в них можуть бути помилки. Закон і знаки на дорозі завжди важливіші. |
 | LEGAL.terms.text.2 | Je bent zelf verantwoordelijk voor hoe je rijdt. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor schade door het gebruik van de website. Het Nederlandse recht is van toepassing. | Ти сам відповідаєш за те, як їздиш. Наскільки це дозволяє закон, ми не несемо відповідальності за шкоду від користування сайтом. Застосовується нідерландське право. |

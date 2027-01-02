@@ -1,7 +1,8 @@
 // legal.js
 // The pages in the footer: privacy, terms of use and copyright.
 // Update the privacy page when the site starts to use a form, statistics, advertising or cookies.
-const LEGAL_DATE = { ar: "آخر تحديث: 27 ديسمبر 2026", nl: "Laatst bijgewerkt: 27 december 2026" };
+// {email} becomes the address of the site (contact.js).
+const LEGAL_DATE = { ar: "آخر تحديث: 2 يناير 2027", nl: "Laatst bijgewerkt: 2 januari 2027" };
 
 const LEGAL = {
   privacy: {
@@ -16,7 +17,8 @@ const LEGAL = {
         "نحفظ بيانات الحساب لدى Google Firebase. بيانات تسجيل الدخول (البريد الإلكتروني وكلمة السر) تُعالج في الولايات المتحدة. الاسم المستعار والنقاط والتقدم محفوظة في قاعدة بيانات Cloud Firestore على خوادم Google في أوروبا (المنطقة eur3). عند تحميل لوحة المتصدرين أو صفحة الحساب يتصل متصفحك بـ Google، فيصل إليها عنوان IP الخاص بك. التفاصيل: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">خصوصية Firebase</a>.",
         "لحذف حسابك: افتح «حسابي»، اضغط «احذف حسابي»، واكتب كلمة السر. نحذف فوراً اسمك المستعار ونقاطك وتقدمك وتقييمك وحسابك مع بريدك الإلكتروني. قد تبقى نسخ احتياطية من بيانات تسجيل الدخول لدى Google حتى 180 يوماً. نحفظ بياناتك إلى أن تحذف حسابك.",
         "الموقع مستضاف على GitHub Pages. تعالج GitHub عنوان IP الخاص بك لعرض الموقع وحمايته.",
-        "لديك حقوق حسب قانون الخصوصية (AVG)، ويمكنك تقديم شكوى إلى Autoriteit Persoonsgegevens."
+        "لديك حقوق حسب قانون الخصوصية (AVG)، ويمكنك تقديم شكوى إلى Autoriteit Persoonsgegevens.",
+        "هل لديك سؤال عن خصوصيتك أو بياناتك؟ راسلنا على {email}."
       ]
     },
     nl: {
@@ -30,7 +32,8 @@ const LEGAL = {
         "De accountgegevens staan bij Google Firebase. De inloggegevens (e-mailadres en wachtwoord) worden verwerkt in de Verenigde Staten. Je bijnaam, punten en voortgang staan in een Cloud Firestore-database op servers van Google in Europa (regio eur3). Als de ranglijst of de accountpagina laadt, maakt je browser verbinding met Google en krijgt Google je IP-adres. Meer uitleg: <a href=\"https://firebase.google.com/support/privacy\" target=\"_blank\" rel=\"noopener\">privacy bij Firebase</a>.",
         "Je account verwijderen: open Account, kies Verwijder mijn account en vul je wachtwoord in. We verwijderen dan meteen je bijnaam, punten, voortgang, beoordeling en je account met je e-mailadres. Reservekopieën van inloggegevens kunnen bij Google nog tot 180 dagen blijven bestaan. We bewaren je gegevens tot je je account verwijdert.",
         "De website staat op GitHub Pages. GitHub verwerkt je IP-adres om de website te tonen en te beveiligen.",
-        "Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens."
+        "Je hebt rechten volgens de privacywet (AVG) en kunt een klacht indienen bij de Autoriteit Persoonsgegevens.",
+        "Heb je een vraag over je privacy of je gegevens? Mail naar {email}."
       ]
     }
   },
@@ -95,7 +98,7 @@ function renderLegal() {
       </details>` : "";
     document.getElementById("v-" + name).innerHTML = `
       <h1>${title}</h1>
-      ${text.map(p => `<p>${p}</p>`).join("")}
+      ${text.map(p => `<p>${p.replace("{email}", `<bdi dir="ltr">${contactAddress()}</bdi>`)}</p>`).join("")}
       ${list}
       ${credits ? signCredits(lang) : ""}
       <p class="small">${LEGAL_DATE[lang]}</p>`;
