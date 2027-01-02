@@ -1487,9 +1487,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.0.title | Examen Voorrang | Іспит: перевага в русі (voorrang) |
 | EXAMS.0.questions.0.q | Kruispunt zonder borden of lichten. Er komt een auto van rechts. Wat doe je? | Перехрестя без знаків і світлофорів. Праворуч наближається автомобіль. Що ти робиш? |
 | EXAMS.0.questions.0.o.0 | Eerst doorrijden | Проїхати першим |
-| EXAMS.0.questions.0.o.1 | Voorrang verlenen | Дати дорогу (voorrang verlenen) |
+| EXAMS.0.questions.0.o.1 | Voorrang verlenen | Дати дорогу |
 | EXAMS.0.questions.0.o.2 | Toeteren | Посигналити |
-| EXAMS.0.questions.0.e | Op een kruispunt zonder borden geldt: bestuurders van rechts hebben voorrang. | На перехресті без знаків діє правило: водії, що наближаються праворуч, мають перевагу (voorrang). |
+| EXAMS.0.questions.0.e | Op een kruispunt zonder borden geldt: bestuurders van rechts hebben voorrang. | На перехресті без знаків діє правило: водії, що наближаються праворуч, мають перевагу (voorrang). Нідерландською: дати дорогу = voorrang verlenen. |
 | EXAMS.0.questions.1.q | Haaientanden op het wegdek voor je. Wat betekent dat? | Перед тобою на дорозі «акулячі зуби» (haaientanden). Що це означає? |
 | EXAMS.0.questions.1.o.0 | Ik heb voorrang | Я маю перевагу |
 | EXAMS.0.questions.1.o.1 | Ik moet voorrang verlenen | Я мушу дати дорогу |
@@ -1501,7 +1501,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.0.questions.2.o.2 | Doorrijden want het is rustig | Їхати далі, бо нікого немає |
 | EXAMS.0.questions.2.e | Bij een stopbord moet je altijd helemaal stoppen, ook als je niemand ziet. Daarna verleen je voorrang en rijd je verder. | Біля знака «Стоп» завжди треба повністю зупинитися, навіть якщо нікого не видно. Потім дай дорогу і їдь далі. |
 | EXAMS.0.questions.3.q | Wat betekent een geel ruitvormig bord met witte rand? | Що означає жовтий ромбоподібний знак із білою облямівкою? |
-| EXAMS.0.questions.3.o.0 | Je rijdt op een voorrangsweg | Ти на головній дорозі (voorrangsweg) |
+| EXAMS.0.questions.3.o.0 | Je rijdt op een voorrangsweg | Ти на головній дорозі |
 | EXAMS.0.questions.3.o.1 | Verboden in te rijden | В’їзд заборонено |
 | EXAMS.0.questions.3.o.2 | Einde van de weg | Кінець дороги |
 | EXAMS.0.questions.3.e | Het gele ruitvormige bord staat langs een voorrangsweg. Verkeer van de zijwegen moet jou voor laten gaan. | Жовтий ромб стоїть уздовж головної дороги (voorrangsweg). Транспорт із бічних доріг мусить тебе пропустити. |
@@ -1551,7 +1551,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.0.questions.14.e | Binnen de bebouwde kom moet je een bus die richting aangeeft de gelegenheid geven om van de halte weg te rijden. | У населеному пункті ти мусиш дати автобусу з увімкненим поворотником від’їхати від зупинки. |
 | EXAMS.0.questions.15.q | Voetgangers willen oversteken op een zebrapad. Wat doe je? | Пішоходи хочуть перейти по зебрі. Що ти робиш? |
 | EXAMS.0.questions.15.o.0 | Snel doorrijden | Швидко проїхати |
-| EXAMS.0.questions.15.e | Bij een zebrapad laat je voetgangers voorgaan die oversteken of duidelijk willen oversteken. | На зебрі (zebrapad) пропускай пішоходів, які переходять або явно хочуть перейти. |
+| EXAMS.0.questions.15.e | Bij een zebrapad laat je voetgangers voorgaan die oversteken of duidelijk willen oversteken. | На зебрі (zebrapad) пропускай пішоходів, які переходять або явно хочуть перейти. Нідерландською: дати дорогу = voorrang verlenen. |
 | EXAMS.0.questions.16.q | Geldt voorrang van rechts in een 30-zone? | Чи діє перевага праворуч у зоні 30? |
 | EXAMS.0.questions.16.o.0 | Ja, tenzij borden iets anders aangeven | Так, якщо знаки не вказують інше |
 | EXAMS.0.questions.16.o.1 | Nee, nooit | Ні, ніколи |
@@ -1559,7 +1559,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.0.questions.16.e | Een 30-zone verandert alleen de snelheid, niet de voorrang. Bestuurders van rechts hebben voorrang, tenzij borden anders aangeven. | Зона 30 змінює лише швидкість, а не перевагу. Водії праворуч мають перевагу, якщо знаки не вказують інше. |
 | EXAMS.0.questions.17.q | Je slaat rechtsaf op groen en een fietser gaat rechtdoor op groen. Wat doe je? | Ти повертаєш праворуч на зелене, а велосипедист їде прямо на зелене. Що ти робиш? |
 | EXAMS.0.questions.17.o.2 | Wachten tot rood | Чекати до червоного |
-| EXAMS.0.questions.17.e | Ook bij groen geldt de regel voor afslaan: verkeer dat op dezelfde weg rechtdoor gaat, gaat voor. | На зелене теж діє правило повороту: перевагу має той, хто їде прямо тією самою дорогою. |
+| EXAMS.0.questions.17.e | Ook bij groen geldt de regel voor afslaan: verkeer dat op dezelfde weg rechtdoor gaat, gaat voor. | На зелене теж діє правило повороту: перевагу має той, хто їде прямо тією самою дорогою. Нідерландською: дати дорогу = voorrang verlenen. |
 | EXAMS.0.questions.18.q | Wat betekent het bord einde voorrangsweg? | Що означає знак «кінець головної дороги» (einde voorrangsweg)? |
 | EXAMS.0.questions.18.o.0 | Ik houd voorrang | Я зберігаю перевагу |
 | EXAMS.0.questions.18.o.1 | Voorrang van rechts geldt weer, tenzij borden anders aangeven | Знову діє перевага праворуч, якщо знаки не вказують інше |
@@ -1567,11 +1567,11 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.0.questions.18.e | Na dit bord rijd je niet meer op een voorrangsweg. Bestuurders van rechts hebben weer voorrang, tenzij borden iets anders aangeven. | Після цього знака ти вже не на головній дорозі. Водії праворуч знову мають перевагу, якщо знаки не вказують інше. |
 | EXAMS.0.questions.19.q | Wat betekent een omgekeerde witte driehoek met rode rand? | Що означає перевернутий білий трикутник із червоною облямівкою? |
 | EXAMS.0.questions.19.o.1 | Gevaar voor je | Попереду небезпека |
-| EXAMS.0.questions.19.o.2 | Inhaalverbod | Обгін заборонено (inhaalverbod) |
-| EXAMS.0.questions.19.e | De omgekeerde driehoek betekent dat je bestuurders op de kruisende weg voorrang verleent. Bij een waarschuwing wijst de punt omhoog. | Перевернутий трикутник означає, що ти даєш дорогу водіям на дорозі, яку перетинаєш. На попереджувальному знаку вершина вгорі. |
+| EXAMS.0.questions.19.o.2 | Inhaalverbod | Обгін заборонено |
+| EXAMS.0.questions.19.e | De omgekeerde driehoek betekent dat je bestuurders op de kruisende weg voorrang verleent. Bij een waarschuwing wijst de punt omhoog. | Перевернутий трикутник означає, що ти даєш дорогу водіям на дорозі, яку перетинаєш. На попереджувальному знаку вершина вгорі. Нідерландською: дати дорогу = voorrang verlenen. |
 | EXAMS.0.questions.20.q | Je rijdt van een erf de straat op. Wat doe je? | Ти виїжджаєш із житлової зони (erf) на вулицю. Що ти робиш? |
 | EXAMS.0.questions.20.o.2 | Doorrijden als ik richting aangeef | Їхати, якщо я ввімкнув поворотник |
-| EXAMS.0.questions.20.e | Een erf verlaat je meestal via een uitrit. Dat is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. | Із житлової зони (erf) зазвичай виїжджають через виїзд (uitrit). Це особливий маневр, тож ти пропускаєш увесь інший транспорт. |
+| EXAMS.0.questions.20.e | Een erf verlaat je meestal via een uitrit. Dat is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. | Із житлової зони (erf) зазвичай виїжджають через виїзд (uitrit). Це особливий маневр, тож ти пропускаєш увесь інший транспорт. Нідерландською: дати дорогу = voorrang verlenen. |
 | EXAMS.0.questions.21.q | Je rijdt op een weg met geel ruitbord en er komt een auto van rechts. Wie heeft voorrang? | Ти на дорозі з жовтим ромбом, а праворуч наближається автомобіль. Хто має перевагу? |
 | EXAMS.0.questions.21.e | Het gele ruitvormige bord betekent dat je op een voorrangsweg rijdt. Dat bord gaat boven de regel van rechts. | Жовтий ромб означає, що ти на головній дорозі (voorrangsweg). Цей знак важливіший за правило «праворуч». |
 | EXAMS.0.questions.22.q | Waar stop je bij een stopbord met een stopstreep? | Де ти зупиняєшся біля знака «Стоп» зі стоп-лінією (stopstreep)? |
@@ -1634,7 +1634,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.0.questions.36.o.1 | Snel oversteken | Швидко переїхати |
 | EXAMS.0.questions.36.e | Rood knipperlicht bij een overweg betekent stop. Er nadert een trein en die kan niet op tijd stoppen. | Червоне миготливе світло на переїзді (overweg) означає «стій». Наближається поїзд, і він не може вчасно зупинитися. |
 | EXAMS.0.questions.37.q | Je slaat rechtsaf en voetgangers steken de weg over die je inslaat. Wat doe je? | Ти повертаєш праворуч, а пішоходи переходять дорогу, на яку ти повертаєш. Що ти робиш? |
-| EXAMS.0.questions.37.e | Als je afslaat, laat je voetgangers voorgaan die rechtdoor lopen en de zijstraat oversteken. | Повертаючи, ти пропускаєш пішоходів, які йдуть прямо й переходять бічну вулицю. |
+| EXAMS.0.questions.37.e | Als je afslaat, laat je voetgangers voorgaan die rechtdoor lopen en de zijstraat oversteken. | Повертаючи, ти пропускаєш пішоходів, які йдуть прямо й переходять бічну вулицю. Нідерландською: дати дорогу = voorrang verlenen. |
 | EXAMS.0.questions.38.q | Een andere bestuurder knippert met zijn lichten om jou voor te laten gaan. Wat doe je? | Інший водій блимає фарами, щоб пропустити тебе. Що ти робиш? |
 | EXAMS.0.questions.38.o.0 | Eerst controleren of het veilig is en dan doorrijden | Спершу перевірити, чи безпечно, а потім їхати |
 | EXAMS.0.questions.38.o.1 | Direct doorrijden | Одразу їхати |
@@ -1645,11 +1645,11 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.0.questions.39.o.1 | Eerst oversteken | Проїхати першим |
 | EXAMS.0.questions.39.e | Volgens het bord gaat de tegenligger voor. Pas als de brug vrij is, mag jij rijden. | За знаком перевагу має зустрічний. Ти можеш їхати, лише коли міст вільний. |
 | EXAMS.0.questions.40.q | Hoe ga je op een erf met voetgangers om? | Як поводитися з пішоходами в житловій зоні (erf)? |
-| EXAMS.0.questions.40.o.0 | Stapvoets rijden en rekening houden met voetgangers op de weg | Їхати зі швидкістю пішохода (stapvoets) і зважати на пішоходів на дорозі |
-| EXAMS.0.questions.40.e | Op een erf mogen voetgangers de hele breedte van de weg gebruiken en rijd je maximaal 15 km/u. | У житловій зоні (erf) пішоходи можуть користуватися всією шириною дороги, а швидкість — не більше ніж 15 км/год. |
+| EXAMS.0.questions.40.o.0 | Stapvoets rijden en rekening houden met voetgangers op de weg | Їхати зі швидкістю пішохода і зважати на пішоходів на дорозі |
+| EXAMS.0.questions.40.e | Op een erf mogen voetgangers de hele breedte van de weg gebruiken en rijd je maximaal 15 km/u. | У житловій зоні (erf) пішоходи можуть користуватися всією шириною дороги, а швидкість — не більше ніж 15 км/год. Нідерландською: швидкість пішохода = stapvoets. |
 | EXAMS.0.questions.41.q | Een auto voor je staat stil bij een zebrapad. Wat doe je? | Автомобіль перед тобою стоїть біля зебри. Що ти робиш? |
 | EXAMS.0.questions.41.o.0 | Niet inhalen | Не обганяти |
-| EXAMS.0.questions.41.e | Inhalen vlak voor of op een zebrapad is verboden. Achter de stilstaande auto kan een voetganger oversteken. | Обгін перед зеброю або на ній заборонено. За автомобілем, що стоїть, може переходити пішохід. |
+| EXAMS.0.questions.41.e | Inhalen vlak voor of op een zebrapad is verboden. Achter de stilstaande auto kan een voetganger oversteken. | Обгін перед зеброю або на ній заборонено. За автомобілем, що стоїть, може переходити пішохід. Нідерландською: обгін = inhalen. |
 | EXAMS.0.questions.42.q | Hoe nader je een zebrapad? | Як наближатися до зебри? |
 | EXAMS.0.questions.42.o.0 | Snelheid minderen en klaar om te stoppen | Зменшити швидкість і бути готовим зупинитися |
 | EXAMS.0.questions.42.o.1 | Gelijk blijven rijden | Їхати з тією ж швидкістю |
@@ -1679,7 +1679,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.0.questions.48.e | Borden en verkeerslichten gaan boven de algemene regel. De kleur of grootte van een auto maakt niet uit. | Знаки та світлофори важливіші за загальне правило. Колір чи розмір автомобіля не має значення. |
 | EXAMS.0.questions.49.q | Twee tegenliggers gaan allebei rechtdoor. Wat doe je? | Ти і зустрічний водій обидва їдете прямо. Що ви робите? |
 | EXAMS.0.questions.49.o.0 | Allebei voorzichtig doorrijden | Обидва обережно їдемо далі |
-| EXAMS.0.questions.49.e | Jullie blijven allebei op je eigen weghelft en kruisen elkaar niet. Niemand hoeft dus voorrang te verlenen. | Кожен залишається на своєму боці, і ваші шляхи не перетинаються. Тож ніхто не мусить давати дорогу. |
+| EXAMS.0.questions.49.e | Jullie blijven allebei op je eigen weghelft en kruisen elkaar niet. Niemand hoeft dus voorrang te verlenen. | Кожен залишається на своєму боці, і ваші шляхи не перетинаються. Тож ніхто не мусить давати дорогу. Нідерландською: дати дорогу = voorrang verlenen. |
 | EXAMS.1.title | Examen Verkeersborden | Іспит: дорожні знаки (verkeersborden) |
 | EXAMS.1.questions.0.q | Wat betekent een driehoekig bord met rode rand? | Що означає трикутний знак із червоною облямівкою? |
 | EXAMS.1.questions.0.o.1 | Verbod | Заборона |
@@ -1689,14 +1689,14 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.1.o.0 | Verbod of beperking | Заборона або обмеження |
 | EXAMS.1.questions.1.e | Een rond bord met rode rand verbiedt of beperkt iets, zoals inhalen of een maximumsnelheid. Een gebod is rond en blauw. | Круглий знак із червоною облямівкою щось забороняє або обмежує, наприклад обгін чи швидкість. Наказовий знак (gebod) — круглий і синій. |
 | EXAMS.1.questions.2.q | Wat betekent een rond blauw bord? | Що означає круглий синій знак? |
-| EXAMS.1.questions.2.o.1 | Gebod, dat moet je opvolgen | Наказ (gebod), його треба виконати |
-| EXAMS.1.questions.2.e | Een rond blauw bord is een gebod: je moet doen wat het bord aangeeft, zoals een richting volgen. | Круглий синій знак — це наказ: ти мусиш робити те, що він показує, наприклад їхати в певному напрямку. |
+| EXAMS.1.questions.2.o.1 | Gebod, dat moet je opvolgen | Наказ, його треба виконати |
+| EXAMS.1.questions.2.e | Een rond blauw bord is een gebod: je moet doen wat het bord aangeeft, zoals een richting volgen. | Круглий синій знак — це наказ: ти мусиш робити те, що він показує, наприклад їхати в певному напрямку. Нідерландською: наказ = gebod. |
 | EXAMS.1.questions.3.q | Wat betekent een rechthoekig blauw bord? | Що означає прямокутний синій знак? |
 | EXAMS.1.questions.3.o.0 | Informatie of aanwijzing | Інформація або вказівка |
 | EXAMS.1.questions.3.o.2 | Gevaar | Небезпека |
 | EXAMS.1.questions.3.e | Rechthoekige en vierkante blauwe borden geven informatie, zoals een parkeerplaats of een autosnelweg. | Прямокутні та квадратні сині знаки дають інформацію, наприклад про парковку чи автомагістраль. |
 | EXAMS.1.questions.4.q | Een rond wit bord met rode rand zonder symbool. Wat betekent het? | Круглий білий знак із червоною облямівкою без символу. Що він означає? |
-| EXAMS.1.questions.4.o.0 | Parkeerverbod | Паркування заборонено (parkeerverbod) |
+| EXAMS.1.questions.4.o.0 | Parkeerverbod | Паркування заборонено |
 | EXAMS.1.questions.4.o.1 | Weg gesloten voor alle voertuigen in beide richtingen | Дорогу закрито для всіх транспортних засобів в обох напрямках |
 | EXAMS.1.questions.4.o.2 | Maximumsnelheid | Максимальна швидкість |
 | EXAMS.1.questions.4.e | Een leeg wit bord met rode rand sluit de weg in beide richtingen voor alle voertuigen. Geldt het voor één soort voertuig, dan staat daar een symbool van op. | Порожній білий знак із червоною облямівкою закриває дорогу в обох напрямках для всіх. Якщо він стосується одного виду транспорту, на ньому є відповідний символ. |
@@ -1705,21 +1705,21 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.5.e | De witte balk op rood betekent dat je hier niet in mag rijden. Er kan wel verkeer uit de andere richting komen. | Біла смуга на червоному означає, що сюди не можна в’їжджати (verboden in te rijden). З іншого боку транспорт може виїжджати. |
 | EXAMS.1.questions.6.q | Een blauw vierkant bord met de letter P. Wat betekent het? | Синій квадратний знак із літерою P. Що він означає? |
 | EXAMS.1.questions.6.o.0 | Tankstation | Автозаправка |
-| EXAMS.1.questions.6.o.2 | Parkeergelegenheid | Місце для паркування (parkeergelegenheid) |
-| EXAMS.1.questions.6.e | De P staat voor parkeren. Het blauwe vierkante bord geeft aan dat je hier mag parkeren. | P означає паркування. Синій квадратний знак показує, що тут можна паркуватися. |
+| EXAMS.1.questions.6.o.2 | Parkeergelegenheid | Місце для паркування |
+| EXAMS.1.questions.6.e | De P staat voor parkeren. Het blauwe vierkante bord geeft aan dat je hier mag parkeren. | P означає паркування. Синій квадратний знак показує, що тут можна паркуватися. Нідерландською: місце для паркування = parkeergelegenheid. |
 | EXAMS.1.questions.7.q | Een rond blauw bord met rode rand en één schuine streep. Wat betekent het? | Круглий синій знак із червоною облямівкою та однією скісною смугою. Що він означає? |
 | EXAMS.1.questions.7.o.2 | Parkeren toegestaan | Паркування дозволено |
-| EXAMS.1.questions.7.e | Eén streep betekent niet parkeren. Kort stoppen om iemand uit te laten stappen of te laden mag wel. Bij een kruis mag ook dat niet. | Одна смуга означає, що паркуватися не можна. Коротка зупинка, щоб хтось вийшов або щоб завантажити речі, дозволена. Якщо хрест, не можна й цього. |
+| EXAMS.1.questions.7.e | Eén streep betekent niet parkeren. Kort stoppen om iemand uit te laten stappen of te laden mag wel. Bij een kruis mag ook dat niet. | Одна смуга означає, що паркуватися не можна. Коротка зупинка, щоб хтось вийшов або щоб завантажити речі, дозволена. Якщо хрест, не можна й цього. Нідерландською: паркування заборонено = parkeerverbod. |
 | EXAMS.1.questions.8.q | Een rond blauw bord met rode rand en een rood kruis. Wat betekent het? | Круглий синій знак із червоною облямівкою та червоним хрестом. Що він означає? |
-| EXAMS.1.questions.8.o.0 | Verboden stil te staan en te parkeren | Зупинку й паркування заборонено (verboden stil te staan) |
+| EXAMS.1.questions.8.o.0 | Verboden stil te staan en te parkeren | Зупинку й паркування заборонено |
 | EXAMS.1.questions.8.o.1 | Alleen parkeerverbod | Лише паркування заборонено |
 | EXAMS.1.questions.8.o.2 | Stilstaan toegestaan | Зупинку дозволено |
-| EXAMS.1.questions.8.e | Een rood kruis betekent dat je niet mag stilstaan, dus ook niet parkeren. Eén streep verbiedt alleen parkeren. | Червоний хрест означає, що зупинятися не можна, отже й паркуватися теж. Одна смуга забороняє лише паркування. |
+| EXAMS.1.questions.8.e | Een rood kruis betekent dat je niet mag stilstaan, dus ook niet parkeren. Eén streep verbiedt alleen parkeren. | Червоний хрест означає, що зупинятися не можна, отже й паркуватися теж. Одна смуга забороняє лише паркування. Нідерландською: зупинку заборонено = verboden stil te staan. |
 | EXAMS.1.questions.9.q | Een rond bord met rode rand en het getal 50. Wat betekent het? | Круглий знак із червоною облямівкою та числом 50. Що він означає? |
 | EXAMS.1.questions.9.o.0 | Minimumsnelheid 50 | Мінімальна швидкість 50 |
-| EXAMS.1.questions.9.o.1 | Maximumsnelheid 50 | Максимальна швидкість 50 (maximumsnelheid) |
+| EXAMS.1.questions.9.o.1 | Maximumsnelheid 50 | Максимальна швидкість 50 |
 | EXAMS.1.questions.9.o.2 | Over 50 meter stoppen | Зупинитися через 50 метрів |
-| EXAMS.1.questions.9.e | Het getal in de rode rand is de hoogste toegestane snelheid in km/u, geen minimum en geen afstand. | Число в червоній облямівці — найвища дозволена швидкість у км/год, а не мінімум і не відстань. |
+| EXAMS.1.questions.9.e | Het getal in de rode rand is de hoogste toegestane snelheid in km/u, geen minimum en geen afstand. | Число в червоній облямівці — найвища дозволена швидкість у км/год, а не мінімум і не відстань. Нідерландською: максимальна швидкість = maximumsnelheid. |
 | EXAMS.1.questions.10.q | Een bord met ZONE en het getal 30. Wat betekent het? | Знак із написом ZONE та числом 30. Що він означає? |
 | EXAMS.1.questions.10.o.0 | 30 minuten parkeerverbod | Паркування заборонено на 30 хвилин |
 | EXAMS.1.questions.10.o.1 | Einde weg over 30 meter | Дорога закінчується через 30 метрів |
@@ -1727,52 +1727,52 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.10.e | ZONE betekent dat de maximumsnelheid van 30 km/u in het hele gebied geldt, tot het bord einde zone. | ZONE означає, що обмеження 30 км/год діє на всій території до знака кінця зони (einde zone). |
 | EXAMS.1.questions.11.q | Een bord met twee auto's, een ervan rood. Wat betekent het? | Знак із двома автомобілями, один із них червоний. Що він означає? |
 | EXAMS.1.questions.11.o.1 | Dubbele rijbaan | Дорога з двома проїзними частинами |
-| EXAMS.1.questions.11.e | De rode auto links stelt de inhalende auto voor. Het ronde bord met rode rand verbiedt dat: je mag niet inhalen. | Червоний автомобіль ліворуч — той, що обганяє. Круглий знак із червоною облямівкою це забороняє: обганяти не можна. |
+| EXAMS.1.questions.11.e | De rode auto links stelt de inhalende auto voor. Het ronde bord met rode rand verbiedt dat: je mag niet inhalen. | Червоний автомобіль ліворуч — той, що обганяє. Круглий знак із червоною облямівкою це забороняє: обганяти не можна. Нідерландською: обгін заборонено = inhaalverbod. |
 | EXAMS.1.questions.12.q | Een omgekeerde witte driehoek met rode rand. Wat betekent het? | Перевернутий білий трикутник із червоною облямівкою. Що він означає? |
-| EXAMS.1.questions.12.o.0 | Voorrangsweg | Головна дорога (voorrangsweg) |
+| EXAMS.1.questions.12.o.0 | Voorrangsweg | Головна дорога |
 | EXAMS.1.questions.12.o.2 | Gevaar vooruit | Небезпека попереду |
-| EXAMS.1.questions.12.e | De omgekeerde driehoek betekent dat je voorrang verleent aan bestuurders op de kruisende weg. Een driehoek met de punt omhoog waarschuwt. | Перевернутий трикутник означає, що ти даєш дорогу водіям на дорозі, яку перетинаєш. Трикутник вершиною вгору попереджає. |
+| EXAMS.1.questions.12.e | De omgekeerde driehoek betekent dat je voorrang verleent aan bestuurders op de kruisende weg. Een driehoek met de punt omhoog waarschuwt. | Перевернутий трикутник означає, що ти даєш дорогу водіям на дорозі, яку перетинаєш. Трикутник вершиною вгору попереджає. Нідерландською: дати дорогу = voorrang verlenen. |
 | EXAMS.1.questions.13.q | Een geel ruitvormig bord met witte rand. Wat betekent het? | Жовтий ромбоподібний знак із білою облямівкою. Що він означає? |
 | EXAMS.1.questions.13.o.0 | Doodlopende weg | Глухий кут |
 | EXAMS.1.questions.13.e | Het gele ruitvormige bord geeft aan dat je op een voorrangsweg rijdt. Verkeer van de zijwegen moet jou voor laten gaan. | Жовтий ромб показує, що ти на головній дорозі (voorrangsweg). Транспорт із бічних доріг мусить тебе пропустити. |
 | EXAMS.1.questions.14.q | Een geel ruitvormig bord met een zwarte schuine streep. Wat betekent het? | Жовтий ромбоподібний знак із чорною скісною смугою. Що він означає? |
 | EXAMS.1.questions.14.o.0 | Begin voorrangsweg | Початок головної дороги |
-| EXAMS.1.questions.14.o.1 | Einde voorrangsweg | Кінець головної дороги (einde voorrangsweg) |
-| EXAMS.1.questions.14.e | De zwarte streep heft het bord op: de voorrangsweg eindigt. Verkeer van rechts heeft weer voorrang, tenzij borden iets anders zeggen. | Чорна смуга скасовує знак: головна дорога закінчується. Транспорт праворуч знову має перевагу, якщо знаки не вказують інше. |
+| EXAMS.1.questions.14.o.1 | Einde voorrangsweg | Кінець головної дороги |
+| EXAMS.1.questions.14.e | De zwarte streep heft het bord op: de voorrangsweg eindigt. Verkeer van rechts heeft weer voorrang, tenzij borden iets anders zeggen. | Чорна смуга скасовує знак: головна дорога закінчується. Транспорт праворуч знову має перевагу, якщо знаки не вказують інше. Нідерландською: кінець головної дороги = einde voorrangsweg. |
 | EXAMS.1.questions.15.q | Welke vorm en kleur heeft het stopbord? | Яку форму й колір має знак «Стоп»? |
 | EXAMS.1.questions.15.o.0 | Witte driehoek | Білий трикутник |
 | EXAMS.1.questions.15.o.1 | Rode achthoek | Червоний восьмикутник |
 | EXAMS.1.questions.15.o.2 | Blauwe cirkel | Синє коло |
 | EXAMS.1.questions.15.e | Het stopbord is rood en heeft acht hoeken. Geen ander bord heeft die vorm, dus je herkent het zelfs onder de sneeuw. | Знак «Стоп» червоний і має вісім кутів. Жоден інший знак не має такої форми, тож його видно навіть під снігом. |
 | EXAMS.1.questions.16.q | Een rond blauw bord met drie witte pijlen in een cirkel. Wat betekent het? | Круглий синій знак із трьома білими стрілками по колу. Що він означає? |
-| EXAMS.1.questions.16.o.0 | Rotonde, verkeer in een richting | Кільце, рух в одному напрямку (rotonde) |
+| EXAMS.1.questions.16.o.0 | Rotonde, verkeer in een richting | Кільце, рух в одному напрямку |
 | EXAMS.1.questions.16.o.1 | Tweerichtingsverkeer | Двосторонній рух |
 | EXAMS.1.questions.16.o.2 | Einde rotonde | Кінець кільця |
-| EXAMS.1.questions.16.e | De drie pijlen staan voor een rotonde. Rond en blauw is een gebod: je volgt de richting van de pijlen. | Три стрілки означають кільце. Круглий і синій — це наказ: їдь у напрямку стрілок. |
+| EXAMS.1.questions.16.e | De drie pijlen staan voor een rotonde. Rond en blauw is een gebod: je volgt de richting van de pijlen. | Три стрілки означають кільце. Круглий і синій — це наказ: їдь у напрямку стрілок. Нідерландською: кільце = rotonde. |
 | EXAMS.1.questions.17.q | Een rond blauw bord met een witte fiets. Wat betekent het? | Круглий синій знак із білим велосипедом. Що він означає? |
 | EXAMS.1.questions.17.o.0 | Fietsen verboden | Їхати велосипедом заборонено |
 | EXAMS.1.questions.17.o.1 | Fietsenstalling | Велопарковка |
-| EXAMS.1.questions.17.o.2 | Verplicht fietspad | Обов’язкова велодоріжка (verplicht fietspad) |
-| EXAMS.1.questions.17.e | Rond en blauw is een gebod: fietsers moeten dit fietspad gebruiken. Een verbod heeft een rode rand. | Круглий і синій — це наказ: велосипедисти мусять користуватися цією велодоріжкою. Заборона має червону облямівку. |
+| EXAMS.1.questions.17.o.2 | Verplicht fietspad | Обов’язкова велодоріжка |
+| EXAMS.1.questions.17.e | Rond en blauw is een gebod: fietsers moeten dit fietspad gebruiken. Een verbod heeft een rode rand. | Круглий і синій — це наказ: велосипедисти мусять користуватися цією велодоріжкою. Заборона має червону облямівку. Нідерландською: обов’язкова велодоріжка = verplicht fietspad. |
 | EXAMS.1.questions.18.q | Een rond bord met rode rand en een fiets. Wat betekent het? | Круглий знак із червоною облямівкою та велосипедом. Що він означає? |
 | EXAMS.1.questions.18.o.0 | Verboden voor fietsers | Велосипедистам заборонено |
 | EXAMS.1.questions.18.e | De ronde rode rand is een verbod en het symbool laat zien voor wie: fietsers mogen hier niet rijden. | Кругла червона облямівка — це заборона, а символ показує, для кого: велосипедистам тут їхати не можна. |
 | EXAMS.1.questions.19.q | Een rond blauw bord met voetgangers. Wat betekent het? | Круглий синій знак із пішоходами. Що він означає? |
 | EXAMS.1.questions.19.o.0 | Voetgangers verboden | Пішоходам заборонено |
 | EXAMS.1.questions.19.o.1 | Zebrapad | Зебра (zebrapad) |
-| EXAMS.1.questions.19.o.2 | Verplicht voetpad | Обов’язкова пішохідна доріжка (verplicht voetpad) |
-| EXAMS.1.questions.19.e | Rond en blauw met voetgangers is een voetpad. Het bord voor een zebrapad is vierkant. | Круглий синій із пішоходами — пішохідна доріжка. Знак зебри квадратний. |
+| EXAMS.1.questions.19.o.2 | Verplicht voetpad | Обов’язкова пішохідна доріжка |
+| EXAMS.1.questions.19.e | Rond en blauw met voetgangers is een voetpad. Het bord voor een zebrapad is vierkant. | Круглий синій із пішоходами — пішохідна доріжка. Знак зебри квадратний. Нідерландською: обов’язкова пішохідна доріжка = verplicht voetpad. |
 | EXAMS.1.questions.20.q | Een rond bord met rode rand en een bromfiets. Wat betekent het? | Круглий знак із червоною облямівкою та мопедом. Що він означає? |
-| EXAMS.1.questions.20.o.1 | Verboden voor bromfietsen | Мопедам заборонено (bromfietsen) |
+| EXAMS.1.questions.20.o.1 | Verboden voor bromfietsen | Мопедам заборонено |
 | EXAMS.1.questions.20.o.2 | Pad voor bromfietsen | Доріжка для мопедів |
 | EXAMS.1.questions.20.e | De ronde rode rand is een verbod. Het symbool is hier een bromfiets, geen gewone fiets. | Кругла червона облямівка — це заборона. Символ тут — мопед (bromfiets), а не звичайний велосипед. |
 | EXAMS.1.questions.21.q | Een rechthoekig blauw bord met een witte pijl. Wat betekent het? | Прямокутний синій знак із білою стрілкою. Що він означає? |
-| EXAMS.1.questions.21.o.1 | Eenrichtingsverkeer | Односторонній рух (eenrichtingsverkeer) |
-| EXAMS.1.questions.21.e | De witte pijl op een rechthoekig blauw bord geeft aan dat het verkeer op deze weg één kant op rijdt, in de richting van de pijl. | Біла стрілка на прямокутному синьому знаку показує, що рух цією дорогою односторонній, у напрямку стрілки. |
+| EXAMS.1.questions.21.o.1 | Eenrichtingsverkeer | Односторонній рух |
+| EXAMS.1.questions.21.e | De witte pijl op een rechthoekig blauw bord geeft aan dat het verkeer op deze weg één kant op rijdt, in de richting van de pijl. | Біла стрілка на прямокутному синьому знаку показує, що рух цією дорогою односторонній, у напрямку стрілки. Нідерландською: односторонній рух = eenrichtingsverkeer. |
 | EXAMS.1.questions.22.q | Een blauw bord met het symbool van een autosnelweg. Wat betekent het? | Синій знак із символом автомагістралі. Що він означає? |
-| EXAMS.1.questions.22.o.0 | Begin autosnelweg | Початок автомагістралі (autosnelweg) |
-| EXAMS.1.questions.22.o.1 | Begin bebouwde kom | Початок населеного пункту (bebouwde kom) |
-| EXAMS.1.questions.22.e | Hier begint de autosnelweg en gelden de regels daarvan: geen fietsers, niet keren en niet stilstaan op de rijbaan. | Тут починається автомагістраль і діють її правила: без велосипедистів, без розворотів і без зупинок на проїзній частині. |
+| EXAMS.1.questions.22.o.0 | Begin autosnelweg | Початок автомагістралі |
+| EXAMS.1.questions.22.o.1 | Begin bebouwde kom | Початок населеного пункту |
+| EXAMS.1.questions.22.e | Hier begint de autosnelweg en gelden de regels daarvan: geen fietsers, niet keren en niet stilstaan op de rijbaan. | Тут починається автомагістраль і діють її правила: без велосипедистів, без розворотів і без зупинок на проїзній частині. Нідерландською: автомагістраль = autosnelweg. |
 | EXAMS.1.questions.23.q | Een driehoek met rode rand en kinderen. Wat betekent het? | Трикутник із червоною облямівкою та дітьми. Що він означає? |
 | EXAMS.1.questions.23.o.0 | Kinderen verboden | Дітям заборонено |
 | EXAMS.1.questions.23.o.1 | Alleen voor voetgangers | Лише для пішоходів |
@@ -1780,13 +1780,13 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.23.e | De driehoek waarschuwt: er kunnen kinderen zijn die plotseling oversteken. Rijd langzamer en wees klaar om te stoppen. | Трикутник попереджає: діти можуть раптово вибігти на дорогу. Їдь повільніше й будь готовий зупинитися. |
 | EXAMS.1.questions.24.q | Een driehoek met rode rand en een auto met slingerlijnen. Wat betekent het? | Трикутник із червоною облямівкою та автомобілем із хвилястими лініями. Що він означає? |
 | EXAMS.1.questions.24.o.0 | Alleen nat wegdek | Лише мокра дорога |
-| EXAMS.1.questions.24.o.1 | Gladde weg | Слизька дорога (slipgevaar) |
+| EXAMS.1.questions.24.o.1 | Gladde weg | Слизька дорога |
 | EXAMS.1.questions.24.e | De auto met slingerlijnen waarschuwt voor slipgevaar, bijvoorbeeld door water, ijs of een glad wegdek. | Автомобіль із хвилястими лініями попереджає про занос (slipgevaar), наприклад через воду, лід чи гладке покриття. |
 | EXAMS.1.questions.25.q | Een driehoek met rode rand en een persoon die graaft. Wat betekent het? | Трикутник із червоною облямівкою та людиною, що копає. Що він означає? |
 | EXAMS.1.questions.25.o.0 | Einde weg | Дорога закінчується |
-| EXAMS.1.questions.25.o.1 | Werk in uitvoering | Дорожні роботи (werk in uitvoering) |
-| EXAMS.1.questions.25.o.2 | Kruispunt | Перехрестя (kruispunt) |
-| EXAMS.1.questions.25.e | De persoon die graaft betekent wegwerkzaamheden. Verwacht werknemers, smalle rijstroken en een lagere snelheid. | Людина, що копає, означає дорожні роботи. Очікуй працівників, вузькі смуги та нижчу швидкість. |
+| EXAMS.1.questions.25.o.1 | Werk in uitvoering | Дорожні роботи |
+| EXAMS.1.questions.25.o.2 | Kruispunt | Перехрестя |
+| EXAMS.1.questions.25.e | De persoon die graaft betekent wegwerkzaamheden. Verwacht werknemers, smalle rijstroken en een lagere snelheid. | Людина, що копає, означає дорожні роботи. Очікуй працівників, вузькі смуги та нижчу швидкість. Нідерландською: дорожні роботи = werk in uitvoering. |
 | EXAMS.1.questions.26.q | Een driehoek met rode rand en een scherp gebogen pijl. Wat betekent het? | Трикутник із червоною облямівкою та різко вигнутою стрілкою. Що він означає? |
 | EXAMS.1.questions.26.o.0 | Scherpe bocht | Крутий поворот |
 | EXAMS.1.questions.26.e | De gebogen pijl waarschuwt voor een bocht. Rem af vóór de bocht, niet erin. | Вигнута стрілка попереджає про поворот. Гальмуй до повороту, а не в ньому. |
@@ -1797,7 +1797,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.28.o.1 | Weg wordt smaller | Дорога звужується |
 | EXAMS.1.questions.28.e | De lijnen die naar elkaar toe lopen betekenen dat de weg smaller wordt. Rijd rustiger en let op tegenliggers. | Лінії, що сходяться, означають звуження дороги. Їдь спокійніше й зважай на зустрічних. |
 | EXAMS.1.questions.29.q | Een driehoek met rode rand en een trein. Wat betekent het? | Трикутник із червоною облямівкою та поїздом. Що він означає? |
-| EXAMS.1.questions.29.o.0 | Spoorwegovergang | Залізничний переїзд (overweg) |
+| EXAMS.1.questions.29.o.0 | Spoorwegovergang | Залізничний переїзд |
 | EXAMS.1.questions.29.o.1 | Tramhalte | Трамвайна зупинка |
 | EXAMS.1.questions.29.o.2 | Brug | Міст |
 | EXAMS.1.questions.29.e | De trein in de driehoek waarschuwt voor een overweg. Rijd die alleen op als je er meteen weer af kunt. | Поїзд у трикутнику попереджає про переїзд (overweg). Виїжджай на нього, лише якщо можеш одразу з’їхати. |
@@ -1807,25 +1807,25 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.30.o.2 | Overstekende dieren | Тварини на дорозі |
 | EXAMS.1.questions.30.e | Het dier in de driehoek waarschuwt voor overstekende dieren. Rijd langzamer, vooral in de schemering. | Тварина в трикутнику попереджає, що тварини можуть переходити дорогу. Їдь повільніше, особливо в сутінках. |
 | EXAMS.1.questions.31.q | Een blauw bord met de naam van een plaats. Wat betekent het? | Синій знак із назвою населеного пункту. Що він означає? |
-| EXAMS.1.questions.31.o.1 | Einde bebouwde kom | Кінець населеного пункту (einde bebouwde kom) |
+| EXAMS.1.questions.31.o.1 | Einde bebouwde kom | Кінець населеного пункту |
 | EXAMS.1.questions.31.o.2 | Verboden gebied | Заборонена територія |
 | EXAMS.1.questions.31.e | Het blauwe bord met de plaatsnaam is het begin van de bebouwde kom. Vanaf hier geldt 50 km/u, tenzij een bord iets anders zegt. | Синій знак із назвою — початок населеного пункту (bebouwde kom). Звідси діє 50 км/год, якщо знак не вказує інше. |
 | EXAMS.1.questions.32.q | Een blauw bord met de plaatsnaam en een rode schuine streep. Wat betekent het? | Синій знак із назвою та червоною скісною смугою. Що він означає? |
-| EXAMS.1.questions.32.e | De rode streep door de plaatsnaam betekent dat de bebouwde kom eindigt. Daarna gelden de regels voor buiten de bebouwde kom. | Червона смуга через назву означає кінець населеного пункту. Далі діють правила поза населеним пунктом (buiten de bebouwde kom). |
+| EXAMS.1.questions.32.e | De rode streep door de plaatsnaam betekent dat de bebouwde kom eindigt. Daarna gelden de regels voor buiten de bebouwde kom. | Червона смуга через назву означає кінець населеного пункту. Далі діють правила поза населеним пунктом (buiten de bebouwde kom). Нідерландською: кінець населеного пункту = einde bebouwde kom. |
 | EXAMS.1.questions.33.q | Een rond bord met rode rand en een vrachtwagen. Wat betekent het? | Круглий знак із червоною облямівкою та вантажівкою. Що він означає? |
-| EXAMS.1.questions.33.o.0 | Verboden voor vrachtwagens | Вантажівкам заборонено (vrachtwagens) |
+| EXAMS.1.questions.33.o.0 | Verboden voor vrachtwagens | Вантажівкам заборонено |
 | EXAMS.1.questions.33.o.1 | Parkeerplaats vrachtwagens | Парковка для вантажівок |
 | EXAMS.1.questions.33.o.2 | Alleen voor vrachtwagens | Лише для вантажівок |
-| EXAMS.1.questions.33.e | De ronde rode rand is een verbod en het symbool is een vrachtwagen: vrachtwagens mogen hier niet in. | Кругла червона облямівка — це заборона, а символ — вантажівка: вантажівкам сюди не можна. |
+| EXAMS.1.questions.33.e | De ronde rode rand is een verbod en het symbool is een vrachtwagen: vrachtwagens mogen hier niet in. | Кругла червона облямівка — це заборона, а символ — вантажівка: вантажівкам сюди не можна. Нідерландською: вантажівки = vrachtwagens. |
 | EXAMS.1.questions.34.q | Een rond bord met rode rand en een motorfiets. Wat betekent het? | Круглий знак із червоною облямівкою та мотоциклом. Що він означає? |
 | EXAMS.1.questions.34.o.0 | Motorparkeerplaats | Парковка для мотоциклів |
 | EXAMS.1.questions.34.o.1 | Weg voor motoren | Дорога для мотоциклів |
-| EXAMS.1.questions.34.o.2 | Verboden voor motorfietsen | Мотоциклам заборонено (motorfietsen) |
-| EXAMS.1.questions.34.e | De ronde rode rand is een verbod en het symbool is een motorfiets: motorfietsen mogen hier niet in. | Кругла червона облямівка — це заборона, а символ — мотоцикл: мотоциклам сюди не можна. |
+| EXAMS.1.questions.34.o.2 | Verboden voor motorfietsen | Мотоциклам заборонено |
+| EXAMS.1.questions.34.e | De ronde rode rand is een verbod en het symbool is een motorfiets: motorfietsen mogen hier niet in. | Кругла червона облямівка — це заборона, а символ — мотоцикл: мотоциклам сюди не можна. Нідерландською: мотоцикли = motorfietsen. |
 | EXAMS.1.questions.35.q | Een bord met een getal in meters en pijlen omhoog en omlaag. Wat betekent het? | Знак із числом у метрах і стрілками вгору та вниз. Що він означає? |
 | EXAMS.1.questions.35.o.0 | Maximumbreedte | Максимальна ширина |
-| EXAMS.1.questions.35.o.1 | Maximumhoogte | Максимальна висота (maximumhoogte) |
-| EXAMS.1.questions.35.e | Pijlen boven en onder gaan over de hoogte. Is je voertuig met lading hoger, dan mag je niet verder. Pijlen links en rechts gaan over de breedte. | Стрілки вгорі та внизу стосуються висоти. Якщо твій автомобіль із вантажем вищий, далі їхати не можна. Стрілки ліворуч і праворуч — про ширину. |
+| EXAMS.1.questions.35.o.1 | Maximumhoogte | Максимальна висота |
+| EXAMS.1.questions.35.e | Pijlen boven en onder gaan over de hoogte. Is je voertuig met lading hoger, dan mag je niet verder. Pijlen links en rechts gaan over de breedte. | Стрілки вгорі та внизу стосуються висоти. Якщо твій автомобіль із вантажем вищий, далі їхати не можна. Стрілки ліворуч і праворуч — про ширину. Нідерландською: максимальна висота = maximumhoogte. |
 | EXAMS.1.questions.36.q | Een bord met een getal in tonnen. Wat betekent het? | Знак із числом у тоннах. Що він означає? |
 | EXAMS.1.questions.36.o.0 | Maximaal toegestaan gewicht | Максимально дозволена вага |
 | EXAMS.1.questions.36.o.1 | Maximumlengte | Максимальна довжина |
@@ -1838,14 +1838,14 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.37.e | Uitgezonderd betekent «behalve»: het verbod geldt voor iedereen, maar niet voor fietsers. | Uitgezonderd означає «крім»: заборона діє для всіх, але не для велосипедистів. |
 | EXAMS.1.questions.38.q | Een rond bord met rode rand en een pijl die terugbuigt. Wat betekent het? | Круглий знак із червоною облямівкою та стрілкою, загнутою назад. Що він означає? |
 | EXAMS.1.questions.38.o.0 | Nadering rotonde | Наближення до кільця |
-| EXAMS.1.questions.38.o.1 | Verboden te keren | Розворот заборонено (verboden te keren) |
+| EXAMS.1.questions.38.o.1 | Verboden te keren | Розворот заборонено |
 | EXAMS.1.questions.38.o.2 | Verplicht keren | Обов’язковий розворот |
-| EXAMS.1.questions.38.e | De rode rand is een verbod en de teruggebogen pijl staat voor keren, dus je mag hier niet keren. Een gebod is blauw. | Червона облямівка — це заборона, а загнута стрілка означає розворот, тож розвертатися тут не можна. Наказ — синій. |
+| EXAMS.1.questions.38.e | De rode rand is een verbod en de teruggebogen pijl staat voor keren, dus je mag hier niet keren. Een gebod is blauw. | Червона облямівка — це заборона, а загнута стрілка означає розворот, тож розвертатися тут не можна. Наказ — синій. Нідерландською: розворот заборонено = verboden te keren. |
 | EXAMS.1.questions.39.q | Een rond blauw bord met een pijl naar rechts. Wat betekent het? | Круглий синій знак зі стрілкою праворуч. Що він означає? |
 | EXAMS.1.questions.39.o.0 | Verboden rechtsaf te slaan | Поворот праворуч заборонено |
 | EXAMS.1.questions.39.o.1 | Verboden linksaf te slaan | Поворот ліворуч заборонено |
-| EXAMS.1.questions.39.o.2 | Verplicht rechtsaf | Обов’язковий поворот праворуч (verplicht rechtsaf) |
-| EXAMS.1.questions.39.e | Rond en blauw is een gebod en de pijl wijst naar rechts, dus je moet rechtsaf. | Круглий і синій — це наказ, а стрілка вказує праворуч, тож треба повернути праворуч. |
+| EXAMS.1.questions.39.o.2 | Verplicht rechtsaf | Обов’язковий поворот праворуч |
+| EXAMS.1.questions.39.e | Rond en blauw is een gebod en de pijl wijst naar rechts, dus je moet rechtsaf. | Круглий і синій — це наказ, а стрілка вказує праворуч, тож треба повернути праворуч. Нідерландською: обов’язковий поворот праворуч = verplicht rechtsaf. |
 | EXAMS.1.questions.40.q | Een rond bord met rode rand en voetgangers. Wat betekent het? | Круглий знак із червоною облямівкою та пішоходами. Що він означає? |
 | EXAMS.1.questions.40.o.0 | Verboden voor voetgangers | Рух пішоходів заборонено |
 | EXAMS.1.questions.40.e | De ronde rode rand is een verbod en het symbool is een voetganger: voetgangers mogen hier niet lopen. | Кругла червона облямівка — це заборона, а символ — пішохід: пішоходам тут ходити не можна. |
@@ -1853,8 +1853,8 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.41.o.1 | Parkeerplaats voor mensen met een handicap | Місце паркування для людей з інвалідністю |
 | EXAMS.1.questions.41.e | De rolstoel met de P is een gehandicaptenparkeerplaats. Daarvoor moet een geldige parkeerkaart zichtbaar in de auto liggen. | Візок із P — місце для людей з інвалідністю. Для нього в автомобілі має бути видно дійсну картку паркування (gehandicaptenparkeerkaart). |
 | EXAMS.1.questions.42.q | Een driehoek met rode rand en twee tegengestelde pijlen. Wat betekent het? | Трикутник із червоною облямівкою та двома протилежними стрілками. Що він означає? |
-| EXAMS.1.questions.42.o.2 | Tegemoetkomend verkeer | Зустрічний рух (tegemoetkomend verkeer) |
-| EXAMS.1.questions.42.e | Twee tegengestelde pijlen in een driehoek waarschuwen voor tegenliggers. Houd goed rechts. | Дві протилежні стрілки в трикутнику попереджають про зустрічний рух. Тримайся правіше. |
+| EXAMS.1.questions.42.o.2 | Tegemoetkomend verkeer | Зустрічний рух |
+| EXAMS.1.questions.42.e | Twee tegengestelde pijlen in een driehoek waarschuwen voor tegenliggers. Houd goed rechts. | Дві протилежні стрілки в трикутнику попереджають про зустрічний рух. Тримайся правіше. Нідерландською: зустрічний рух = tegemoetkomend verkeer. |
 | EXAMS.1.questions.43.q | Een driehoek met rode rand en drie lichten. Wat betekent het? | Трикутник із червоною облямівкою та трьома вогнями. Що він означає? |
 | EXAMS.1.questions.43.o.0 | Verkeerslichten vooruit | Попереду світлофор |
 | EXAMS.1.questions.43.o.2 | Gevarenzone | Небезпечна зона |
@@ -1876,12 +1876,12 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.1.questions.47.e | Het vierkante blauwe bord met driehoek en voetganger geeft een zebrapad aan. Daar laat je voetgangers voorgaan. | Квадратний синій знак із трикутником і пішоходом позначає зебру (zebrapad). Там ти пропускаєш пішоходів. |
 | EXAMS.1.questions.48.q | Een rond wit bord met zwarte schuine strepen. Wat betekent het? | Круглий білий знак із чорними скісними смугами. Що він означає? |
 | EXAMS.1.questions.48.o.0 | Begin verbod | Початок заборони |
-| EXAMS.1.questions.48.o.1 | Einde van alle verboden | Кінець усіх заборон (einde van alle verboden) |
-| EXAMS.1.questions.48.e | De zwarte schuine strepen op een wit rond bord beëindigen alle verboden van eerdere borden, zoals een inhaalverbod. | Чорні скісні смуги на білому круглому знаку скасовують усі заборони попередніх знаків, наприклад заборону обгону. |
+| EXAMS.1.questions.48.o.1 | Einde van alle verboden | Кінець усіх заборон |
+| EXAMS.1.questions.48.e | De zwarte schuine strepen op een wit rond bord beëindigen alle verboden van eerdere borden, zoals een inhaalverbod. | Чорні скісні смуги на білому круглому знаку скасовують усі заборони попередніх знаків, наприклад заборону обгону. Нідерландською: кінець усіх заборон = einde van alle verboden. |
 | EXAMS.1.questions.49.q | Een vierkant blauw bord met een getal en km/h. Wat betekent het? | Квадратний синій знак із числом і km/h. Що він означає? |
-| EXAMS.1.questions.49.o.0 | Adviessnelheid | Рекомендована швидкість (adviessnelheid) |
+| EXAMS.1.questions.49.o.0 | Adviessnelheid | Рекомендована швидкість |
 | EXAMS.1.questions.49.o.2 | Minimumsnelheid | Мінімальна швидкість |
-| EXAMS.1.questions.49.e | Vierkant en blauw is informatie, dus dit is een advies. Een maximumsnelheid staat op een rond bord met rode rand. | Квадратний і синій — це інформація, тож це порада. Максимальна швидкість — на круглому знаку з червоною облямівкою. |
+| EXAMS.1.questions.49.e | Vierkant en blauw is informatie, dus dit is een advies. Een maximumsnelheid staat op een rond bord met rode rand. | Квадратний і синій — це інформація, тож це порада. Максимальна швидкість — на круглому знаку з червоною облямівкою. Нідерландською: рекомендована швидкість = adviessnelheid. |
 | EXAMS.2.title | Examen Snelheid en afstand | Іспит: швидкість і дистанція |
 | EXAMS.2.questions.0.q | Wat is de maximumsnelheid binnen de bebouwde kom als er geen bord staat? | Яка максимальна швидкість у населеному пункті (bebouwde kom), якщо немає знака? |
 | EXAMS.2.questions.0.o.0 | 30 km/u | 30 км/год |
@@ -1899,9 +1899,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.2.questions.3.o.0 | Stapvoets, ongeveer 15 km/u | Зі швидкістю пішохода, приблизно 15 км/год |
 | EXAMS.2.questions.3.e | Op een erf mag je niet harder dan 15 km/u, omdat voetgangers de hele breedte van de weg mogen gebruiken en er kinderen kunnen spelen. | У житловій зоні (erf) не можна їхати швидше ніж 15 км/год, бо пішоходи можуть займати всю ширину дороги, а діти — гратися. |
 | EXAMS.2.questions.4.o.0 | 30 km/u is alleen een advies | 30 км/год — лише порада |
-| EXAMS.2.questions.4.o.1 | Maximaal 30 km/u tot het bord einde zone | Не більше ніж 30 км/год до знака кінця зони (einde zone) |
+| EXAMS.2.questions.4.o.1 | Maximaal 30 km/u tot het bord einde zone | Не більше ніж 30 км/год до знака кінця зони |
 | EXAMS.2.questions.4.o.2 | Maximaal 30 km/u, alleen tot het volgende kruispunt | Не більше ніж 30 км/год, лише до наступного перехрестя |
-| EXAMS.2.questions.4.e | ZONE betekent dat de maximumsnelheid in alle straten van het gebied geldt, ook na een kruispunt, tot je het bord einde zone ziet. De rode rand betekent dat het verplicht is, geen advies. | ZONE означає, що обмеження діє на всіх вулицях території, також після перехрестя, доки не побачиш знак кінця зони. Червона облямівка означає обов’язок, а не пораду. |
+| EXAMS.2.questions.4.e | ZONE betekent dat de maximumsnelheid in alle straten van het gebied geldt, ook na een kruispunt, tot je het bord einde zone ziet. De rode rand betekent dat het verplicht is, geen advies. | ZONE означає, що обмеження діє на всіх вулицях території, також після перехрестя, доки не побачиш знак кінця зони. Червона облямівка означає обов’язок, а не пораду. Нідерландською: кінець зони = einde zone. |
 | EXAMS.2.questions.5.q | Welke volgafstand houd je minimaal achter de auto voor je? | Яку мінімальну дистанцію (volgafstand) тримати до автомобіля попереду? |
 | EXAMS.2.questions.5.o.0 | Een seconde | Одну секунду |
 | EXAMS.2.questions.5.o.1 | Minstens twee seconden | Щонайменше дві секунди |
@@ -1993,9 +1993,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.2.questions.23.o.2 | Naar de chauffeur toeteren | Посигналити водієві |
 | EXAMS.2.questions.23.e | Een vrachtwagen blokkeert je zicht. Met meer afstand zie je meer en kan de chauffeur jou in zijn spiegels zien. | Вантажівка закриває огляд. З більшою дистанцією ти бачиш більше, а водій бачить тебе в дзеркалах. |
 | EXAMS.2.questions.24.q | Wat doe je in een tunnel? | Що робити в тунелі? |
-| EXAMS.2.questions.24.o.0 | Dimlicht aan en afstand houden | Увімкнути ближнє світло (dimlicht) і тримати дистанцію |
+| EXAMS.2.questions.24.o.0 | Dimlicht aan en afstand houden | Увімкнути ближнє світло і тримати дистанцію |
 | EXAMS.2.questions.24.o.1 | Lichten uit | Вимкнути фари |
-| EXAMS.2.questions.24.e | In een tunnel is het donker. Met dimlicht ben je zichtbaar en met afstand voorkom je een botsing op een plek waar je moeilijk weg kunt. | У тунелі темно. З ближнім світлом тебе видно, а дистанція допомагає уникнути зіткнення там, звідки важко вибратися. |
+| EXAMS.2.questions.24.e | In een tunnel is het donker. Met dimlicht ben je zichtbaar en met afstand voorkom je een botsing op een plek waar je moeilijk weg kunt. | У тунелі темно. З ближнім світлом тебе видно, а дистанція допомагає уникнути зіткнення там, звідки важко вибратися. Нідерландською: ближнє світло = dimlicht. |
 | EXAMS.2.questions.25.q | Je nadert een zebrapad. Wat doe je? | Ти наближаєшся до зебри. Що ти робиш? |
 | EXAMS.2.questions.25.o.0 | Snelheid minderen en klaar zijn om te stoppen | Сповільнитися й бути готовим зупинитися |
 | EXAMS.2.questions.25.e | Je moet voetgangers die oversteken of willen oversteken voor laten gaan. Rijd dus zo dat je kunt stoppen. | Ти мусиш пропустити пішоходів, які переходять або хочуть перейти. Тож їдь так, щоб міг зупинитися. |
@@ -2115,9 +2115,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.3.questions.1.o.2 | De grootste auto | Найбільший автомобіль |
 | EXAMS.3.questions.1.e | Keren is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. De grootte van een auto maakt niet uit. | Розворот (keren) — особливий маневр, тож ти пропускаєш увесь інший транспорт. Розмір автомобіля не має значення. |
 | EXAMS.3.questions.2.q | Wat doe je voordat je van rijstrook wisselt? | Що ти робиш перед зміною смуги? |
-| EXAMS.3.questions.2.o.0 | Spiegels en dode hoek controleren en richting aangeven | Перевірити дзеркала та сліпу зону (dode hoek) й увімкнути поворотник |
+| EXAMS.3.questions.2.o.0 | Spiegels en dode hoek controleren en richting aangeven | Перевірити дзеркала та сліпу зону й увімкнути поворотник |
 | EXAMS.3.questions.2.o.1 | Direct wisselen | Одразу перелаштуватися |
-| EXAMS.3.questions.2.e | In de spiegels zie je niet alles, dus kijk je ook over je schouder. Met je richtingaanwijzer laat je op tijd zien wat je gaat doen. | У дзеркалах видно не все, тому подивися ще й через плече. Поворотником ти вчасно показуєш, що збираєшся робити. |
+| EXAMS.3.questions.2.e | In de spiegels zie je niet alles, dus kijk je ook over je schouder. Met je richtingaanwijzer laat je op tijd zien wat je gaat doen. | У дзеркалах видно не все, тому подивися ще й через плече. Поворотником ти вчасно показуєш, що збираєшся робити. Нідерландською: сліпа зона = dode hoek. |
 | EXAMS.3.questions.3.q | Aan welke kant haal je normaal in? | З якого боку зазвичай обганяють? |
 | EXAMS.3.questions.3.o.0 | Rechts | Справа |
 | EXAMS.3.questions.3.o.1 | Links | Зліва |
@@ -2168,7 +2168,7 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.3.questions.13.o.2 | Om de file te passeren | Щоб об’їхати затор |
 | EXAMS.3.questions.13.e | De vluchtstrook mag je alleen in noodgevallen gebruiken, zoals bij pech. Uitrusten doe je op een parkeerplaats. | Аварійною смугою можна користуватися лише в надзвичайних випадках, наприклад при поломці. Відпочивають на стоянці. |
 | EXAMS.3.questions.14.q | Twee rijstroken worden één in de file. Wat doe je? | У заторі дві смуги сходяться в одну. Що ти робиш? |
-| EXAMS.3.questions.14.o.0 | Om en om invoegen (ritsen) | Вливатися по черзі (ritsen) |
+| EXAMS.3.questions.14.o.0 | Om en om invoegen (ritsen) | Вливатися по черзі |
 | EXAMS.3.questions.14.o.1 | Forceren | Пробиватися силою |
 | EXAMS.3.questions.14.e | Bij ritsen gebruik je beide rijstroken tot het einde. Daarna voegen de auto's om en om in. | При ritsen використовують обидві смуги до кінця. Потім автомобілі вливаються по черзі. |
 | EXAMS.3.questions.15.q | Mag je parkeren op een zebrapad? | Чи можна паркуватися на зебрі? |
@@ -2188,9 +2188,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.3.questions.18.e | Een fietser kan tegen je deur rijden. Open de deur met de hand die er het verst vanaf is, dan kijk je vanzelf achterom. | Велосипедист може врізатися у дверцята. Відчиняй їх дальньою рукою, тоді ти сам собою озирнешся. |
 | EXAMS.3.questions.19.q | Een parkeerplaats met rolstoelsymbool. Wie mag er parkeren? | Місце для паркування із символом інвалідного візка. Хто може там паркуватися? |
 | EXAMS.3.questions.19.o.0 | Iedereen even | Усі ненадовго |
-| EXAMS.3.questions.19.o.1 | Alleen mensen met een gehandicaptenparkeerkaart | Лише люди з карткою паркування для осіб з інвалідністю (gehandicaptenparkeerkaart) |
+| EXAMS.3.questions.19.o.1 | Alleen mensen met een gehandicaptenparkeerkaart | Лише люди з карткою паркування для осіб з інвалідністю |
 | EXAMS.3.questions.19.o.2 | Alleen op feestdagen | Лише у святкові дні |
-| EXAMS.3.questions.19.e | Deze plek is alleen voor mensen met een geldige, zichtbare gehandicaptenparkeerkaart. Ook even parkeren mag niet zonder kaart. | Це місце лише для людей із дійсною та видимою карткою. Без картки не можна паркуватися навіть ненадовго. |
+| EXAMS.3.questions.19.e | Deze plek is alleen voor mensen met een geldige, zichtbare gehandicaptenparkeerkaart. Ook even parkeren mag niet zonder kaart. | Це місце лише для людей із дійсною та видимою карткою. Без картки не можна паркуватися навіть ненадовго. Нідерландською: картка паркування для осіб з інвалідністю = gehandicaptenparkeerkaart. |
 | EXAMS.3.questions.20.q | Je slaat rechtsaf. Waar rijd je voor de afslag? | Ти повертаєш праворуч. Де ти їдеш перед поворотом? |
 | EXAMS.3.questions.20.o.0 | Links op de weg | Зліва на дорозі |
 | EXAMS.3.questions.20.o.1 | In het midden | Посередині |
@@ -2380,9 +2380,9 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | EXAMS.4.questions.15.e | Door naar de rechterkant te kijken word je minder verblind en houd je je rijstrook in het oog. | Дивлячись на правий край, ти менше засліплюєшся й бачиш свою смугу. |
 | EXAMS.4.questions.16.q | Je rijdt 's nachts buiten de stad met grootlicht en er komt een tegenligger aan. Wat doe je? | Ти їдеш уночі за містом із дальнім світлом, а назустріч хтось їде. Що ти робиш? |
 | EXAMS.4.questions.16.o.0 | Grootlicht aan laten | Залишити дальнє світло |
-| EXAMS.4.questions.16.o.1 | Overschakelen op dimlicht | Перемкнутися на ближнє світло (dimlicht) |
+| EXAMS.4.questions.16.o.1 | Overschakelen op dimlicht | Перемкнутися на ближнє світло |
 | EXAMS.4.questions.16.o.2 | Alle lichten uitdoen | Вимкнути всі фари |
-| EXAMS.4.questions.16.e | Grootlicht verblindt de tegenligger, zodat hij de weg niet ziet. Gebruik dimlicht tot hij voorbij is. | Дальнє світло (grootlicht) засліплює зустрічного, і він не бачить дороги. Користуйся ближнім, доки він не проїде. |
+| EXAMS.4.questions.16.e | Grootlicht verblindt de tegenligger, zodat hij de weg niet ziet. Gebruik dimlicht tot hij voorbij is. | Дальнє світло (grootlicht) засліплює зустрічного, і він не бачить дороги. Користуйся ближнім, доки він не проїде. Нідерландською: ближнє світло = dimlicht. |
 | EXAMS.4.questions.17.q | Het is rond het vriespunt en de weg lijkt nat. Waar kan het het eerst glad zijn? | Температура близько нуля, і дорога здається мокрою. Де може стати слизько найперше? |
 | EXAMS.4.questions.17.o.0 | Op bruggen en viaducten | На мостах і віадуках |
 | EXAMS.4.questions.17.o.1 | In tunnels | У тунелях |
@@ -3723,6 +3723,14 @@ Every text of the site in Dutch and in Ukrainian. The translations are made by a
 | Texts in the code.3 | Nederlands | Нідерландська |
 | Texts in the code.4 | Makers van de verkeersborden | Автори дорожніх знаків |
 | Texts in the code.5 | publiek domein | суспільне надбання |
+
+## Exam answers with their own translation
+
+| Place | Dutch | Ukrainian |
+| --- | --- | --- |
+| exam answer | Inhalen | Обгін |
+| exam answer | Zebrapad | Зебра |
+| exam answer | Rotonde | Кільце |
 
 ## Pictures of "Who goes first?", in words for screen readers
 

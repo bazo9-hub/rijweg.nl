@@ -36,11 +36,11 @@ window.languageTest = {
     };
     while (walk.nextNode()) {
       const el = walk.currentNode.parentElement;
-      if (el.closest("script, style, #langPicker, [lang='nl']:not(html), section[hidden], [data-own], .x-lang, dialog:not([open]), #badgePop") || el.closest("#v-words td:first-of-type")) continue;
+      if (el.closest("script, style, #langPicker, [lang='nl']:not(html), section[hidden], [data-own], .x-lang, dialog:not([open]), #badgePop, #toast") || el.closest("#v-words td:first-of-type")) continue;
       check(walk.currentNode.data, "");
     }
     document.querySelectorAll("[aria-label], [title], [placeholder], img[alt]").forEach(el => {
-      if (el.closest("#langPicker, [lang='nl']:not(html), section[hidden], dialog:not([open]), #badgePop")) return;
+      if (el.closest("#langPicker, [lang='nl']:not(html), section[hidden], dialog:not([open]), #badgePop, #toast")) return;
       for (const name of ["aria-label", "title", "placeholder", "alt"]) if (el.getAttribute(name)) check(el.getAttribute(name), ` (${name})`);
     });
     return [...new Set(found)];

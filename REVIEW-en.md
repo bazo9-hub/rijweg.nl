@@ -1487,9 +1487,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.0.title | Examen Voorrang | Exam: Priority (voorrang) |
 | EXAMS.0.questions.0.q | Kruispunt zonder borden of lichten. Er komt een auto van rechts. Wat doe je? | Junction without signs or lights. A car is coming from the right. What do you do? |
 | EXAMS.0.questions.0.o.0 | Eerst doorrijden | Drive on first |
-| EXAMS.0.questions.0.o.1 | Voorrang verlenen | Give way (voorrang verlenen) |
+| EXAMS.0.questions.0.o.1 | Voorrang verlenen | Give way |
 | EXAMS.0.questions.0.o.2 | Toeteren | Sound the horn |
-| EXAMS.0.questions.0.e | Op een kruispunt zonder borden geldt: bestuurders van rechts hebben voorrang. | At a junction without signs the rule is: drivers from the right have priority (voorrang). |
+| EXAMS.0.questions.0.e | Op een kruispunt zonder borden geldt: bestuurders van rechts hebben voorrang. | At a junction without signs the rule is: drivers from the right have priority (voorrang). In Dutch: give way = voorrang verlenen. |
 | EXAMS.0.questions.1.q | Haaientanden op het wegdek voor je. Wat betekent dat? | Shark’s teeth (haaientanden) on the road in front of you. What does that mean? |
 | EXAMS.0.questions.1.o.0 | Ik heb voorrang | I have priority |
 | EXAMS.0.questions.1.o.1 | Ik moet voorrang verlenen | I must give way |
@@ -1501,7 +1501,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.0.questions.2.o.2 | Doorrijden want het is rustig | Drive on because it is quiet |
 | EXAMS.0.questions.2.e | Bij een stopbord moet je altijd helemaal stoppen, ook als je niemand ziet. Daarna verleen je voorrang en rijd je verder. | At a stop sign you must always stop completely, even if you see nobody. Then you give way and drive on. |
 | EXAMS.0.questions.3.q | Wat betekent een geel ruitvormig bord met witte rand? | What does a yellow diamond-shaped sign with a white edge mean? |
-| EXAMS.0.questions.3.o.0 | Je rijdt op een voorrangsweg | You are on a priority road (voorrangsweg) |
+| EXAMS.0.questions.3.o.0 | Je rijdt op een voorrangsweg | You are on a priority road |
 | EXAMS.0.questions.3.o.1 | Verboden in te rijden | No entry |
 | EXAMS.0.questions.3.o.2 | Einde van de weg | End of the road |
 | EXAMS.0.questions.3.e | Het gele ruitvormige bord staat langs een voorrangsweg. Verkeer van de zijwegen moet jou voor laten gaan. | The yellow diamond sign stands along a priority road (voorrangsweg). Traffic from the side roads must let you go first. |
@@ -1551,7 +1551,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.0.questions.14.e | Binnen de bebouwde kom moet je een bus die richting aangeeft de gelegenheid geven om van de halte weg te rijden. | In a built-up area you must give a signalling bus the chance to pull away from the bus stop. |
 | EXAMS.0.questions.15.q | Voetgangers willen oversteken op een zebrapad. Wat doe je? | Pedestrians want to cross at a zebra crossing. What do you do? |
 | EXAMS.0.questions.15.o.0 | Snel doorrijden | Drive on quickly |
-| EXAMS.0.questions.15.e | Bij een zebrapad laat je voetgangers voorgaan die oversteken of duidelijk willen oversteken. | At a zebra crossing (zebrapad) you let pedestrians go first who are crossing or clearly want to cross. |
+| EXAMS.0.questions.15.e | Bij een zebrapad laat je voetgangers voorgaan die oversteken of duidelijk willen oversteken. | At a zebra crossing (zebrapad) you let pedestrians go first who are crossing or clearly want to cross. In Dutch: give way = voorrang verlenen. |
 | EXAMS.0.questions.16.q | Geldt voorrang van rechts in een 30-zone? | Does priority from the right apply in a 30 zone? |
 | EXAMS.0.questions.16.o.0 | Ja, tenzij borden iets anders aangeven | Yes, unless signs say otherwise |
 | EXAMS.0.questions.16.o.1 | Nee, nooit | No, never |
@@ -1559,7 +1559,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.0.questions.16.e | Een 30-zone verandert alleen de snelheid, niet de voorrang. Bestuurders van rechts hebben voorrang, tenzij borden anders aangeven. | A 30 zone only changes the speed, not the priority. Drivers from the right have priority, unless signs say otherwise. |
 | EXAMS.0.questions.17.q | Je slaat rechtsaf op groen en een fietser gaat rechtdoor op groen. Wat doe je? | You turn right at green and a cyclist goes straight on at green. What do you do? |
 | EXAMS.0.questions.17.o.2 | Wachten tot rood | Wait until red |
-| EXAMS.0.questions.17.e | Ook bij groen geldt de regel voor afslaan: verkeer dat op dezelfde weg rechtdoor gaat, gaat voor. | At green too, the rule for turning applies: traffic going straight on along the same road goes first. |
+| EXAMS.0.questions.17.e | Ook bij groen geldt de regel voor afslaan: verkeer dat op dezelfde weg rechtdoor gaat, gaat voor. | At green too, the rule for turning applies: traffic going straight on along the same road goes first. In Dutch: give way = voorrang verlenen. |
 | EXAMS.0.questions.18.q | Wat betekent het bord einde voorrangsweg? | What does the end of priority road sign (einde voorrangsweg) mean? |
 | EXAMS.0.questions.18.o.0 | Ik houd voorrang | I keep priority |
 | EXAMS.0.questions.18.o.1 | Voorrang van rechts geldt weer, tenzij borden anders aangeven | Priority from the right applies again, unless signs say otherwise |
@@ -1567,11 +1567,11 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.0.questions.18.e | Na dit bord rijd je niet meer op een voorrangsweg. Bestuurders van rechts hebben weer voorrang, tenzij borden iets anders aangeven. | After this sign you are no longer on a priority road. Drivers from the right have priority again, unless signs say otherwise. |
 | EXAMS.0.questions.19.q | Wat betekent een omgekeerde witte driehoek met rode rand? | What does an upside-down white triangle with a red edge mean? |
 | EXAMS.0.questions.19.o.1 | Gevaar voor je | Danger ahead |
-| EXAMS.0.questions.19.o.2 | Inhaalverbod | No overtaking (inhaalverbod) |
-| EXAMS.0.questions.19.e | De omgekeerde driehoek betekent dat je bestuurders op de kruisende weg voorrang verleent. Bij een waarschuwing wijst de punt omhoog. | The upside-down triangle means that you give way to drivers on the crossing road. On a warning sign the point is at the top. |
+| EXAMS.0.questions.19.o.2 | Inhaalverbod | No overtaking |
+| EXAMS.0.questions.19.e | De omgekeerde driehoek betekent dat je bestuurders op de kruisende weg voorrang verleent. Bij een waarschuwing wijst de punt omhoog. | The upside-down triangle means that you give way to drivers on the crossing road. On a warning sign the point is at the top. In Dutch: give way = voorrang verlenen. |
 | EXAMS.0.questions.20.q | Je rijdt van een erf de straat op. Wat doe je? | You drive out of a residential zone (erf) onto the street. What do you do? |
 | EXAMS.0.questions.20.o.2 | Doorrijden als ik richting aangeef | Drive on if I signal |
-| EXAMS.0.questions.20.e | Een erf verlaat je meestal via een uitrit. Dat is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. | You usually leave a residential zone (erf) through an exit (uitrit). That is a special manoeuvre, so you let all other traffic go first. |
+| EXAMS.0.questions.20.e | Een erf verlaat je meestal via een uitrit. Dat is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. | You usually leave a residential zone (erf) through an exit (uitrit). That is a special manoeuvre, so you let all other traffic go first. In Dutch: give way = voorrang verlenen. |
 | EXAMS.0.questions.21.q | Je rijdt op een weg met geel ruitbord en er komt een auto van rechts. Wie heeft voorrang? | You are on a road with a yellow diamond sign and a car is coming from the right. Who has priority? |
 | EXAMS.0.questions.21.e | Het gele ruitvormige bord betekent dat je op een voorrangsweg rijdt. Dat bord gaat boven de regel van rechts. | The yellow diamond sign means that you are on a priority road (voorrangsweg). That sign overrules the rule of the right. |
 | EXAMS.0.questions.22.q | Waar stop je bij een stopbord met een stopstreep? | Where do you stop at a stop sign with a stop line (stopstreep)? |
@@ -1634,7 +1634,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.0.questions.36.o.1 | Snel oversteken | Cross quickly |
 | EXAMS.0.questions.36.e | Rood knipperlicht bij een overweg betekent stop. Er nadert een trein en die kan niet op tijd stoppen. | A red flashing light at a level crossing (overweg) means stop. A train is coming and it cannot stop in time. |
 | EXAMS.0.questions.37.q | Je slaat rechtsaf en voetgangers steken de weg over die je inslaat. Wat doe je? | You turn right and pedestrians are crossing the road you turn into. What do you do? |
-| EXAMS.0.questions.37.e | Als je afslaat, laat je voetgangers voorgaan die rechtdoor lopen en de zijstraat oversteken. | When you turn, you let pedestrians go first who walk straight on and cross the side road. |
+| EXAMS.0.questions.37.e | Als je afslaat, laat je voetgangers voorgaan die rechtdoor lopen en de zijstraat oversteken. | When you turn, you let pedestrians go first who walk straight on and cross the side road. In Dutch: give way = voorrang verlenen. |
 | EXAMS.0.questions.38.q | Een andere bestuurder knippert met zijn lichten om jou voor te laten gaan. Wat doe je? | Another driver flashes their lights to let you go first. What do you do? |
 | EXAMS.0.questions.38.o.0 | Eerst controleren of het veilig is en dan doorrijden | First check that it is safe and then drive on |
 | EXAMS.0.questions.38.o.1 | Direct doorrijden | Drive on at once |
@@ -1645,11 +1645,11 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.0.questions.39.o.1 | Eerst oversteken | Cross first |
 | EXAMS.0.questions.39.e | Volgens het bord gaat de tegenligger voor. Pas als de brug vrij is, mag jij rijden. | According to the sign the oncoming driver goes first. You may only go when the bridge is clear. |
 | EXAMS.0.questions.40.q | Hoe ga je op een erf met voetgangers om? | How do you deal with pedestrians in a residential zone (erf)? |
-| EXAMS.0.questions.40.o.0 | Stapvoets rijden en rekening houden met voetgangers op de weg | Drive at walking pace (stapvoets) and take account of pedestrians on the road |
-| EXAMS.0.questions.40.e | Op een erf mogen voetgangers de hele breedte van de weg gebruiken en rijd je maximaal 15 km/u. | In a residential zone (erf) pedestrians may use the full width of the road and you drive at most 15 km/h. |
+| EXAMS.0.questions.40.o.0 | Stapvoets rijden en rekening houden met voetgangers op de weg | Drive at walking pace and take account of pedestrians on the road |
+| EXAMS.0.questions.40.e | Op een erf mogen voetgangers de hele breedte van de weg gebruiken en rijd je maximaal 15 km/u. | In a residential zone (erf) pedestrians may use the full width of the road and you drive at most 15 km/h. In Dutch: walking pace = stapvoets. |
 | EXAMS.0.questions.41.q | Een auto voor je staat stil bij een zebrapad. Wat doe je? | A car in front of you is standing still at a zebra crossing. What do you do? |
 | EXAMS.0.questions.41.o.0 | Niet inhalen | Do not overtake |
-| EXAMS.0.questions.41.e | Inhalen vlak voor of op een zebrapad is verboden. Achter de stilstaande auto kan een voetganger oversteken. | Overtaking just before or on a zebra crossing is forbidden. A pedestrian may be crossing behind the stopped car. |
+| EXAMS.0.questions.41.e | Inhalen vlak voor of op een zebrapad is verboden. Achter de stilstaande auto kan een voetganger oversteken. | Overtaking just before or on a zebra crossing is forbidden. A pedestrian may be crossing behind the stopped car. In Dutch: overtaking = inhalen. |
 | EXAMS.0.questions.42.q | Hoe nader je een zebrapad? | How do you approach a zebra crossing? |
 | EXAMS.0.questions.42.o.0 | Snelheid minderen en klaar om te stoppen | Slow down and be ready to stop |
 | EXAMS.0.questions.42.o.1 | Gelijk blijven rijden | Keep driving at the same speed |
@@ -1679,7 +1679,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.0.questions.48.e | Borden en verkeerslichten gaan boven de algemene regel. De kleur of grootte van een auto maakt niet uit. | Signs and traffic lights overrule the general rule. The colour or size of a car does not matter. |
 | EXAMS.0.questions.49.q | Twee tegenliggers gaan allebei rechtdoor. Wat doe je? | You and an oncoming driver both go straight on. What do you do? |
 | EXAMS.0.questions.49.o.0 | Allebei voorzichtig doorrijden | Both drive on carefully |
-| EXAMS.0.questions.49.e | Jullie blijven allebei op je eigen weghelft en kruisen elkaar niet. Niemand hoeft dus voorrang te verlenen. | You each stay on your own side of the road and do not cross each other. So nobody has to give way. |
+| EXAMS.0.questions.49.e | Jullie blijven allebei op je eigen weghelft en kruisen elkaar niet. Niemand hoeft dus voorrang te verlenen. | You each stay on your own side of the road and do not cross each other. So nobody has to give way. In Dutch: give way = voorrang verlenen. |
 | EXAMS.1.title | Examen Verkeersborden | Exam: Traffic signs (verkeersborden) |
 | EXAMS.1.questions.0.q | Wat betekent een driehoekig bord met rode rand? | What does a triangular sign with a red edge mean? |
 | EXAMS.1.questions.0.o.1 | Verbod | Prohibition |
@@ -1689,14 +1689,14 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.1.o.0 | Verbod of beperking | Prohibition or restriction |
 | EXAMS.1.questions.1.e | Een rond bord met rode rand verbiedt of beperkt iets, zoals inhalen of een maximumsnelheid. Een gebod is rond en blauw. | A round sign with a red edge forbids or restricts something, such as overtaking or a maximum speed. A mandatory sign (gebod) is round and blue. |
 | EXAMS.1.questions.2.q | Wat betekent een rond blauw bord? | What does a round blue sign mean? |
-| EXAMS.1.questions.2.o.1 | Gebod, dat moet je opvolgen | An order (gebod), you must follow it |
-| EXAMS.1.questions.2.e | Een rond blauw bord is een gebod: je moet doen wat het bord aangeeft, zoals een richting volgen. | A round blue sign is an order: you must do what the sign shows, such as follow a direction. |
+| EXAMS.1.questions.2.o.1 | Gebod, dat moet je opvolgen | An order, you must follow it |
+| EXAMS.1.questions.2.e | Een rond blauw bord is een gebod: je moet doen wat het bord aangeeft, zoals een richting volgen. | A round blue sign is an order: you must do what the sign shows, such as follow a direction. In Dutch: order = gebod. |
 | EXAMS.1.questions.3.q | Wat betekent een rechthoekig blauw bord? | What does a rectangular blue sign mean? |
 | EXAMS.1.questions.3.o.0 | Informatie of aanwijzing | Information or guidance |
 | EXAMS.1.questions.3.o.2 | Gevaar | Danger |
 | EXAMS.1.questions.3.e | Rechthoekige en vierkante blauwe borden geven informatie, zoals een parkeerplaats of een autosnelweg. | Rectangular and square blue signs give information, such as a parking place or a motorway. |
 | EXAMS.1.questions.4.q | Een rond wit bord met rode rand zonder symbool. Wat betekent het? | A round white sign with a red edge and no symbol. What does it mean? |
-| EXAMS.1.questions.4.o.0 | Parkeerverbod | No parking (parkeerverbod) |
+| EXAMS.1.questions.4.o.0 | Parkeerverbod | No parking |
 | EXAMS.1.questions.4.o.1 | Weg gesloten voor alle voertuigen in beide richtingen | Road closed to all vehicles in both directions |
 | EXAMS.1.questions.4.o.2 | Maximumsnelheid | Maximum speed |
 | EXAMS.1.questions.4.e | Een leeg wit bord met rode rand sluit de weg in beide richtingen voor alle voertuigen. Geldt het voor één soort voertuig, dan staat daar een symbool van op. | An empty white sign with a red edge closes the road in both directions to all vehicles. If it is for one kind of vehicle, a symbol of it is shown. |
@@ -1705,21 +1705,21 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.5.e | De witte balk op rood betekent dat je hier niet in mag rijden. Er kan wel verkeer uit de andere richting komen. | The white bar on red means that you may not drive in here (verboden in te rijden). Traffic may come from the other direction. |
 | EXAMS.1.questions.6.q | Een blauw vierkant bord met de letter P. Wat betekent het? | A blue square sign with the letter P. What does it mean? |
 | EXAMS.1.questions.6.o.0 | Tankstation | Petrol station |
-| EXAMS.1.questions.6.o.2 | Parkeergelegenheid | Parking place (parkeergelegenheid) |
-| EXAMS.1.questions.6.e | De P staat voor parkeren. Het blauwe vierkante bord geeft aan dat je hier mag parkeren. | The P stands for parking. The blue square sign shows that you may park here. |
+| EXAMS.1.questions.6.o.2 | Parkeergelegenheid | Parking place |
+| EXAMS.1.questions.6.e | De P staat voor parkeren. Het blauwe vierkante bord geeft aan dat je hier mag parkeren. | The P stands for parking. The blue square sign shows that you may park here. In Dutch: parking place = parkeergelegenheid. |
 | EXAMS.1.questions.7.q | Een rond blauw bord met rode rand en één schuine streep. Wat betekent het? | A round blue sign with a red edge and one diagonal stripe. What does it mean? |
 | EXAMS.1.questions.7.o.2 | Parkeren toegestaan | Parking allowed |
-| EXAMS.1.questions.7.e | Eén streep betekent niet parkeren. Kort stoppen om iemand uit te laten stappen of te laden mag wel. Bij een kruis mag ook dat niet. | One stripe means no parking. A short stop to let someone out or to load is allowed. With a cross, that is not allowed either. |
+| EXAMS.1.questions.7.e | Eén streep betekent niet parkeren. Kort stoppen om iemand uit te laten stappen of te laden mag wel. Bij een kruis mag ook dat niet. | One stripe means no parking. A short stop to let someone out or to load is allowed. With a cross, that is not allowed either. In Dutch: no parking = parkeerverbod. |
 | EXAMS.1.questions.8.q | Een rond blauw bord met rode rand en een rood kruis. Wat betekent het? | A round blue sign with a red edge and a red cross. What does it mean? |
-| EXAMS.1.questions.8.o.0 | Verboden stil te staan en te parkeren | No standing still and no parking (verboden stil te staan) |
+| EXAMS.1.questions.8.o.0 | Verboden stil te staan en te parkeren | No standing still and no parking |
 | EXAMS.1.questions.8.o.1 | Alleen parkeerverbod | Only no parking |
 | EXAMS.1.questions.8.o.2 | Stilstaan toegestaan | Standing still allowed |
-| EXAMS.1.questions.8.e | Een rood kruis betekent dat je niet mag stilstaan, dus ook niet parkeren. Eén streep verbiedt alleen parkeren. | A red cross means you may not stand still, so no parking either. One stripe only forbids parking. |
+| EXAMS.1.questions.8.e | Een rood kruis betekent dat je niet mag stilstaan, dus ook niet parkeren. Eén streep verbiedt alleen parkeren. | A red cross means you may not stand still, so no parking either. One stripe only forbids parking. In Dutch: no standing still = verboden stil te staan. |
 | EXAMS.1.questions.9.q | Een rond bord met rode rand en het getal 50. Wat betekent het? | A round sign with a red edge and the number 50. What does it mean? |
 | EXAMS.1.questions.9.o.0 | Minimumsnelheid 50 | Minimum speed 50 |
-| EXAMS.1.questions.9.o.1 | Maximumsnelheid 50 | Maximum speed 50 (maximumsnelheid) |
+| EXAMS.1.questions.9.o.1 | Maximumsnelheid 50 | Maximum speed 50 |
 | EXAMS.1.questions.9.o.2 | Over 50 meter stoppen | Stop after 50 metres |
-| EXAMS.1.questions.9.e | Het getal in de rode rand is de hoogste toegestane snelheid in km/u, geen minimum en geen afstand. | The number inside the red edge is the highest speed allowed in km/h, not a minimum and not a distance. |
+| EXAMS.1.questions.9.e | Het getal in de rode rand is de hoogste toegestane snelheid in km/u, geen minimum en geen afstand. | The number inside the red edge is the highest speed allowed in km/h, not a minimum and not a distance. In Dutch: maximum speed = maximumsnelheid. |
 | EXAMS.1.questions.10.q | Een bord met ZONE en het getal 30. Wat betekent het? | A sign with ZONE and the number 30. What does it mean? |
 | EXAMS.1.questions.10.o.0 | 30 minuten parkeerverbod | No parking for 30 minutes |
 | EXAMS.1.questions.10.o.1 | Einde weg over 30 meter | Road ends in 30 metres |
@@ -1727,52 +1727,52 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.10.e | ZONE betekent dat de maximumsnelheid van 30 km/u in het hele gebied geldt, tot het bord einde zone. | ZONE means that the maximum speed of 30 km/h applies in the whole area, until the end of zone sign (einde zone). |
 | EXAMS.1.questions.11.q | Een bord met twee auto's, een ervan rood. Wat betekent het? | A sign with two cars, one of them red. What does it mean? |
 | EXAMS.1.questions.11.o.1 | Dubbele rijbaan | Dual carriageway |
-| EXAMS.1.questions.11.e | De rode auto links stelt de inhalende auto voor. Het ronde bord met rode rand verbiedt dat: je mag niet inhalen. | The red car on the left stands for the overtaking car. The round sign with a red edge forbids that: you may not overtake. |
+| EXAMS.1.questions.11.e | De rode auto links stelt de inhalende auto voor. Het ronde bord met rode rand verbiedt dat: je mag niet inhalen. | The red car on the left stands for the overtaking car. The round sign with a red edge forbids that: you may not overtake. In Dutch: no overtaking = inhaalverbod. |
 | EXAMS.1.questions.12.q | Een omgekeerde witte driehoek met rode rand. Wat betekent het? | An upside-down white triangle with a red edge. What does it mean? |
-| EXAMS.1.questions.12.o.0 | Voorrangsweg | Priority road (voorrangsweg) |
+| EXAMS.1.questions.12.o.0 | Voorrangsweg | Priority road |
 | EXAMS.1.questions.12.o.2 | Gevaar vooruit | Danger in front |
-| EXAMS.1.questions.12.e | De omgekeerde driehoek betekent dat je voorrang verleent aan bestuurders op de kruisende weg. Een driehoek met de punt omhoog waarschuwt. | The upside-down triangle means that you give way to drivers on the crossing road. A triangle with the point up is a warning. |
+| EXAMS.1.questions.12.e | De omgekeerde driehoek betekent dat je voorrang verleent aan bestuurders op de kruisende weg. Een driehoek met de punt omhoog waarschuwt. | The upside-down triangle means that you give way to drivers on the crossing road. A triangle with the point up is a warning. In Dutch: give way = voorrang verlenen. |
 | EXAMS.1.questions.13.q | Een geel ruitvormig bord met witte rand. Wat betekent het? | A yellow diamond-shaped sign with a white edge. What does it mean? |
 | EXAMS.1.questions.13.o.0 | Doodlopende weg | Dead end |
 | EXAMS.1.questions.13.e | Het gele ruitvormige bord geeft aan dat je op een voorrangsweg rijdt. Verkeer van de zijwegen moet jou voor laten gaan. | The yellow diamond sign shows that you are on a priority road (voorrangsweg). Traffic from the side roads must let you go first. |
 | EXAMS.1.questions.14.q | Een geel ruitvormig bord met een zwarte schuine streep. Wat betekent het? | A yellow diamond-shaped sign with a black diagonal stripe. What does it mean? |
 | EXAMS.1.questions.14.o.0 | Begin voorrangsweg | Start of priority road |
-| EXAMS.1.questions.14.o.1 | Einde voorrangsweg | End of priority road (einde voorrangsweg) |
-| EXAMS.1.questions.14.e | De zwarte streep heft het bord op: de voorrangsweg eindigt. Verkeer van rechts heeft weer voorrang, tenzij borden iets anders zeggen. | The black stripe cancels the sign: the priority road ends. Traffic from the right has priority again, unless signs say otherwise. |
+| EXAMS.1.questions.14.o.1 | Einde voorrangsweg | End of priority road |
+| EXAMS.1.questions.14.e | De zwarte streep heft het bord op: de voorrangsweg eindigt. Verkeer van rechts heeft weer voorrang, tenzij borden iets anders zeggen. | The black stripe cancels the sign: the priority road ends. Traffic from the right has priority again, unless signs say otherwise. In Dutch: end of priority road = einde voorrangsweg. |
 | EXAMS.1.questions.15.q | Welke vorm en kleur heeft het stopbord? | What shape and colour is the stop sign? |
 | EXAMS.1.questions.15.o.0 | Witte driehoek | White triangle |
 | EXAMS.1.questions.15.o.1 | Rode achthoek | Red octagon |
 | EXAMS.1.questions.15.o.2 | Blauwe cirkel | Blue circle |
 | EXAMS.1.questions.15.e | Het stopbord is rood en heeft acht hoeken. Geen ander bord heeft die vorm, dus je herkent het zelfs onder de sneeuw. | The stop sign is red and has eight corners. No other sign has that shape, so you recognise it even under snow. |
 | EXAMS.1.questions.16.q | Een rond blauw bord met drie witte pijlen in een cirkel. Wat betekent het? | A round blue sign with three white arrows in a circle. What does it mean? |
-| EXAMS.1.questions.16.o.0 | Rotonde, verkeer in een richting | Roundabout, traffic in one direction (rotonde) |
+| EXAMS.1.questions.16.o.0 | Rotonde, verkeer in een richting | Roundabout, traffic in one direction |
 | EXAMS.1.questions.16.o.1 | Tweerichtingsverkeer | Two-way traffic |
 | EXAMS.1.questions.16.o.2 | Einde rotonde | End of roundabout |
-| EXAMS.1.questions.16.e | De drie pijlen staan voor een rotonde. Rond en blauw is een gebod: je volgt de richting van de pijlen. | The three arrows stand for a roundabout. Round and blue is an order: you follow the direction of the arrows. |
+| EXAMS.1.questions.16.e | De drie pijlen staan voor een rotonde. Rond en blauw is een gebod: je volgt de richting van de pijlen. | The three arrows stand for a roundabout. Round and blue is an order: you follow the direction of the arrows. In Dutch: roundabout = rotonde. |
 | EXAMS.1.questions.17.q | Een rond blauw bord met een witte fiets. Wat betekent het? | A round blue sign with a white bicycle. What does it mean? |
 | EXAMS.1.questions.17.o.0 | Fietsen verboden | No cycling |
 | EXAMS.1.questions.17.o.1 | Fietsenstalling | Bicycle parking |
-| EXAMS.1.questions.17.o.2 | Verplicht fietspad | Compulsory cycle path (verplicht fietspad) |
-| EXAMS.1.questions.17.e | Rond en blauw is een gebod: fietsers moeten dit fietspad gebruiken. Een verbod heeft een rode rand. | Round and blue is an order: cyclists must use this cycle path. A prohibition has a red edge. |
+| EXAMS.1.questions.17.o.2 | Verplicht fietspad | Compulsory cycle path |
+| EXAMS.1.questions.17.e | Rond en blauw is een gebod: fietsers moeten dit fietspad gebruiken. Een verbod heeft een rode rand. | Round and blue is an order: cyclists must use this cycle path. A prohibition has a red edge. In Dutch: compulsory cycle path = verplicht fietspad. |
 | EXAMS.1.questions.18.q | Een rond bord met rode rand en een fiets. Wat betekent het? | A round sign with a red edge and a bicycle. What does it mean? |
 | EXAMS.1.questions.18.o.0 | Verboden voor fietsers | Closed to cyclists |
 | EXAMS.1.questions.18.e | De ronde rode rand is een verbod en het symbool laat zien voor wie: fietsers mogen hier niet rijden. | The round red edge is a prohibition and the symbol shows who it is for: cyclists may not ride here. |
 | EXAMS.1.questions.19.q | Een rond blauw bord met voetgangers. Wat betekent het? | A round blue sign with pedestrians. What does it mean? |
 | EXAMS.1.questions.19.o.0 | Voetgangers verboden | No pedestrians |
 | EXAMS.1.questions.19.o.1 | Zebrapad | Zebra crossing (zebrapad) |
-| EXAMS.1.questions.19.o.2 | Verplicht voetpad | Compulsory footpath (verplicht voetpad) |
-| EXAMS.1.questions.19.e | Rond en blauw met voetgangers is een voetpad. Het bord voor een zebrapad is vierkant. | Round and blue with pedestrians is a footpath. The sign for a zebra crossing is square. |
+| EXAMS.1.questions.19.o.2 | Verplicht voetpad | Compulsory footpath |
+| EXAMS.1.questions.19.e | Rond en blauw met voetgangers is een voetpad. Het bord voor een zebrapad is vierkant. | Round and blue with pedestrians is a footpath. The sign for a zebra crossing is square. In Dutch: compulsory footpath = verplicht voetpad. |
 | EXAMS.1.questions.20.q | Een rond bord met rode rand en een bromfiets. Wat betekent het? | A round sign with a red edge and a moped. What does it mean? |
-| EXAMS.1.questions.20.o.1 | Verboden voor bromfietsen | Closed to mopeds (bromfietsen) |
+| EXAMS.1.questions.20.o.1 | Verboden voor bromfietsen | Closed to mopeds |
 | EXAMS.1.questions.20.o.2 | Pad voor bromfietsen | Path for mopeds |
 | EXAMS.1.questions.20.e | De ronde rode rand is een verbod. Het symbool is hier een bromfiets, geen gewone fiets. | The round red edge is a prohibition. The symbol here is a moped (bromfiets), not an ordinary bicycle. |
 | EXAMS.1.questions.21.q | Een rechthoekig blauw bord met een witte pijl. Wat betekent het? | A rectangular blue sign with a white arrow. What does it mean? |
-| EXAMS.1.questions.21.o.1 | Eenrichtingsverkeer | One-way traffic (eenrichtingsverkeer) |
-| EXAMS.1.questions.21.e | De witte pijl op een rechthoekig blauw bord geeft aan dat het verkeer op deze weg één kant op rijdt, in de richting van de pijl. | The white arrow on a rectangular blue sign shows that traffic on this road goes one way, in the direction of the arrow. |
+| EXAMS.1.questions.21.o.1 | Eenrichtingsverkeer | One-way traffic |
+| EXAMS.1.questions.21.e | De witte pijl op een rechthoekig blauw bord geeft aan dat het verkeer op deze weg één kant op rijdt, in de richting van de pijl. | The white arrow on a rectangular blue sign shows that traffic on this road goes one way, in the direction of the arrow. In Dutch: one-way traffic = eenrichtingsverkeer. |
 | EXAMS.1.questions.22.q | Een blauw bord met het symbool van een autosnelweg. Wat betekent het? | A blue sign with the symbol of a motorway. What does it mean? |
-| EXAMS.1.questions.22.o.0 | Begin autosnelweg | Start of motorway (autosnelweg) |
-| EXAMS.1.questions.22.o.1 | Begin bebouwde kom | Start of built-up area (bebouwde kom) |
-| EXAMS.1.questions.22.e | Hier begint de autosnelweg en gelden de regels daarvan: geen fietsers, niet keren en niet stilstaan op de rijbaan. | The motorway starts here and its rules apply: no cyclists, no turning round and no standing still on the carriageway. |
+| EXAMS.1.questions.22.o.0 | Begin autosnelweg | Start of motorway |
+| EXAMS.1.questions.22.o.1 | Begin bebouwde kom | Start of built-up area |
+| EXAMS.1.questions.22.e | Hier begint de autosnelweg en gelden de regels daarvan: geen fietsers, niet keren en niet stilstaan op de rijbaan. | The motorway starts here and its rules apply: no cyclists, no turning round and no standing still on the carriageway. In Dutch: motorway = autosnelweg. |
 | EXAMS.1.questions.23.q | Een driehoek met rode rand en kinderen. Wat betekent het? | A triangle with a red edge and children. What does it mean? |
 | EXAMS.1.questions.23.o.0 | Kinderen verboden | Children not allowed |
 | EXAMS.1.questions.23.o.1 | Alleen voor voetgangers | Only for pedestrians |
@@ -1780,13 +1780,13 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.23.e | De driehoek waarschuwt: er kunnen kinderen zijn die plotseling oversteken. Rijd langzamer en wees klaar om te stoppen. | The triangle warns: there may be children who cross suddenly. Drive more slowly and be ready to stop. |
 | EXAMS.1.questions.24.q | Een driehoek met rode rand en een auto met slingerlijnen. Wat betekent het? | A triangle with a red edge and a car with wavy lines. What does it mean? |
 | EXAMS.1.questions.24.o.0 | Alleen nat wegdek | Only a wet road |
-| EXAMS.1.questions.24.o.1 | Gladde weg | Slippery road (slipgevaar) |
+| EXAMS.1.questions.24.o.1 | Gladde weg | Slippery road |
 | EXAMS.1.questions.24.e | De auto met slingerlijnen waarschuwt voor slipgevaar, bijvoorbeeld door water, ijs of een glad wegdek. | The car with wavy lines warns of the risk of skidding (slipgevaar), for example from water, ice or a smooth road. |
 | EXAMS.1.questions.25.q | Een driehoek met rode rand en een persoon die graaft. Wat betekent het? | A triangle with a red edge and a person digging. What does it mean? |
 | EXAMS.1.questions.25.o.0 | Einde weg | Road ends |
-| EXAMS.1.questions.25.o.1 | Werk in uitvoering | Roadworks (werk in uitvoering) |
-| EXAMS.1.questions.25.o.2 | Kruispunt | Junction (kruispunt) |
-| EXAMS.1.questions.25.e | De persoon die graaft betekent wegwerkzaamheden. Verwacht werknemers, smalle rijstroken en een lagere snelheid. | The person digging means roadworks. Expect workers, narrow lanes and a lower speed. |
+| EXAMS.1.questions.25.o.1 | Werk in uitvoering | Roadworks |
+| EXAMS.1.questions.25.o.2 | Kruispunt | Junction |
+| EXAMS.1.questions.25.e | De persoon die graaft betekent wegwerkzaamheden. Verwacht werknemers, smalle rijstroken en een lagere snelheid. | The person digging means roadworks. Expect workers, narrow lanes and a lower speed. In Dutch: roadworks = werk in uitvoering. |
 | EXAMS.1.questions.26.q | Een driehoek met rode rand en een scherp gebogen pijl. Wat betekent het? | A triangle with a red edge and a sharply bent arrow. What does it mean? |
 | EXAMS.1.questions.26.o.0 | Scherpe bocht | Sharp bend |
 | EXAMS.1.questions.26.e | De gebogen pijl waarschuwt voor een bocht. Rem af vóór de bocht, niet erin. | The bent arrow warns of a bend. Brake before the bend, not in it. |
@@ -1797,7 +1797,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.28.o.1 | Weg wordt smaller | Road narrows |
 | EXAMS.1.questions.28.e | De lijnen die naar elkaar toe lopen betekenen dat de weg smaller wordt. Rijd rustiger en let op tegenliggers. | The lines coming together mean that the road narrows. Drive more slowly and watch for oncoming traffic. |
 | EXAMS.1.questions.29.q | Een driehoek met rode rand en een trein. Wat betekent het? | A triangle with a red edge and a train. What does it mean? |
-| EXAMS.1.questions.29.o.0 | Spoorwegovergang | Railway crossing (overweg) |
+| EXAMS.1.questions.29.o.0 | Spoorwegovergang | Railway crossing |
 | EXAMS.1.questions.29.o.1 | Tramhalte | Tram stop |
 | EXAMS.1.questions.29.o.2 | Brug | Bridge |
 | EXAMS.1.questions.29.e | De trein in de driehoek waarschuwt voor een overweg. Rijd die alleen op als je er meteen weer af kunt. | The train in the triangle warns of a level crossing (overweg). Only drive onto it if you can get off it straight away. |
@@ -1807,25 +1807,25 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.30.o.2 | Overstekende dieren | Animals crossing |
 | EXAMS.1.questions.30.e | Het dier in de driehoek waarschuwt voor overstekende dieren. Rijd langzamer, vooral in de schemering. | The animal in the triangle warns of animals crossing. Drive more slowly, especially at dusk. |
 | EXAMS.1.questions.31.q | Een blauw bord met de naam van een plaats. Wat betekent het? | A blue sign with the name of a town. What does it mean? |
-| EXAMS.1.questions.31.o.1 | Einde bebouwde kom | End of built-up area (einde bebouwde kom) |
+| EXAMS.1.questions.31.o.1 | Einde bebouwde kom | End of built-up area |
 | EXAMS.1.questions.31.o.2 | Verboden gebied | Prohibited area |
 | EXAMS.1.questions.31.e | Het blauwe bord met de plaatsnaam is het begin van de bebouwde kom. Vanaf hier geldt 50 km/u, tenzij een bord iets anders zegt. | The blue sign with the place name is the start of the built-up area (bebouwde kom). From here 50 km/h applies, unless a sign says otherwise. |
 | EXAMS.1.questions.32.q | Een blauw bord met de plaatsnaam en een rode schuine streep. Wat betekent het? | A blue sign with the place name and a red diagonal stripe. What does it mean? |
-| EXAMS.1.questions.32.e | De rode streep door de plaatsnaam betekent dat de bebouwde kom eindigt. Daarna gelden de regels voor buiten de bebouwde kom. | The red stripe through the place name means that the built-up area ends. After that the rules for outside the built-up area (buiten de bebouwde kom) apply. |
+| EXAMS.1.questions.32.e | De rode streep door de plaatsnaam betekent dat de bebouwde kom eindigt. Daarna gelden de regels voor buiten de bebouwde kom. | The red stripe through the place name means that the built-up area ends. After that the rules for outside the built-up area (buiten de bebouwde kom) apply. In Dutch: end of built-up area = einde bebouwde kom. |
 | EXAMS.1.questions.33.q | Een rond bord met rode rand en een vrachtwagen. Wat betekent het? | A round sign with a red edge and a lorry. What does it mean? |
-| EXAMS.1.questions.33.o.0 | Verboden voor vrachtwagens | Closed to lorries (vrachtwagens) |
+| EXAMS.1.questions.33.o.0 | Verboden voor vrachtwagens | Closed to lorries |
 | EXAMS.1.questions.33.o.1 | Parkeerplaats vrachtwagens | Lorry park |
 | EXAMS.1.questions.33.o.2 | Alleen voor vrachtwagens | Only for lorries |
-| EXAMS.1.questions.33.e | De ronde rode rand is een verbod en het symbool is een vrachtwagen: vrachtwagens mogen hier niet in. | The round red edge is a prohibition and the symbol is a lorry: lorries may not enter here. |
+| EXAMS.1.questions.33.e | De ronde rode rand is een verbod en het symbool is een vrachtwagen: vrachtwagens mogen hier niet in. | The round red edge is a prohibition and the symbol is a lorry: lorries may not enter here. In Dutch: lorries = vrachtwagens. |
 | EXAMS.1.questions.34.q | Een rond bord met rode rand en een motorfiets. Wat betekent het? | A round sign with a red edge and a motorcycle. What does it mean? |
 | EXAMS.1.questions.34.o.0 | Motorparkeerplaats | Motorcycle parking |
 | EXAMS.1.questions.34.o.1 | Weg voor motoren | Road for motorcycles |
-| EXAMS.1.questions.34.o.2 | Verboden voor motorfietsen | Closed to motorcycles (motorfietsen) |
-| EXAMS.1.questions.34.e | De ronde rode rand is een verbod en het symbool is een motorfiets: motorfietsen mogen hier niet in. | The round red edge is a prohibition and the symbol is a motorcycle: motorcycles may not enter here. |
+| EXAMS.1.questions.34.o.2 | Verboden voor motorfietsen | Closed to motorcycles |
+| EXAMS.1.questions.34.e | De ronde rode rand is een verbod en het symbool is een motorfiets: motorfietsen mogen hier niet in. | The round red edge is a prohibition and the symbol is a motorcycle: motorcycles may not enter here. In Dutch: motorcycles = motorfietsen. |
 | EXAMS.1.questions.35.q | Een bord met een getal in meters en pijlen omhoog en omlaag. Wat betekent het? | A sign with a number in metres and arrows up and down. What does it mean? |
 | EXAMS.1.questions.35.o.0 | Maximumbreedte | Maximum width |
-| EXAMS.1.questions.35.o.1 | Maximumhoogte | Maximum height (maximumhoogte) |
-| EXAMS.1.questions.35.e | Pijlen boven en onder gaan over de hoogte. Is je voertuig met lading hoger, dan mag je niet verder. Pijlen links en rechts gaan over de breedte. | Arrows above and below are about the height. If your vehicle with its load is higher, you may not go on. Arrows left and right are about the width. |
+| EXAMS.1.questions.35.o.1 | Maximumhoogte | Maximum height |
+| EXAMS.1.questions.35.e | Pijlen boven en onder gaan over de hoogte. Is je voertuig met lading hoger, dan mag je niet verder. Pijlen links en rechts gaan over de breedte. | Arrows above and below are about the height. If your vehicle with its load is higher, you may not go on. Arrows left and right are about the width. In Dutch: maximum height = maximumhoogte. |
 | EXAMS.1.questions.36.q | Een bord met een getal in tonnen. Wat betekent het? | A sign with a number in tonnes. What does it mean? |
 | EXAMS.1.questions.36.o.0 | Maximaal toegestaan gewicht | Maximum permitted weight |
 | EXAMS.1.questions.36.o.1 | Maximumlengte | Maximum length |
@@ -1838,14 +1838,14 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.37.e | Uitgezonderd betekent «behalve»: het verbod geldt voor iedereen, maar niet voor fietsers. | Uitgezonderd means «except»: the prohibition is for everyone, but not for cyclists. |
 | EXAMS.1.questions.38.q | Een rond bord met rode rand en een pijl die terugbuigt. Wat betekent het? | A round sign with a red edge and an arrow that bends back. What does it mean? |
 | EXAMS.1.questions.38.o.0 | Nadering rotonde | Approaching a roundabout |
-| EXAMS.1.questions.38.o.1 | Verboden te keren | No turning round (verboden te keren) |
+| EXAMS.1.questions.38.o.1 | Verboden te keren | No turning round |
 | EXAMS.1.questions.38.o.2 | Verplicht keren | You must turn round |
-| EXAMS.1.questions.38.e | De rode rand is een verbod en de teruggebogen pijl staat voor keren, dus je mag hier niet keren. Een gebod is blauw. | The red edge is a prohibition and the bent-back arrow stands for turning round, so you may not turn round here. An order is blue. |
+| EXAMS.1.questions.38.e | De rode rand is een verbod en de teruggebogen pijl staat voor keren, dus je mag hier niet keren. Een gebod is blauw. | The red edge is a prohibition and the bent-back arrow stands for turning round, so you may not turn round here. An order is blue. In Dutch: no turning round = verboden te keren. |
 | EXAMS.1.questions.39.q | Een rond blauw bord met een pijl naar rechts. Wat betekent het? | A round blue sign with an arrow to the right. What does it mean? |
 | EXAMS.1.questions.39.o.0 | Verboden rechtsaf te slaan | No right turn |
 | EXAMS.1.questions.39.o.1 | Verboden linksaf te slaan | No left turn |
-| EXAMS.1.questions.39.o.2 | Verplicht rechtsaf | You must turn right (verplicht rechtsaf) |
-| EXAMS.1.questions.39.e | Rond en blauw is een gebod en de pijl wijst naar rechts, dus je moet rechtsaf. | Round and blue is an order and the arrow points right, so you must turn right. |
+| EXAMS.1.questions.39.o.2 | Verplicht rechtsaf | You must turn right |
+| EXAMS.1.questions.39.e | Rond en blauw is een gebod en de pijl wijst naar rechts, dus je moet rechtsaf. | Round and blue is an order and the arrow points right, so you must turn right. In Dutch: you must turn right = verplicht rechtsaf. |
 | EXAMS.1.questions.40.q | Een rond bord met rode rand en voetgangers. Wat betekent het? | A round sign with a red edge and pedestrians. What does it mean? |
 | EXAMS.1.questions.40.o.0 | Verboden voor voetgangers | Closed to pedestrians |
 | EXAMS.1.questions.40.e | De ronde rode rand is een verbod en het symbool is een voetganger: voetgangers mogen hier niet lopen. | The round red edge is a prohibition and the symbol is a pedestrian: pedestrians may not walk here. |
@@ -1853,8 +1853,8 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.41.o.1 | Parkeerplaats voor mensen met een handicap | Parking place for people with a disability |
 | EXAMS.1.questions.41.e | De rolstoel met de P is een gehandicaptenparkeerplaats. Daarvoor moet een geldige parkeerkaart zichtbaar in de auto liggen. | The wheelchair with the P is a disabled parking space. For it, a valid parking card (gehandicaptenparkeerkaart) must be visible in the car. |
 | EXAMS.1.questions.42.q | Een driehoek met rode rand en twee tegengestelde pijlen. Wat betekent het? | A triangle with a red edge and two opposite arrows. What does it mean? |
-| EXAMS.1.questions.42.o.2 | Tegemoetkomend verkeer | Oncoming traffic (tegemoetkomend verkeer) |
-| EXAMS.1.questions.42.e | Twee tegengestelde pijlen in een driehoek waarschuwen voor tegenliggers. Houd goed rechts. | Two opposite arrows in a triangle warn of oncoming traffic. Keep well to the right. |
+| EXAMS.1.questions.42.o.2 | Tegemoetkomend verkeer | Oncoming traffic |
+| EXAMS.1.questions.42.e | Twee tegengestelde pijlen in een driehoek waarschuwen voor tegenliggers. Houd goed rechts. | Two opposite arrows in a triangle warn of oncoming traffic. Keep well to the right. In Dutch: oncoming traffic = tegemoetkomend verkeer. |
 | EXAMS.1.questions.43.q | Een driehoek met rode rand en drie lichten. Wat betekent het? | A triangle with a red edge and three lights. What does it mean? |
 | EXAMS.1.questions.43.o.0 | Verkeerslichten vooruit | Traffic lights ahead |
 | EXAMS.1.questions.43.o.2 | Gevarenzone | Danger zone |
@@ -1876,12 +1876,12 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.1.questions.47.e | Het vierkante blauwe bord met driehoek en voetganger geeft een zebrapad aan. Daar laat je voetgangers voorgaan. | The square blue sign with a triangle and a pedestrian marks a zebra crossing (zebrapad). There you let pedestrians go first. |
 | EXAMS.1.questions.48.q | Een rond wit bord met zwarte schuine strepen. Wat betekent het? | A round white sign with black diagonal stripes. What does it mean? |
 | EXAMS.1.questions.48.o.0 | Begin verbod | Start of prohibition |
-| EXAMS.1.questions.48.o.1 | Einde van alle verboden | End of all prohibitions (einde van alle verboden) |
-| EXAMS.1.questions.48.e | De zwarte schuine strepen op een wit rond bord beëindigen alle verboden van eerdere borden, zoals een inhaalverbod. | The black diagonal stripes on a white round sign end all prohibitions of earlier signs, such as a ban on overtaking. |
+| EXAMS.1.questions.48.o.1 | Einde van alle verboden | End of all prohibitions |
+| EXAMS.1.questions.48.e | De zwarte schuine strepen op een wit rond bord beëindigen alle verboden van eerdere borden, zoals een inhaalverbod. | The black diagonal stripes on a white round sign end all prohibitions of earlier signs, such as a ban on overtaking. In Dutch: end of all prohibitions = einde van alle verboden. |
 | EXAMS.1.questions.49.q | Een vierkant blauw bord met een getal en km/h. Wat betekent het? | A square blue sign with a number and km/h. What does it mean? |
-| EXAMS.1.questions.49.o.0 | Adviessnelheid | Advisory speed (adviessnelheid) |
+| EXAMS.1.questions.49.o.0 | Adviessnelheid | Advisory speed |
 | EXAMS.1.questions.49.o.2 | Minimumsnelheid | Minimum speed |
-| EXAMS.1.questions.49.e | Vierkant en blauw is informatie, dus dit is een advies. Een maximumsnelheid staat op een rond bord met rode rand. | Square and blue is information, so this is advice. A maximum speed is on a round sign with a red edge. |
+| EXAMS.1.questions.49.e | Vierkant en blauw is informatie, dus dit is een advies. Een maximumsnelheid staat op een rond bord met rode rand. | Square and blue is information, so this is advice. A maximum speed is on a round sign with a red edge. In Dutch: advisory speed = adviessnelheid. |
 | EXAMS.2.title | Examen Snelheid en afstand | Exam: Speed and distance |
 | EXAMS.2.questions.0.q | Wat is de maximumsnelheid binnen de bebouwde kom als er geen bord staat? | What is the speed limit in a built-up area (bebouwde kom) if there is no sign? |
 | EXAMS.2.questions.0.o.0 | 30 km/u | 30 km/h |
@@ -1899,9 +1899,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.2.questions.3.o.0 | Stapvoets, ongeveer 15 km/u | At walking pace, about 15 km/h |
 | EXAMS.2.questions.3.e | Op een erf mag je niet harder dan 15 km/u, omdat voetgangers de hele breedte van de weg mogen gebruiken en er kinderen kunnen spelen. | In a residential zone (erf) you may not drive faster than 15 km/h, because pedestrians may use the full width of the road and children may be playing. |
 | EXAMS.2.questions.4.o.0 | 30 km/u is alleen een advies | 30 km/h is only advice |
-| EXAMS.2.questions.4.o.1 | Maximaal 30 km/u tot het bord einde zone | At most 30 km/h until the end of zone sign (einde zone) |
+| EXAMS.2.questions.4.o.1 | Maximaal 30 km/u tot het bord einde zone | At most 30 km/h until the end of zone sign |
 | EXAMS.2.questions.4.o.2 | Maximaal 30 km/u, alleen tot het volgende kruispunt | At most 30 km/h, only until the next junction |
-| EXAMS.2.questions.4.e | ZONE betekent dat de maximumsnelheid in alle straten van het gebied geldt, ook na een kruispunt, tot je het bord einde zone ziet. De rode rand betekent dat het verplicht is, geen advies. | ZONE means that the speed limit applies in all streets of the area, also after a junction, until you see the end of zone sign. The red edge means that it is compulsory, not advice. |
+| EXAMS.2.questions.4.e | ZONE betekent dat de maximumsnelheid in alle straten van het gebied geldt, ook na een kruispunt, tot je het bord einde zone ziet. De rode rand betekent dat het verplicht is, geen advies. | ZONE means that the speed limit applies in all streets of the area, also after a junction, until you see the end of zone sign. The red edge means that it is compulsory, not advice. In Dutch: end of zone = einde zone. |
 | EXAMS.2.questions.5.q | Welke volgafstand houd je minimaal achter de auto voor je? | What is the minimum following distance (volgafstand) behind the car in front? |
 | EXAMS.2.questions.5.o.0 | Een seconde | One second |
 | EXAMS.2.questions.5.o.1 | Minstens twee seconden | At least two seconds |
@@ -1993,9 +1993,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.2.questions.23.o.2 | Naar de chauffeur toeteren | Sound the horn at the driver |
 | EXAMS.2.questions.23.e | Een vrachtwagen blokkeert je zicht. Met meer afstand zie je meer en kan de chauffeur jou in zijn spiegels zien. | A lorry blocks your view. With more distance you see more and the driver can see you in their mirrors. |
 | EXAMS.2.questions.24.q | Wat doe je in een tunnel? | What do you do in a tunnel? |
-| EXAMS.2.questions.24.o.0 | Dimlicht aan en afstand houden | Dipped headlights (dimlicht) on and keep my distance |
+| EXAMS.2.questions.24.o.0 | Dimlicht aan en afstand houden | Dipped headlights on and keep my distance |
 | EXAMS.2.questions.24.o.1 | Lichten uit | Lights off |
-| EXAMS.2.questions.24.e | In een tunnel is het donker. Met dimlicht ben je zichtbaar en met afstand voorkom je een botsing op een plek waar je moeilijk weg kunt. | It is dark in a tunnel. With dipped headlights you are visible, and with distance you prevent a collision in a place that is hard to leave. |
+| EXAMS.2.questions.24.e | In een tunnel is het donker. Met dimlicht ben je zichtbaar en met afstand voorkom je een botsing op een plek waar je moeilijk weg kunt. | It is dark in a tunnel. With dipped headlights you are visible, and with distance you prevent a collision in a place that is hard to leave. In Dutch: dipped headlights = dimlicht. |
 | EXAMS.2.questions.25.q | Je nadert een zebrapad. Wat doe je? | You approach a zebra crossing. What do you do? |
 | EXAMS.2.questions.25.o.0 | Snelheid minderen en klaar zijn om te stoppen | Slow down and be prepared to stop |
 | EXAMS.2.questions.25.e | Je moet voetgangers die oversteken of willen oversteken voor laten gaan. Rijd dus zo dat je kunt stoppen. | You must let pedestrians go first who are crossing or want to cross. So drive in such a way that you can stop. |
@@ -2115,9 +2115,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.3.questions.1.o.2 | De grootste auto | The biggest car |
 | EXAMS.3.questions.1.e | Keren is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. De grootte van een auto maakt niet uit. | Turning round (keren) is a special manoeuvre, so you let all other traffic go first. The size of a car does not matter. |
 | EXAMS.3.questions.2.q | Wat doe je voordat je van rijstrook wisselt? | What do you do before changing lanes? |
-| EXAMS.3.questions.2.o.0 | Spiegels en dode hoek controleren en richting aangeven | Check mirrors and blind spot (dode hoek) and signal |
+| EXAMS.3.questions.2.o.0 | Spiegels en dode hoek controleren en richting aangeven | Check mirrors and blind spot and signal |
 | EXAMS.3.questions.2.o.1 | Direct wisselen | Change at once |
-| EXAMS.3.questions.2.e | In de spiegels zie je niet alles, dus kijk je ook over je schouder. Met je richtingaanwijzer laat je op tijd zien wat je gaat doen. | You do not see everything in the mirrors, so you also look over your shoulder. With your indicator you show in time what you are going to do. |
+| EXAMS.3.questions.2.e | In de spiegels zie je niet alles, dus kijk je ook over je schouder. Met je richtingaanwijzer laat je op tijd zien wat je gaat doen. | You do not see everything in the mirrors, so you also look over your shoulder. With your indicator you show in time what you are going to do. In Dutch: blind spot = dode hoek. |
 | EXAMS.3.questions.3.q | Aan welke kant haal je normaal in? | On which side do you normally overtake? |
 | EXAMS.3.questions.3.o.0 | Rechts | On the right |
 | EXAMS.3.questions.3.o.1 | Links | On the left |
@@ -2168,7 +2168,7 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.3.questions.13.o.2 | Om de file te passeren | To pass the traffic jam |
 | EXAMS.3.questions.13.e | De vluchtstrook mag je alleen in noodgevallen gebruiken, zoals bij pech. Uitrusten doe je op een parkeerplaats. | You may only use the hard shoulder in an emergency, such as a breakdown. For a rest, use a parking area. |
 | EXAMS.3.questions.14.q | Twee rijstroken worden één in de file. Wat doe je? | Two lanes become one in a traffic jam. What do you do? |
-| EXAMS.3.questions.14.o.0 | Om en om invoegen (ritsen) | Merge in turn (ritsen) |
+| EXAMS.3.questions.14.o.0 | Om en om invoegen (ritsen) | Merge in turn |
 | EXAMS.3.questions.14.o.1 | Forceren | Force my way in |
 | EXAMS.3.questions.14.e | Bij ritsen gebruik je beide rijstroken tot het einde. Daarna voegen de auto's om en om in. | With zip merging (ritsen) you use both lanes right to the end. Then the cars merge in turn. |
 | EXAMS.3.questions.15.q | Mag je parkeren op een zebrapad? | May you park on a zebra crossing? |
@@ -2188,9 +2188,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.3.questions.18.e | Een fietser kan tegen je deur rijden. Open de deur met de hand die er het verst vanaf is, dan kijk je vanzelf achterom. | A cyclist can ride into your door. Open the door with the hand furthest from it, then you automatically look back. |
 | EXAMS.3.questions.19.q | Een parkeerplaats met rolstoelsymbool. Wie mag er parkeren? | A parking space with a wheelchair symbol. Who may park there? |
 | EXAMS.3.questions.19.o.0 | Iedereen even | Everyone for a moment |
-| EXAMS.3.questions.19.o.1 | Alleen mensen met een gehandicaptenparkeerkaart | Only people with a disabled parking card (gehandicaptenparkeerkaart) |
+| EXAMS.3.questions.19.o.1 | Alleen mensen met een gehandicaptenparkeerkaart | Only people with a disabled parking card |
 | EXAMS.3.questions.19.o.2 | Alleen op feestdagen | Only on public holidays |
-| EXAMS.3.questions.19.e | Deze plek is alleen voor mensen met een geldige, zichtbare gehandicaptenparkeerkaart. Ook even parkeren mag niet zonder kaart. | This space is only for people with a valid, visible disabled parking card. Even parking for a moment is not allowed without a card. |
+| EXAMS.3.questions.19.e | Deze plek is alleen voor mensen met een geldige, zichtbare gehandicaptenparkeerkaart. Ook even parkeren mag niet zonder kaart. | This space is only for people with a valid, visible disabled parking card. Even parking for a moment is not allowed without a card. In Dutch: disabled parking card = gehandicaptenparkeerkaart. |
 | EXAMS.3.questions.20.q | Je slaat rechtsaf. Waar rijd je voor de afslag? | You turn right. Where do you drive before the turn? |
 | EXAMS.3.questions.20.o.0 | Links op de weg | On the left of the road |
 | EXAMS.3.questions.20.o.1 | In het midden | In the middle |
@@ -2380,9 +2380,9 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | EXAMS.4.questions.15.e | Door naar de rechterkant te kijken word je minder verblind en houd je je rijstrook in het oog. | By looking at the right-hand side you are dazzled less and keep your lane in sight. |
 | EXAMS.4.questions.16.q | Je rijdt 's nachts buiten de stad met grootlicht en er komt een tegenligger aan. Wat doe je? | You are driving at night outside the city with main beam on and there is an oncoming vehicle. What do you do? |
 | EXAMS.4.questions.16.o.0 | Grootlicht aan laten | Leave main beam on |
-| EXAMS.4.questions.16.o.1 | Overschakelen op dimlicht | Switch to dipped headlights (dimlicht) |
+| EXAMS.4.questions.16.o.1 | Overschakelen op dimlicht | Switch to dipped headlights |
 | EXAMS.4.questions.16.o.2 | Alle lichten uitdoen | Switch off all lights |
-| EXAMS.4.questions.16.e | Grootlicht verblindt de tegenligger, zodat hij de weg niet ziet. Gebruik dimlicht tot hij voorbij is. | Main beam (grootlicht) dazzles the oncoming driver so that they cannot see the road. Use dipped headlights until they have passed. |
+| EXAMS.4.questions.16.e | Grootlicht verblindt de tegenligger, zodat hij de weg niet ziet. Gebruik dimlicht tot hij voorbij is. | Main beam (grootlicht) dazzles the oncoming driver so that they cannot see the road. Use dipped headlights until they have passed. In Dutch: dipped headlights = dimlicht. |
 | EXAMS.4.questions.17.q | Het is rond het vriespunt en de weg lijkt nat. Waar kan het het eerst glad zijn? | It is around freezing point and the road looks wet. Where can it be slippery first? |
 | EXAMS.4.questions.17.o.0 | Op bruggen en viaducten | On bridges and viaducts |
 | EXAMS.4.questions.17.o.1 | In tunnels | In tunnels |
@@ -3723,6 +3723,14 @@ Every text of the site in Dutch and in English. The translations are made by a m
 | Texts in the code.3 | Nederlands | Dutch |
 | Texts in the code.4 | Makers van de verkeersborden | Makers of the traffic signs |
 | Texts in the code.5 | publiek domein | public domain |
+
+## Exam answers with their own translation
+
+| Place | Dutch | English |
+| --- | --- | --- |
+| exam answer | Inhalen | Overtaking |
+| exam answer | Zebrapad | Zebra crossing |
+| exam answer | Rotonde | Roundabout |
 
 ## Pictures of "Who goes first?", in words for screen readers
 

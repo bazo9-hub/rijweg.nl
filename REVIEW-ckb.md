@@ -1487,9 +1487,9 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.title | Examen Voorrang | تاقیکردنەوەی مافی پێشینە (voorrang) |
 | EXAMS.0.questions.0.q | Kruispunt zonder borden of lichten. Er komt een auto van rechts. Wat doe je? | چوارڕیانێکی بێ تابلۆ و ترافیکلایت. ئۆتۆمبێلێک لە ڕاستەوە دێت. چی دەکەیت؟ |
 | EXAMS.0.questions.0.o.0 | Eerst doorrijden | یەکەم جار دەڕۆم |
-| EXAMS.0.questions.0.o.1 | Voorrang verlenen | پێشینەدان (voorrang verlenen) |
+| EXAMS.0.questions.0.o.1 | Voorrang verlenen | پێشینەدان |
 | EXAMS.0.questions.0.o.2 | Toeteren | هۆڕن لێدان |
-| EXAMS.0.questions.0.e | Op een kruispunt zonder borden geldt: bestuurders van rechts hebben voorrang. | لە چوارڕیانێکی بێ تابلۆدا: شۆفێرانی لای ڕاست پێشینەیان (voorrang) هەیە. |
+| EXAMS.0.questions.0.e | Op een kruispunt zonder borden geldt: bestuurders van rechts hebben voorrang. | لە چوارڕیانێکی بێ تابلۆدا: شۆفێرانی لای ڕاست پێشینەیان (voorrang) هەیە. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
 | EXAMS.0.questions.1.q | Haaientanden op het wegdek voor je. Wat betekent dat? | ددانی قرش (haaientanden) لەسەر ڕێگا لەبەردەمت. ئەمە مانای چییە؟ |
 | EXAMS.0.questions.1.o.0 | Ik heb voorrang | من پێشینەم هەیە |
 | EXAMS.0.questions.1.o.1 | Ik moet voorrang verlenen | دەبێت پێشینە بدەم |
@@ -1501,7 +1501,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.2.o.2 | Doorrijden want het is rustig | دەڕۆم چونکە چۆڵە |
 | EXAMS.0.questions.2.e | Bij een stopbord moet je altijd helemaal stoppen, ook als je niemand ziet. Daarna verleen je voorrang en rijd je verder. | لە تابلۆی وەستان دەبێت هەمیشە بە تەواوی بوەستیت، تەنانەت ئەگەر کەسیش نەبینیت. پاشان پێشینە دەدەیت و دەڕۆیت. |
 | EXAMS.0.questions.3.q | Wat betekent een geel ruitvormig bord met witte rand? | تابلۆی لۆزینەی زەرد بە چوارچێوەی سپی مانای چییە؟ |
-| EXAMS.0.questions.3.o.0 | Je rijdt op een voorrangsweg | لەسەر ڕێگای پێشینەیت (voorrangsweg) |
+| EXAMS.0.questions.3.o.0 | Je rijdt op een voorrangsweg | لەسەر ڕێگای پێشینەیت |
 | EXAMS.0.questions.3.o.1 | Verboden in te rijden | چوونەژوورەوە قەدەغەیە |
 | EXAMS.0.questions.3.o.2 | Einde van de weg | کۆتایی ڕێگا |
 | EXAMS.0.questions.3.e | Het gele ruitvormige bord staat langs een voorrangsweg. Verkeer van de zijwegen moet jou voor laten gaan. | تابلۆی لۆزینەی زەرد لە تەنیشت ڕێگای پێشینە (voorrangsweg) دانراوە. هاتوچۆی ڕێگا لاوەکییەکان دەبێت ڕێگا بە تۆ بدات. |
@@ -1551,7 +1551,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.14.e | Binnen de bebouwde kom moet je een bus die richting aangeeft de gelegenheid geven om van de halte weg te rijden. | لەناو شاردا دەبێت ڕێگا بدەیت بە پاسێک کە سیگناڵ لێ دەدات بۆ ئەوەی لە وێستگەکە بڕوات. |
 | EXAMS.0.questions.15.q | Voetgangers willen oversteken op een zebrapad. Wat doe je? | پیادە دەیانەوێت لە شوێنی پەڕینەوە بپەڕنەوە. چی دەکەیت؟ |
 | EXAMS.0.questions.15.o.0 | Snel doorrijden | بە خێرایی دەڕۆم |
-| EXAMS.0.questions.15.e | Bij een zebrapad laat je voetgangers voorgaan die oversteken of duidelijk willen oversteken. | لە شوێنی پەڕینەوە (zebrapad) ڕێگا دەدەیت بەو پیادانەی دەپەڕنەوە یان ئاشکرایە دەیانەوێت بپەڕنەوە. |
+| EXAMS.0.questions.15.e | Bij een zebrapad laat je voetgangers voorgaan die oversteken of duidelijk willen oversteken. | لە شوێنی پەڕینەوە (zebrapad) ڕێگا دەدەیت بەو پیادانەی دەپەڕنەوە یان ئاشکرایە دەیانەوێت بپەڕنەوە. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
 | EXAMS.0.questions.16.q | Geldt voorrang van rechts in een 30-zone? | ئایا پێشینەی لای ڕاست لە ناوچەی 30دا کار دەکات؟ |
 | EXAMS.0.questions.16.o.0 | Ja, tenzij borden iets anders aangeven | بەڵێ، مەگەر تابلۆکان شتێکی تر بڵێن |
 | EXAMS.0.questions.16.o.1 | Nee, nooit | نەخێر، هەرگیز |
@@ -1559,7 +1559,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.16.e | Een 30-zone verandert alleen de snelheid, niet de voorrang. Bestuurders van rechts hebben voorrang, tenzij borden anders aangeven. | ناوچەی 30 تەنها خێرایی دەگۆڕێت، نەک پێشینە. شۆفێرانی لای ڕاست پێشینەیان هەیە، مەگەر تابلۆکان شتێکی تر بڵێن. |
 | EXAMS.0.questions.17.q | Je slaat rechtsaf op groen en een fietser gaat rechtdoor op groen. Wat doe je? | تۆ لە سەوزدا بۆ ڕاست پێچ دەکەیتەوە و پاسکیلسوارێک لە سەوزدا ڕاستەوخۆ دەڕوات. چی دەکەیت؟ |
 | EXAMS.0.questions.17.o.2 | Wachten tot rood | تا سوور دەبێت چاوەڕێ دەکەم |
-| EXAMS.0.questions.17.e | Ook bij groen geldt de regel voor afslaan: verkeer dat op dezelfde weg rechtdoor gaat, gaat voor. | لە سەوزیشدا یاسای پێچکردنەوە کار دەکات: هاتوچۆی ڕاستەوخۆی هەمان ڕێگا پێشینەی هەیە. |
+| EXAMS.0.questions.17.e | Ook bij groen geldt de regel voor afslaan: verkeer dat op dezelfde weg rechtdoor gaat, gaat voor. | لە سەوزیشدا یاسای پێچکردنەوە کار دەکات: هاتوچۆی ڕاستەوخۆی هەمان ڕێگا پێشینەی هەیە. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
 | EXAMS.0.questions.18.q | Wat betekent het bord einde voorrangsweg? | تابلۆی کۆتایی ڕێگای پێشینە (einde voorrangsweg) مانای چییە؟ |
 | EXAMS.0.questions.18.o.0 | Ik houd voorrang | پێشینەکەم دەمێنێت |
 | EXAMS.0.questions.18.o.1 | Voorrang van rechts geldt weer, tenzij borden anders aangeven | دووبارە پێشینەی لای ڕاست کار دەکات، مەگەر تابلۆکان شتێکی تر بڵێن |
@@ -1567,11 +1567,11 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.18.e | Na dit bord rijd je niet meer op een voorrangsweg. Bestuurders van rechts hebben weer voorrang, tenzij borden iets anders aangeven. | دوای ئەم تابلۆیە چیتر لەسەر ڕێگای پێشینە نیت. شۆفێرانی لای ڕاست دووبارە پێشینەیان هەیە، مەگەر تابلۆکان شتێکی تر بڵێن. |
 | EXAMS.0.questions.19.q | Wat betekent een omgekeerde witte driehoek met rode rand? | سێگۆشەی سپی هەڵگەڕاوە بە چوارچێوەی سوور مانای چییە؟ |
 | EXAMS.0.questions.19.o.1 | Gevaar voor je | مەترسی لەبەردەمتە |
-| EXAMS.0.questions.19.o.2 | Inhaalverbod | پێشکەوتن قەدەغەیە (inhaalverbod) |
-| EXAMS.0.questions.19.e | De omgekeerde driehoek betekent dat je bestuurders op de kruisende weg voorrang verleent. Bij een waarschuwing wijst de punt omhoog. | سێگۆشەی هەڵگەڕاوە واتە پێشینە دەدەیت بە شۆفێرانی ڕێگا یەکتربڕەکە. لە تابلۆی ئاگادارکردنەوەدا نووکەکە بۆ سەرەوەیە. |
+| EXAMS.0.questions.19.o.2 | Inhaalverbod | پێشکەوتن قەدەغەیە |
+| EXAMS.0.questions.19.e | De omgekeerde driehoek betekent dat je bestuurders op de kruisende weg voorrang verleent. Bij een waarschuwing wijst de punt omhoog. | سێگۆشەی هەڵگەڕاوە واتە پێشینە دەدەیت بە شۆفێرانی ڕێگا یەکتربڕەکە. لە تابلۆی ئاگادارکردنەوەدا نووکەکە بۆ سەرەوەیە. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
 | EXAMS.0.questions.20.q | Je rijdt van een erf de straat op. Wat doe je? | لە ناوچەی نیشتەجێبوونەوە (erf) دەچیتە سەر شەقام. چی دەکەیت؟ |
 | EXAMS.0.questions.20.o.2 | Doorrijden als ik richting aangeef | دەڕۆم ئەگەر سیگناڵ لێ بدەم |
-| EXAMS.0.questions.20.e | Een erf verlaat je meestal via een uitrit. Dat is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. | زۆرجار بە دەرچەیەکەوە (uitrit) لە ناوچەی نیشتەجێبوون (erf) دەردەچیت. ئەوە مانۆڕی تایبەتە، بۆیە ڕێگا دەدەیت بە هەموو هاتوچۆی تر. |
+| EXAMS.0.questions.20.e | Een erf verlaat je meestal via een uitrit. Dat is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. | زۆرجار بە دەرچەیەکەوە (uitrit) لە ناوچەی نیشتەجێبوون (erf) دەردەچیت. ئەوە مانۆڕی تایبەتە، بۆیە ڕێگا دەدەیت بە هەموو هاتوچۆی تر. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
 | EXAMS.0.questions.21.q | Je rijdt op een weg met geel ruitbord en er komt een auto van rechts. Wie heeft voorrang? | لەسەر ڕێگایەکیت کە تابلۆی لۆزینەی زەردی هەیە و ئۆتۆمبێلێک لە ڕاستەوە دێت. کێ پێشینەی هەیە؟ |
 | EXAMS.0.questions.21.e | Het gele ruitvormige bord betekent dat je op een voorrangsweg rijdt. Dat bord gaat boven de regel van rechts. | تابلۆی لۆزینەی زەرد واتە لەسەر ڕێگای پێشینەیت (voorrangsweg). ئەو تابلۆیە پێش یاسای لای ڕاست دەکەوێت. |
 | EXAMS.0.questions.22.q | Waar stop je bij een stopbord met een stopstreep? | لە کوێ دەوەستیت لە تابلۆی وەستان کە هێڵی وەستانی (stopstreep) هەیە؟ |
@@ -1634,7 +1634,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.36.o.1 | Snel oversteken | بە خێرایی دەپەڕمەوە |
 | EXAMS.0.questions.36.e | Rood knipperlicht bij een overweg betekent stop. Er nadert een trein en die kan niet op tijd stoppen. | گڵۆپی سووری فلاشدار لە پەڕینەوەی شەمەندەفەر (overweg) واتە بوەستە. شەمەندەفەر دێت و ناتوانێت لە کاتی خۆیدا بوەستێت. |
 | EXAMS.0.questions.37.q | Je slaat rechtsaf en voetgangers steken de weg over die je inslaat. Wat doe je? | بۆ ڕاست پێچ دەکەیتەوە و پیادە لەو ڕێگایە دەپەڕنەوە کە دەچیتە ناوی. چی دەکەیت؟ |
-| EXAMS.0.questions.37.e | Als je afslaat, laat je voetgangers voorgaan die rechtdoor lopen en de zijstraat oversteken. | کاتێک پێچ دەکەیتەوە ڕێگا دەدەیت بەو پیادانەی ڕاستەوخۆ دەڕۆن و لە شەقامە لاوەکییەکە دەپەڕنەوە. |
+| EXAMS.0.questions.37.e | Als je afslaat, laat je voetgangers voorgaan die rechtdoor lopen en de zijstraat oversteken. | کاتێک پێچ دەکەیتەوە ڕێگا دەدەیت بەو پیادانەی ڕاستەوخۆ دەڕۆن و لە شەقامە لاوەکییەکە دەپەڕنەوە. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
 | EXAMS.0.questions.38.q | Een andere bestuurder knippert met zijn lichten om jou voor te laten gaan. Wat doe je? | شۆفێرێکی تر لایتەکانی فلاش دەکات بۆ ئەوەی ڕێگات پێ بدات. چی دەکەیت؟ |
 | EXAMS.0.questions.38.o.0 | Eerst controleren of het veilig is en dan doorrijden | سەرەتا دڵنیا دەبم کە سەلامەتە و پاشان دەڕۆم |
 | EXAMS.0.questions.38.o.1 | Direct doorrijden | یەکسەر دەڕۆم |
@@ -1645,11 +1645,11 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.39.o.1 | Eerst oversteken | یەکەم جار دەپەڕمەوە |
 | EXAMS.0.questions.39.e | Volgens het bord gaat de tegenligger voor. Pas als de brug vrij is, mag jij rijden. | بەپێی تابلۆکە ئەوەی بەرامبەر پێشینەی هەیە. تەنها کاتێک پردەکە چۆڵ بوو دەتوانیت بڕۆیت. |
 | EXAMS.0.questions.40.q | Hoe ga je op een erf met voetgangers om? | لە ناوچەی نیشتەجێبووندا (erf) چۆن مامەڵە لەگەڵ پیادە دەکەیت؟ |
-| EXAMS.0.questions.40.o.0 | Stapvoets rijden en rekening houden met voetgangers op de weg | بە خێرایی ڕێکردن (stapvoets) دەڕۆم و ڕەچاوی پیادەی سەر ڕێگا دەکەم |
-| EXAMS.0.questions.40.e | Op een erf mogen voetgangers de hele breedte van de weg gebruiken en rijd je maximaal 15 km/u. | لە ناوچەی نیشتەجێبووندا (erf) پیادە دەتوانن هەموو پانی ڕێگاکە بەکار بهێنن و زۆرترین 15 کم/س لێ دەخوڕیت. |
+| EXAMS.0.questions.40.o.0 | Stapvoets rijden en rekening houden met voetgangers op de weg | بە خێرایی ڕێکردن دەڕۆم و ڕەچاوی پیادەی سەر ڕێگا دەکەم |
+| EXAMS.0.questions.40.e | Op een erf mogen voetgangers de hele breedte van de weg gebruiken en rijd je maximaal 15 km/u. | لە ناوچەی نیشتەجێبووندا (erf) پیادە دەتوانن هەموو پانی ڕێگاکە بەکار بهێنن و زۆرترین 15 کم/س لێ دەخوڕیت. بە هۆڵەندی: خێرایی ڕێکردن = stapvoets. |
 | EXAMS.0.questions.41.q | Een auto voor je staat stil bij een zebrapad. Wat doe je? | ئۆتۆمبێلێک لەبەردەمت لە شوێنی پەڕینەوە وەستاوە. چی دەکەیت؟ |
 | EXAMS.0.questions.41.o.0 | Niet inhalen | پێشی ناکەوم |
-| EXAMS.0.questions.41.e | Inhalen vlak voor of op een zebrapad is verboden. Achter de stilstaande auto kan een voetganger oversteken. | پێشکەوتن ڕاستەوخۆ پێش یان لەسەر شوێنی پەڕینەوە قەدەغەیە. لە پشت ئۆتۆمبێلە وەستاوەکەوە لەوانەیە پیادەیەک بپەڕێتەوە. |
+| EXAMS.0.questions.41.e | Inhalen vlak voor of op een zebrapad is verboden. Achter de stilstaande auto kan een voetganger oversteken. | پێشکەوتن ڕاستەوخۆ پێش یان لەسەر شوێنی پەڕینەوە قەدەغەیە. لە پشت ئۆتۆمبێلە وەستاوەکەوە لەوانەیە پیادەیەک بپەڕێتەوە. بە هۆڵەندی: پێشکەوتن = inhalen. |
 | EXAMS.0.questions.42.q | Hoe nader je een zebrapad? | چۆن لە شوێنی پەڕینەوە نزیک دەبیتەوە؟ |
 | EXAMS.0.questions.42.o.0 | Snelheid minderen en klaar om te stoppen | خاوی دەکەمەوە و ئامادەم بۆ وەستان |
 | EXAMS.0.questions.42.o.1 | Gelijk blijven rijden | بە هەمان خێرایی دەڕۆم |
@@ -1679,7 +1679,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.0.questions.48.e | Borden en verkeerslichten gaan boven de algemene regel. De kleur of grootte van een auto maakt niet uit. | تابلۆ و ترافیکلایت پێش یاسا گشتییەکە دەکەون. ڕەنگ یان قەبارەی ئۆتۆمبێل گرنگ نییە. |
 | EXAMS.0.questions.49.q | Twee tegenliggers gaan allebei rechtdoor. Wat doe je? | تۆ و ئەوەی بەرامبەر هەردووکتان ڕاستەوخۆ دەڕۆن. چی دەکەیت؟ |
 | EXAMS.0.questions.49.o.0 | Allebei voorzichtig doorrijden | هەردووکمان بە وریاییەوە دەڕۆین |
-| EXAMS.0.questions.49.e | Jullie blijven allebei op je eigen weghelft en kruisen elkaar niet. Niemand hoeft dus voorrang te verlenen. | هەریەکەتان لەسەر لای خۆی دەمێنێتەوە و ڕێگاتان یەکتر نابڕێت. بۆیە کەس ناچار نییە پێشینە بدات. |
+| EXAMS.0.questions.49.e | Jullie blijven allebei op je eigen weghelft en kruisen elkaar niet. Niemand hoeft dus voorrang te verlenen. | هەریەکەتان لەسەر لای خۆی دەمێنێتەوە و ڕێگاتان یەکتر نابڕێت. بۆیە کەس ناچار نییە پێشینە بدات. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
 | EXAMS.1.title | Examen Verkeersborden | تاقیکردنەوەی تابلۆکانی هاتوچۆ (verkeersborden) |
 | EXAMS.1.questions.0.q | Wat betekent een driehoekig bord met rode rand? | تابلۆی سێگۆشە بە چوارچێوەی سوور مانای چییە؟ |
 | EXAMS.1.questions.0.o.1 | Verbod | قەدەغە |
@@ -1689,14 +1689,14 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.1.o.0 | Verbod of beperking | قەدەغە یان سنووردارکردن |
 | EXAMS.1.questions.1.e | Een rond bord met rode rand verbiedt of beperkt iets, zoals inhalen of een maximumsnelheid. Een gebod is rond en blauw. | تابلۆی بازنەیی بە چوارچێوەی سوور شتێک قەدەغە یان سنووردار دەکات، وەک پێشکەوتن یان زۆرترین خێرایی. فەرمان (gebod) بازنەیی و شینە. |
 | EXAMS.1.questions.2.q | Wat betekent een rond blauw bord? | تابلۆی شینی بازنەیی مانای چییە؟ |
-| EXAMS.1.questions.2.o.1 | Gebod, dat moet je opvolgen | فەرمان (gebod)، دەبێت جێبەجێی بکەیت |
-| EXAMS.1.questions.2.e | Een rond blauw bord is een gebod: je moet doen wat het bord aangeeft, zoals een richting volgen. | تابلۆی شینی بازنەیی فەرمانە: دەبێت ئەوە بکەیت کە تابلۆکە پیشانی دەدات، وەک ڕۆیشتن بە ئاراستەیەکدا. |
+| EXAMS.1.questions.2.o.1 | Gebod, dat moet je opvolgen | فەرمان، دەبێت جێبەجێی بکەیت |
+| EXAMS.1.questions.2.e | Een rond blauw bord is een gebod: je moet doen wat het bord aangeeft, zoals een richting volgen. | تابلۆی شینی بازنەیی فەرمانە: دەبێت ئەوە بکەیت کە تابلۆکە پیشانی دەدات، وەک ڕۆیشتن بە ئاراستەیەکدا. بە هۆڵەندی: فەرمان = gebod. |
 | EXAMS.1.questions.3.q | Wat betekent een rechthoekig blauw bord? | تابلۆی شینی لاکێشە مانای چییە؟ |
 | EXAMS.1.questions.3.o.0 | Informatie of aanwijzing | زانیاری یان ڕێنمایی |
 | EXAMS.1.questions.3.o.2 | Gevaar | مەترسی |
 | EXAMS.1.questions.3.e | Rechthoekige en vierkante blauwe borden geven informatie, zoals een parkeerplaats of een autosnelweg. | تابلۆی شینی لاکێشە و چوارگۆشە زانیاری دەدەن، وەک شوێنی پارککردن یان ڕێگای خێرا. |
 | EXAMS.1.questions.4.q | Een rond wit bord met rode rand zonder symbool. Wat betekent het? | تابلۆیەکی سپی بازنەیی بە چوارچێوەی سوور و بێ هێما. مانای چییە؟ |
-| EXAMS.1.questions.4.o.0 | Parkeerverbod | پارککردن قەدەغەیە (parkeerverbod) |
+| EXAMS.1.questions.4.o.0 | Parkeerverbod | پارککردن قەدەغەیە |
 | EXAMS.1.questions.4.o.1 | Weg gesloten voor alle voertuigen in beide richtingen | ڕێگا لە هەردوو ئاراستەوە بۆ هەموو ئامرازەکانی هاتوچۆ داخراوە |
 | EXAMS.1.questions.4.o.2 | Maximumsnelheid | زۆرترین خێرایی |
 | EXAMS.1.questions.4.e | Een leeg wit bord met rode rand sluit de weg in beide richtingen voor alle voertuigen. Geldt het voor één soort voertuig, dan staat daar een symbool van op. | تابلۆی سپی بەتاڵ بە چوارچێوەی سوور ڕێگاکە لە هەردوو ئاراستەوە بۆ هەموو ئامرازەکان دادەخات. ئەگەر بۆ یەک جۆر بێت، هێماکەی لەسەرە. |
@@ -1705,21 +1705,21 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.5.e | De witte balk op rood betekent dat je hier niet in mag rijden. Er kan wel verkeer uit de andere richting komen. | هێڵی سپی لەسەر سوور واتە لێرەوە نابێت بچیتە ژوورەوە (verboden in te rijden). لەوانەیە لە ئاراستەی ترەوە هاتوچۆ بێت. |
 | EXAMS.1.questions.6.q | Een blauw vierkant bord met de letter P. Wat betekent het? | تابلۆیەکی شینی چوارگۆشە بە پیتی P. مانای چییە؟ |
 | EXAMS.1.questions.6.o.0 | Tankstation | وێستگەی بەنزین |
-| EXAMS.1.questions.6.o.2 | Parkeergelegenheid | شوێنی پارککردن (parkeergelegenheid) |
-| EXAMS.1.questions.6.e | De P staat voor parkeren. Het blauwe vierkante bord geeft aan dat je hier mag parkeren. | P واتە پارککردن. تابلۆی شینی چوارگۆشە پیشان دەدات کە لێرە دەتوانیت پارک بکەیت. |
+| EXAMS.1.questions.6.o.2 | Parkeergelegenheid | شوێنی پارککردن |
+| EXAMS.1.questions.6.e | De P staat voor parkeren. Het blauwe vierkante bord geeft aan dat je hier mag parkeren. | P واتە پارککردن. تابلۆی شینی چوارگۆشە پیشان دەدات کە لێرە دەتوانیت پارک بکەیت. بە هۆڵەندی: شوێنی پارککردن = parkeergelegenheid. |
 | EXAMS.1.questions.7.q | Een rond blauw bord met rode rand en één schuine streep. Wat betekent het? | تابلۆیەکی شینی بازنەیی بە چوارچێوەی سوور و یەک هێڵی لار. مانای چییە؟ |
 | EXAMS.1.questions.7.o.2 | Parkeren toegestaan | پارککردن ڕێگەپێدراوە |
-| EXAMS.1.questions.7.e | Eén streep betekent niet parkeren. Kort stoppen om iemand uit te laten stappen of te laden mag wel. Bij een kruis mag ook dat niet. | یەک هێڵ واتە پارککردن قەدەغەیە. وەستانی کورت بۆ دابەزینی کەسێک یان بارکردن ڕێگەپێدراوە. ئەگەر خاچ بێت ئەوەش قەدەغەیە. |
+| EXAMS.1.questions.7.e | Eén streep betekent niet parkeren. Kort stoppen om iemand uit te laten stappen of te laden mag wel. Bij een kruis mag ook dat niet. | یەک هێڵ واتە پارککردن قەدەغەیە. وەستانی کورت بۆ دابەزینی کەسێک یان بارکردن ڕێگەپێدراوە. ئەگەر خاچ بێت ئەوەش قەدەغەیە. بە هۆڵەندی: پارککردن قەدەغەیە = parkeerverbod. |
 | EXAMS.1.questions.8.q | Een rond blauw bord met rode rand en een rood kruis. Wat betekent het? | تابلۆیەکی شینی بازنەیی بە چوارچێوەی سوور و خاچێکی سوور. مانای چییە؟ |
-| EXAMS.1.questions.8.o.0 | Verboden stil te staan en te parkeren | وەستان و پارککردن قەدەغەیە (verboden stil te staan) |
+| EXAMS.1.questions.8.o.0 | Verboden stil te staan en te parkeren | وەستان و پارککردن قەدەغەیە |
 | EXAMS.1.questions.8.o.1 | Alleen parkeerverbod | تەنها پارککردن قەدەغەیە |
 | EXAMS.1.questions.8.o.2 | Stilstaan toegestaan | وەستان ڕێگەپێدراوە |
-| EXAMS.1.questions.8.e | Een rood kruis betekent dat je niet mag stilstaan, dus ook niet parkeren. Eén streep verbiedt alleen parkeren. | خاچی سوور واتە نابێت بوەستیت، کەواتە پارکیش نابێت بکەیت. یەک هێڵ تەنها پارککردن قەدەغە دەکات. |
+| EXAMS.1.questions.8.e | Een rood kruis betekent dat je niet mag stilstaan, dus ook niet parkeren. Eén streep verbiedt alleen parkeren. | خاچی سوور واتە نابێت بوەستیت، کەواتە پارکیش نابێت بکەیت. یەک هێڵ تەنها پارککردن قەدەغە دەکات. بە هۆڵەندی: وەستان قەدەغەیە = verboden stil te staan. |
 | EXAMS.1.questions.9.q | Een rond bord met rode rand en het getal 50. Wat betekent het? | تابلۆیەکی بازنەیی بە چوارچێوەی سوور و ژمارەی 50. مانای چییە؟ |
 | EXAMS.1.questions.9.o.0 | Minimumsnelheid 50 | کەمترین خێرایی 50 |
-| EXAMS.1.questions.9.o.1 | Maximumsnelheid 50 | زۆرترین خێرایی 50 (maximumsnelheid) |
+| EXAMS.1.questions.9.o.1 | Maximumsnelheid 50 | زۆرترین خێرایی 50 |
 | EXAMS.1.questions.9.o.2 | Over 50 meter stoppen | دوای 50 مەتر بوەستە |
-| EXAMS.1.questions.9.e | Het getal in de rode rand is de hoogste toegestane snelheid in km/u, geen minimum en geen afstand. | ژمارەی ناو چوارچێوە سوورەکە بەرزترین خێرایی ڕێگەپێدراوە بە کم/س، نە کەمترین و نە مەودا. |
+| EXAMS.1.questions.9.e | Het getal in de rode rand is de hoogste toegestane snelheid in km/u, geen minimum en geen afstand. | ژمارەی ناو چوارچێوە سوورەکە بەرزترین خێرایی ڕێگەپێدراوە بە کم/س، نە کەمترین و نە مەودا. بە هۆڵەندی: زۆرترین خێرایی = maximumsnelheid. |
 | EXAMS.1.questions.10.q | Een bord met ZONE en het getal 30. Wat betekent het? | تابلۆیەک بە ZONE و ژمارەی 30. مانای چییە؟ |
 | EXAMS.1.questions.10.o.0 | 30 minuten parkeerverbod | 30 خولەک پارککردن قەدەغەیە |
 | EXAMS.1.questions.10.o.1 | Einde weg over 30 meter | ڕێگا دوای 30 مەتر کۆتایی دێت |
@@ -1727,52 +1727,52 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.10.e | ZONE betekent dat de maximumsnelheid van 30 km/u in het hele gebied geldt, tot het bord einde zone. | ZONE واتە زۆرترین خێرایی 30 کم/س لە هەموو ناوچەکەدا کار دەکات، تا تابلۆی کۆتایی ناوچە (einde zone). |
 | EXAMS.1.questions.11.q | Een bord met twee auto's, een ervan rood. Wat betekent het? | تابلۆیەک بە دوو ئۆتۆمبێل، یەکێکیان سوور. مانای چییە؟ |
 | EXAMS.1.questions.11.o.1 | Dubbele rijbaan | ڕێگای دوو لایەنە |
-| EXAMS.1.questions.11.e | De rode auto links stelt de inhalende auto voor. Het ronde bord met rode rand verbiedt dat: je mag niet inhalen. | ئۆتۆمبێلە سوورەکەی چەپ ئەو ئۆتۆمبێلەیە کە پێش دەکەوێت. تابلۆی بازنەیی بە چوارچێوەی سوور ئەوە قەدەغە دەکات: نابێت پێش بکەویت. |
+| EXAMS.1.questions.11.e | De rode auto links stelt de inhalende auto voor. Het ronde bord met rode rand verbiedt dat: je mag niet inhalen. | ئۆتۆمبێلە سوورەکەی چەپ ئەو ئۆتۆمبێلەیە کە پێش دەکەوێت. تابلۆی بازنەیی بە چوارچێوەی سوور ئەوە قەدەغە دەکات: نابێت پێش بکەویت. بە هۆڵەندی: پێشکەوتن قەدەغەیە = inhaalverbod. |
 | EXAMS.1.questions.12.q | Een omgekeerde witte driehoek met rode rand. Wat betekent het? | سێگۆشەیەکی سپی هەڵگەڕاوە بە چوارچێوەی سوور. مانای چییە؟ |
-| EXAMS.1.questions.12.o.0 | Voorrangsweg | ڕێگای پێشینە (voorrangsweg) |
+| EXAMS.1.questions.12.o.0 | Voorrangsweg | ڕێگای پێشینە |
 | EXAMS.1.questions.12.o.2 | Gevaar vooruit | مەترسی لە پێشەوە |
-| EXAMS.1.questions.12.e | De omgekeerde driehoek betekent dat je voorrang verleent aan bestuurders op de kruisende weg. Een driehoek met de punt omhoog waarschuwt. | سێگۆشەی هەڵگەڕاوە واتە پێشینە دەدەیت بە شۆفێرانی ڕێگا یەکتربڕەکە. سێگۆشەیەک کە نووکەکەی بۆ سەرەوە بێت ئاگادارکردنەوەیە. |
+| EXAMS.1.questions.12.e | De omgekeerde driehoek betekent dat je voorrang verleent aan bestuurders op de kruisende weg. Een driehoek met de punt omhoog waarschuwt. | سێگۆشەی هەڵگەڕاوە واتە پێشینە دەدەیت بە شۆفێرانی ڕێگا یەکتربڕەکە. سێگۆشەیەک کە نووکەکەی بۆ سەرەوە بێت ئاگادارکردنەوەیە. بە هۆڵەندی: پێشینەدان = voorrang verlenen. |
 | EXAMS.1.questions.13.q | Een geel ruitvormig bord met witte rand. Wat betekent het? | تابلۆیەکی لۆزینەی زەرد بە چوارچێوەی سپی. مانای چییە؟ |
 | EXAMS.1.questions.13.o.0 | Doodlopende weg | ڕێگای بنبەست |
 | EXAMS.1.questions.13.e | Het gele ruitvormige bord geeft aan dat je op een voorrangsweg rijdt. Verkeer van de zijwegen moet jou voor laten gaan. | تابلۆی لۆزینەی زەرد پیشان دەدات کە لەسەر ڕێگای پێشینەیت (voorrangsweg). هاتوچۆی ڕێگا لاوەکییەکان دەبێت ڕێگا بە تۆ بدات. |
 | EXAMS.1.questions.14.q | Een geel ruitvormig bord met een zwarte schuine streep. Wat betekent het? | تابلۆیەکی لۆزینەی زەرد بە هێڵێکی لاری ڕەش. مانای چییە؟ |
 | EXAMS.1.questions.14.o.0 | Begin voorrangsweg | سەرەتای ڕێگای پێشینە |
-| EXAMS.1.questions.14.o.1 | Einde voorrangsweg | کۆتایی ڕێگای پێشینە (einde voorrangsweg) |
-| EXAMS.1.questions.14.e | De zwarte streep heft het bord op: de voorrangsweg eindigt. Verkeer van rechts heeft weer voorrang, tenzij borden iets anders zeggen. | هێڵە ڕەشەکە تابلۆکە هەڵدەوەشێنێتەوە: ڕێگای پێشینە کۆتایی دێت. هاتوچۆی لای ڕاست دووبارە پێشینەی هەیە، مەگەر تابلۆکان شتێکی تر بڵێن. |
+| EXAMS.1.questions.14.o.1 | Einde voorrangsweg | کۆتایی ڕێگای پێشینە |
+| EXAMS.1.questions.14.e | De zwarte streep heft het bord op: de voorrangsweg eindigt. Verkeer van rechts heeft weer voorrang, tenzij borden iets anders zeggen. | هێڵە ڕەشەکە تابلۆکە هەڵدەوەشێنێتەوە: ڕێگای پێشینە کۆتایی دێت. هاتوچۆی لای ڕاست دووبارە پێشینەی هەیە، مەگەر تابلۆکان شتێکی تر بڵێن. بە هۆڵەندی: کۆتایی ڕێگای پێشینە = einde voorrangsweg. |
 | EXAMS.1.questions.15.q | Welke vorm en kleur heeft het stopbord? | تابلۆی وەستان چ شێوە و ڕەنگێکی هەیە؟ |
 | EXAMS.1.questions.15.o.0 | Witte driehoek | سێگۆشەی سپی |
 | EXAMS.1.questions.15.o.1 | Rode achthoek | هەشتگۆشەی سوور |
 | EXAMS.1.questions.15.o.2 | Blauwe cirkel | بازنەی شین |
 | EXAMS.1.questions.15.e | Het stopbord is rood en heeft acht hoeken. Geen ander bord heeft die vorm, dus je herkent het zelfs onder de sneeuw. | تابلۆی وەستان سوورە و هەشت گۆشەی هەیە. هیچ تابلۆیەکی تر ئەم شێوەیەی نییە، بۆیە تەنانەت لەژێر بەفریشدا دەیناسیتەوە. |
 | EXAMS.1.questions.16.q | Een rond blauw bord met drie witte pijlen in een cirkel. Wat betekent het? | تابلۆیەکی شینی بازنەیی بە سێ تیری سپی لە بازنەیەکدا. مانای چییە؟ |
-| EXAMS.1.questions.16.o.0 | Rotonde, verkeer in een richting | فلکە، هاتوچۆ بە یەک ئاراستە (rotonde) |
+| EXAMS.1.questions.16.o.0 | Rotonde, verkeer in een richting | فلکە، هاتوچۆ بە یەک ئاراستە |
 | EXAMS.1.questions.16.o.1 | Tweerichtingsverkeer | هاتوچۆی دوو ئاراستە |
 | EXAMS.1.questions.16.o.2 | Einde rotonde | کۆتایی فلکە |
-| EXAMS.1.questions.16.e | De drie pijlen staan voor een rotonde. Rond en blauw is een gebod: je volgt de richting van de pijlen. | سێ تیرەکە بۆ فلکەن. بازنەیی و شین فەرمانە: بە ئاراستەی تیرەکان دەڕۆیت. |
+| EXAMS.1.questions.16.e | De drie pijlen staan voor een rotonde. Rond en blauw is een gebod: je volgt de richting van de pijlen. | سێ تیرەکە بۆ فلکەن. بازنەیی و شین فەرمانە: بە ئاراستەی تیرەکان دەڕۆیت. بە هۆڵەندی: فلکە = rotonde. |
 | EXAMS.1.questions.17.q | Een rond blauw bord met een witte fiets. Wat betekent het? | تابلۆیەکی شینی بازنەیی بە پاسکیلێکی سپی. مانای چییە؟ |
 | EXAMS.1.questions.17.o.0 | Fietsen verboden | پاسکیلسواری قەدەغەیە |
 | EXAMS.1.questions.17.o.1 | Fietsenstalling | شوێنی دانانی پاسکیل |
-| EXAMS.1.questions.17.o.2 | Verplicht fietspad | ڕێگای ناچاری پاسکیل (verplicht fietspad) |
-| EXAMS.1.questions.17.e | Rond en blauw is een gebod: fietsers moeten dit fietspad gebruiken. Een verbod heeft een rode rand. | بازنەیی و شین فەرمانە: پاسکیلسواران دەبێت ئەم ڕێگایە بەکار بهێنن. قەدەغە چوارچێوەی سووری هەیە. |
+| EXAMS.1.questions.17.o.2 | Verplicht fietspad | ڕێگای ناچاری پاسکیل |
+| EXAMS.1.questions.17.e | Rond en blauw is een gebod: fietsers moeten dit fietspad gebruiken. Een verbod heeft een rode rand. | بازنەیی و شین فەرمانە: پاسکیلسواران دەبێت ئەم ڕێگایە بەکار بهێنن. قەدەغە چوارچێوەی سووری هەیە. بە هۆڵەندی: ڕێگای ناچاری پاسکیل = verplicht fietspad. |
 | EXAMS.1.questions.18.q | Een rond bord met rode rand en een fiets. Wat betekent het? | تابلۆیەکی بازنەیی بە چوارچێوەی سوور و پاسکیلێک. مانای چییە؟ |
 | EXAMS.1.questions.18.o.0 | Verboden voor fietsers | بۆ پاسکیلسوار قەدەغەیە |
 | EXAMS.1.questions.18.e | De ronde rode rand is een verbod en het symbool laat zien voor wie: fietsers mogen hier niet rijden. | چوارچێوەی سووری بازنەیی قەدەغەیە و هێماکە پیشان دەدات بۆ کێیە: پاسکیلسوار نابێت لێرە بڕوات. |
 | EXAMS.1.questions.19.q | Een rond blauw bord met voetgangers. Wat betekent het? | تابلۆیەکی شینی بازنەیی بە پیادەوە. مانای چییە؟ |
 | EXAMS.1.questions.19.o.0 | Voetgangers verboden | پیادە قەدەغەیە |
 | EXAMS.1.questions.19.o.1 | Zebrapad | شوێنی پەڕینەوە (zebrapad) |
-| EXAMS.1.questions.19.o.2 | Verplicht voetpad | ڕێگای ناچاری پیادە (verplicht voetpad) |
-| EXAMS.1.questions.19.e | Rond en blauw met voetgangers is een voetpad. Het bord voor een zebrapad is vierkant. | بازنەیی شین بە پیادەوە ڕێگای پیادەیە. تابلۆی شوێنی پەڕینەوە چوارگۆشەیە. |
+| EXAMS.1.questions.19.o.2 | Verplicht voetpad | ڕێگای ناچاری پیادە |
+| EXAMS.1.questions.19.e | Rond en blauw met voetgangers is een voetpad. Het bord voor een zebrapad is vierkant. | بازنەیی شین بە پیادەوە ڕێگای پیادەیە. تابلۆی شوێنی پەڕینەوە چوارگۆشەیە. بە هۆڵەندی: ڕێگای ناچاری پیادە = verplicht voetpad. |
 | EXAMS.1.questions.20.q | Een rond bord met rode rand en een bromfiets. Wat betekent het? | تابلۆیەکی بازنەیی بە چوارچێوەی سوور و مۆپێدێک. مانای چییە؟ |
-| EXAMS.1.questions.20.o.1 | Verboden voor bromfietsen | بۆ مۆپێد قەدەغەیە (bromfietsen) |
+| EXAMS.1.questions.20.o.1 | Verboden voor bromfietsen | بۆ مۆپێد قەدەغەیە |
 | EXAMS.1.questions.20.o.2 | Pad voor bromfietsen | ڕێگای مۆپێد |
 | EXAMS.1.questions.20.e | De ronde rode rand is een verbod. Het symbool is hier een bromfiets, geen gewone fiets. | چوارچێوەی سووری بازنەیی قەدەغەیە. هێماکە لێرە مۆپێدە (bromfiets)، نەک پاسکیلی ئاسایی. |
 | EXAMS.1.questions.21.q | Een rechthoekig blauw bord met een witte pijl. Wat betekent het? | تابلۆیەکی شینی لاکێشە بە تیرێکی سپی. مانای چییە؟ |
-| EXAMS.1.questions.21.o.1 | Eenrichtingsverkeer | هاتوچۆی یەک ئاراستە (eenrichtingsverkeer) |
-| EXAMS.1.questions.21.e | De witte pijl op een rechthoekig blauw bord geeft aan dat het verkeer op deze weg één kant op rijdt, in de richting van de pijl. | تیری سپی لەسەر تابلۆی شینی لاکێشە پیشان دەدات هاتوچۆ لەم ڕێگایەدا یەک ئاراستەیە، بە ئاراستەی تیرەکە. |
+| EXAMS.1.questions.21.o.1 | Eenrichtingsverkeer | هاتوچۆی یەک ئاراستە |
+| EXAMS.1.questions.21.e | De witte pijl op een rechthoekig blauw bord geeft aan dat het verkeer op deze weg één kant op rijdt, in de richting van de pijl. | تیری سپی لەسەر تابلۆی شینی لاکێشە پیشان دەدات هاتوچۆ لەم ڕێگایەدا یەک ئاراستەیە، بە ئاراستەی تیرەکە. بە هۆڵەندی: هاتوچۆی یەک ئاراستە = eenrichtingsverkeer. |
 | EXAMS.1.questions.22.q | Een blauw bord met het symbool van een autosnelweg. Wat betekent het? | تابلۆیەکی شین بە هێمای ڕێگای خێرا. مانای چییە؟ |
-| EXAMS.1.questions.22.o.0 | Begin autosnelweg | سەرەتای ڕێگای خێرا (autosnelweg) |
-| EXAMS.1.questions.22.o.1 | Begin bebouwde kom | سەرەتای ناوشار (bebouwde kom) |
-| EXAMS.1.questions.22.e | Hier begint de autosnelweg en gelden de regels daarvan: geen fietsers, niet keren en niet stilstaan op de rijbaan. | لێرە ڕێگای خێرا دەست پێ دەکات و یاساکانی کار دەکەن: بێ پاسکیلسوار، بێ سووڕانەوە و بێ وەستان لەسەر ڕێگاکە. |
+| EXAMS.1.questions.22.o.0 | Begin autosnelweg | سەرەتای ڕێگای خێرا |
+| EXAMS.1.questions.22.o.1 | Begin bebouwde kom | سەرەتای ناوشار |
+| EXAMS.1.questions.22.e | Hier begint de autosnelweg en gelden de regels daarvan: geen fietsers, niet keren en niet stilstaan op de rijbaan. | لێرە ڕێگای خێرا دەست پێ دەکات و یاساکانی کار دەکەن: بێ پاسکیلسوار، بێ سووڕانەوە و بێ وەستان لەسەر ڕێگاکە. بە هۆڵەندی: ڕێگای خێرا = autosnelweg. |
 | EXAMS.1.questions.23.q | Een driehoek met rode rand en kinderen. Wat betekent het? | سێگۆشەیەک بە چوارچێوەی سوور و منداڵ. مانای چییە؟ |
 | EXAMS.1.questions.23.o.0 | Kinderen verboden | منداڵ قەدەغەیە |
 | EXAMS.1.questions.23.o.1 | Alleen voor voetgangers | تەنها بۆ پیادە |
@@ -1780,13 +1780,13 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.23.e | De driehoek waarschuwt: er kunnen kinderen zijn die plotseling oversteken. Rijd langzamer en wees klaar om te stoppen. | سێگۆشەکە ئاگادارت دەکاتەوە: لەوانەیە منداڵ لەناکاو بپەڕنەوە. هێواشتر بڕۆ و ئامادە بە بۆ وەستان. |
 | EXAMS.1.questions.24.q | Een driehoek met rode rand en een auto met slingerlijnen. Wat betekent het? | سێگۆشەیەک بە چوارچێوەی سوور و ئۆتۆمبێلێک بە هێڵی شەپۆلاوی. مانای چییە؟ |
 | EXAMS.1.questions.24.o.0 | Alleen nat wegdek | تەنها ڕێگای تەڕ |
-| EXAMS.1.questions.24.o.1 | Gladde weg | ڕێگای خلیسک (slipgevaar) |
+| EXAMS.1.questions.24.o.1 | Gladde weg | ڕێگای خلیسک |
 | EXAMS.1.questions.24.e | De auto met slingerlijnen waarschuwt voor slipgevaar, bijvoorbeeld door water, ijs of een glad wegdek. | ئۆتۆمبێلەکە بە هێڵی شەپۆلاوی ئاگادارت دەکاتەوە لە مەترسی خلیسکان (slipgevaar)، بۆ نموونە بەهۆی ئاو، سەهۆڵ یان ڕێگای لووس. |
 | EXAMS.1.questions.25.q | Een driehoek met rode rand en een persoon die graaft. Wat betekent het? | سێگۆشەیەک بە چوارچێوەی سوور و کەسێک کە هەڵدەکەنێت. مانای چییە؟ |
 | EXAMS.1.questions.25.o.0 | Einde weg | ڕێگا کۆتایی دێت |
-| EXAMS.1.questions.25.o.1 | Werk in uitvoering | کاری ڕێگا (werk in uitvoering) |
-| EXAMS.1.questions.25.o.2 | Kruispunt | چوارڕیان (kruispunt) |
-| EXAMS.1.questions.25.e | De persoon die graaft betekent wegwerkzaamheden. Verwacht werknemers, smalle rijstroken en een lagere snelheid. | کەسە هەڵکەنەکە واتە کاری ڕێگا. چاوەڕێی کرێکار و لەینی تەسک و خێرایی کەمتر بە. |
+| EXAMS.1.questions.25.o.1 | Werk in uitvoering | کاری ڕێگا |
+| EXAMS.1.questions.25.o.2 | Kruispunt | چوارڕیان |
+| EXAMS.1.questions.25.e | De persoon die graaft betekent wegwerkzaamheden. Verwacht werknemers, smalle rijstroken en een lagere snelheid. | کەسە هەڵکەنەکە واتە کاری ڕێگا. چاوەڕێی کرێکار و لەینی تەسک و خێرایی کەمتر بە. بە هۆڵەندی: کاری ڕێگا = werk in uitvoering. |
 | EXAMS.1.questions.26.q | Een driehoek met rode rand en een scherp gebogen pijl. Wat betekent het? | سێگۆشەیەک بە چوارچێوەی سوور و تیرێکی بە توندی چەماوە. مانای چییە؟ |
 | EXAMS.1.questions.26.o.0 | Scherpe bocht | پێچی توند |
 | EXAMS.1.questions.26.e | De gebogen pijl waarschuwt voor een bocht. Rem af vóór de bocht, niet erin. | تیرە چەماوەکە ئاگادارت دەکاتەوە لە پێچێک. پێش پێچەکە بریک بگرە، نەک لەناویدا. |
@@ -1797,7 +1797,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.28.o.1 | Weg wordt smaller | ڕێگا تەسک دەبێتەوە |
 | EXAMS.1.questions.28.e | De lijnen die naar elkaar toe lopen betekenen dat de weg smaller wordt. Rijd rustiger en let op tegenliggers. | ئەو هێڵانەی لێک نزیک دەبنەوە واتە ڕێگاکە تەسک دەبێتەوە. هێواشتر بڕۆ و ئاگاداری هاتوچۆی بەرامبەر بە. |
 | EXAMS.1.questions.29.q | Een driehoek met rode rand en een trein. Wat betekent het? | سێگۆشەیەک بە چوارچێوەی سوور و شەمەندەفەرێک. مانای چییە؟ |
-| EXAMS.1.questions.29.o.0 | Spoorwegovergang | شوێنی پەڕینەوەی شەمەندەفەر (overweg) |
+| EXAMS.1.questions.29.o.0 | Spoorwegovergang | شوێنی پەڕینەوەی شەمەندەفەر |
 | EXAMS.1.questions.29.o.1 | Tramhalte | وێستگەی ترام |
 | EXAMS.1.questions.29.o.2 | Brug | پرد |
 | EXAMS.1.questions.29.e | De trein in de driehoek waarschuwt voor een overweg. Rijd die alleen op als je er meteen weer af kunt. | شەمەندەفەری ناو سێگۆشەکە ئاگادارت دەکاتەوە لە پەڕینەوەی شەمەندەفەر (overweg). تەنها کاتێک بچۆ سەری کە بتوانیت یەکسەر لێی دەربچیت. |
@@ -1807,25 +1807,25 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.30.o.2 | Overstekende dieren | پەڕینەوەی ئاژەڵ |
 | EXAMS.1.questions.30.e | Het dier in de driehoek waarschuwt voor overstekende dieren. Rijd langzamer, vooral in de schemering. | ئاژەڵی ناو سێگۆشەکە ئاگادارت دەکاتەوە لە پەڕینەوەی ئاژەڵ. هێواشتر بڕۆ، بەتایبەتی لە کاتی تاریک و ڕووندا. |
 | EXAMS.1.questions.31.q | Een blauw bord met de naam van een plaats. Wat betekent het? | تابلۆیەکی شین بە ناوی شوێنێک. مانای چییە؟ |
-| EXAMS.1.questions.31.o.1 | Einde bebouwde kom | کۆتایی ناوشار (einde bebouwde kom) |
+| EXAMS.1.questions.31.o.1 | Einde bebouwde kom | کۆتایی ناوشار |
 | EXAMS.1.questions.31.o.2 | Verboden gebied | ناوچەی قەدەغەکراو |
 | EXAMS.1.questions.31.e | Het blauwe bord met de plaatsnaam is het begin van de bebouwde kom. Vanaf hier geldt 50 km/u, tenzij een bord iets anders zegt. | تابلۆی شین بە ناوی شوێنەکە سەرەتای ناوشارە (bebouwde kom). لێرەوە 50 کم/س کار دەکات، مەگەر تابلۆیەک شتێکی تر بڵێت. |
 | EXAMS.1.questions.32.q | Een blauw bord met de plaatsnaam en een rode schuine streep. Wat betekent het? | تابلۆیەکی شین بە ناوی شوێنەکە و هێڵێکی لاری سوور. مانای چییە؟ |
-| EXAMS.1.questions.32.e | De rode streep door de plaatsnaam betekent dat de bebouwde kom eindigt. Daarna gelden de regels voor buiten de bebouwde kom. | هێڵە سوورەکە بەسەر ناوەکەدا واتە ناوشار کۆتایی دێت. دوای ئەوە یاساکانی دەرەوەی شار (buiten de bebouwde kom) کار دەکەن. |
+| EXAMS.1.questions.32.e | De rode streep door de plaatsnaam betekent dat de bebouwde kom eindigt. Daarna gelden de regels voor buiten de bebouwde kom. | هێڵە سوورەکە بەسەر ناوەکەدا واتە ناوشار کۆتایی دێت. دوای ئەوە یاساکانی دەرەوەی شار (buiten de bebouwde kom) کار دەکەن. بە هۆڵەندی: کۆتایی ناوشار = einde bebouwde kom. |
 | EXAMS.1.questions.33.q | Een rond bord met rode rand en een vrachtwagen. Wat betekent het? | تابلۆیەکی بازنەیی بە چوارچێوەی سوور و بارهەڵگرێک. مانای چییە؟ |
-| EXAMS.1.questions.33.o.0 | Verboden voor vrachtwagens | بۆ بارهەڵگر قەدەغەیە (vrachtwagens) |
+| EXAMS.1.questions.33.o.0 | Verboden voor vrachtwagens | بۆ بارهەڵگر قەدەغەیە |
 | EXAMS.1.questions.33.o.1 | Parkeerplaats vrachtwagens | شوێنی پارکی بارهەڵگر |
 | EXAMS.1.questions.33.o.2 | Alleen voor vrachtwagens | تەنها بۆ بارهەڵگر |
-| EXAMS.1.questions.33.e | De ronde rode rand is een verbod en het symbool is een vrachtwagen: vrachtwagens mogen hier niet in. | چوارچێوەی سووری بازنەیی قەدەغەیە و هێماکە بارهەڵگرە: بارهەڵگر نابێت بێتە ئێرە. |
+| EXAMS.1.questions.33.e | De ronde rode rand is een verbod en het symbool is een vrachtwagen: vrachtwagens mogen hier niet in. | چوارچێوەی سووری بازنەیی قەدەغەیە و هێماکە بارهەڵگرە: بارهەڵگر نابێت بێتە ئێرە. بە هۆڵەندی: بارهەڵگرەکان = vrachtwagens. |
 | EXAMS.1.questions.34.q | Een rond bord met rode rand en een motorfiets. Wat betekent het? | تابلۆیەکی بازنەیی بە چوارچێوەی سوور و ماتۆڕسکیلێک. مانای چییە؟ |
 | EXAMS.1.questions.34.o.0 | Motorparkeerplaats | شوێنی پارکی ماتۆڕ |
 | EXAMS.1.questions.34.o.1 | Weg voor motoren | ڕێگای ماتۆڕ |
-| EXAMS.1.questions.34.o.2 | Verboden voor motorfietsen | بۆ ماتۆڕسکیل قەدەغەیە (motorfietsen) |
-| EXAMS.1.questions.34.e | De ronde rode rand is een verbod en het symbool is een motorfiets: motorfietsen mogen hier niet in. | چوارچێوەی سووری بازنەیی قەدەغەیە و هێماکە ماتۆڕسکیلە: ماتۆڕسکیل نابێت بێتە ئێرە. |
+| EXAMS.1.questions.34.o.2 | Verboden voor motorfietsen | بۆ ماتۆڕسکیل قەدەغەیە |
+| EXAMS.1.questions.34.e | De ronde rode rand is een verbod en het symbool is een motorfiets: motorfietsen mogen hier niet in. | چوارچێوەی سووری بازنەیی قەدەغەیە و هێماکە ماتۆڕسکیلە: ماتۆڕسکیل نابێت بێتە ئێرە. بە هۆڵەندی: ماتۆڕسکیلەکان = motorfietsen. |
 | EXAMS.1.questions.35.q | Een bord met een getal in meters en pijlen omhoog en omlaag. Wat betekent het? | تابلۆیەک بە ژمارەیەک بە مەتر و تیر بۆ سەرەوە و خوارەوە. مانای چییە؟ |
 | EXAMS.1.questions.35.o.0 | Maximumbreedte | زۆرترین پانی |
-| EXAMS.1.questions.35.o.1 | Maximumhoogte | زۆرترین بەرزی (maximumhoogte) |
-| EXAMS.1.questions.35.e | Pijlen boven en onder gaan over de hoogte. Is je voertuig met lading hoger, dan mag je niet verder. Pijlen links en rechts gaan over de breedte. | تیری سەر و خوار بۆ بەرزین. ئەگەر ئۆتۆمبێلەکەت بە بارەوە بەرزتر بێت، ناتوانیت بەردەوام بیت. تیری چەپ و ڕاست بۆ پانین. |
+| EXAMS.1.questions.35.o.1 | Maximumhoogte | زۆرترین بەرزی |
+| EXAMS.1.questions.35.e | Pijlen boven en onder gaan over de hoogte. Is je voertuig met lading hoger, dan mag je niet verder. Pijlen links en rechts gaan over de breedte. | تیری سەر و خوار بۆ بەرزین. ئەگەر ئۆتۆمبێلەکەت بە بارەوە بەرزتر بێت، ناتوانیت بەردەوام بیت. تیری چەپ و ڕاست بۆ پانین. بە هۆڵەندی: زۆرترین بەرزی = maximumhoogte. |
 | EXAMS.1.questions.36.q | Een bord met een getal in tonnen. Wat betekent het? | تابلۆیەک بە ژمارەیەک بە تۆن. مانای چییە؟ |
 | EXAMS.1.questions.36.o.0 | Maximaal toegestaan gewicht | زۆرترین کێشی ڕێگەپێدراو |
 | EXAMS.1.questions.36.o.1 | Maximumlengte | زۆرترین درێژی |
@@ -1838,14 +1838,14 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.37.e | Uitgezonderd betekent «behalve»: het verbod geldt voor iedereen, maar niet voor fietsers. | Uitgezonderd واتە «جگە لە»: قەدەغەکە بۆ هەمووانە، بەڵام بۆ پاسکیلسوار نا. |
 | EXAMS.1.questions.38.q | Een rond bord met rode rand en een pijl die terugbuigt. Wat betekent het? | تابلۆیەکی بازنەیی بە چوارچێوەی سوور و تیرێک کە بۆ دواوە دەچەمێتەوە. مانای چییە؟ |
 | EXAMS.1.questions.38.o.0 | Nadering rotonde | نزیکبوونەوە لە فلکە |
-| EXAMS.1.questions.38.o.1 | Verboden te keren | سووڕانەوە قەدەغەیە (verboden te keren) |
+| EXAMS.1.questions.38.o.1 | Verboden te keren | سووڕانەوە قەدەغەیە |
 | EXAMS.1.questions.38.o.2 | Verplicht keren | سووڕانەوە ناچارییە |
-| EXAMS.1.questions.38.e | De rode rand is een verbod en de teruggebogen pijl staat voor keren, dus je mag hier niet keren. Een gebod is blauw. | چوارچێوەی سوور قەدەغەیە و تیری چەماوە بۆ سووڕانەوەیە، کەواتە لێرە نابێت بسووڕێیتەوە. فەرمان شینە. |
+| EXAMS.1.questions.38.e | De rode rand is een verbod en de teruggebogen pijl staat voor keren, dus je mag hier niet keren. Een gebod is blauw. | چوارچێوەی سوور قەدەغەیە و تیری چەماوە بۆ سووڕانەوەیە، کەواتە لێرە نابێت بسووڕێیتەوە. فەرمان شینە. بە هۆڵەندی: سووڕانەوە قەدەغەیە = verboden te keren. |
 | EXAMS.1.questions.39.q | Een rond blauw bord met een pijl naar rechts. Wat betekent het? | تابلۆیەکی شینی بازنەیی بە تیرێک بۆ ڕاست. مانای چییە؟ |
 | EXAMS.1.questions.39.o.0 | Verboden rechtsaf te slaan | پێچی ڕاست قەدەغەیە |
 | EXAMS.1.questions.39.o.1 | Verboden linksaf te slaan | پێچی چەپ قەدەغەیە |
-| EXAMS.1.questions.39.o.2 | Verplicht rechtsaf | پێچی ڕاست ناچارییە (verplicht rechtsaf) |
-| EXAMS.1.questions.39.e | Rond en blauw is een gebod en de pijl wijst naar rechts, dus je moet rechtsaf. | بازنەیی و شین فەرمانە و تیرەکە بۆ ڕاستە، کەواتە دەبێت بۆ ڕاست بڕۆیت. |
+| EXAMS.1.questions.39.o.2 | Verplicht rechtsaf | پێچی ڕاست ناچارییە |
+| EXAMS.1.questions.39.e | Rond en blauw is een gebod en de pijl wijst naar rechts, dus je moet rechtsaf. | بازنەیی و شین فەرمانە و تیرەکە بۆ ڕاستە، کەواتە دەبێت بۆ ڕاست بڕۆیت. بە هۆڵەندی: پێچی ڕاست ناچارییە = verplicht rechtsaf. |
 | EXAMS.1.questions.40.q | Een rond bord met rode rand en voetgangers. Wat betekent het? | تابلۆیەکی بازنەیی بە چوارچێوەی سوور و پیادە. مانای چییە؟ |
 | EXAMS.1.questions.40.o.0 | Verboden voor voetgangers | بۆ پیادە قەدەغەیە |
 | EXAMS.1.questions.40.e | De ronde rode rand is een verbod en het symbool is een voetganger: voetgangers mogen hier niet lopen. | چوارچێوەی سووری بازنەیی قەدەغەیە و هێماکە پیادەیە: پیادە نابێت لێرە بڕوات. |
@@ -1853,8 +1853,8 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.41.o.1 | Parkeerplaats voor mensen met een handicap | شوێنی پارککردن بۆ کەسانی خاوەن پێداویستی تایبەت |
 | EXAMS.1.questions.41.e | De rolstoel met de P is een gehandicaptenparkeerplaats. Daarvoor moet een geldige parkeerkaart zichtbaar in de auto liggen. | کورسی چەرخدار لەگەڵ P شوێنی پارکی کەمئەندامانە. بۆ ئەوە دەبێت کارتێکی بەردەوامی پارککردن (gehandicaptenparkeerkaart) لە ئۆتۆمبێلەکەدا دیار بێت. |
 | EXAMS.1.questions.42.q | Een driehoek met rode rand en twee tegengestelde pijlen. Wat betekent het? | سێگۆشەیەک بە چوارچێوەی سوور و دوو تیری پێچەوانە. مانای چییە؟ |
-| EXAMS.1.questions.42.o.2 | Tegemoetkomend verkeer | هاتوچۆی بەرامبەر (tegemoetkomend verkeer) |
-| EXAMS.1.questions.42.e | Twee tegengestelde pijlen in een driehoek waarschuwen voor tegenliggers. Houd goed rechts. | دوو تیری پێچەوانە لە سێگۆشەدا ئاگادارت دەکەنەوە لە هاتوچۆی بەرامبەر. باش لای ڕاست بگرە. |
+| EXAMS.1.questions.42.o.2 | Tegemoetkomend verkeer | هاتوچۆی بەرامبەر |
+| EXAMS.1.questions.42.e | Twee tegengestelde pijlen in een driehoek waarschuwen voor tegenliggers. Houd goed rechts. | دوو تیری پێچەوانە لە سێگۆشەدا ئاگادارت دەکەنەوە لە هاتوچۆی بەرامبەر. باش لای ڕاست بگرە. بە هۆڵەندی: هاتوچۆی بەرامبەر = tegemoetkomend verkeer. |
 | EXAMS.1.questions.43.q | Een driehoek met rode rand en drie lichten. Wat betekent het? | سێگۆشەیەک بە چوارچێوەی سوور و سێ گڵۆپ. مانای چییە؟ |
 | EXAMS.1.questions.43.o.0 | Verkeerslichten vooruit | ترافیکلایت لە پێشەوەیە |
 | EXAMS.1.questions.43.o.2 | Gevarenzone | ناوچەی مەترسیدار |
@@ -1876,12 +1876,12 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.1.questions.47.e | Het vierkante blauwe bord met driehoek en voetganger geeft een zebrapad aan. Daar laat je voetgangers voorgaan. | تابلۆی شینی چوارگۆشە بە سێگۆشە و پیادە شوێنی پەڕینەوە (zebrapad) پیشان دەدات. لەوێ ڕێگا بە پیادە دەدەیت. |
 | EXAMS.1.questions.48.q | Een rond wit bord met zwarte schuine strepen. Wat betekent het? | تابلۆیەکی سپی بازنەیی بە هێڵی لاری ڕەش. مانای چییە؟ |
 | EXAMS.1.questions.48.o.0 | Begin verbod | سەرەتای قەدەغە |
-| EXAMS.1.questions.48.o.1 | Einde van alle verboden | کۆتایی هەموو قەدەغەکان (einde van alle verboden) |
-| EXAMS.1.questions.48.e | De zwarte schuine strepen op een wit rond bord beëindigen alle verboden van eerdere borden, zoals een inhaalverbod. | هێڵە لارە ڕەشەکان لەسەر تابلۆی سپی بازنەیی هەموو قەدەغەکانی تابلۆکانی پێشوو کۆتایی پێ دەهێنن، وەک قەدەغەی پێشکەوتن. |
+| EXAMS.1.questions.48.o.1 | Einde van alle verboden | کۆتایی هەموو قەدەغەکان |
+| EXAMS.1.questions.48.e | De zwarte schuine strepen op een wit rond bord beëindigen alle verboden van eerdere borden, zoals een inhaalverbod. | هێڵە لارە ڕەشەکان لەسەر تابلۆی سپی بازنەیی هەموو قەدەغەکانی تابلۆکانی پێشوو کۆتایی پێ دەهێنن، وەک قەدەغەی پێشکەوتن. بە هۆڵەندی: کۆتایی هەموو قەدەغەکان = einde van alle verboden. |
 | EXAMS.1.questions.49.q | Een vierkant blauw bord met een getal en km/h. Wat betekent het? | تابلۆیەکی شینی چوارگۆشە بە ژمارەیەک و km/h. مانای چییە؟ |
-| EXAMS.1.questions.49.o.0 | Adviessnelheid | خێرایی پێشنیارکراو (adviessnelheid) |
+| EXAMS.1.questions.49.o.0 | Adviessnelheid | خێرایی پێشنیارکراو |
 | EXAMS.1.questions.49.o.2 | Minimumsnelheid | کەمترین خێرایی |
-| EXAMS.1.questions.49.e | Vierkant en blauw is informatie, dus dit is een advies. Een maximumsnelheid staat op een rond bord met rode rand. | چوارگۆشە و شین زانیارییە، کەواتە ئەمە پێشنیارە. زۆرترین خێرایی لەسەر تابلۆی بازنەیی بە چوارچێوەی سوورە. |
+| EXAMS.1.questions.49.e | Vierkant en blauw is informatie, dus dit is een advies. Een maximumsnelheid staat op een rond bord met rode rand. | چوارگۆشە و شین زانیارییە، کەواتە ئەمە پێشنیارە. زۆرترین خێرایی لەسەر تابلۆی بازنەیی بە چوارچێوەی سوورە. بە هۆڵەندی: خێرایی پێشنیارکراو = adviessnelheid. |
 | EXAMS.2.title | Examen Snelheid en afstand | تاقیکردنەوەی خێرایی و مەودا |
 | EXAMS.2.questions.0.q | Wat is de maximumsnelheid binnen de bebouwde kom als er geen bord staat? | زۆرترین خێرایی لەناو شاردا (bebouwde kom) چەندە ئەگەر تابلۆ نەبێت؟ |
 | EXAMS.2.questions.0.o.0 | 30 km/u | 30 کم/س |
@@ -1899,9 +1899,9 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.2.questions.3.o.0 | Stapvoets, ongeveer 15 km/u | بە خێرایی ڕێکردن، نزیکەی 15 کم/س |
 | EXAMS.2.questions.3.e | Op een erf mag je niet harder dan 15 km/u, omdat voetgangers de hele breedte van de weg mogen gebruiken en er kinderen kunnen spelen. | لە ناوچەی نیشتەجێبووندا (erf) نابێت لە 15 کم/س خێراتر بڕۆیت، چونکە پیادە دەتوانن هەموو پانی ڕێگاکە بەکار بهێنن و لەوانەیە منداڵ یاری بکەن. |
 | EXAMS.2.questions.4.o.0 | 30 km/u is alleen een advies | 30 کم/س تەنها پێشنیارە |
-| EXAMS.2.questions.4.o.1 | Maximaal 30 km/u tot het bord einde zone | زۆرترین 30 کم/س تا تابلۆی کۆتایی ناوچە (einde zone) |
+| EXAMS.2.questions.4.o.1 | Maximaal 30 km/u tot het bord einde zone | زۆرترین 30 کم/س تا تابلۆی کۆتایی ناوچە |
 | EXAMS.2.questions.4.o.2 | Maximaal 30 km/u, alleen tot het volgende kruispunt | زۆرترین 30 کم/س، تەنها تا چوارڕیانی دواتر |
-| EXAMS.2.questions.4.e | ZONE betekent dat de maximumsnelheid in alle straten van het gebied geldt, ook na een kruispunt, tot je het bord einde zone ziet. De rode rand betekent dat het verplicht is, geen advies. | ZONE واتە زۆرترین خێراییەکە لە هەموو شەقامەکانی ناوچەکەدا کار دەکات، دوای چوارڕیانیش، تا تابلۆی کۆتایی ناوچە دەبینیت. چوارچێوەی سوور واتە ناچارییە، نەک پێشنیار. |
+| EXAMS.2.questions.4.e | ZONE betekent dat de maximumsnelheid in alle straten van het gebied geldt, ook na een kruispunt, tot je het bord einde zone ziet. De rode rand betekent dat het verplicht is, geen advies. | ZONE واتە زۆرترین خێراییەکە لە هەموو شەقامەکانی ناوچەکەدا کار دەکات، دوای چوارڕیانیش، تا تابلۆی کۆتایی ناوچە دەبینیت. چوارچێوەی سوور واتە ناچارییە، نەک پێشنیار. بە هۆڵەندی: کۆتایی ناوچە = einde zone. |
 | EXAMS.2.questions.5.q | Welke volgafstand houd je minimaal achter de auto voor je? | کەمترین مەودا (volgafstand) لەگەڵ ئۆتۆمبێلی پێشت چەندە؟ |
 | EXAMS.2.questions.5.o.0 | Een seconde | یەک چرکە |
 | EXAMS.2.questions.5.o.1 | Minstens twee seconden | لانیکەم دوو چرکە |
@@ -1993,9 +1993,9 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.2.questions.23.o.2 | Naar de chauffeur toeteren | هۆڕن بۆ شۆفێرەکە لێ دەدەم |
 | EXAMS.2.questions.23.e | Een vrachtwagen blokkeert je zicht. Met meer afstand zie je meer en kan de chauffeur jou in zijn spiegels zien. | بارهەڵگر بینینت دەگرێت. بە مەودای زیاتر زیاتر دەبینیت و شۆفێرەکە دەتوانێت لە ئاوێنەکانیدا تۆ ببینێت. |
 | EXAMS.2.questions.24.q | Wat doe je in een tunnel? | لە تونێلدا چی دەکەیت؟ |
-| EXAMS.2.questions.24.o.0 | Dimlicht aan en afstand houden | لایتی نزم (dimlicht) پێ دەکەم و مەودا دەپارێزم |
+| EXAMS.2.questions.24.o.0 | Dimlicht aan en afstand houden | لایتی نزم پێ دەکەم و مەودا دەپارێزم |
 | EXAMS.2.questions.24.o.1 | Lichten uit | لایتەکان دەکوژێنمەوە |
-| EXAMS.2.questions.24.e | In een tunnel is het donker. Met dimlicht ben je zichtbaar en met afstand voorkom je een botsing op een plek waar je moeilijk weg kunt. | لە تونێلدا تاریکە. بە لایتی نزم دەبینرێیت و بە مەودا ڕێگری لە پێکدادان دەکەیت لە شوێنێکدا کە دەرچوون لێی سەختە. |
+| EXAMS.2.questions.24.e | In een tunnel is het donker. Met dimlicht ben je zichtbaar en met afstand voorkom je een botsing op een plek waar je moeilijk weg kunt. | لە تونێلدا تاریکە. بە لایتی نزم دەبینرێیت و بە مەودا ڕێگری لە پێکدادان دەکەیت لە شوێنێکدا کە دەرچوون لێی سەختە. بە هۆڵەندی: لایتی نزم = dimlicht. |
 | EXAMS.2.questions.25.q | Je nadert een zebrapad. Wat doe je? | لە شوێنی پەڕینەوە نزیک دەبیتەوە. چی دەکەیت؟ |
 | EXAMS.2.questions.25.o.0 | Snelheid minderen en klaar zijn om te stoppen | خاوی دەکەمەوە و ئامادە دەبم بۆ وەستان |
 | EXAMS.2.questions.25.e | Je moet voetgangers die oversteken of willen oversteken voor laten gaan. Rijd dus zo dat je kunt stoppen. | دەبێت ڕێگا بدەیت بەو پیادانەی دەپەڕنەوە یان دەیانەوێت بپەڕنەوە. بۆیە بە جۆرێک بڕۆ کە بتوانیت بوەستیت. |
@@ -2115,9 +2115,9 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.3.questions.1.o.2 | De grootste auto | گەورەترین ئۆتۆمبێل |
 | EXAMS.3.questions.1.e | Keren is een bijzondere manoeuvre, dus laat je al het andere verkeer voorgaan. De grootte van een auto maakt niet uit. | سووڕانەوە (keren) مانۆڕی تایبەتە، بۆیە ڕێگا دەدەیت بە هەموو هاتوچۆی تر. قەبارەی ئۆتۆمبێل گرنگ نییە. |
 | EXAMS.3.questions.2.q | Wat doe je voordat je van rijstrook wisselt? | پێش گۆڕینی لەین چی دەکەیت؟ |
-| EXAMS.3.questions.2.o.0 | Spiegels en dode hoek controleren en richting aangeven | ئاوێنەکان و گۆشەی کوێر (dode hoek) دەپشکنم و سیگناڵ لێ دەدەم |
+| EXAMS.3.questions.2.o.0 | Spiegels en dode hoek controleren en richting aangeven | ئاوێنەکان و گۆشەی کوێر دەپشکنم و سیگناڵ لێ دەدەم |
 | EXAMS.3.questions.2.o.1 | Direct wisselen | یەکسەر دەیگۆڕم |
-| EXAMS.3.questions.2.e | In de spiegels zie je niet alles, dus kijk je ook over je schouder. Met je richtingaanwijzer laat je op tijd zien wat je gaat doen. | لە ئاوێنەکاندا هەموو شتێک نابینیت، بۆیە بەسەر شانیشتدا سەیر دەکەیت. بە سیگناڵ لە کاتی خۆیدا پیشان دەدەیت چی دەکەیت. |
+| EXAMS.3.questions.2.e | In de spiegels zie je niet alles, dus kijk je ook over je schouder. Met je richtingaanwijzer laat je op tijd zien wat je gaat doen. | لە ئاوێنەکاندا هەموو شتێک نابینیت، بۆیە بەسەر شانیشتدا سەیر دەکەیت. بە سیگناڵ لە کاتی خۆیدا پیشان دەدەیت چی دەکەیت. بە هۆڵەندی: گۆشەی کوێر = dode hoek. |
 | EXAMS.3.questions.3.q | Aan welke kant haal je normaal in? | بە ئاسایی لە کام لاوە پێش دەکەویت؟ |
 | EXAMS.3.questions.3.o.0 | Rechts | لای ڕاست |
 | EXAMS.3.questions.3.o.1 | Links | لای چەپ |
@@ -2168,7 +2168,7 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.3.questions.13.o.2 | Om de file te passeren | بۆ تێپەڕین لە قەرەباڵغی |
 | EXAMS.3.questions.13.e | De vluchtstrook mag je alleen in noodgevallen gebruiken, zoals bij pech. Uitrusten doe je op een parkeerplaats. | لەینی فریاکەوتن تەنها لە حاڵەتی فریاکەوتندا بەکار دێت، وەک تێکچوون. بۆ پشوودان شوێنی پارککردن بەکار بهێنە. |
 | EXAMS.3.questions.14.q | Twee rijstroken worden één in de file. Wat doe je? | لە قەرەباڵغیدا دوو لەین دەبنە یەک. چی دەکەیت؟ |
-| EXAMS.3.questions.14.o.0 | Om en om invoegen (ritsen) | بە نۆرە تێکەڵ دەبم (ritsen) |
+| EXAMS.3.questions.14.o.0 | Om en om invoegen (ritsen) | بە نۆرە تێکەڵ دەبم |
 | EXAMS.3.questions.14.o.1 | Forceren | بە زۆر خۆم دەئاخنم |
 | EXAMS.3.questions.14.e | Bij ritsen gebruik je beide rijstroken tot het einde. Daarna voegen de auto's om en om in. | لە ritsen هەردوو لەینەکە تا کۆتایی بەکار دەهێنیت. پاشان ئۆتۆمبێلەکان بە نۆرە تێکەڵ دەبن. |
 | EXAMS.3.questions.15.q | Mag je parkeren op een zebrapad? | دەتوانیت لەسەر شوێنی پەڕینەوە پارک بکەیت؟ |
@@ -2188,9 +2188,9 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.3.questions.18.e | Een fietser kan tegen je deur rijden. Open de deur met de hand die er het verst vanaf is, dan kijk je vanzelf achterom. | پاسکیلسوارێک لەوانەیە بەر دەرگاکەت بکەوێت. دەرگاکە بەو دەستە بکەرەوە کە لێی دوورترە، بەو شێوەیە خۆکار سەیری دواوە دەکەیت. |
 | EXAMS.3.questions.19.q | Een parkeerplaats met rolstoelsymbool. Wie mag er parkeren? | شوێنێکی پارککردن بە هێمای کورسی چەرخدار. کێ دەتوانێت لەوێ پارک بکات؟ |
 | EXAMS.3.questions.19.o.0 | Iedereen even | هەموو کەس بۆ ساتێک |
-| EXAMS.3.questions.19.o.1 | Alleen mensen met een gehandicaptenparkeerkaart | تەنها ئەوانەی کارتی پارککردنی کەمئەندامانیان (gehandicaptenparkeerkaart) هەیە |
+| EXAMS.3.questions.19.o.1 | Alleen mensen met een gehandicaptenparkeerkaart | تەنها ئەوانەی کارتی پارککردنی کەمئەندامانیان هەیە |
 | EXAMS.3.questions.19.o.2 | Alleen op feestdagen | تەنها لە ڕۆژانی پشووی فەرمیدا |
-| EXAMS.3.questions.19.e | Deze plek is alleen voor mensen met een geldige, zichtbare gehandicaptenparkeerkaart. Ook even parkeren mag niet zonder kaart. | ئەم شوێنە تەنها بۆ ئەو کەسانەیە کە کارتێکی بەردەوام و دیاریان هەیە. تەنانەت بۆ ساتێکیش بەبێ کارت پارککردن ڕێگەپێدراو نییە. |
+| EXAMS.3.questions.19.e | Deze plek is alleen voor mensen met een geldige, zichtbare gehandicaptenparkeerkaart. Ook even parkeren mag niet zonder kaart. | ئەم شوێنە تەنها بۆ ئەو کەسانەیە کە کارتێکی بەردەوام و دیاریان هەیە. تەنانەت بۆ ساتێکیش بەبێ کارت پارککردن ڕێگەپێدراو نییە. بە هۆڵەندی: کارتی پارککردنی کەمئەندامان = gehandicaptenparkeerkaart. |
 | EXAMS.3.questions.20.q | Je slaat rechtsaf. Waar rijd je voor de afslag? | بۆ ڕاست پێچ دەکەیتەوە. پێش پێچەکە لە کوێی ڕێگا دەڕۆیت؟ |
 | EXAMS.3.questions.20.o.0 | Links op de weg | لای چەپی ڕێگا |
 | EXAMS.3.questions.20.o.1 | In het midden | لە ناوەڕاست |
@@ -2380,9 +2380,9 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | EXAMS.4.questions.15.e | Door naar de rechterkant te kijken word je minder verblind en houd je je rijstrook in het oog. | بە سەیرکردنی لای ڕاست کەمتر چاوت کز دەبێت و لەینەکەت لەبەرچاو دەمێنێت. |
 | EXAMS.4.questions.16.q | Je rijdt 's nachts buiten de stad met grootlicht en er komt een tegenligger aan. Wat doe je? | بە شەو لە دەرەوەی شار بە لایتی بەرزەوە دەڕۆیت و کەسێک لە بەرامبەرەوە دێت. چی دەکەیت؟ |
 | EXAMS.4.questions.16.o.0 | Grootlicht aan laten | لایتی بەرز بە داگیرساوی دەهێڵمەوە |
-| EXAMS.4.questions.16.o.1 | Overschakelen op dimlicht | دەگۆڕم بۆ لایتی نزم (dimlicht) |
+| EXAMS.4.questions.16.o.1 | Overschakelen op dimlicht | دەگۆڕم بۆ لایتی نزم |
 | EXAMS.4.questions.16.o.2 | Alle lichten uitdoen | هەموو لایتەکان دەکوژێنمەوە |
-| EXAMS.4.questions.16.e | Grootlicht verblindt de tegenligger, zodat hij de weg niet ziet. Gebruik dimlicht tot hij voorbij is. | لایتی بەرز (grootlicht) چاوی شۆفێری بەرامبەر کز دەکات و ڕێگاکە نابینێت. لایتی نزم بەکار بهێنە تا تێدەپەڕێت. |
+| EXAMS.4.questions.16.e | Grootlicht verblindt de tegenligger, zodat hij de weg niet ziet. Gebruik dimlicht tot hij voorbij is. | لایتی بەرز (grootlicht) چاوی شۆفێری بەرامبەر کز دەکات و ڕێگاکە نابینێت. لایتی نزم بەکار بهێنە تا تێدەپەڕێت. بە هۆڵەندی: لایتی نزم = dimlicht. |
 | EXAMS.4.questions.17.q | Het is rond het vriespunt en de weg lijkt nat. Waar kan het het eerst glad zijn? | پلەی گەرما نزیکی سفرە و ڕێگاکە تەڕ دیارە. لە کوێ لەوانەیە یەکەم جار خلیسک بێت؟ |
 | EXAMS.4.questions.17.o.0 | Op bruggen en viaducten | لەسەر پرد و پردی سەر ڕێگا |
 | EXAMS.4.questions.17.o.1 | In tunnels | لە تونێلدا |
@@ -3723,6 +3723,14 @@ Every text of the site in Dutch and in Kurdish Sorani. The translations are made
 | Texts in the code.3 | Nederlands | هۆڵەندی |
 | Texts in the code.4 | Makers van de verkeersborden | دروستکەرانی تابلۆکانی هاتوچۆ |
 | Texts in the code.5 | publiek domein | موڵکی گشتی |
+
+## Exam answers with their own translation
+
+| Place | Dutch | Kurdish Sorani |
+| --- | --- | --- |
+| exam answer | Inhalen | پێشکەوتن |
+| exam answer | Zebrapad | شوێنی پەڕینەوە |
+| exam answer | Rotonde | فلکە |
 
 ## Pictures of "Who goes first?", in words for screen readers
 

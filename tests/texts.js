@@ -38,7 +38,7 @@
 
   for (const lang of ["en", "uk", "ckb"]) {
     if (!LANG_TEXTS[lang]) await loadLanguage(lang);
-    const { texts, functions, scene } = LANG_TEXTS[lang], used = new Set(), done = new Set(), out = [];
+    const { texts, answers, functions, scene } = LANG_TEXTS[lang], used = new Set(), done = new Set(), out = [];
     const bad = (what, at, text) => problems.push(`${lang}: ${what} ${at}: ${String(text).slice(0, 160)}`);
     const row = (at, nl, own) => out.push(`| ${at} | ${cell(nl)} | ${cell(own)} |`);
     out.push(`# Review: ${english[lang]}`, "", `Every text of the site in Dutch and in ${english[lang]}. The translations are made by a machine and must be checked by a native speaker.`, "",
@@ -74,6 +74,13 @@
       }
       if (out.length > at) out.splice(at, 0, `## ${name}`, "", "| Place | Dutch | " + english[lang] + " |", "| --- | --- | --- |"), out.push("");
     }
+    // An exam answer has no Dutch term in brackets: that would show which answer is right.
+    EXAMS.forEach(e => e.questions.forEach((q, n) => inLanguage(q.o.nl, lang, `EXAMS.0.questions.${n}.o`).forEach((own, k) => {
+      if (!q.o.nl[k].startsWith("Een vrije doorgang") && /\([^)]*[a-z]/i.test(own)) bad("Dutch term in an answer", `${e.id} ${n + 1}`, own);
+    })));
+    out.push("## Exam answers with their own translation", "", `| Place | Dutch | ${english[lang]} |`, "| --- | --- | --- |");
+    for (const [nl, own] of Object.entries(answers)) row("exam answer", nl, own);
+    out.push("");
     for (const place of Object.keys(functions)) if (!places.has(place)) bad("unused function", place, "");
     for (const nl of Object.keys(texts)) if (!used.has(nl)) bad("unused", "", nl);
     out.push("## Pictures of \"Who goes first?\", in words for screen readers", "", `| Place | Dutch | ${english[lang]} |`, "| --- | --- | --- |");
